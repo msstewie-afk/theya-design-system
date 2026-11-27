@@ -6,6 +6,7 @@ import { Label } from './label';
 import { FieldError } from './field';
 import { timeFieldGuidelines } from './time-field.guidelines';
 import { testOnly } from '../../lib/test-only';
+import { Field } from './field';
 
 // Notes moved from the Docs description (the page now shows a reader-facing
 // summary):
@@ -46,7 +47,10 @@ function ControlledDemo() {
   const [value, setValue] = useState('');
   return (
     <div className="w-[200px]">
-      <TimeField value={value} onChange={setValue} aria-label="Time" />
+      <Field>
+        <Label htmlFor="meta-time">Time</Label>
+        <TimeField value={value} onChange={setValue} id="meta-time" />
+      </Field>
       <p className="font-mono text-body-xs text-[var(--color-text-text-subtler)] mt-1">value: "{value}"</p>
     </div>
   );
@@ -61,7 +65,10 @@ export const Default: Story = {
 export const Preselected: Story = {
   render: () => (
     <div className="w-[200px]">
-      <TimeField defaultValue="09:30" aria-label="Time" />
+      <Field>
+        <Label htmlFor="preselected-time">Time</Label>
+        <TimeField defaultValue="09:30" id="preselected-time" />
+      </Field>
     </div>
   ),
   play: testOnly(async ({ canvasElement }) => {
@@ -81,7 +88,10 @@ export const HourCycle24: Story = {
   name: '24-hour',
   render: () => (
     <div className="w-[160px]">
-      <TimeField hourCycle={24} defaultValue="14:30" aria-label="Time" />
+      <Field>
+        <Label htmlFor="hourcycle24-time">Time</Label>
+        <TimeField hourCycle={24} defaultValue="14:30" id="hourcycle24-time" />
+      </Field>
     </div>
   ),
   play: testOnly(async ({ canvasElement }) => {
@@ -120,7 +130,10 @@ export const CustomStep: Story = {
   name: 'Custom step (15 min)',
   render: () => (
     <div className="w-[200px]">
-      <TimeField step={15} aria-label="Time" />
+      <Field>
+        <Label htmlFor="customstep-time">Time</Label>
+        <TimeField step={15} id="customstep-time" />
+      </Field>
     </div>
   ),
 };
@@ -133,14 +146,17 @@ export const MinMax: Story = {
     const [error, setError] = useState('');
     return (
       <div className="flex w-[200px] flex-col gap-1">
-        <TimeField
-          min="09:00"
-          max="17:00"
-          aria-label="Business hours"
-          aria-describedby={error ? 'business-hours-error' : undefined}
-          onChange={() => setError('')}
-          onInvalidInput={(_, message) => setError(message)}
-        />
+        <Field>
+          <Label htmlFor="minmax-business-hours">Business hours</Label>
+          <TimeField
+            min="09:00"
+            max="17:00"
+            aria-describedby={error ? 'business-hours-error' : undefined}
+            onChange={() => setError('')}
+            onInvalidInput={(_, message) => setError(message)}
+            id="minmax-business-hours"
+          />
+        </Field>
         <FieldError id="business-hours-error">{error}</FieldError>
       </div>
     );
@@ -174,7 +190,10 @@ export const MinMax: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="w-[200px]">
-      <TimeField disabled defaultValue="09:00" aria-label="Time" />
+      <Field>
+        <Label htmlFor="disabled-time">Time</Label>
+        <TimeField disabled defaultValue="09:00" id="disabled-time" />
+      </Field>
     </div>
   ),
   play: testOnly(async ({ canvasElement }) => {

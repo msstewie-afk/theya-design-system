@@ -150,26 +150,29 @@ export const Playground: Story = {
 export const WithGroups: Story = {
   name: 'With groups',
   render: () => (
-    <Select>
-      <SelectTrigger widthSize="md" aria-label="Fruit">
-        <SelectValue placeholder="Select a fruit" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Fruits</SelectLabel>
-          <SelectItem value="apple">Apple</SelectItem>
-          <SelectItem value="banana">Banana</SelectItem>
-          <SelectItem value="mango">Mango</SelectItem>
-        </SelectGroup>
-        <SelectSeparator />
-        <SelectGroup>
-          <SelectLabel>Vegetables</SelectLabel>
-          <SelectItem value="carrot">Carrot</SelectItem>
-          <SelectItem value="potato">Potato</SelectItem>
-          <SelectItem value="spinach">Spinach</SelectItem>
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-fruit">Fruit</Label>
+      <Select>
+        <SelectTrigger widthSize="md" id="sel-fruit">
+          <SelectValue placeholder="Select a fruit" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectGroup>
+            <SelectLabel>Fruits</SelectLabel>
+            <SelectItem value="apple">Apple</SelectItem>
+            <SelectItem value="banana">Banana</SelectItem>
+            <SelectItem value="mango">Mango</SelectItem>
+          </SelectGroup>
+          <SelectSeparator />
+          <SelectGroup>
+            <SelectLabel>Vegetables</SelectLabel>
+            <SelectItem value="carrot">Carrot</SelectItem>
+            <SelectItem value="potato">Potato</SelectItem>
+            <SelectItem value="spinach">Spinach</SelectItem>
+          </SelectGroup>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
   // Keyboard only: open with Enter, type-ahead, pick, focus returns; Escape cancels.
   play: testOnly(async ({ canvasElement }) => {
@@ -202,32 +205,38 @@ export const WithGroups: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-3">
-      <Select heightSize="md">
-        <SelectTrigger widthSize="md" aria-label="Medium select">
-          <SelectValue placeholder="Medium (40px)" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="a">Option A</SelectItem>
-          <SelectItem value="b">Option B</SelectItem>
-          <SelectItem value="c">Option C</SelectItem>
-          <SelectItem value="d">Option D</SelectItem>
-          <SelectItem value="e">Option E</SelectItem>
-          <SelectItem value="f">Option F</SelectItem>
-        </SelectContent>
-      </Select>
-      <Select heightSize="sm">
-        <SelectTrigger widthSize="md" aria-label="Small select">
-          <SelectValue placeholder="Small (32px)" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="a">Option A</SelectItem>
-          <SelectItem value="b">Option B</SelectItem>
-          <SelectItem value="c">Option C</SelectItem>
-          <SelectItem value="d">Option D</SelectItem>
-          <SelectItem value="e">Option E</SelectItem>
-          <SelectItem value="f">Option F</SelectItem>
-        </SelectContent>
-      </Select>
+      <Field>
+        <Label htmlFor="sel-medium-select">Medium select</Label>
+        <Select heightSize="md">
+          <SelectTrigger widthSize="md" id="sel-medium-select">
+            <SelectValue placeholder="Medium (40px)" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="a">Option A</SelectItem>
+            <SelectItem value="b">Option B</SelectItem>
+            <SelectItem value="c">Option C</SelectItem>
+            <SelectItem value="d">Option D</SelectItem>
+            <SelectItem value="e">Option E</SelectItem>
+            <SelectItem value="f">Option F</SelectItem>
+          </SelectContent>
+        </Select>
+      </Field>
+      <Field>
+        <Label htmlFor="sel-small-select">Small select</Label>
+        <Select heightSize="sm">
+          <SelectTrigger widthSize="md" id="sel-small-select">
+            <SelectValue placeholder="Small (32px)" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="a">Option A</SelectItem>
+            <SelectItem value="b">Option B</SelectItem>
+            <SelectItem value="c">Option C</SelectItem>
+            <SelectItem value="d">Option D</SelectItem>
+            <SelectItem value="e">Option E</SelectItem>
+            <SelectItem value="f">Option F</SelectItem>
+          </SelectContent>
+        </Select>
+      </Field>
     </div>
   ),
 };
@@ -236,19 +245,22 @@ export const Sizes: Story = {
 export const LongOptions: Story = {
   name: 'Long options',
   render: () => (
-    <Select>
-      <SelectTrigger widthSize="lg" aria-label="Export folder">
-        <SelectValue placeholder="Choose an export folder" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a">helios/golden-hour/exports/GOLDEN_0907_full-res_adobe-rgb.tif</SelectItem>
-        <SelectItem value="b">selene-weddings/blue-hour/exports/web_2048px_srgb_watermarked</SelectItem>
-        <SelectItem value="c">eos-portraits/first-light/exports/DAWN_0412_print-ready_8x10.jpg</SelectItem>
-        <SelectItem value="d">othrys/moonrise-over-othrys/exports/originals_raw_unprocessed</SelectItem>
-        <SelectItem value="e">l4/wide-shining/exports/L4_moonrise_full-res_prophoto-rgb.tif</SelectItem>
-        <SelectItem value="f">phoebe-lab/isthmian-five/exports/contact-sheets_proofing_low-res</SelectItem>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-export-folder">Export folder</Label>
+      <Select>
+        <SelectTrigger widthSize="lg" id="sel-export-folder">
+          <SelectValue placeholder="Choose an export folder" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">helios/golden-hour/exports/GOLDEN_0907_full-res_adobe-rgb.tif</SelectItem>
+          <SelectItem value="b">selene-weddings/blue-hour/exports/web_2048px_srgb_watermarked</SelectItem>
+          <SelectItem value="c">eos-portraits/first-light/exports/DAWN_0412_print-ready_8x10.jpg</SelectItem>
+          <SelectItem value="d">othrys/moonrise-over-othrys/exports/originals_raw_unprocessed</SelectItem>
+          <SelectItem value="e">l4/wide-shining/exports/L4_moonrise_full-res_prophoto-rgb.tif</SelectItem>
+          <SelectItem value="f">phoebe-lab/isthmian-five/exports/contact-sheets_proofing_low-res</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
 };
 
@@ -306,7 +318,7 @@ export const InvalidOpen: Story = {
     <div className="flex flex-col gap-1">
       <Label htmlFor="plan-invalid">Plan</Label>
       <Select defaultOpen>
-        <SelectTrigger id="plan-invalid" error widthSize="md" aria-label="Plan">
+        <SelectTrigger id="plan-invalid" error widthSize="md">
           <SelectValue placeholder="Select a plan" />
         </SelectTrigger>
         <SelectContent>
@@ -325,19 +337,22 @@ export const InvalidOpen: Story = {
 /** `disabled` on `Select`: the trigger is dimmed and the list can't be opened. */
 export const Disabled: Story = {
   render: () => (
-    <Select disabled>
-      <SelectTrigger widthSize="md" aria-label="Disabled select">
-        <SelectValue placeholder="Disabled" />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a">Option A</SelectItem>
-        <SelectItem value="b">Option B</SelectItem>
-        <SelectItem value="c">Option C</SelectItem>
-        <SelectItem value="d">Option D</SelectItem>
-        <SelectItem value="e">Option E</SelectItem>
-        <SelectItem value="f">Option F</SelectItem>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-disabled-select">Disabled select</Label>
+      <Select disabled>
+        <SelectTrigger widthSize="md" id="sel-disabled-select">
+          <SelectValue placeholder="Disabled" />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a">Option A</SelectItem>
+          <SelectItem value="b">Option B</SelectItem>
+          <SelectItem value="c">Option C</SelectItem>
+          <SelectItem value="d">Option D</SelectItem>
+          <SelectItem value="e">Option E</SelectItem>
+          <SelectItem value="f">Option F</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
 };
 
@@ -345,19 +360,22 @@ export const Disabled: Story = {
 export const WithIcons: Story = {
   name: 'With icons',
   render: () => (
-    <Select defaultValue="a">
-      <SelectTrigger widthSize="md" aria-label="Section">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a" icon={<MediaImageList />}>Galleries</SelectItem>
-        <SelectItem value="b" icon={<Printer />}>Prints</SelectItem>
-        <SelectItem value="c" icon={<Globe />}>Client portals</SelectItem>
-        <SelectItem value="d" icon={<Archive />}>Archive</SelectItem>
-        <SelectItem value="e" icon={<StatsUpSquare />}>Insights</SelectItem>
-        <SelectItem value="f" icon={<Lock />}>Licenses</SelectItem>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-section">Section</Label>
+      <Select defaultValue="a">
+        <SelectTrigger widthSize="md" id="sel-section">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a" icon={<MediaImageList />}>Galleries</SelectItem>
+          <SelectItem value="b" icon={<Printer />}>Prints</SelectItem>
+          <SelectItem value="c" icon={<Globe />}>Client portals</SelectItem>
+          <SelectItem value="d" icon={<Archive />}>Archive</SelectItem>
+          <SelectItem value="e" icon={<StatsUpSquare />}>Insights</SelectItem>
+          <SelectItem value="f" icon={<Lock />}>Licenses</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
 };
 
@@ -365,19 +383,22 @@ export const WithIcons: Story = {
 export const WithMediaIcons: Story = {
   name: 'With media icons',
   render: () => (
-    <Select defaultValue="a" heightSize="lg">
-      <SelectTrigger widthSize="md" aria-label="Export preset">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a" icon={<RocketIcon />} iconSize="lg">Web JPEG</SelectItem>
-        <SelectItem value="b" icon={<RocketIcon />} iconSize="lg">Full-size TIFF</SelectItem>
-        <SelectItem value="c" icon={<RocketIcon />} iconSize="lg">Print-ready TIFF</SelectItem>
-        <SelectItem value="d" icon={<RocketIcon />} iconSize="lg">Social square</SelectItem>
-        <SelectItem value="e" icon={<RocketIcon />} iconSize="lg">Watermarked proofs</SelectItem>
-        <SelectItem value="f" icon={<RocketIcon />} iconSize="lg">Original RAW</SelectItem>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-export-preset">Export preset</Label>
+      <Select defaultValue="a" heightSize="lg">
+        <SelectTrigger widthSize="md" id="sel-export-preset">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a" icon={<RocketIcon />} iconSize="lg">Web JPEG</SelectItem>
+          <SelectItem value="b" icon={<RocketIcon />} iconSize="lg">Full-size TIFF</SelectItem>
+          <SelectItem value="c" icon={<RocketIcon />} iconSize="lg">Print-ready TIFF</SelectItem>
+          <SelectItem value="d" icon={<RocketIcon />} iconSize="lg">Social square</SelectItem>
+          <SelectItem value="e" icon={<RocketIcon />} iconSize="lg">Watermarked proofs</SelectItem>
+          <SelectItem value="f" icon={<RocketIcon />} iconSize="lg">Original RAW</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
 };
 
@@ -385,19 +406,22 @@ export const WithMediaIcons: Story = {
 export const WithStatus: Story = {
   name: 'With status',
   render: () => (
-    <Select defaultValue="a">
-      <SelectTrigger widthSize="md" aria-label="Export">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a" tone="success">Golden hour — ready</SelectItem>
-        <SelectItem value="b" tone="warning">Blue hour — processing</SelectItem>
-        <SelectItem value="c" tone="danger">First light — failed</SelectItem>
-        <SelectItem value="d" tone="success">Wide-shining — ready</SelectItem>
-        <SelectItem value="e" tone="success">Isthmian Five — ready</SelectItem>
-        <SelectItem value="f" tone="warning">Moonrise over Othrys — processing</SelectItem>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-export">Export</Label>
+      <Select defaultValue="a">
+        <SelectTrigger widthSize="md" id="sel-export">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a" tone="success">Golden hour — ready</SelectItem>
+          <SelectItem value="b" tone="warning">Blue hour — processing</SelectItem>
+          <SelectItem value="c" tone="danger">First light — failed</SelectItem>
+          <SelectItem value="d" tone="success">Wide-shining — ready</SelectItem>
+          <SelectItem value="e" tone="success">Isthmian Five — ready</SelectItem>
+          <SelectItem value="f" tone="warning">Moonrise over Othrys — processing</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
 };
 
@@ -405,19 +429,22 @@ export const WithStatus: Story = {
 export const WithBadge: Story = {
   name: 'With badge',
   render: () => (
-    <Select defaultValue="a">
-      <SelectTrigger widthSize="md" aria-label="Assignee">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a" icon={<Camera />} badge={{ label: 12 }}>Photographers</SelectItem>
-        <SelectItem value="b" icon={<MediaImage />} badge={{ label: 3, tone: 'warning' }}>Retouchers</SelectItem>
-        <SelectItem value="c" icon={<Globe />} badge={{ label: 'New', tone: 'success' }}>Client managers</SelectItem>
-        <SelectItem value="d" icon={<Printer />} badge={{ label: 7 }}>Print lab</SelectItem>
-        <SelectItem value="e" icon={<Archive />} badge={{ label: 2, tone: 'warning' }}>Archivists</SelectItem>
-        <SelectItem value="f" icon={<Bell />} badge={{ label: 5 }}>Support</SelectItem>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-assignee">Assignee</Label>
+      <Select defaultValue="a">
+        <SelectTrigger widthSize="md" id="sel-assignee">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a" icon={<Camera />} badge={{ label: 12 }}>Photographers</SelectItem>
+          <SelectItem value="b" icon={<MediaImage />} badge={{ label: 3, tone: 'warning' }}>Retouchers</SelectItem>
+          <SelectItem value="c" icon={<Globe />} badge={{ label: 'New', tone: 'success' }}>Client managers</SelectItem>
+          <SelectItem value="d" icon={<Printer />} badge={{ label: 7 }}>Print lab</SelectItem>
+          <SelectItem value="e" icon={<Archive />} badge={{ label: 2, tone: 'warning' }}>Archivists</SelectItem>
+          <SelectItem value="f" icon={<Bell />} badge={{ label: 5 }}>Support</SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
 };
 
@@ -425,24 +452,27 @@ export const WithBadge: Story = {
 export const WithDescription: Story = {
   name: 'With description',
   render: () => (
-    <Select defaultValue="a" heightSize="lg">
-      <SelectTrigger widthSize="lg" aria-label="Plan">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectItem value="a" icon={<Camera />} description="One photographer, 3 client galleries">
-          Free
-        </SelectItem>
-        <SelectItem value="b" icon={<MediaImageList />} description="Unlimited galleries and client portals">
-          Pro
-        </SelectItem>
-        <SelectItem value="c" icon={<Archive />} description="384 GB of storage and a nightly archive">
-          Business
-        </SelectItem>
-        <SelectItem value="d" icon={<Globe />} description="Custom limits, SSO, dedicated support">
-          Enterprise
-        </SelectItem>
-      </SelectContent>
-    </Select>
+    <Field>
+      <Label htmlFor="sel-plan-2">Plan</Label>
+      <Select defaultValue="a" heightSize="lg">
+        <SelectTrigger widthSize="lg" id="sel-plan-2">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="a" icon={<Camera />} description="One photographer, 3 client galleries">
+            Free
+          </SelectItem>
+          <SelectItem value="b" icon={<MediaImageList />} description="Unlimited galleries and client portals">
+            Pro
+          </SelectItem>
+          <SelectItem value="c" icon={<Archive />} description="384 GB of storage and a nightly archive">
+            Business
+          </SelectItem>
+          <SelectItem value="d" icon={<Globe />} description="Custom limits, SSO, dedicated support">
+            Enterprise
+          </SelectItem>
+        </SelectContent>
+      </Select>
+    </Field>
   ),
 };

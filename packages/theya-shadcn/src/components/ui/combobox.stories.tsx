@@ -4,6 +4,8 @@ import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { Combobox, type ComboboxProps } from './combobox';
 import { comboboxGuidelines } from './combobox.guidelines';
 import { testOnly } from '../../lib/test-only';
+import { Field } from './field';
+import { Label } from './label';
 
 // Notes moved from the Docs description (the page now shows a reader-facing
 // summary):
@@ -80,7 +82,10 @@ function SingleDemo() {
   const [value, setValue] = useState<string>('');
   return (
     <div className="w-[240px]">
-      <Combobox options={FRAMEWORKS} value={value} onValueChange={setValue} placeholder="Select framework…" aria-label="Framework" />
+      <Field>
+        <Label htmlFor="meta-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} value={value} onValueChange={setValue} placeholder="Select framework…" id="meta-framework" />
+      </Field>
     </div>
   );
 }
@@ -120,17 +125,20 @@ function KeyboardDemo() {
   const [value, setValue] = useState<string>('');
   return (
     <div className="w-[240px]">
-      <Combobox
-        options={[
-          { value: 'next', label: 'Next.js' },
-          { value: 'remix', label: 'Remix', disabled: true },
-          { value: 'astro', label: 'Astro' },
-        ]}
-        value={value}
-        onValueChange={setValue}
-        placeholder="Select framework…"
-        aria-label="Framework"
-      />
+      <Field>
+        <Label htmlFor="single-framework">Framework</Label>
+        <Combobox
+          options={[
+            { value: 'next', label: 'Next.js' },
+            { value: 'remix', label: 'Remix', disabled: true },
+            { value: 'astro', label: 'Astro' },
+          ]}
+          value={value}
+          onValueChange={setValue}
+          placeholder="Select framework…"
+          id="single-framework"
+        />
+      </Field>
     </div>
   );
 }
@@ -171,8 +179,14 @@ export const HeightSizes: Story = {
   name: 'Height sizes (m / s)',
   render: () => (
     <div className="flex flex-col gap-4 w-[240px]">
-      <Combobox options={FRAMEWORKS} placeholder="Select framework… (m, default)" aria-label="Framework" heightSize="md" />
-      <Combobox options={FRAMEWORKS} placeholder="Select framework… (s)" aria-label="Framework" heightSize="sm" />
+      <Field>
+        <Label htmlFor="heightsizes-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} placeholder="Select framework… (m, default)" heightSize="md" id="heightsizes-framework" />
+      </Field>
+      <Field>
+        <Label htmlFor="heightsizes-framework-2">Framework</Label>
+        <Combobox options={FRAMEWORKS} placeholder="Select framework… (s)" heightSize="sm" id="heightsizes-framework-2" />
+      </Field>
     </div>
   ),
 };
@@ -181,14 +195,17 @@ function SingleAllowCreateDemo() {
   const [value, setValue] = useState('');
   return (
     <div className="w-[240px]">
-      <Combobox
-        options={FRAMEWORKS}
-        value={value}
-        onValueChange={setValue}
-        allowCreate
-        placeholder="Select or type…"
-        aria-label="Framework"
-      />
+      <Field>
+        <Label htmlFor="heightsizes-framework-3">Framework</Label>
+        <Combobox
+          options={FRAMEWORKS}
+          value={value}
+          onValueChange={setValue}
+          allowCreate
+          placeholder="Select or type…"
+          id="heightsizes-framework-3"
+        />
+      </Field>
       <p className="font-mono text-body-xs text-[var(--color-text-text-subtler)] mt-1">value: "{value}"</p>
     </div>
   );
@@ -204,14 +221,17 @@ function MultipleDemo() {
   const [value, setValue] = useState<string[]>(['next']);
   return (
     <div className="w-[280px]">
-      <Combobox
-        options={FRAMEWORKS}
-        multiple
-        value={value}
-        onValueChange={setValue}
-        placeholder="Select frameworks…"
-        aria-label="Frameworks"
-      />
+      <Field>
+        <Label htmlFor="singleallowcreate-frameworks">Frameworks</Label>
+        <Combobox
+          options={FRAMEWORKS}
+          multiple
+          value={value}
+          onValueChange={setValue}
+          placeholder="Select frameworks…"
+          id="singleallowcreate-frameworks"
+        />
+      </Field>
     </div>
   );
 }
@@ -241,16 +261,19 @@ function MultipleAllowCreateDemo() {
   const [value, setValue] = useState<string[]>([]);
   return (
     <div className="w-[280px]">
-      <Combobox
-        options={FRAMEWORKS}
-        multiple
-        value={value}
-        onValueChange={setValue}
-        allowCreate
-        createOnDelimiter
-        placeholder="Select or type new…"
-        aria-label="Frameworks"
-      />
+      <Field>
+        <Label htmlFor="multiple-frameworks">Frameworks</Label>
+        <Combobox
+          options={FRAMEWORKS}
+          multiple
+          value={value}
+          onValueChange={setValue}
+          allowCreate
+          createOnDelimiter
+          placeholder="Select or type new…"
+          id="multiple-frameworks"
+        />
+      </Field>
     </div>
   );
 }
@@ -266,7 +289,10 @@ export const WithClear: Story = {
   name: 'With clear button',
   render: () => (
     <div className="w-[240px]">
-      <Combobox options={FRAMEWORKS} defaultValue="next" showClear placeholder="Select framework…" aria-label="Framework" />
+      <Field>
+        <Label htmlFor="withclear-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} defaultValue="next" showClear placeholder="Select framework…" id="withclear-framework" />
+      </Field>
     </div>
   ),
 };
@@ -275,7 +301,10 @@ export const WithClear: Story = {
 export const Loading: Story = {
   render: () => (
     <div className="w-[240px]">
-      <Combobox options={FRAMEWORKS} loading placeholder="Select framework…" aria-label="Framework" />
+      <Field>
+        <Label htmlFor="loading-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} loading placeholder="Select framework…" id="loading-framework" />
+      </Field>
     </div>
   ),
 };
@@ -285,7 +314,10 @@ export const ReadOnly: Story = {
   name: 'Read-only',
   render: () => (
     <div className="w-[280px]">
-      <Combobox options={FRAMEWORKS} multiple value={['next', 'astro']} readOnly aria-label="Frameworks" />
+      <Field>
+        <Label htmlFor="readonly-frameworks">Frameworks</Label>
+        <Combobox options={FRAMEWORKS} multiple value={['next', 'astro']} readOnly id="readonly-frameworks" />
+      </Field>
     </div>
   ),
 };
@@ -294,7 +326,10 @@ export const ReadOnly: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="w-[240px]">
-      <Combobox options={FRAMEWORKS} disabled placeholder="Select framework…" aria-label="Framework" />
+      <Field>
+        <Label htmlFor="disabled-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} disabled placeholder="Select framework…" id="disabled-framework" />
+      </Field>
     </div>
   ),
 };
@@ -317,10 +352,15 @@ export const Playground: StoryObj<PlaygroundArgs> = {
   argTypes: { filled: { control: 'boolean', description: 'Story-only: start with a value picked.' } },
   // `key` remounts the field when `filled` or `multiple` changes, so the new
   // defaultValue takes effect.
-  render: ({ filled, multiple, ...args }) =>
-    multiple ? (
-      <Combobox key={`m-${filled}`} {...args} options={TEAMS} multiple defaultValue={filled ? ['design', 'frontend'] : []} showClear />
-    ) : (
-      <Combobox key={`s-${filled}`} {...args} options={TEAMS} defaultValue={filled ? 'design' : undefined} showClear />
-    ),
+  // The visible label says what goes in the field (WCAG 3.3.2; Мария, 2026-11-26: every example shows one).
+  render: ({ filled, multiple, 'aria-label': label, ...args }) => (
+    <Field>
+      <Label htmlFor="playground-team">{label}</Label>
+      {multiple ? (
+        <Combobox key={`m-${filled}`} {...args} id="playground-team" options={TEAMS} multiple defaultValue={filled ? ['design', 'frontend'] : []} showClear />
+      ) : (
+        <Combobox key={`s-${filled}`} {...args} id="playground-team" options={TEAMS} defaultValue={filled ? 'design' : undefined} showClear />
+      )}
+    </Field>
+  ),
 };

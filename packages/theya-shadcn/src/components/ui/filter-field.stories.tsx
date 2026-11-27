@@ -6,6 +6,8 @@ import { StatusDot, type StatusTone } from './status-dot';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from './table';
 import { filterFieldGuidelines } from './filter-field.guidelines';
 import { testOnly } from '../../lib/test-only';
+import { Field } from './field';
+import { Label } from './label';
 
 // Notes moved from the Docs description (the page now shows a reader-facing
 // summary):
@@ -85,7 +87,10 @@ function Demo() {
   const [query, setQuery] = useState('');
   return (
     <div className="w-full max-w-[600px]">
-      <FilterField attributes={ATTRIBUTES} value={value} onValueChange={setValue} query={query} onQueryChange={setQuery} aria-label="Filter galleries" />
+      <Field>
+        <Label id="meta-filter-galleries-label">Filter galleries</Label>
+        <FilterField attributes={ATTRIBUTES} value={value} onValueChange={setValue} query={query} onQueryChange={setQuery} aria-labelledby="meta-filter-galleries-label" />
+      </Field>
     </div>
   );
 }
@@ -99,7 +104,10 @@ export const Default: Story = {
 export const Empty: Story = {
   render: () => (
     <div className="w-full max-w-[600px]">
-      <FilterField attributes={ATTRIBUTES} aria-label="Filter galleries" />
+      <Field>
+        <Label id="empty-filter-galleries-label">Filter galleries</Label>
+        <FilterField attributes={ATTRIBUTES} aria-labelledby="empty-filter-galleries-label" />
+      </Field>
     </div>
   ),
   play: testOnly(async ({ canvasElement }) => {
@@ -160,7 +168,10 @@ export const Empty: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="w-full max-w-[600px]">
-      <FilterField attributes={ATTRIBUTES} defaultValue={[{ key: 'status', value: 'published' }]} disabled aria-label="Filter galleries" />
+      <Field>
+        <Label id="disabled-filter-galleries-label">Filter galleries</Label>
+        <FilterField attributes={ATTRIBUTES} defaultValue={[{ key: 'status', value: 'published' }]} disabled aria-labelledby="disabled-filter-galleries-label" />
+      </Field>
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -176,7 +187,10 @@ export const Disabled: Story = {
 export const Mobile: Story = {
   render: () => (
     <div className="w-full max-w-[360px]">
-      <FilterField attributes={ATTRIBUTES} defaultValue={[{ key: 'status', value: 'published' }]} aria-label="Filter galleries" />
+      <Field>
+        <Label id="mobile-filter-galleries-label">Filter galleries</Label>
+        <FilterField attributes={ATTRIBUTES} defaultValue={[{ key: 'status', value: 'published' }]} aria-labelledby="mobile-filter-galleries-label" />
+      </Field>
     </div>
   ),
 };
@@ -270,7 +284,10 @@ function LiveListDemo() {
   const rows = AUDIT_ROWS.filter((row) => matchesFilters(row, applied));
   return (
     <div className="flex w-full max-w-[700px] flex-col gap-3">
-      <FilterField attributes={AUDIT_ATTRIBUTES} value={applied} onValueChange={setApplied} query={query} onQueryChange={setQuery} aria-label="Filter audit log" />
+      <Field>
+        <Label id="mobile-filter-audit-log-2-label">Filter audit log</Label>
+        <FilterField attributes={AUDIT_ATTRIBUTES} value={applied} onValueChange={setApplied} query={query} onQueryChange={setQuery} aria-labelledby="mobile-filter-audit-log-2-label" />
+      </Field>
       <Table>
         <TableHeader>
           <TableRow>

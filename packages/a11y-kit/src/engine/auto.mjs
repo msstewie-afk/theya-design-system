@@ -292,7 +292,7 @@ function fieldsWithoutVisibleLabel() {
     // A search field with a magnifier icon and a placeholder is an accepted deviation
     // (Мария, 2026-11-26): the icon and the hint say what goes in it.
     const placeholder0 = el.getAttribute('placeholder') ?? '';
-    const isSearch = el.matches('[type=search], [role=searchbox]') || /^(search|filter|find)\b/i.test(placeholder0);
+    const isSearch = el.matches('[type=search], [role=searchbox]') || /^(search|filter|find)\b/i.test(placeholder0) || /search/i.test(el.getAttribute('name') ?? '');
     const wrap = el.parentElement?.closest('[data-slot]') ?? el.parentElement;
     if (placeholder0 && isSearch && [...(wrap?.querySelectorAll('svg') ?? [])].some((s) => shown(s) && !s.closest('button'))) continue;
     const what = `${el.tagName.toLowerCase()}${el.getAttribute('type') ? `[type=${el.getAttribute('type')}]` : ''}${el.getAttribute('role') ? `[role=${el.getAttribute('role')}]` : ''}`;

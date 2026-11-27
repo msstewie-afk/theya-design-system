@@ -279,16 +279,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Default: input[role=combobox] placeholder \"Search sections\": the only label is the placeholder, which disappears on input",
-        "Free text: input[role=combobox] placeholder \"Search sections\": the only label is the placeholder, which disappears on input",
-        "Height sizes (m / s): input[role=combobox] placeholder \"Search sections (m, default)\": the only label is the placeholder, which disappears on input",
-        "Height sizes (m / s): input[role=combobox] placeholder \"Search sections (s)\": the only label is the placeholder, which disappears on input",
-        "Loading: input[role=combobox] placeholder \"Search sections\": the only label is the placeholder, which disappears on input",
-        "Read-only: input[role=combobox] \"search sections\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Test: interactions: input[role=combobox] placeholder \"Search sections\": the only label is the placeholder, which disappears on input",
-        "With trailing note: input[role=combobox] placeholder \"Preset name\": the only label is the placeholder, which disappears on input"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },
@@ -911,19 +902,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Height sizes (m / s): input[role=combobox] placeholder \"Select framework… (m, default)\": the only label is the placeholder, which disappears on input",
-        "Height sizes (m / s): input[role=combobox] placeholder \"Select framework… (s)\": the only label is the placeholder, which disappears on input",
-        "Test: keyboard navigation: input[role=combobox] placeholder \"Select framework…\": the only label is the placeholder, which disappears on input",
-        "Loading: input[role=combobox] placeholder \"Select framework…\": the only label is the placeholder, which disappears on input",
-        "Multiple: input[role=combobox] \"frameworks\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Multiple — allowCreate + delimiter: input[role=combobox] placeholder \"Select or type new…\": the only label is the placeholder, which disappears on input",
-        "Playground: input[role=combobox] placeholder \"Search…\": the only label is the placeholder, which disappears on input",
-        "Read-only: input[role=combobox] \"frameworks\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Single: input[role=combobox] placeholder \"Select framework…\": the only label is the placeholder, which disappears on input",
-        "Single — allowCreate: input[role=combobox] placeholder \"Select or type…\": the only label is the placeholder, which disappears on input",
-        "With clear button: input[role=combobox] placeholder \"Select framework…\": the only label is the placeholder, which disappears on input"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },
@@ -941,10 +920,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Disabled item: input[role=combobox] placeholder \"Run a command…\": the only label is the placeholder, which disappears on input",
-        "Inline: input[role=combobox] placeholder \"Type a command or search…\": the only label is the placeholder, which disappears on input"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },
@@ -1760,13 +1736,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Default: input[type=text][role=combobox] \"filter galleries\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Empty: input[type=text][role=combobox] placeholder \"Filter or search…\": the only label is the placeholder, which disappears on input",
-        "Live List: input[type=text][role=combobox] placeholder \"Filter or search…\": the only label is the placeholder, which disappears on input",
-        "Mobile: input[type=text][role=combobox] \"filter galleries\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Test: interactions: input[type=text][role=combobox] \"filter galleries\": named only by aria-label / title, nothing on screen says what goes in it"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },
@@ -2389,9 +2359,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Typing: input placeholder \"+1 (___) ___-____\": the only label is the placeholder, which disappears on input"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },
@@ -2578,15 +2546,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Playground: input[type=text][role=spinbutton] \"quantity\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Typing commits on blur/Enter: input[type=text][role=spinbutton] \"replicas 5 50\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Widths: input[type=text][role=spinbutton] \"width sm\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Widths: input[type=text][role=spinbutton] \"width md\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Widths: input[type=text][role=spinbutton] \"width lg\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Widths: input[type=text][role=spinbutton] \"width sm height sm\": named only by aria-label / title, nothing on screen says what goes in it",
-        "With min/max: input[type=text][role=spinbutton] \"quantity 0 10\": named only by aria-label / title, nothing on screen says what goes in it"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },
@@ -3636,15 +3596,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Long options: button[type=button][role=combobox] \"export folder\": named only by aria-label / title, nothing on screen says what goes in it",
-        "With badge: button[type=button][role=combobox] \"assignee\": named only by aria-label / title, nothing on screen says what goes in it",
-        "With description: button[type=button][role=combobox] \"plan\": named only by aria-label / title, nothing on screen says what goes in it",
-        "With groups: button[type=button][role=combobox] \"fruit\": named only by aria-label / title, nothing on screen says what goes in it",
-        "With icons: button[type=button][role=combobox] \"section\": named only by aria-label / title, nothing on screen says what goes in it",
-        "With media icons: button[type=button][role=combobox] \"export preset\": named only by aria-label / title, nothing on screen says what goes in it",
-        "With status: button[type=button][role=combobox] \"export\": named only by aria-label / title, nothing on screen says what goes in it"
-      ],
+      "3.3.2": [],
       "truncated": [
         "With badge: 1.4.12: span[data-slot=truncated-text] \"Photographers\"",
         "With badge: 1.4.4: span[data-slot=truncated-text] \"Photographers\"",
@@ -4184,12 +4136,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Default: input \"tags\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Sizes: input \"tags\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Space Separated: input \"tags\": named only by aria-label / title, nothing on screen says what goes in it",
-        "Test: interactions: input \"tags\": named only by aria-label / title, nothing on screen says what goes in it"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },
@@ -4337,14 +4284,7 @@
       "2.4.3": [],
       "3.2.1": [],
       "1.4.1": [],
-      "3.3.2": [
-        "Custom step (15 min): input[role=combobox] placeholder \"Select time\": the only label is the placeholder, which disappears on input",
-        "Default: input[role=combobox] placeholder \"Select time\": the only label is the placeholder, which disappears on input",
-        "24-hour: input[role=combobox] placeholder \"Select time\": the only label is the placeholder, which disappears on input",
-        "Min/max range: input[role=combobox] placeholder \"Select time\": the only label is the placeholder, which disappears on input",
-        "Preselected: input[role=combobox] placeholder \"Select time\": the only label is the placeholder, which disappears on input",
-        "Test: interactions: input[role=combobox] placeholder \"Select time\": the only label is the placeholder, which disappears on input"
-      ],
+      "3.3.2": [],
       "truncated": [],
       "advisory": []
     },

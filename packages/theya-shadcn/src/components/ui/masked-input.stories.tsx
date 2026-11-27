@@ -4,6 +4,8 @@ import { MaskedInput } from './masked-input';
 import { maskedInputGuidelines } from './masked-input.guidelines';
 import { resetFocus, tabTo } from '../../test/keyboard';
 import { testOnly } from '../../lib/test-only';
+import { Field } from './field';
+import { Label } from './label';
 
 // Notes moved from the Docs description (the page now shows a reader-facing
 // summary):
@@ -74,6 +76,13 @@ export const Typing: Story = {
     className: 'w-[220px]',
     onUnmaskedChange: fn(),
   },
+  // A visible label (WCAG 3.3.2): the placeholder mask alone disappears as you type.
+  render: ({ 'aria-label': label, ...args }) => (
+    <Field>
+      <Label htmlFor="typing-phone">{label}</Label>
+      <MaskedInput {...args} id="typing-phone" />
+    </Field>
+  ),
   play: testOnly(async ({ canvasElement, args }) => {
     const input = within(canvasElement).getByRole('textbox', { name: 'Phone number' });
     await expect(input).toHaveValue('');
@@ -116,15 +125,24 @@ export const Formats: Story = {
     <div className="flex flex-col gap-4 w-[220px]">
       <div>
         <p className="font-body text-body-s mb-1 text-[var(--color-text-text)]">Card number</p>
-        <MaskedInput mask="____ ____ ____ ____" defaultValue="4242 4242 4242 4242" aria-label="Card number" autoComplete="cc-number" inputMode="numeric" />
+        <Field>
+          <Label htmlFor="formats-card-number">Card number</Label>
+          <MaskedInput mask="____ ____ ____ ____" defaultValue="4242 4242 4242 4242" autoComplete="cc-number" inputMode="numeric" id="formats-card-number" />
+        </Field>
       </div>
       <div>
         <p className="font-body text-body-s mb-1 text-[var(--color-text-text)]">Expiry</p>
-        <MaskedInput mask="__/__" defaultValue="04/27" aria-label="Expiry" autoComplete="cc-exp" inputMode="numeric" />
+        <Field>
+          <Label htmlFor="formats-expiry-2">Expiry</Label>
+          <MaskedInput mask="__/__" defaultValue="04/27" autoComplete="cc-exp" inputMode="numeric" id="formats-expiry-2" />
+        </Field>
       </div>
       <div>
         <p className="font-body text-body-s mb-1 text-[var(--color-text-text)]">IPv4 address</p>
-        <MaskedInput mask="___.___.___.___" defaultValue="192.168.000.001" aria-label="IPv4 address" />
+        <Field>
+          <Label htmlFor="formats-ipv4-address-3">IPv4 address</Label>
+          <MaskedInput mask="___.___.___.___" defaultValue="192.168.000.001" id="formats-ipv4-address-3" />
+        </Field>
       </div>
     </div>
   ),

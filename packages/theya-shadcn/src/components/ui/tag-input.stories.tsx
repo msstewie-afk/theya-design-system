@@ -41,7 +41,7 @@ const meta = {
     transform: { control: false },
     delimiters: { control: false },
   },
-  args: { 'aria-label': 'Tags', defaultValue: ['wedding', 'outdoor'], heightSize: 'md' },
+  args: { label: 'Tags', defaultValue: ['wedding', 'outdoor'], heightSize: 'md' },
   decorators: [(Story) => <div className="w-full max-w-[420px]">{Story()}</div>],
 } satisfies Meta<typeof TagInput>;
 
@@ -63,7 +63,7 @@ const EMAIL_LIST = 'thea@aether.photo, ian@aether.photo; not-an-email, Mina@Aeth
  */
 export const Emails: Story = {
   args: {
-    'aria-label': 'Recipients',
+    label: 'Recipients',
     defaultValue: [],
     placeholder: 'name@company.com',
     transform: (v: string) => v.toLowerCase(),
@@ -98,7 +98,7 @@ export const Emails: Story = {
 
 /** `max` caps the count; the input disappears at the limit and the counter shows how many are left. */
 export const Max: Story = {
-  args: { 'aria-label': 'Keywords', defaultValue: ['golden hour', 'coast'], max: 3, description: 'Keywords for this photo' },
+  args: { label: 'Keywords', defaultValue: ['golden hour', 'coast'], max: 3, description: 'Keywords for this photo' },
   play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const input = canvas.getByRole('textbox', { name: 'Keywords' });
@@ -123,7 +123,7 @@ export const SpaceSeparated: Story = {
 
 /** An external error (e.g. a required list left empty) uses the same danger treatment as TextField. */
 export const WithError: Story = {
-  args: { 'aria-label': 'Recipients', defaultValue: [], error: 'Add at least one recipient.' },
+  args: { label: 'Recipients', defaultValue: [], error: 'Add at least one recipient.' },
 };
 
 /** sm and md, matching TextField and Combobox heights. */

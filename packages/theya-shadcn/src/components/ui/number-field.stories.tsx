@@ -48,14 +48,14 @@ type Story = StoryObj<typeof NumberField>;
 
 /** The interactive example, driven by the Controls below — step with the buttons or the arrow keys, or type a number. */
 export const Playground: Story = {
-  args: { defaultValue: 0, 'aria-label': 'Quantity' },
+  args: { defaultValue: 0, label: 'Quantity' },
   render: (args) => <NumberField {...args} />,
 };
 
 /** `min` and `max`: values clamp to the range and the matching button disables at each end; Shift with an arrow key steps by 10. */
 export const WithMinMax: Story = {
   name: 'With min/max',
-  args: { defaultValue: 5, min: 0, max: 10, 'aria-label': 'Quantity (0-10)', onValueChange: fn() },
+  args: { defaultValue: 5, min: 0, max: 10, label: 'Quantity (0-10)', onValueChange: fn() },
   render: (args) => <NumberField {...args} />,
   // Arrow keys step (Shift = 10x), values clamp to min/max, the stepper
   // buttons disable at the bounds, and the spinbutton reports its range.
@@ -94,7 +94,7 @@ export const WithMinMax: Story = {
  */
 export const TypingCommitsOnBlur: Story = {
   name: 'Typing commits on blur/Enter',
-  args: { defaultValue: 10, min: 5, max: 50, 'aria-label': 'Replicas (5-50)', onValueChange: fn() },
+  args: { defaultValue: 10, min: 5, max: 50, label: 'Replicas (5-50)', onValueChange: fn() },
   render: (args) => <NumberField {...args} />,
   play: testOnly(async ({ canvasElement, args }) => {
     const input = within(canvasElement).getByRole('spinbutton', { name: 'Replicas (5-50)' });
@@ -138,7 +138,7 @@ export const TypingCommitsOnBlur: Story = {
 
 /** `aria-invalid`: the field turns danger-colored — pair it with an error message that says what to change. */
 export const Invalid: Story = {
-  args: { defaultValue: 0, 'aria-label': 'Quantity', 'aria-invalid': true, 'aria-describedby': 'quantity-error' },
+  args: { defaultValue: 0, label: 'Quantity', 'aria-invalid': true, 'aria-describedby': 'quantity-error' },
   render: (args) => (
     <div className="flex flex-col gap-1">
       <NumberField {...args} />
@@ -149,7 +149,7 @@ export const Invalid: Story = {
 
 /** `disabled`: the value stays readable, but the field and both stepper buttons are inactive. */
 export const Disabled: Story = {
-  args: { defaultValue: 5, disabled: true, 'aria-label': 'Quantity' },
+  args: { defaultValue: 5, disabled: true, label: 'Quantity' },
   render: (args) => <NumberField {...args} />,
 };
 
@@ -162,12 +162,12 @@ export const Widths: Story = {
   render: () => (
     <div className="flex flex-col items-start gap-4">
       {(['sm', 'md', 'lg'] as const).map((w) => (
-        <NumberField key={w} widthSize={w} defaultValue={8} aria-label={`Width ${w}`} />
+        <NumberField key={w} widthSize={w} defaultValue={8} label={`Width ${w}`} />
       ))}
-      <NumberField heightSize="sm" defaultValue={8} aria-label="Width sm, height sm" />
+      <NumberField heightSize="sm" defaultValue={8} label="Width sm, height sm" />
       <div className="flex w-[200px] items-center gap-2 border border-dashed border-[var(--color-border-border)] p-2">
         <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">Squeezed row</span>
-        <NumberField defaultValue={8} aria-label="In a squeezed row" />
+        <NumberField defaultValue={8} label="In a squeezed row" />
       </div>
     </div>
   ),

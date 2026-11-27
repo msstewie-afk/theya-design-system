@@ -6,6 +6,7 @@ import { FieldError } from './field';
 import { Label } from './label';
 import { autocompleteGuidelines } from './autocomplete.guidelines';
 import { testOnly } from '../../lib/test-only';
+import { Field } from './field';
 
 // Notes moved from the Docs description (the page now shows a reader-facing
 // summary):
@@ -56,7 +57,10 @@ const PRESETS = [
 export const Default: Story = {
   render: () => (
     <div className="w-[280px]">
-      <Autocomplete options={SECTIONS} placeholder="Search sections" aria-label="Search sections" />
+      <Field>
+        <Label htmlFor="default-search-sections">Search sections</Label>
+        <Autocomplete options={SECTIONS} placeholder="Search sections" id="default-search-sections" />
+      </Field>
     </div>
   ),
   // Keyboard-only selection (WCAG 2.1.1): arrows move a highlight that is
@@ -68,8 +72,14 @@ export const HeightSizes: Story = {
   name: 'Height sizes (m / s)',
   render: () => (
     <div className="flex flex-col gap-4 w-[280px]">
-      <Autocomplete options={SECTIONS} placeholder="Search sections (m, default)" aria-label="Search sections" heightSize="md" />
-      <Autocomplete options={SECTIONS} placeholder="Search sections (s)" aria-label="Search sections" heightSize="sm" />
+      <Field>
+        <Label htmlFor="heightsizes-search-sections">Search sections</Label>
+        <Autocomplete options={SECTIONS} placeholder="Search sections (m, default)" heightSize="md" id="heightsizes-search-sections" />
+      </Field>
+      <Field>
+        <Label htmlFor="heightsizes-search-sections-2">Search sections</Label>
+        <Autocomplete options={SECTIONS} placeholder="Search sections (s)" heightSize="sm" id="heightsizes-search-sections-2" />
+      </Field>
     </div>
   ),
 };
@@ -78,13 +88,16 @@ function ControlledDemo() {
   const [value, setValue] = useState('');
   return (
     <div className="w-[280px]">
-      <Autocomplete
-        options={SECTIONS}
-        placeholder="Search sections"
-        aria-label="Search sections"
-        value={value}
-        onValueChange={setValue}
-      />
+      <Field>
+        <Label htmlFor="heightsizes-search-sections-3">Search sections</Label>
+        <Autocomplete
+          options={SECTIONS}
+          placeholder="Search sections"
+          value={value}
+          onValueChange={setValue}
+          id="heightsizes-search-sections-3"
+        />
+      </Field>
     </div>
   );
 }
@@ -115,7 +128,10 @@ export const FreeText: Story = {
 export const Loading: Story = {
   render: () => (
     <div className="w-[280px]">
-      <Autocomplete options={SECTIONS} placeholder="Search sections" aria-label="Search sections" loading />
+      <Field>
+        <Label htmlFor="loading-search-sections">Search sections</Label>
+        <Autocomplete options={SECTIONS} placeholder="Search sections" loading id="loading-search-sections" />
+      </Field>
     </div>
   ),
 };
@@ -125,7 +141,10 @@ export const WithTrailingNote: Story = {
   name: 'With trailing note',
   render: () => (
     <div className="w-[280px]">
-      <Autocomplete options={PRESETS} placeholder="Preset name" aria-label="Preset name" />
+      <Field>
+        <Label htmlFor="withtrailingnote-preset-name">Preset name</Label>
+        <Autocomplete options={PRESETS} placeholder="Preset name" id="withtrailingnote-preset-name" />
+      </Field>
     </div>
   ),
 };
@@ -135,12 +154,15 @@ export const ReadOnly: Story = {
   name: 'Read-only',
   render: () => (
     <div className="w-[280px]">
-      <Autocomplete
-        options={SECTIONS}
-        defaultValue="Prints"
-        readOnly
-        aria-label="Search sections"
-      />
+      <Field>
+        <Label htmlFor="readonly-search-sections">Search sections</Label>
+        <Autocomplete
+          options={SECTIONS}
+          defaultValue="Prints"
+          readOnly
+          id="readonly-search-sections"
+        />
+      </Field>
     </div>
   ),
 };
@@ -149,7 +171,10 @@ export const ReadOnly: Story = {
 export const Disabled: Story = {
   render: () => (
     <div className="w-[280px]">
-      <Autocomplete options={SECTIONS} placeholder="Search sections" aria-label="Search sections" disabled />
+      <Field>
+        <Label htmlFor="disabled-search-sections">Search sections</Label>
+        <Autocomplete options={SECTIONS} placeholder="Search sections" disabled id="disabled-search-sections" />
+      </Field>
     </div>
   ),
 };
