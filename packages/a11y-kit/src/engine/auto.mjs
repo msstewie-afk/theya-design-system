@@ -271,6 +271,9 @@ function fieldsWithoutVisibleLabel() {
     // A combobox button showing its value (a select) is labelled by what sits around it, read below.
     const ownText = el.matches('input, textarea, select, [contenteditable]') ? '' : visibleText(el);
     const names = [];
+    // An explicit <label> counts even at one character: a colour channel's "R" / "G" / "B"
+    // (Мария, 2026-10-23: letters inline before the fields).
+    if ([...(el.labels ?? [])].some((l) => visibleText(l).replace(/ /g, '').length >= 1 && visibleText(l) !== ownText)) continue;
     for (const l of el.labels ?? []) names.push(visibleText(l));
     names.push(visibleText(el.closest('label')));
     for (const id of (el.getAttribute('aria-labelledby') ?? '').split(/\s+/).filter(Boolean)) names.push(visibleText(document.getElementById(id)));

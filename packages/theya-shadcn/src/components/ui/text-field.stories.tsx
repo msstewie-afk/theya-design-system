@@ -86,10 +86,11 @@ export const Playground: Story = {
   }),
 };
 
-/** Without a `label`, give the field an `aria-label` so it still has a name — only where the context labels it, like a search bar. */
+/** Without a `label`, give the field an `aria-label` so it still has a name — only for a search bar, where the magnifier and the hint say what to type (WCAG 3.3.2; Мария, 2026-11-26). */
 export const Bare: Story = {
-  name: 'No label',
-  args: { placeholder: 'Search…', 'aria-label': 'Search' },
+  name: 'No label (search)',
+  args: { placeholder: 'Search…', 'aria-label': 'Search', type: 'search' },
+  render: (args) => <TextField {...args} leftIcon={<Search />} />,
 };
 
 /** `required` adds the asterisk to the label and marks the input itself as required. */

@@ -97,6 +97,7 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
   const [visible, setVisible] = useState(pageSize);
   const headingId = useId();
+  const sortId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const chipsRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
@@ -212,18 +213,24 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
                   </DrawerFooter>
                 </DrawerContent>
               </Drawer>
-              <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
-                <SelectTrigger aria-label="Sort by" widthSize="md">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
-                    <SelectItem key={k} value={k}>
-                      {SORT_LABEL[k]}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              {/* A visible "Sort by" before the select (WCAG 3.3.2; Мария, 2026-11-29, option A). */}
+              <div className="flex items-center gap-2">
+                <label htmlFor={sortId} className="font-body text-body-m text-[var(--color-text-text-subtle)]">
+                  Sort by
+                </label>
+                <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
+                  <SelectTrigger id={sortId} widthSize="md">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
+                      <SelectItem key={k} value={k}>
+                        {SORT_LABEL[k]}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
               <ToggleGroup type="single" appearance="outlined" value={layout} onValueChange={(v) => v && setLayout(v as 'grid' | 'list')} aria-label="Layout">
                 <ToggleGroupItem value="grid" aria-label="Grid">
                   <ViewGrid />

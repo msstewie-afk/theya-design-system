@@ -1009,11 +1009,14 @@ export const AriaLabelOnly: Story = {
   parameters: { a11y: { expect: { tree: [], auto: ['3.3.2: input "promo code": named only by aria-label'], states: [] } } },
 };
 export const VisibleLabels: Story = {
-  name: 'Clean: a label element, a search field beside its button, a search field with a magnifier',
+  name: 'Clean: a label element, a one-letter channel label, a search field beside its button, a search field with a magnifier',
   render: () => (
     <>
       <label htmlFor="fx-name">Full name</label>
       <input id="fx-name" />
+      {/* A colour channel: the visible letter is a real <label> (Мария, 2026-10-23). */}
+      <label htmlFor="fx-red">R</label>
+      <input id="fx-red" aria-label="Red" />
       <div role="search">
         <input aria-label="Search" type="search" />
         <button type="button">Search</button>

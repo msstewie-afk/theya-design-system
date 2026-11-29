@@ -54,8 +54,9 @@ async function pickTime(field: HTMLElement, label: string) {
 function ControlledDemo(args: React.ComponentProps<typeof TimeRangePicker>) {
   const [value, setValue] = useState<TimeRange>({});
   return (
-    <div className="w-full max-w-[380px]">
-      <TimeRangePicker {...args} value={value} onChange={setValue} />
+    <div className="flex w-full max-w-[380px] flex-col gap-1">
+      <Label id="opening-hours">Opening hours</Label>
+      <TimeRangePicker {...args} aria-labelledby="opening-hours" value={value} onChange={setValue} />
       <p className="font-mono text-body-xs text-[var(--color-text-text-subtler)] mt-1">
         {value.start ?? '—'} to {value.end ?? '—'}
       </p>
@@ -71,8 +72,9 @@ export const Default: Story = {
 /** A pre-filled business-hours range. */
 export const Preselected: Story = {
   render: (args) => (
-    <div className="w-full max-w-[380px]">
-      <TimeRangePicker {...args} defaultValue={{ start: '09:00', end: '17:00' }} />
+    <div className="flex w-full max-w-[380px] flex-col gap-1">
+      <Label id="business-hours">Business hours</Label>
+      <TimeRangePicker {...args} aria-labelledby="business-hours" defaultValue={{ start: '09:00', end: '17:00' }} />
     </div>
   ),
   play: async ({ canvasElement }) => {
@@ -91,8 +93,9 @@ export const Preselected: Story = {
 export const HourCycle24: Story = {
   name: '24-hour',
   render: (args) => (
-    <div className="w-full max-w-[380px]">
-      <TimeRangePicker {...args} hourCycle={24} defaultValue={{ start: '09:00', end: '17:00' }} />
+    <div className="flex w-full max-w-[380px] flex-col gap-1">
+      <Label id="business-hours-24">Business hours</Label>
+      <TimeRangePicker {...args} aria-labelledby="business-hours-24" hourCycle={24} defaultValue={{ start: '09:00', end: '17:00' }} />
     </div>
   ),
   play: async ({ canvasElement }) => {

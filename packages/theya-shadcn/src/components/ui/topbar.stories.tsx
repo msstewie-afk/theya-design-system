@@ -217,16 +217,20 @@ export const WithButtons: Story = {
     <SidebarProvider>
       <Topbar>
         <TopbarSpacer />
-        <Select defaultValue="modified" heightSize="sm">
-          <SelectTrigger className="w-40 text-body-m max-sm:hidden" aria-label="Sort by">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="modified" className="text-body-m">Last modified</SelectItem>
-            <SelectItem value="created" className="text-body-m">Date created</SelectItem>
-            <SelectItem value="name" className="text-body-m">Name</SelectItem>
-          </SelectContent>
-        </Select>
+        {/* A visible "Sort by" before the select (WCAG 3.3.2; Мария, 2026-11-29). Hidden with it on phones. */}
+        <div className="flex items-center gap-2 max-sm:hidden">
+          <label htmlFor="topbar-sort" className="font-body text-body-m text-[var(--color-text-text-subtle)]">Sort by</label>
+          <Select defaultValue="modified" heightSize="sm">
+            <SelectTrigger id="topbar-sort" className="w-40 text-body-m">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="modified" className="text-body-m">Last modified</SelectItem>
+              <SelectItem value="created" className="text-body-m">Date created</SelectItem>
+              <SelectItem value="name" className="text-body-m">Name</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
         {/* On a phone only the main action stays; sort and Import move to a menu in a real app. */}
         <Button appearance="outlined" tone="secondary" size="md" className="max-sm:hidden">
           Import

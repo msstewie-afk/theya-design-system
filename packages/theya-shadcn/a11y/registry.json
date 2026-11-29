@@ -516,7 +516,7 @@
       "calibration": [
         "Defect: a field labelled only by its placeholder",
         "Defect: a field named only by aria-label",
-        "Clean: a label element, a search field beside its button, a search field with a magnifier"
+        "Clean: a label element, a one-letter channel label, a search field beside its button, a search field with a magnifier"
       ]
     },
     {

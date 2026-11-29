@@ -71,10 +71,18 @@ export const Playground: Story = {
   }),
 };
 
-/** No visible label: give the field an `aria-label` so it still has a name, and use this only where the context already says what to type. */
+/** No `label` prop: when a heading on screen already says what to type, point `aria-labelledby` at it, so the name and the visible text match (WCAG 3.3.2). */
 export const Bare: Story = {
-  name: 'No label',
-  args: { placeholder: 'Tell us about yourself', 'aria-label': 'Bio' },
+  name: 'Labelled by a heading',
+  args: { placeholder: 'Tell us about yourself' },
+  render: (args) => (
+    <div className="flex flex-col gap-2">
+      <h3 id="bio-heading" className="font-body text-heading-s text-[var(--color-text-text)]">
+        Bio
+      </h3>
+      <TextArea {...args} aria-labelledby="bio-heading" />
+    </div>
+  ),
 };
 
 /** `required` adds the asterisk to the label and marks the field as required for assistive tech. */

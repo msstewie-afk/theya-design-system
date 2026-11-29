@@ -78,7 +78,7 @@ function ControlledDemo(args: React.ComponentProps<typeof DateTimePicker>) {
         setValue(next);
         args.onChange?.(next, meta);
       }}
-      aria-label="Appointment"
+      label="Appointment"
     />
   );
 }
@@ -89,7 +89,7 @@ export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const date = canvas.getByRole('button', { name: 'Appointment' });
-    const time = canvas.getByRole('combobox', { name: 'Appointment time' });
+    const time = canvas.getByRole('combobox', { name: /^Appointment time$/i });
     await expect(date).toHaveAccessibleDescription('Pick a date');
 
     // Time first: it lands on today.
@@ -108,11 +108,11 @@ export const Default: Story = {
 
 /** Pre-selected date and time. */
 export const Preselected: Story = {
-  args: { defaultValue: new Date(2026, 6, 18, 9, 30), 'aria-label': 'Appointment' },
+  args: { defaultValue: new Date(2026, 6, 18, 9, 30), label: 'Appointment' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const date = canvas.getByRole('button', { name: 'Appointment' });
-    const time = canvas.getByRole('combobox', { name: 'Appointment time' });
+    const time = canvas.getByRole('combobox', { name: /^Appointment time$/i });
     await expect(date).toHaveAccessibleDescription('Jul 18, 2026');
     await expect(time).toHaveValue('9:30 AM');
 
@@ -155,11 +155,11 @@ export const HourCycle24: Story = {
 
 /** `disabled`: both the date and the time field are inactive. */
 export const Disabled: Story = {
-  args: { disabled: true, 'aria-label': 'Appointment' },
+  args: { disabled: true, label: 'Appointment' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('button', { name: 'Appointment' })).toBeDisabled();
-    await expect(canvas.getByRole('combobox', { name: 'Appointment time' })).toBeDisabled();
+    await expect(canvas.getByRole('combobox', { name: /^Appointment time$/i })).toBeDisabled();
   },
 };
 
@@ -170,7 +170,7 @@ export const Invalid: Story = {
       <DateTimePicker
         {...args}
         defaultValue={new Date(2026, 6, 18, 9, 30)}
-        aria-label="Appointment"
+        label="Appointment"
         aria-invalid
         aria-describedby="appointment-error"
       />
@@ -182,7 +182,7 @@ export const Invalid: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const date = canvas.getByRole('button', { name: 'Appointment' });
-    const time = canvas.getByRole('combobox', { name: 'Appointment time' });
+    const time = canvas.getByRole('combobox', { name: /^Appointment time$/i });
     await expect(date).toHaveAttribute('aria-invalid', 'true');
     await expect(time).toHaveAttribute('aria-invalid', 'true');
     await expect(time).toHaveAccessibleDescription('That slot is already booked.');
@@ -200,7 +200,7 @@ export const DateFirst: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     const date = canvas.getByRole('button', { name: 'Appointment' });
-    const time = canvas.getByRole('combobox', { name: 'Appointment time' });
+    const time = canvas.getByRole('combobox', { name: /^Appointment time$/i });
 
     await pickDay(date, 1);
     await expect(time).toHaveValue('');
@@ -216,9 +216,9 @@ export const DateFirst: Story = {
 
 /** A real midnight that comes in from outside is a chosen time — it shows. */
 export const PreselectedMidnight: Story = {
-  args: { defaultValue: new Date(2026, 6, 18, 0, 0), 'aria-label': 'Appointment' },
+  args: { defaultValue: new Date(2026, 6, 18, 0, 0), label: 'Appointment' },
   play: async ({ canvasElement }) => {
-    const time = within(canvasElement).getByRole('combobox', { name: 'Appointment time' });
+    const time = within(canvasElement).getByRole('combobox', { name: /^Appointment time$/i });
     await expect(time).toHaveValue('12:00 AM');
   },
 };
