@@ -1,5 +1,12 @@
 # @theya/tokens
 
+## 0.6.0
+
+### Minor Changes
+
+- e7d6b39: Heavy rounded display: `font-display-heavy` utility. The Latin face comes from the theme (`displayHeavyFont` in the profile): Bowlby One by default and in dusk, Paytone One in ember and ochre, Rammetto One in iris, Fredoka (700) in lagoon and lime. Cyrillic is always Rubik Black, one family per Latin face with `size-adjust` matched to its cap height. All OFL-1.1, self-hosted in @theya/tokens/fonts.
+- 94d2fb1: Landing accent tokens: `--color-bg-accent-{pink,cream,orange,yellow}` with `--color-text-on-accent-*` (9.5–13.6:1), the same in light and dark. For stickers, stamps and playful cards on landing pages only. Foundations → Colors lists them; LANDING.md says where they go.
+
 ## 0.5.0
 
 ### Minor Changes

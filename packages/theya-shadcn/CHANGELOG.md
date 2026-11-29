@@ -1,5 +1,22 @@
 # @theya/shadcn
 
+## 0.6.0
+
+### Minor Changes
+
+- e7d6b39: Heavy rounded display: `font-display-heavy` utility. The Latin face comes from the theme (`displayHeavyFont` in the profile): Bowlby One by default and in dusk, Paytone One in ember and ochre, Rammetto One in iris, Fredoka (700) in lagoon and lime. Cyrillic is always Rubik Black, one family per Latin face with `size-adjust` matched to its cap height. All OFL-1.1, self-hosted in @theya/tokens/fonts.
+- b5e240f: ImageGround: a picture as a section's ground with a theme-colored tint (`primary`, `deep` — primary with black, tone in tone — `surface`, `scrim`), picture `opacity` (a veil over the panel's fill) and `flip` (x / y / both, optional mirroring in RTL). SectionPanel renders it for `image` and takes its options in `imageGround`; Hero takes it as `backdrop`. LANDING.md: adjust the ground before changing the picture.
+- 26480cb: Landing `Stamp` (`blocks/landing/stamp`): a circle or rounded-square badge on a pastel accent fill with a dashed inner border and a tilt (−15…+15°), one to three lines in the heavy display face, `ring` for words around the edge, fluid sizes sm / md / lg. Decorative by default (`aria-hidden`); `label` makes it an image with that name. LANDING rule: on a phone it covers no more than one letter of a word.
+- fd6e93a: Landing `Sticker` (`blocks/landing/sticker`): a tilted call to action with square corners on a pastel accent fill (pink, cream, orange, yellow), −6…+6°, straightens on hover and keyboard focus, sizes sm / md / lg (lg in the heavy display face), `asChild` for a link. LANDING rule: on a phone it never covers the words of a headline.
+- 98442c5: New `MapView` (`@theya/shadcn/ui/map-view`): places on a MapLibre GL map with vector tiles (OpenFreeMap by default, no key). The base map is drawn from tokens — land, water, parks, roads and labels follow light / dark and the product theme and are recolored when either changes. Points in the primary color, clusters with a count, zoom buttons, a card over the map for the selected place (`renderCard`), and a list of the same places with address and distance next to the map (under it on a phone) — the keyboard and screen-reader path. "Find near me" sorts the list by distance and selects the nearest place. `maplibre-gl` is a new dependency, loaded on the client only; `globals.css` now imports its stylesheet (`styles/map.css`).
+
+### Patch Changes
+
+- fc98bdd: FacetedList shows a visible "Sort by" label before its sort select (WCAG 3.3.2; Мария, 2026-11-29, option A). The select keeps the same accessible name.
+- 94d2fb1: Landing accent tokens: `--color-bg-accent-{pink,cream,orange,yellow}` with `--color-text-on-accent-*` (9.5–13.6:1), the same in light and dark. For stickers, stamps and playful cards on landing pages only. Foundations → Colors lists them; LANDING.md says where they go.
+- aee76b6: Links in small text (body-s, body-xs, Link size xs / sm) and in AnnouncementBar are semibold instead of medium: one weight step was too close to tell a link from the words around it (WCAG 1.4.1; Мария, 2026-11-26). Small-text links still never underline (2026-11-07). SignUpForm's terms links drop their own font-medium.
+- 7dc0040: Text over photos keeps 4.5:1 (WCAG 1.4.3; Мария's option A, 2026-11-25): LoginFormSplit's shades under the tagline and the logo / back link are denser, and its glass buttons (back link, Pause / Play) are a dark film instead of 10 % white. ColorPicker's "Change photo" uses the same dark glass. Both entries leave `contrast.known`.
+
 ## 0.5.0
 
 ### Minor Changes
