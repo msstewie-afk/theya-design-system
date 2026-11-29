@@ -37,7 +37,7 @@
       },
       "dont": {
         "caption": "Natural ratios side by side: ragged rows and layout shift on load.",
-        "example": "<div className=\"grid w-full grid-cols-2 items-start gap-2\">\n  <img src={IMG} alt=\"Gallery cover 1\" className=\"w-full rounded-[var(--size-border-radius-border-radius-md)]\" />\n  <img src=\"/asset-examples/panda-avatar.png\" alt=\"Gallery cover 2\" className=\"w-full rounded-[var(--size-border-radius-border-radius-md)]\" />\n</div>"
+        "example": "<div className=\"grid w-full grid-cols-2 items-start gap-2\">\n  <img src={IMG} alt=\"Gallery cover 1\" className=\"w-full rounded-[var(--size-border-radius-border-radius-md)]\" />\n  <img src=\"asset-examples/panda-avatar.png\" alt=\"Gallery cover 2\" className=\"w-full rounded-[var(--size-border-radius-border-radius-md)]\" />\n</div>"
       }
     }
   ],

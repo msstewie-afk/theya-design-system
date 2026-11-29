@@ -37,11 +37,11 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 const IMAGES: LightboxImage[] = [
-  { src: '/asset-examples/silk/1-portrait.webp', alt: 'Pale blue silk', caption: 'Golden hour · Helios Studio, 248 photos.' },
-  { src: '/asset-examples/silk/2-portrait.webp', alt: 'Blue silk drift', caption: 'Blue hour · Selene Weddings, shared with Rhea Okafor.' },
-  { src: '/asset-examples/silk/3-portrait.webp', alt: 'Deep blue silk waves', caption: 'First light · Eos Portraits, ready for print.' },
-  { src: '/asset-examples/silk/1.webp', alt: 'Pale blue silk', caption: 'Wide-shining · the cover of a client portfolio.' },
-  { src: '/asset-examples/silk/4-square.webp', alt: 'Soft blue silk glow' },
+  { src: 'asset-examples/silk/1-portrait.webp', alt: 'Pale blue silk', caption: 'Golden hour · Helios Studio, 248 photos.' },
+  { src: 'asset-examples/silk/2-portrait.webp', alt: 'Blue silk drift', caption: 'Blue hour · Selene Weddings, shared with Rhea Okafor.' },
+  { src: 'asset-examples/silk/3-portrait.webp', alt: 'Deep blue silk waves', caption: 'First light · Eos Portraits, ready for print.' },
+  { src: 'asset-examples/silk/1.webp', alt: 'Pale blue silk', caption: 'Wide-shining · the cover of a client portfolio.' },
+  { src: 'asset-examples/silk/4-square.webp', alt: 'Soft blue silk glow' },
 ];
 
 /** A gallery grid: click any image to open the viewer at it. Try ←/→, click to zoom and drag, Esc to close. */

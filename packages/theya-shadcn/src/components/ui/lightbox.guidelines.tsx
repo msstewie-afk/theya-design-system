@@ -3,9 +3,9 @@ import { C, type ComponentGuidelines } from '../../docs/guidelines';
 import { Lightbox } from './lightbox';
 
 const IMAGES = [
-  { src: '/asset-examples/silk/1-portrait.webp', alt: 'Pale blue silk', caption: 'Golden hour' },
-  { src: '/asset-examples/silk/2-portrait.webp', alt: 'Blue silk drift', caption: 'Blue hour' },
-  { src: '/asset-examples/silk/3-portrait.webp', alt: 'Deep blue silk waves', caption: 'First light' },
+  { src: 'asset-examples/silk/1-portrait.webp', alt: 'Pale blue silk', caption: 'Golden hour' },
+  { src: 'asset-examples/silk/2-portrait.webp', alt: 'Blue silk drift', caption: 'Blue hour' },
+  { src: 'asset-examples/silk/3-portrait.webp', alt: 'Deep blue silk waves', caption: 'First light' },
 ];
 
 const THUMB = 'overflow-hidden rounded-[var(--size-border-radius-border-radius-md)] focus-visible:outline-none focus-visible:focus-ring';
@@ -32,9 +32,9 @@ function Avatar() {
   return (
     <>
       <button type="button" aria-label="Open team avatar" className="rounded-full focus-visible:outline-none focus-visible:focus-ring" onClick={() => setOpen(true)}>
-        <img src="/asset-examples/panda-avatar.png" alt="" className="size-8 rounded-full" />
+        <img src="asset-examples/panda-avatar.png" alt="" className="size-8 rounded-full" />
       </button>
-      <Lightbox images={[{ src: '/asset-examples/panda-avatar.png', alt: 'Team avatar' }]} open={open} onOpenChange={setOpen} />
+      <Lightbox images={[{ src: 'asset-examples/panda-avatar.png', alt: 'Team avatar' }]} open={open} onOpenChange={setOpen} />
     </>
   );
 }

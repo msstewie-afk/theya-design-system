@@ -206,7 +206,7 @@ export const AppRestrained: Story = {
                   <AvatarFallback>AK</AvatarFallback>
                 </Avatar>
               }
-              media={<img src="/asset-examples/silk/2.webp" alt="" />}
+              media={<img src="asset-examples/silk/2.webp" alt="" />}
             />
           </div>
         </section>

@@ -5,7 +5,7 @@ import { ImageGround } from './image-ground';
 import { imageGroundGuidelines } from './image-ground.guidelines';
 import { SectionPanel } from './section-panel';
 
-const BG = '/asset-examples/backgrounds';
+const BG = 'asset-examples/backgrounds';
 
 const meta: Meta<typeof ImageGround> = {
   title: 'Patterns: Landing/ImageGround',

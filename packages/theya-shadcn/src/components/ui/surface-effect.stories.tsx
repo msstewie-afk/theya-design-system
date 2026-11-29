@@ -63,9 +63,9 @@ export const Reveal: Story = {
     <SurfaceEffect
       effect="reveal"
       className="aspect-[4/3] max-w-xl rounded-[var(--size-border-radius-border-radius-4xl)]"
-      reveal={<img src="/asset-examples/silk/2-portrait.webp" alt="" />}
+      reveal={<img src="asset-examples/silk/2-portrait.webp" alt="" />}
     >
-      <img src="/asset-examples/silk/2-portrait.webp" alt="Blue silk drift" className="size-full object-cover grayscale" />
+      <img src="asset-examples/silk/2-portrait.webp" alt="Blue silk drift" className="size-full object-cover grayscale" />
     </SurfaceEffect>
   ),
   play: async ({ canvasElement }) => {

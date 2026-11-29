@@ -43,11 +43,11 @@
     {
       "do": {
         "caption": "A square photo for a 16:9 cover: people choose which part goes in the frame.",
-        "example": "<div className=\"w-80\">\n  <ImageCropper src=\"/asset-examples/panda-avatar.png\" aspect={16 / 9} label=\"Crop cover image\" />\n</div>"
+        "example": "<div className=\"w-80\">\n  <ImageCropper src=\"asset-examples/panda-avatar.png\" aspect={16 / 9} label=\"Crop cover image\" />\n</div>"
       },
       "dont": {
         "caption": "Saved as uploaded and stretched to the cover’s shape.",
-        "example": "<div className=\"w-80\">\n  <img\n    src=\"/asset-examples/panda-avatar.png\"\n    alt=\"Cover image, a square photo stretched to 16:9\"\n    className=\"aspect-video w-full rounded-[var(--size-border-radius-border-radius-lg)] object-fill\"\n  />\n</div>"
+        "example": "<div className=\"w-80\">\n  <img\n    src=\"asset-examples/panda-avatar.png\"\n    alt=\"Cover image, a square photo stretched to 16:9\"\n    className=\"aspect-video w-full rounded-[var(--size-border-radius-border-radius-lg)] object-fill\"\n  />\n</div>"
       }
     }
   ],

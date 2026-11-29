@@ -4,7 +4,7 @@ import { Button } from '../../ui/button';
 import { BlogTeaser, type BlogPost } from './blog-teaser';
 import { blogTeaserGuidelines } from './blog-teaser.guidelines';
 
-const P = '/asset-examples/photos';
+const P = 'asset-examples/photos';
 const POSTS: BlogPost[] = [
   {
     id: 'slow',

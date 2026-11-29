@@ -19,7 +19,7 @@ export const imageCropperGuidelines: ComponentGuidelines = {
       do: {
         example: (
           <div className="w-80">
-            <ImageCropper src="/asset-examples/panda-avatar.png" aspect={16 / 9} label="Crop cover image" />
+            <ImageCropper src="asset-examples/panda-avatar.png" aspect={16 / 9} label="Crop cover image" />
           </div>
         ),
         caption: 'A square photo for a 16:9 cover: people choose which part goes in the frame.',
@@ -28,7 +28,7 @@ export const imageCropperGuidelines: ComponentGuidelines = {
         example: (
           <div className="w-80">
             <img
-              src="/asset-examples/panda-avatar.png"
+              src="asset-examples/panda-avatar.png"
               alt="Cover image, a square photo stretched to 16:9"
               className="aspect-video w-full rounded-[var(--size-border-radius-border-radius-lg)] object-fill"
             />

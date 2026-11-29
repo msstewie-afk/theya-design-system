@@ -609,7 +609,7 @@ Also accepts the props of: HTMLAttributes.
   ```tsx
   <div className="grid w-full grid-cols-2 items-start gap-2">
     <img src={IMG} alt="Gallery cover 1" className="w-full rounded-[var(--size-border-radius-border-radius-md)]" />
-    <img src="/asset-examples/panda-avatar.png" alt="Gallery cover 2" className="w-full rounded-[var(--size-border-radius-border-radius-md)]" />
+    <img src="asset-examples/panda-avatar.png" alt="Gallery cover 2" className="w-full rounded-[var(--size-border-radius-border-radius-md)]" />
   </div>
   ```
 
@@ -5058,7 +5058,7 @@ Also accepts the props of: HTMLAttributes.
 
   ```tsx
   <div className="w-80">
-    <ImageCropper src="/asset-examples/panda-avatar.png" aspect={16 / 9} label="Crop cover image" />
+    <ImageCropper src="asset-examples/panda-avatar.png" aspect={16 / 9} label="Crop cover image" />
   </div>
   ```
 
@@ -5067,7 +5067,7 @@ Also accepts the props of: HTMLAttributes.
   ```tsx
   <div className="w-80">
     <img
-      src="/asset-examples/panda-avatar.png"
+      src="asset-examples/panda-avatar.png"
       alt="Cover image, a square photo stretched to 16:9"
       className="aspect-video w-full rounded-[var(--size-border-radius-border-radius-lg)] object-fill"
     />

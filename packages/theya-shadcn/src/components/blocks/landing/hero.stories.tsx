@@ -201,7 +201,7 @@ export const Statement: Story = {
       </Button>
     ),
     note: undefined,
-    media: <img src="/asset-examples/silk/1-dark.webp" alt="" />,
+    media: <img src="asset-examples/silk/1-dark.webp" alt="" />,
   },
 };
 

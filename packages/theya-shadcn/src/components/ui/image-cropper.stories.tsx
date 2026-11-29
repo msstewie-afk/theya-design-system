@@ -14,8 +14,8 @@ import { testOnly } from '../../lib/test-only';
  * into a Blob for upload.
  */
 
-const PHOTO = '/asset-examples/silk/2-portrait.webp';
-const WIDE = '/asset-examples/silk/1.webp';
+const PHOTO = 'asset-examples/silk/2-portrait.webp';
+const WIDE = 'asset-examples/silk/1.webp';
 
 const meta = {
   title: 'Files/ImageCropper',

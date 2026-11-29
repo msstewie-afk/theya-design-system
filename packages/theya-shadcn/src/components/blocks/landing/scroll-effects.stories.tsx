@@ -167,7 +167,7 @@ export const MaskReveal: Story = {
       <Spacer label="Scroll down" />
       <ScrollMaskReveal aria-labelledby="reveal-title" media={
           // The dark theme swaps in silk/2-dark.webp by file name (.storybook/preview.css).
-          <img src="/asset-examples/silk/2.webp" alt="" />
+          <img src="asset-examples/silk/2.webp" alt="" />
         }>
         <div className="flex max-w-[34rem] flex-col items-start gap-6 rounded-[var(--size-border-radius-border-radius-4xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-8">
           <h2 id="reveal-title" className="m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)]">
@@ -233,7 +233,7 @@ export const Masonry: Story = {
     const items = [
       ...GRADIENTS.map((p, i) => (
         <LandingCard key={p} surface="sunken" className="overflow-hidden">
-          <img src={`/asset-examples/silk/${p}.webp`} alt="" className={`block ${RATIOS[i]} w-full object-cover`} />
+          <img src={`asset-examples/silk/${p}.webp`} alt="" className={`block ${RATIOS[i]} w-full object-cover`} />
           <p className="m-0 p-4 font-body text-body-s font-semibold">{['Blue hour', 'Lagoon', 'Clear sky', 'Undertow', 'Glacier', 'Tide'][i]}</p>
         </LandingCard>
       )),

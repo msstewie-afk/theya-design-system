@@ -132,7 +132,7 @@ export const Bookmarks: Story = {
                   <AvatarFallback>LB</AvatarFallback>
                 </Avatar>
               }
-              media={<img src="/asset-examples/silk/2.webp" alt="" />}
+              media={<img src="asset-examples/silk/2.webp" alt="" />}
               results={[
                 { value: '90%', label: 'less time finding a source' },
                 { value: '3,400', label: 'links moved over in a day' },

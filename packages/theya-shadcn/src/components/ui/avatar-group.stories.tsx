@@ -57,7 +57,7 @@ export const WithImages: Story = {
   args: { max: 3, 'aria-label': 'Reviewers' },
   render: (args) => (
     <AvatarGroup {...args}>
-      <Avatar type="image" src="/asset-examples/panda-avatar.png" alt="Panda bot" initials="AL" />
+      <Avatar type="image" src="asset-examples/panda-avatar.png" alt="Panda bot" initials="AL" />
       <Avatar type="text" initials="GH" />
       <Avatar type="text" initials="AT" />
       <Avatar type="text" initials="MH" />

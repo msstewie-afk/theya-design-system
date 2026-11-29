@@ -1,7 +1,7 @@
 import { C, type ComponentGuidelines } from '../../docs/guidelines';
 import { AspectRatio } from './aspect-ratio';
 
-const IMG = '/asset-examples/silk/2-portrait.webp';
+const IMG = 'asset-examples/silk/2-portrait.webp';
 
 export const aspectRatioGuidelines: ComponentGuidelines = {
   status: 'stable',
@@ -32,7 +32,7 @@ export const aspectRatioGuidelines: ComponentGuidelines = {
         example: (
           <div className="grid w-full grid-cols-2 items-start gap-2">
             <img src={IMG} alt="Gallery cover 1" className="w-full rounded-[var(--size-border-radius-border-radius-md)]" />
-            <img src="/asset-examples/panda-avatar.png" alt="Gallery cover 2" className="w-full rounded-[var(--size-border-radius-border-radius-md)]" />
+            <img src="asset-examples/panda-avatar.png" alt="Gallery cover 2" className="w-full rounded-[var(--size-border-radius-border-radius-md)]" />
           </div>
         ),
         caption: 'Natural ratios side by side: ragged rows and layout shift on load.',

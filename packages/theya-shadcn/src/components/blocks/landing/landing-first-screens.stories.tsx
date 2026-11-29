@@ -71,7 +71,7 @@ export const Wordmark01: Story = {
         <p className="col-span-4 m-0 max-w-[20ch] font-display-tight text-[clamp(28px,3.4vw,52px)] font-[600] leading-[1.02] tracking-[-0.035em] md:col-span-3">
           Houses that age with the people in them
         </p>
-        <img src="/asset-examples/silk/3-square-dark.webp" alt="" className="col-span-2 aspect-[4/5] w-full object-cover md:col-span-1 md:col-start-8" />
+        <img src="asset-examples/silk/3-square-dark.webp" alt="" className="col-span-2 aspect-[4/5] w-full object-cover md:col-span-1 md:col-start-8" />
       </div>
     </div>
   ),
@@ -127,7 +127,7 @@ export const CenterTypeSwitch: Story = {
           See the residences
         </Button>
       </div>
-      <img src="/asset-examples/silk/6-dark.webp" alt="" className="h-[26svh] w-full object-cover" />
+      <img src="asset-examples/silk/6-dark.webp" alt="" className="h-[26svh] w-full object-cover" />
     </div>
   ),
   play: hasOneH1,
@@ -207,12 +207,12 @@ export const SwissBento: Story = {
 /* ------------------------------------------------------------------------ */
 
 const NOHO_TILES = [
-  { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: '/asset-examples/silk/1-square.webp', offset: '' },
-  { bg: 'bg-[var(--color-bg-warning-bg-warning-subtle)]', img: '/asset-examples/silk/4-square.webp', offset: 'sm:translate-y-[50%]' },
-  { bg: 'bg-[var(--color-bg-success-bg-success-subtle)]', img: '/asset-examples/silk/5-square.webp', offset: '' },
-  { bg: 'bg-[var(--color-bg-danger-bg-danger-subtle)]', img: '/asset-examples/silk/6-square.webp', offset: 'sm:translate-y-[50%]' },
-  { bg: 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]', img: '/asset-examples/silk/3-square.webp', offset: '' },
-  { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: '/asset-examples/silk/2-square.webp', offset: 'sm:translate-y-[50%]' },
+  { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: 'asset-examples/silk/1-square.webp', offset: '' },
+  { bg: 'bg-[var(--color-bg-warning-bg-warning-subtle)]', img: 'asset-examples/silk/4-square.webp', offset: 'sm:translate-y-[50%]' },
+  { bg: 'bg-[var(--color-bg-success-bg-success-subtle)]', img: 'asset-examples/silk/5-square.webp', offset: '' },
+  { bg: 'bg-[var(--color-bg-danger-bg-danger-subtle)]', img: 'asset-examples/silk/6-square.webp', offset: 'sm:translate-y-[50%]' },
+  { bg: 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]', img: 'asset-examples/silk/3-square.webp', offset: '' },
+  { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: 'asset-examples/silk/2-square.webp', offset: 'sm:translate-y-[50%]' },
 ];
 
 /**
@@ -348,7 +348,7 @@ export const CollageField: Story = {
       <ul aria-label="Verdeal products" className="relative m-0 h-[78svh] list-none overflow-hidden p-0">
         {FLOEMA_ITEMS.map((it) => (
           <li key={it.img} className="absolute" style={{ left: `${it.x}%`, top: `${it.y}%`, width: `max(${it.w}vw, 64px)` }}>
-            <img src={`/asset-examples/silk/${it.img}.webp`} alt="" className="block w-full object-cover" />
+            <img src={`asset-examples/silk/${it.img}.webp`} alt="" className="block w-full object-cover" />
           </li>
         ))}
       </ul>

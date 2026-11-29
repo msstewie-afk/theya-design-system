@@ -106,7 +106,7 @@ export const OnGradient: Story = {
 export const OnPhoto: Story = {
   render: (args) => (
     <div className="mx-auto max-w-5xl">
-      <ProductCollage {...args} image={{ src: '/asset-examples/photos/hero-woman-laptop.webp', alt: '' }}>
+      <ProductCollage {...args} image={{ src: 'asset-examples/photos/hero-woman-laptop.webp', alt: '' }}>
         {/* Placed off the faces: the shelves top left, the wall top right, the desk bottom left. */}
         <CollageItem x={4} y={4} width={38} depth={0.3}>
           <ReadingCard />

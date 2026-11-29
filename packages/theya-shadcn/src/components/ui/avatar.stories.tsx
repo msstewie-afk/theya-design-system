@@ -55,7 +55,7 @@ const meta = {
   },
   args: {
     type: 'image',
-    src: '/asset-examples/panda-avatar.png',
+    src: 'asset-examples/panda-avatar.png',
     alt: 'Panda bot',
     initials: 'AL',
     icon: <Star width={16} height={16} aria-hidden="true" />,
@@ -83,7 +83,7 @@ export const Types: Story = {
         <span className="font-body text-body-xs text-[var(--color-text-text-subtler)]">Icon</span>
       </div>
       <div className="flex flex-col items-center gap-1">
-        <Avatar type="image" src="/asset-examples/panda-avatar.png" alt="Panda bot" initials="AL" />
+        <Avatar type="image" src="asset-examples/panda-avatar.png" alt="Panda bot" initials="AL" />
         <span className="font-body text-body-xs text-[var(--color-text-text-subtler)]">Image</span>
       </div>
       <div className="flex flex-col items-center gap-1">
@@ -205,7 +205,7 @@ export const Badge: Story = {
         <AvatarBadge>5</AvatarBadge>
       </Avatar>
       <Avatar size="lg">
-        <AvatarImage src="/asset-examples/panda-avatar.png" alt="Panda bot" />
+        <AvatarImage src="asset-examples/panda-avatar.png" alt="Panda bot" />
         <AvatarFallback>AL</AvatarFallback>
         <AvatarBadge>9+</AvatarBadge>
       </Avatar>

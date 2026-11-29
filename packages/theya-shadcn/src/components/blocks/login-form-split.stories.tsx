@@ -5,9 +5,9 @@ import { loginFormSplitGuidelines } from './login-form-split.guidelines';
 import { testOnly } from '../../lib/test-only';
 
 const SLIDES = [
-  { src: '/asset-examples/silk/4-vertical.webp', alt: 'Soft blue silk glow', tint: 'var(--color-blue-blue-900)' },
-  { src: '/asset-examples/silk/5-vertical.webp', alt: 'Blue silk ribbons', tint: 'var(--color-blue-blue-900)' },
-  { src: '/asset-examples/silk/6-vertical.webp', alt: 'Blue silk folds', tint: 'var(--color-blue-blue-900)' },
+  { src: 'asset-examples/silk/4-vertical.webp', alt: 'Soft blue silk glow', tint: 'var(--color-blue-blue-900)' },
+  { src: 'asset-examples/silk/5-vertical.webp', alt: 'Blue silk ribbons', tint: 'var(--color-blue-blue-900)' },
+  { src: 'asset-examples/silk/6-vertical.webp', alt: 'Blue silk folds', tint: 'var(--color-blue-blue-900)' },
 ];
 
 const TAGLINE = 'Galleries your clients will keep';

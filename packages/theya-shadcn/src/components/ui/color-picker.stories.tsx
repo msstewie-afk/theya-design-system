@@ -28,7 +28,7 @@ const PALETTE = [
 ];
 
 // One of Theya's own example images (public/asset-examples): pink and blue, so the photo palette has range.
-const PHOTO = '/asset-examples/silk/3-square.webp';
+const PHOTO = 'asset-examples/silk/3-square.webp';
 
 const meta = {
   title: 'Selection/ColorPicker',
