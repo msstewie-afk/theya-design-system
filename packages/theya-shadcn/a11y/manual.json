@@ -1936,7 +1936,8 @@
       "4.1.2": {"result": "pass", "date": "2026-11-30", "by": "agent 3 (a11y)", "note": "a11y-tree on 30.11: the focusable canvas is a named region, zoom buttons are named and expose disabled, list rows are toggle buttons with aria-pressed, Close is named. The attribution toggle (compact, phone) expands on Enter and its links are reachable."},
       "1.4.12": {"result": "pass", "date": "2026-11-30", "by": "agent 3 (a11y)", "note": "With the criterion's spacing the list titles end in an ellipsis and the full title opens on hover and on focus of the row (ListItem fix 30.11); Мария's 2026-11-01 rule for long data. a11y-auto --only MapView: 1.4.12 0 findings."},
       "1.4.13": {"result": "pass", "date": "2026-11-30", "by": "agent 3 (a11y)", "note": "Marker tooltips are native titles; a cut list title opens a Radix tooltip that stays while hovered and closes on Esc (checked in Playwright 30.11)."},
-      "2.4.11": {"result": "pass", "date": "2026-11-30", "by": "agent 3 (a11y)", "note": "At 360px with the card open and the attribution expanded, each attribution link is fully visible when focused (elementFromPoint hits the link; screenshot 30.11): the links sit below the card, not under it."}
+      "2.4.11": {"result": "pass", "date": "2026-11-30", "by": "agent 3 (a11y)", "note": "At 360px with the card open and the attribution expanded, each attribution link is fully visible when focused (elementFromPoint hits the link; screenshot 30.11): the links sit below the card, not under it."},
+      "1.4.11": {"result": "pass", "date": "2026-11-30", "by": "agent 3 (a11y)", "note": "Fixed 30.11 (Мария, option В): the point dot uses icon-primary instead of bg-primary. Against the land fill: lime light 1.28 → 12.08:1, theya light 4.51, theya dark 3.45 → 7.58, lime dark 12.09. contrast-scan --nontext and text, theya/lime/ember, light and dark: 0 findings. Clusters keep bg-primary: their count is in text (Мария left them)."}
     }
   },
   "deviations": {

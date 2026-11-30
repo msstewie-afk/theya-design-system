@@ -210,8 +210,11 @@ function motionMs(token: 'moderate' | 'slow' | 'slower'): number {
 
 const MARKER_CLASS =
   'group/marker flex size-6 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 outline-none';
+// The dot takes the brand's primary *for icons*, not its fill: a light fill
+// (lime's #9fe870) is 1.3:1 on the light land, the icon step clears 3:1 in
+// every brand and mode (WCAG 1.4.11; Мария, 2026-11-30, option В).
 const DOT_CLASS =
-  'block size-3.5 rounded-full bg-[var(--color-bg-primary-bg-primary)] ring-2 ring-[var(--color-bg-surface-bg-surface)] shadow-elevation-sm transition-transform duration-fast motion-reduce:transition-none ' +
+  'block size-3.5 rounded-full bg-[var(--color-icon-icon-primary)] ring-2 ring-[var(--color-bg-surface-bg-surface)] shadow-elevation-sm transition-transform duration-fast motion-reduce:transition-none ' +
   'group-hover/marker:scale-125 group-data-[selected]/marker:size-5 group-data-[selected]/marker:ring-[3px] forced-colors:bg-[Highlight]';
 const ORIGIN_CLASS =
   'block size-4 rounded-full border-[3px] border-[var(--color-bg-surface-bg-surface)] bg-[var(--color-bg-info-bg-info)] shadow-elevation-sm ring-8 ring-[var(--color-bg-info-bg-info-subtle)] forced-colors:bg-[CanvasText]';
