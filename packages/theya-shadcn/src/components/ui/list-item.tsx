@@ -139,9 +139,13 @@ export function ListItem({ className, size = 'md', leading, title, description, 
           {body}
         </a>
       ) : isPressable ? (
-        <div className="relative min-w-0 flex-1">
+        // The stretched button owns the cut title / description tooltips
+        // (TruncatedText): its focus and hover open them, so the text adds no
+        // second tab stop to the row (WCAG 1.4.12, 2.4.3).
+        <div className="relative min-w-0 flex-1" data-truncate-scope="">
           <button
             type="button"
+            data-truncate-owner=""
             tabIndex={disabled ? -1 : 0}
             // A selectable row (selected passed, true or false) is a toggle;
             // an action-only row (selected omitted) is a plain button. It

@@ -19,7 +19,10 @@ import { TooltipContent, TooltipProvider } from './tooltip';
  * The tooltip opens on hover over the text and on keyboard focus of the
  * control that contains it (a row link, a select trigger). Cut text with no
  * focusable control around it becomes a tab stop itself, so keyboard users
- * can reach it too. Screen readers already get the whole text from the DOM.
+ * can reach it too. Text that takes no pointer events (it sits over a
+ * stretched button, as in ListItem) opens on hover over that button instead,
+ * and stays open while the pointer is on the tooltip (WCAG 1.4.13). Screen
+ * readers already get the whole text from the DOM.
  */
 export interface TruncatedTextProps extends React.ComponentProps<'span'> {
   /** Render onto your own element (e.g. a heading) instead of a `<span>`. */
@@ -37,6 +40,8 @@ export function TruncatedText({ className, asChild = false, side = 'top', lines 
   const [cut, setCut] = useState(false);
   const [open, setOpen] = useState(false);
   const [ownFocus, setOwnFocus] = useState(false);
+  // The pointer is over the tooltip bubble: hover-opened bubbles stay while it is.
+  const onBubble = useRef(false);
 
   const measure = useCallback(() => {
     const el = ref.current;
@@ -68,18 +73,38 @@ export function TruncatedText({ className, asChild = false, side = 'top', lines 
     const hide = () => setOpen(false);
     owner.addEventListener('focus', show);
     owner.addEventListener('blur', hide);
+    // Text the pointer can't reach (pointer-events: none over a stretched
+    // button): hovering the owner opens it, after the usual tooltip pause.
+    const unreachable = getComputedStyle(el).pointerEvents === 'none';
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const enter = () => { clearTimeout(timer); onBubble.current = false; timer = setTimeout(() => setOpen(true), 500); };
+    const leave = () => { clearTimeout(timer); timer = setTimeout(() => { if (!onBubble.current && !owner.matches(':focus-visible')) setOpen(false); }, 150); };
+    if (unreachable) {
+      owner.addEventListener('pointerenter', enter);
+      owner.addEventListener('pointerleave', leave);
+    }
     return () => {
+      clearTimeout(timer);
       resize.disconnect();
       text.disconnect();
       owner.removeEventListener('focus', show);
       owner.removeEventListener('blur', hide);
+      owner.removeEventListener('pointerenter', enter);
+      owner.removeEventListener('pointerleave', leave);
     };
   }, [measure]);
 
   const Comp = asChild ? Slot : 'span';
   return (
     <TooltipProvider>
-      <TooltipPrimitive.Root open={cut && open} onOpenChange={setOpen}>
+      <TooltipPrimitive.Root
+        open={cut && open}
+        onOpenChange={(next) => {
+          // A bubble closed by Escape unmounts without a pointerleave.
+          if (!next) onBubble.current = false;
+          setOpen(next);
+        }}
+      >
         <TooltipPrimitive.Trigger asChild>
           <Comp
             ref={ref}
@@ -94,7 +119,13 @@ export function TruncatedText({ className, asChild = false, side = 'top', lines 
           </Comp>
         </TooltipPrimitive.Trigger>
         {/* The full text is already in the DOM for screen readers; the bubble is visual only. */}
-        <TooltipContent aria-hidden side={side} className="break-all">
+        <TooltipContent
+          aria-hidden
+          side={side}
+          className="break-all"
+          onPointerEnter={() => { onBubble.current = true; }}
+          onPointerLeave={() => { onBubble.current = false; setOpen(false); }}
+        >
           {children}
         </TooltipContent>
       </TooltipPrimitive.Root>
