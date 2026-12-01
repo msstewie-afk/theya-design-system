@@ -6,7 +6,7 @@
   "main": "build/js/tokens.js",
   "types": "build/js/tokens.d.ts",
   "scripts": {
-    "build": "npm run build:light && npm run build:dark && npm run build:profiles && npm run build:density && npm run build:dtcg",
+    "build": "npm run build:light && npm run build:dark && npm run build:profiles && npm run build:density && npm run build:display && npm run build:dtcg",
     "build:light": "style-dictionary build --config style-dictionary.config.mjs",
     "build:dark": "style-dictionary build --config style-dictionary.dark.config.mjs",
     "figma:payload": "node scripts/figma-payload.mjs",
@@ -17,7 +17,8 @@
     "build:profiles": "node scripts/build-profiles.mjs",
     "build:density": "node scripts/build-density.mjs",
     "build:dtcg": "node scripts/build-dtcg.mjs && node scripts/check-dtcg.mjs",
-    "check:primitives": "node scripts/check-primitives.mjs"
+    "check:primitives": "node scripts/check-primitives.mjs",
+    "build:display": "node scripts/build-display.mjs"
   },
   "devDependencies": {
     "style-dictionary": "^4.4.0"

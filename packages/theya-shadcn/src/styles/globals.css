@@ -39,6 +39,8 @@
 @import '@theya/tokens/build/css/profiles.css';
 /* Density modes: data-density="compact" | "comfortable" on <html> or any container (DENSITY.md). */
 @import '@theya/tokens/build/css/density.css';
+/* Fluid display scale for landing pages (--display-*), used by display-scale.css. */
+@import '@theya/tokens/build/css/display.css';
 
 /* Self-hosted font (Geologica) + @font-face rule — without this, --font-heading
    and --font-body resolve to a font name the browser never actually

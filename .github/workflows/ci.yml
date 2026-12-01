@@ -382,7 +382,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        brand: [iris, lime, ember, dusk, lagoon, ochre]
+        brand: [iris, lime, ember, ash, dusk, lagoon, ochre]
     name: brand (${{ matrix.brand }})
     # Every theme gates, the gradient ones (dusk, lagoon, ochre) too since agent 1's
     # danger-tint fix (9f7eea28, 2026-11-24).
@@ -562,7 +562,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        brand: [theya, iris, lime, ember, dusk, lagoon, ochre]
+        brand: [theya, iris, lime, ember, ash, dusk, lagoon, ochre]
     name: contrast (${{ matrix.brand }})
     defaults:
       run:

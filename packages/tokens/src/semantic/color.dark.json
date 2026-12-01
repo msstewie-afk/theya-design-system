@@ -549,6 +549,14 @@
         "bg-scrim-strong": {
           "value": "{black-a600}",
           "comment": "A darker scrim where the dimmed part must read as cut away (ImageCropper)."
+        },
+        "bg-surface-bar": {
+          "value": "{color.slate.slate-900}",
+          "comment": "The bar above the site header (delivery note, language): the darkest strip of the page in both themes. Text on it: text-on-dark and text-subtle-on-dark. Landing and site chrome (FUME T2.6, 2026-12-01)."
+        },
+        "bg-surface-band": {
+          "value": "{color.slate.slate-800}",
+          "comment": "A full-width strip that differs from the page by its fill only, e.g. the menu band under the logo. Text on it: text and text-subtle. Landing and site chrome (FUME T2.6, 2026-12-01)."
         }
       },
       "layout": {

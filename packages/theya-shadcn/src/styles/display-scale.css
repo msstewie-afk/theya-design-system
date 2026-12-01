@@ -33,17 +33,14 @@
     container-display      centred column, max 1200 px, side gutter 16 → 40 px
     container-display-narrow / -wide   720 / 1440 px
 
-  The values live here, not in @theya/tokens yet. Figma carries them in the
-  "8. Breakpoint" collection, modes 360 / 768 / 1440 (each value = the clamp()
-  below at that width, rounded the same way). Change both together.
+  The values live in @theya/tokens (src/display/display.json →
+  build/css/display.css, --display-*; moved 2026-12-01 for FUME T2.6), so an
+  app on tokens alone gets the same scale. This file maps them onto the
+  Tailwind --text-* utilities. Figma carries them in the "8. Breakpoint"
+  collection, modes 360 / 768 / 1440. Change both together.
 */
 
 :root {
-  --display-gutter: round(nearest, clamp(16px, 8px + 2.22222vw, 40px), 4px);
-  --display-section-padding: round(nearest, clamp(64px, 42.6667px + 5.92593vw, 128px), 4px);
-  --display-container-narrow: 720px;
-  --display-container: 1200px;
-  --display-container-wide: 1440px;
   --font-display-serif: 'EB Garamond', ui-serif, Georgia, serif;
   /* The brand's display face (profile `displayFont`, ld-02); by default the
      theme's own heading face. */
@@ -66,12 +63,12 @@
    atlas: presentation sites set 130–200 px); its line-height is unitless
    so it follows the size. */
 @theme {
-  --text-display-2xl: round(nearest, clamp(72px, 32px + 11.1111vw, 200px), 1px);
+  --text-display-2xl: var(--display-display-2xl-size);
   --text-display-2xl--line-height: 0.9;
   --text-display-2xl--letter-spacing: -0.04em;
   --text-display-2xl--font-weight: var(--typography-weight-medium);
-  --text-display-xl: round(nearest, clamp(56px, 32px + 6.66667vw, 128px), 1px);
-  --text-display-xl--line-height: round(nearest, clamp(60px, 37.3333px + 6.2963vw, 128px), 4px);
+  --text-display-xl: var(--display-display-xl-size);
+  --text-display-xl--line-height: var(--display-display-xl-line-height);
   --text-display-xl--letter-spacing: -0.035em;
   --text-display-xl--font-weight: var(--typography-weight-medium);
 }
@@ -79,20 +76,20 @@
 /* The utilities read --text-*, so the remap is on those (the --typography-*
    tokens resolve at :root and would not follow a nested attribute). */
 [data-scale='display'] {
-  --text-heading-3xl: round(nearest, clamp(44px, 26.6667px + 4.81481vw, 96px), 1px);
-  --text-heading-3xl--line-height: round(nearest, clamp(48px, 30.6667px + 4.81481vw, 100px), 4px);
+  --text-heading-3xl: var(--display-heading-3xl-size);
+  --text-heading-3xl--line-height: var(--display-heading-3xl-line-height);
   --text-heading-3xl--letter-spacing: -0.03em;
   --text-heading-3xl--font-weight: var(--typography-weight-medium);
-  --text-heading-2xl: round(nearest, clamp(36px, 26.6667px + 2.59259vw, 64px), 1px);
-  --text-heading-2xl--line-height: round(nearest, clamp(40px, 30.6667px + 2.59259vw, 68px), 4px);
+  --text-heading-2xl: var(--display-heading-2xl-size);
+  --text-heading-2xl--line-height: var(--display-heading-2xl-line-height);
   --text-heading-2xl--letter-spacing: -0.025em;
   --text-heading-2xl--font-weight: var(--typography-weight-medium);
-  --text-heading-xl: round(nearest, clamp(26px, 22.6667px + 0.925926vw, 36px), 1px);
-  --text-heading-xl--line-height: round(nearest, clamp(32px, 28px + 1.11111vw, 44px), 4px);
+  --text-heading-xl: var(--display-heading-xl-size);
+  --text-heading-xl--line-height: var(--display-heading-xl-line-height);
   --text-heading-xl--letter-spacing: -0.015em;
   --text-heading-xl--font-weight: var(--typography-weight-semibold);
-  --text-body-l: round(nearest, clamp(17px, 16px + 0.277778vw, 20px), 1px);
-  --text-body-l--line-height: round(nearest, clamp(24px, 22.6667px + 0.37037vw, 28px), 4px);
+  --text-body-l: var(--display-body-l-size);
+  --text-body-l--line-height: var(--display-body-l-line-height);
 }
 
 /* Serif display face. A book face sits smaller on the line than Geologica at

@@ -195,6 +195,7 @@ export const globalTypes = {
         { value: 'iris', title: 'Iris' },
         { value: 'lime', title: 'Lime' },
         { value: 'ember', title: 'Ember' },
+        { value: 'ash', title: 'Ash (monochrome)' },
         { value: 'dusk', title: 'Dusk (gradient)' },
         { value: 'lagoon', title: 'Lagoon (gradient)' },
         { value: 'ochre', title: 'Ochre (gradient)' },

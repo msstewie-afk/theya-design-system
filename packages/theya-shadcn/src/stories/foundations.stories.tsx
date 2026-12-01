@@ -331,6 +331,8 @@ const BG_TOKEN_ROWS: TokenRow[] = withValues([
   { name: '--color-bg-surface-bg-surface-base', description: 'Base app background, beneath surfaces.' },
   { name: '--color-bg-surface-bg-surface-overlay', description: 'Modal/popover/overlay surface, above the base surface.' },
   { name: '--color-bg-surface-bg-surface-sunken', description: 'Recessed track or well that holds raised items: Tabs chips track, WheelPicker, Kanban column. Darker than the surface in both themes.' },
+  { name: '--color-bg-surface-bg-surface-bar', description: 'Bar above the site header (delivery note, language): the darkest strip of the page in both themes. Text on it: text-on-dark, text-subtle-on-dark. Landing and site chrome.' },
+  { name: '--color-bg-surface-bg-surface-band', description: 'Full-width strip that differs from the page by fill only, e.g. the menu band under the logo. Text on it: text, text-subtle.' },
   { name: '--color-bg-input-bg-input', description: 'Form control fill (input, select, textarea).' },
   { name: '--color-bg-input-bg-input-disabled', description: 'Disabled and read-only field fill. Never more prominent than an enabled field.' },
   { name: '--color-bg-layout-bg-sidebar', description: 'Sidebar navigation background.' },

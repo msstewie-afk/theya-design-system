@@ -247,20 +247,26 @@ const STATUSES = ['success', 'warning', 'danger', 'info'];
 const SURFACES = ['bg-surface-bg-surface-base', 'bg-surface-bg-surface'];
 const PAIRS = [
   ...['text-text', 'text-text-subtle', 'text-text-subtler', 'text-text-link'].flatMap((fg) => SURFACES.map((bg) => [fg, bg, 4.5])),
-  ...['icon-icon', 'icon-icon-primary', 'border-border-primary'].flatMap((fg) => SURFACES.map((bg) => [fg, bg, 3])),
+  ...['icon-icon', 'icon-icon-primary', 'border-border-primary', 'border-border'].flatMap((fg) => SURFACES.map((bg) => [fg, bg, 3])),
   ['text-text-on-primary', 'bg-primary-bg-primary', 4.5],
   ['text-text-on-primary', 'bg-primary-bg-primary-hover', 4.5],
   ['text-text-on-primary', 'bg-primary-bg-primary-on-dark', 4.5],
   ['text-text-subtle-on-primary', 'bg-primary-bg-primary', 4.5],
   ['bg-primary-bg-primary', 'bg-surface-bg-surface-base', 3],
+  // Site chrome strips (FUME T2.6): the dark bar above the header and the menu band.
+  ['text-text-on-dark', 'bg-surface-bg-surface-bar', 4.5],
+  ['text-text-subtle-on-dark', 'bg-surface-bg-surface-bar', 4.5],
+  ['text-text', 'bg-surface-bg-surface-band', 4.5],
+  ['text-text-subtle', 'bg-surface-bg-surface-band', 4.5],
 ];
 
 /** Heading typefaces a theme can name in `headingFont`, with their fallbacks. */
 // Weight range of each heading face as loaded in fonts/fonts.css.
-const HEADING_WEIGHTS = { 'EB Garamond': [400, 800], 'Playfair Display': [400, 900] };
+const HEADING_WEIGHTS = { 'EB Garamond': [400, 800], 'Playfair Display': [400, 900], 'Bona Nova': [400, 400] };
 const HEADING_STACKS = {
   'EB Garamond': "'EB Garamond', ui-serif, Georgia, 'Times New Roman', serif",
   'Playfair Display': "'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif",
+  'Bona Nova': "'Bona Nova', ui-serif, Georgia, 'Times New Roman', serif",
 };
 
 const exported = [];
@@ -633,6 +639,12 @@ for (const profile of profiles) {
     `/* ${profile.name}: ${summary}${extras ? `, ${extras}` : ''}${profile.description ? ` — ${profile.description}` : ''} */`,
     `[data-brand='${profile.name}'] {\n${primitives.join('\n')}${shared.size ? `\n${decl(shared)}` : ''}\n${decl(light)}\n}`,
     `[data-theme='dark'][data-brand='${profile.name}'],\n[data-theme='dark'] [data-brand='${profile.name}'] {\n${decl(dark)}\n}`,
+    // A dark island inside a light branded page (SectionPanel tone="inverse",
+    // contentTheme="dark", a dark top bar): Theya's variables-dark.css
+    // re-declares every token on [data-theme='dark'], radii and weights
+    // included, so the island repeats the theme's own primitives, shared
+    // values and dark colors.
+    `[data-brand='${profile.name}'] [data-theme='dark'] {\n${primitives.join('\n')}${shared.size ? `\n${decl(shared)}` : ''}\n${decl(dark)}\n}`,
   );
 }
 
