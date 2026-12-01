@@ -7,6 +7,7 @@ import { cn } from '../../lib/utils';
 import { decorativeChildren } from '../../lib/decorative-icon';
 import { isIconOnlyContent } from '../../lib/icon-only';
 import { toggleVariants } from './toggle';
+import { reserveBoldWidth } from '../../lib/reserve-bold';
 
 /**
  * Segmented set of Toggles on Radix ToggleGroup. appearance/size flow to
@@ -94,7 +95,7 @@ function ToggleGroupItem({ className, children, appearance, size, iconOnly, ...p
       )}
       {...props}
     >
-      {decorativeChildren(children, props.asChild)}
+      {reserveBoldWidth(decorativeChildren(children, props.asChild), props.asChild)}
     </ToggleGroupPrimitive.Item>
   );
 }

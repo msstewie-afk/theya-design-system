@@ -5,6 +5,7 @@ import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../../lib/utils';
 import { decorativeChildren } from '../../lib/decorative-icon';
 import { isIconOnlyContent } from '../../lib/icon-only';
+import { reserveBoldWidth } from '../../lib/reserve-bold';
 
 /**
  * Single two-state (pressed/unpressed) button on Radix Toggle.
@@ -27,6 +28,9 @@ const toggleVariants = cva(
     'shadow-control hover:not-disabled:shadow-control-hover data-[state=on]:shadow-control-pressed',
     'disabled:pointer-events-none disabled:opacity-50',
     'data-[state=on]:text-[var(--color-text-text-link-on-tonal)]',
+    // On is also shown without colour: the label turns semibold (WCAG 1.4.1;
+    // Мария, 2026-12-01, option A — the same cue as Pagination's current page).
+    'data-[state=on]:font-semibold',
     '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
   ],
   {
@@ -88,7 +92,7 @@ function Toggle({ className, appearance, size, iconOnly, children, ...props }: T
       className={cn(toggleVariants({ appearance, size, iconOnly: square }), className)}
       {...props}
     >
-      {decorativeChildren(children, props.asChild)}
+      {reserveBoldWidth(decorativeChildren(children, props.asChild), props.asChild)}
     </TogglePrimitive.Root>
   );
 }

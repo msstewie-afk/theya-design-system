@@ -220,6 +220,8 @@
     ]
   },
   "traits": {
+    "Toggle": { "add": ["colorMeaning"], "note": "The on state was shown by colour (primary frame, subtle fill, link text); since 2026-12-01 the label also turns semibold. Found by the audit on PricingSection." },
+    "ToggleGroup": { "add": ["colorMeaning"], "note": "Same items as Toggle: the selected item is shown by colour and, since 2026-12-01, a semibold label." },
     "Resizable": { "add": ["interactive", "drag"], "note": "The handle comes from react-resizable-panels; it is focusable and moves with the arrow keys." },
     "TextEffect": { "remove": ["timed"], "note": "Plays once on reveal; nothing times out." },
     "Dropzone": { "add": ["graphics"], "note": "Renders the shared error icon (field-error-icon.tsx), an inline SVG the source scan no longer sees." },
@@ -1722,12 +1724,14 @@
       "4.1.3": {"result": "pass", "date": "2026-10-26", "by": "Claude (code review)", "note": "Sonner 2.0.8 renders the list in a section with aria-live=\"polite\", aria-relevant=\"additions text\" (node_modules/sonner/dist/index.mjs), mounted once at app root (sonner.tsx:71)."}
     },
     "Toggle": {
-      "1.3.2": {"result": "pass", "date": "2026-10-26", "by": "Claude (code review)", "note": "toggle.tsx:81-89: Radix Toggle Root renders children in DOM order; no reordering classes."}
+      "1.3.2": {"result": "pass", "date": "2026-10-26", "by": "Claude (code review)", "note": "toggle.tsx:81-89: Radix Toggle Root renders children in DOM order; no reordering classes."},
+      "1.4.1": {"result": "pass", "date": "2026-12-01", "by": "agent 3 (a11y)", "note": "On is shown by colour and by weight: data-[state=on]:font-semibold (toggle.tsx), Мария's option A 2026-12-01. The label reserves its semibold width (lib/reserve-bold.tsx: a ::after copy with empty alt text), so turning on doesn't shift the row. Icon-only toggles keep the pressed fill and aria-pressed; they carry no label to bolden."}
     },
     "ToggleGroup": {
       "3.2.2": {"result": "pass", "date": "2026-10-22", "by": "Claude (code review)", "note": "Radix ToggleGroup with no custom change handling."},
       "3.3.2": {"result": "pass", "date": "2026-10-22", "by": "Claude (code review)", "note": "Items have visible text or conventional icons."},
-      "1.3.2": {"result": "pass", "date": "2026-10-26", "by": "Claude (code review)", "note": "toggle-group.tsx:44-47, 58-90: items render in child order. not-first:-ms-px only overlaps borders by 1px and doesn't reorder."}
+      "1.3.2": {"result": "pass", "date": "2026-10-26", "by": "Claude (code review)", "note": "toggle-group.tsx:44-47, 58-90: items render in child order. not-first:-ms-px only overlaps borders by 1px and doesn't reorder."},
+      "1.4.1": {"result": "pass", "date": "2026-12-01", "by": "agent 3 (a11y)", "note": "Items share Toggle's cue: the selected item's label turns semibold besides the primary frame and fill (Мария, 2026-12-01, option A); width reserved, no shift."}
     },
     "ToneIcon": {
       "1.3.2": {"result": "pass", "date": "2026-10-26", "by": "Claude (code review)", "note": "A single aria-hidden span (tone-icon.tsx:47)."},
@@ -1953,7 +1957,8 @@
       "3.3.1": {"result": "pass", "date": "2026-12-01", "by": "Claude (audit)", "note": "There is no input that can be in error: no field, no validation, no error message. The single-select switch ignores an empty value instead of erroring. pricing-section.tsx:93-109 contain the only input, the ToggleGroup, and 97 drops the empty value with `v && changePeriod(...)`. The file has no input, form or aria-invalid."},
       "3.3.2": {"result": "pass", "date": "2026-12-01", "by": "Claude (audit)", "note": "The only input is the period switch. Each of its options shows visible text that says what it sets, and the group has a name. pricing-section.tsx:100-101 show the visible items 'Monthly' and 'Yearly' (plus a −N% saving badge, 103-107), and 98 names the group with aria-label 'Billing period'. PlanComparison's identical switch was recorded as pass on 2026-12-01."},
       "4.1.2": {"result": "pass", "date": "2026-12-01", "by": "Claude (audit)", "note": "Every control is a native or Radix element with a role, a name from its text, and a state. pricing-section.tsx:93-109 use Radix ToggleGroup type=single, which exposes the pressed/checked state, with item names from their text. 171-182 render Button as a native button, or as <a href> via asChild, named by label (124). 156 CountUp exposes only its final value (count-up.tsx:62-69). 189-190 hide the Check icon."},
-      "1.4.11": {"result": "pass", "date": "2026-12-01", "by": "agent 3 (a11y)", "note": "Measured from pixels: contrast-scan --nontext on 01.12, 3 stories incl. On gradient, theya and ember, light and dark: 0 findings. The selected period's border-primary frame is 4.41:1 light / 3.75:1 dark against its own primary-subtle fill, which is what the frame sits on."}
+      "1.4.11": {"result": "pass", "date": "2026-12-01", "by": "agent 3 (a11y)", "note": "Measured from pixels: contrast-scan --nontext on 01.12, 3 stories incl. On gradient, theya and ember, light and dark: 0 findings. The selected period's border-primary frame is 4.41:1 light / 3.75:1 dark against its own primary-subtle fill, which is what the frame sits on."},
+      "1.4.1": {"result": "pass", "date": "2026-12-01", "by": "agent 3 (a11y)", "note": "The selected period (outlined ToggleGroup) now has a semibold label besides colour (ToggleGroup fix 2026-12-01), and each card's billing line also names the period."}
     },
     "ProductCollage": {
       "1.1.1": {"result": "pass", "date": "2026-12-01", "by": "Claude (audit)", "note": "The only image the component renders is the optional ground photo. It takes a required alt from the caller, documented as '' when the photo is mood only. The cards are real components with their own text. product-collage.tsx:16 types the prop as image?: { src: string; alt: string } (doc at 12-15), and 67 renders <img alt={image.alt}>. Without an image the ground is a CSS gradient canvas (50-51) with no element to name."},
