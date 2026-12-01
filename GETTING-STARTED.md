@@ -56,6 +56,31 @@ export default {
 };
 ```
 
+With Next.js (App Router, checked with Next.js 16 and server components), the app may write no Tailwind classes of its own, but Theya's stylesheet is built by Tailwind v4, so its PostCSS plugin is needed:
+
+```bash
+pnpm add -D tailwindcss@^4 @tailwindcss/postcss@^4
+```
+
+```js
+// postcss.config.mjs
+export default { plugins: { '@tailwindcss/postcss': {} } };
+```
+
+Import the stylesheet in the root layout before the app's own CSS, so the app's rules win where they overlap, and set the theme before the first paint (section 4):
+
+```tsx
+// app/[locale]/layout.tsx (a server component)
+import { ThemeScript } from '@theya/shadcn/ui/theme-script';
+import './theya.css';   // @import '@theya/shadcn/styles/globals.css';
+import './app.css';
+
+<html lang={locale} suppressHydrationWarning>
+  <head><ThemeScript defaultTheme="system" /></head>
+  <body>{children}</body>
+</html>
+```
+
 ## 2. Components
 
 Every component has its own import path:
@@ -152,7 +177,7 @@ The app type-checks Theya's sources too. Add `@types/node` and `"types": ["node"
 ## Checklist
 
 - [ ] `@import '@theya/shadcn/styles/globals.css'` in the app's CSS
-- [ ] Tailwind v4 plugin in the bundler; one copy of React
+- [ ] Tailwind v4 plugin in the bundler (`@tailwindcss/vite`, or `@tailwindcss/postcss` with Next.js); one copy of React
 - [ ] page background and text from tokens
 - [ ] `<Toaster />` once, near the root (if you use toasts)
 - [ ] `<ThemeScript />` in the head (or `data-theme` set from your stored choice before the first paint)

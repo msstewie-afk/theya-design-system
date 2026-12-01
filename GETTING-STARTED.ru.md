@@ -56,6 +56,31 @@ export default {
 };
 ```
 
+С Next.js (App Router; проверено на Next.js 16 с серверными компонентами) приложение может само не писать Tailwind-классов, но стили Theya собираются Tailwind v4, поэтому нужен его плагин для PostCSS:
+
+```bash
+pnpm add -D tailwindcss@^4 @tailwindcss/postcss@^4
+```
+
+```js
+// postcss.config.mjs
+export default { plugins: { '@tailwindcss/postcss': {} } };
+```
+
+Стили импортируйте в корневом layout до собственного CSS приложения (правила приложения побеждают при совпадении), тему ставьте до первой отрисовки (раздел 4):
+
+```tsx
+// app/[locale]/layout.tsx (серверный компонент)
+import { ThemeScript } from '@theya/shadcn/ui/theme-script';
+import './theya.css';   // @import '@theya/shadcn/styles/globals.css';
+import './app.css';
+
+<html lang={locale} suppressHydrationWarning>
+  <head><ThemeScript defaultTheme="system" /></head>
+  <body>{children}</body>
+</html>
+```
+
 ## 2. Компоненты
 
 У каждого компонента свой путь импорта:
@@ -152,7 +177,7 @@ import { ruLocale } from '@theya/shadcn/lib/locale-ru';
 ## Чек-лист
 
 - [ ] `@import '@theya/shadcn/styles/globals.css'` в CSS приложения
-- [ ] плагин Tailwind v4 в сборщике; одна копия React
+- [ ] плагин Tailwind v4 в сборщике (`@tailwindcss/vite` или, с Next.js, `@tailwindcss/postcss`); одна копия React
 - [ ] фон страницы и текст из токенов
 - [ ] `<Toaster />` один раз, ближе к корню (если нужны тосты)
 - [ ] `<ThemeScript />` в head (или `data-theme` из сохранённого выбора до первой отрисовки)
