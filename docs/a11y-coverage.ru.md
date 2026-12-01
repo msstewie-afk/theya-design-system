@@ -6,14 +6,14 @@
 
 | Критерий | Уровень | Чем проверяется | Падает на | Покрытие | Проверено | Частично | Не проверено | Нарушено | n/a |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1.1 Non-text Content | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 163 (57) | 0 (8) | 0 | 0 | 0 |
+| 1.1.1 Non-text Content | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 163 (61) | 0 (4) | 0 | 0 | 0 |
 | 1.2.1 Audio-only and Video-only (Prerecorded) | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.2 Captions (Prerecorded) | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.3 Audio Description or Media Alternative (Prerecorded) | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.4 Captions (Live) | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.5 Audio Description (Prerecorded) | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 1.3.1 Info and Relationships | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 163 (57) | 0 (8) | 0 | 0 | 0 |
-| 1.3.2 Meaningful Sequence | A | проход скринридером (VoiceOver) или a11y-tree | — | автоматически | 155 (56) | 0 | 0 (9) | 0 | 8 |
+| 1.3.1 Info and Relationships | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 163 (61) | 0 (4) | 0 | 0 | 0 |
+| 1.3.2 Meaningful Sequence | A | проход скринридером (VoiceOver) или a11y-tree | — | автоматически | 155 (60) | 0 | 0 (5) | 0 | 8 |
 | 1.3.3 Sensory Characteristics | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.3.4 Orientation | AA | продукт с опорой на библиотеку (раскладки, ориентация) | — | — | — | — | — | — | — |
 | 1.3.5 Identify Input Purpose | AA | ручная проверка | a11y-code | вручную | 13 (8) | 0 | 0 (1) | 0 | 150 (56) |
