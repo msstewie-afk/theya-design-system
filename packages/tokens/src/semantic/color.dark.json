@@ -91,6 +91,14 @@
       "text-subtle-on-dark": {
         "value": "{color.slate.slate-050}"
       },
+      "text-on-media": {
+        "value": "{color.white}",
+        "comment": "Text over a photo or video (on its own scrim): the same in light and dark, because media stays dark in both. Unlike text-on-dark it is not used on status fills, so a theme can tint it (ash: cream). Maria, 02.12.2026 (FUME T2.6)."
+      },
+      "text-subtle-on-media": {
+        "value": "{color.slate.slate-100}",
+        "comment": "Captions and secondary text over a photo or video; same in light and dark."
+      },
       "text-link-on-dark": {
         "value": "{color.blue.blue-200}"
       },
@@ -549,14 +557,6 @@
         "bg-scrim-strong": {
           "value": "{black-a600}",
           "comment": "A darker scrim where the dimmed part must read as cut away (ImageCropper)."
-        },
-        "bg-surface-bar": {
-          "value": "{color.slate.slate-900}",
-          "comment": "The bar above the site header (delivery note, language): the darkest strip of the page in both themes. Text on it: text-on-dark and text-subtle-on-dark. Landing and site chrome (FUME T2.6, 2026-12-01)."
-        },
-        "bg-surface-band": {
-          "value": "{color.slate.slate-800}",
-          "comment": "A full-width strip that differs from the page by its fill only, e.g. the menu band under the logo. Text on it: text and text-subtle. Landing and site chrome (FUME T2.6, 2026-12-01)."
         }
       },
       "layout": {

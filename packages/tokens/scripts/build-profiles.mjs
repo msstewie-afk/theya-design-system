@@ -253,11 +253,6 @@ const PAIRS = [
   ['text-text-on-primary', 'bg-primary-bg-primary-on-dark', 4.5],
   ['text-text-subtle-on-primary', 'bg-primary-bg-primary', 4.5],
   ['bg-primary-bg-primary', 'bg-surface-bg-surface-base', 3],
-  // Site chrome strips (FUME T2.6): the dark bar above the header and the menu band.
-  ['text-text-on-dark', 'bg-surface-bg-surface-bar', 4.5],
-  ['text-text-subtle-on-dark', 'bg-surface-bg-surface-bar', 4.5],
-  ['text-text', 'bg-surface-bg-surface-band', 4.5],
-  ['text-text-subtle', 'bg-surface-bg-surface-band', 4.5],
 ];
 
 /** Heading typefaces a theme can name in `headingFont`, with their fallbacks. */
@@ -376,6 +371,17 @@ for (const profile of profiles) {
     // Contrast: only where Theya passes and the theme drops below the floor.
     const final = new Map([...built, ...out]);
     const resolve = (v, seen = 0) => (v?.startsWith('var(') && seen < 5 ? resolve(final.get(v.slice(4, -1).split(',')[0].trim()), seen + 1) : v);
+    // Theme-own variables (`vars`): roles one product needs and Theya's
+    // shared semantics does not carry (Maria, 02.12: FUME's header strips and
+    // sample mark). Emitted as --<profile>-<name>; `own.contrast` lists their
+    // text pairs [fg, bg, floor], each a var name or a Theya color token.
+    for (const [key, value] of Object.entries(profile[mode]?.vars ?? {})) out.set(`--${profile.name}-${key}`, String(value).toLowerCase());
+    for (const [fgKey, bgKey, floor] of profile.vars?.contrast ?? []) {
+      const pick = (k) => out.get(`--${profile.name}-${k}`) ?? resolve(out.get(`--color-${k}`) ?? built.get(`--color-${k}`));
+      const [fg, bg] = [pick(fgKey), pick(bgKey)];
+      if (![fg, bg].every(isHex)) problems.push(`${profile.name} (${mode}): vars contrast ${fgKey} on ${bgKey} — not a hex value`);
+      else if (contrast(fg, bg) < floor) problems.push(`${profile.name} ${mode}: ${fgKey} on ${bgKey} ${contrast(fg, bg).toFixed(2)}:1, under ${floor}:1`);
+    }
 
     // border-subtle (cards, tables) sits halfway between border (fields)
     // and border-subtler (dividers). When a theme sets either end by hand,
