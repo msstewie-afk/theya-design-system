@@ -71,7 +71,11 @@ for (const file of walk(DIST)) {
 // 3. Styles, with the token CSS and fonts copied next to them.
 const STYLES = path.join(DIST, 'styles');
 fs.cpSync(path.join(ROOT, 'src/styles'), STYLES, { recursive: true });
-for (const f of ['variables.css', 'variables-dark.css', 'profiles.css', 'density.css']) {
+// Copy every token stylesheet globals.css imports, so a new import (display.css
+// in 0.7.0) can't ship without its file.
+const srcGlobals = fs.readFileSync(path.join(ROOT, 'src/styles/globals.css'), 'utf8');
+const tokenCss = [...srcGlobals.matchAll(/@import\s+['"]@theya\/tokens\/build\/css\/([^'"]+)['"]/g)].map((m) => m[1]);
+for (const f of tokenCss) {
   const from = path.join(TOKENS, 'build/css', f);
   if (!fs.existsSync(from)) throw new Error(`build-package: ${path.relative(ROOT, from)} is missing; run pnpm build:tokens first`);
   fs.cpSync(from, path.join(STYLES, 'tokens', f));
@@ -83,6 +87,15 @@ const css = fs.readFileSync(globals, 'utf8')
   .replaceAll("'@theya/tokens/fonts/", "'./tokens/fonts/");
 if (/@import\s+['"]@theya\/tokens/.test(css)) throw new Error('build-package: an @theya/tokens import is left in globals.css');
 fs.writeFileSync(globals, css);
+
+// Every relative @import in the shipped styles must point at a shipped file.
+for (const file of walk(STYLES)) {
+  if (!file.endsWith('.css')) continue;
+  for (const m of fs.readFileSync(file, 'utf8').matchAll(/@import\s+(?:url\()?['"](\.{1,2}\/[^'"]+)['"]/g)) {
+    const target = path.resolve(path.dirname(file), m[1]);
+    if (!fs.existsSync(target)) throw new Error(`build-package: ${path.relative(DIST, file)} imports ${m[1]}, which is not in dist/`);
+  }
+}
 
 // The compiled modules are ESM; the package root has no "type" (Storybook's
 // CommonJS configs live there), so mark dist/ alone for Node.
