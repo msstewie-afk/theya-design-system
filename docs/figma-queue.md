@@ -15,6 +15,10 @@ Russian version: [figma-queue.ru.md](./figma-queue.ru.md).
 
 | Since | Area | What | Needs |
 |---|---|---|---|
+| 0.7.0 | Theme ash (agent 1, for FUME; added by agent 4 at release) | New theme `data-brand="ash"`: near-monochrome warm, dark first; Bona Nova headings, Commissioner text; radius 0; body 15/24; labels in tracked caps; own variables `--ash-bar`, `--ash-band`, `--ash-sample`. The `--display-*` scale now lives in @theya/tokens. | Agent 2: ash mode in the theme collections (`figma-run sync`); Bona Nova and Commissioner fonts in the file. |
+| 0.7.0 | Role text-on-media (agent 1; added by agent 4 at release) | New `text/on-media` and `text/subtle-on-media`: text over photos and video, the same in light and dark (cream in ash). | Agent 2: variables via `figma-run sync`. |
+| 0.7.0 | Toggle, ToggleGroup (agent 3; added by agent 4 at release) | The selected item is semibold (WCAG 1.4.1, Мария 01.12); item width doesn't change. | Agent 2: On state — semibold weight. |
+| 0.7.0 | MapView (agent 3; added by agent 4 at release) | Marker dot uses icon-primary instead of bg-primary (WCAG 1.4.11, Мария 30.11). | Agent 2: if MapView is drawn, change the dot colour. |
 | 0.6.0 | MapView (added by agent 4 at release) | New MapView: places on a MapLibre map, the base map (land, water, parks, roads, labels) drawn from tokens. | Agent 2: draw it if maps are drawn in THEIA (map is in your zone); otherwise move to Accepted differences. |
 | 0.6.0 | FacetedList (agent 3; added by agent 4 at release) | A visible "Sort by" label before the sort select (WCAG 3.3.2, Мария 29.11 option A). | Agent 2: add the label to the FacetedList toolbar. |
 | 0.5.x | Stamp (agent 1, landing) | Circle / squircle, pastel accent fill, dashed inner border, tilt −15…+15, 1–3 lines in the heavy display face, optional text around the edge; sm 80–104 / md 104–144 / lg 128–192 px. | A landing component with shape, tone, size and ring properties. |
