@@ -1,6 +1,6 @@
 {
   "name": "@theya/tokens",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Design tokens for the Theya landing-page design system",
   "license": "UNLICENSED",
   "main": "build/js/tokens.js",

@@ -1,5 +1,18 @@
 # @theya/shadcn
 
+## 0.7.0
+
+### Minor Changes
+
+- dc1ff0c: Theme `ash` (`data-brand="ash"`, for FUME): near-monochrome warm, dark first; Bona Nova headings and Commissioner text (self-hosted, OFL, Cyrillic with Bulgarian forms); radius 0; body 15/24; labels in tracked caps. New shared role `text-on-media` / `text-subtle-on-media`: text over photos and video, the same in light and dark (ash tints it cream). Profiles can carry their own variables (`vars`, emitted as `--<theme>-<name>`, with their own contrast pairs): ash uses them for the header strips and the sample mark. The profile build now also checks the control border (`border-border`) at 3:1. The fluid display scale moves to @theya/tokens: `build/css/display.css` (`--display-*`), which display-scale.css now reads. A dark island inside a light branded page (`data-theme="dark"` on a section) now takes the theme's own dark instead of Theya's default dark.
+
+### Patch Changes
+
+- 2cd5216: Catalog demo data (`blocks/catalog/demo-data`) points its example pictures at `asset-examples/…` instead of `/asset-examples/…`, so they load when Storybook is served from a sub-path (GitHub Pages, `/theya-design-system/`). The pictures themselves are not shipped in the package; apps that use the demo data serve their own.
+- fa42fb7: ListItem rows that are buttons now open the tooltip of a cut title or description on hover and on keyboard focus of the row, and the cut text no longer adds a second tab stop (WCAG 1.4.12, 1.4.13, 2.4.3). TruncatedText opens on hover of its owner control when the text itself takes no pointer events, and stays open while the pointer is on the tooltip.
+- 555c956: MapView point markers use the brand's icon primary instead of its fill primary, so they keep 3:1 against the map in every brand and mode — lime light went from 1.3:1 to 12:1 (WCAG 1.4.11; Мария, 2026-11-30).
+- bbb91da: Toggle and ToggleGroup items show "on" without colour too: the label turns semibold (WCAG 1.4.1; Мария, 2026-12-01). Each text label reserves its semibold width, so selecting an item doesn't shift the row; the reserve is a `::after` with empty alt text, kept out of the DOM text and the accessible name.
+
 ## 0.6.0
 
 ### Minor Changes
