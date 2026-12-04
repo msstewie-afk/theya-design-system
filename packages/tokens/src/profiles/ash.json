@@ -50,6 +50,7 @@
       "text-text": "#1c1814",
       "text-text-subtle": "#5e5245",
       "text-text-subtler": "#5e5245",
+      "text-text-placeholder": "#685d51",
       "text-text-link": "#1c1814",
       "text-text-link-hover": "#5e5245",
       "text-text-danger": "#9a1b12",
