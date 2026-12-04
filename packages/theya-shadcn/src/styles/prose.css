@@ -67,6 +67,24 @@
     --prose-h4-weight: var(--typography-body-m-weight-strong);
   }
 
+  /* RichTextEditor: text at body-m like TextArea and the fields around it,
+     headings one step under the article scale so they fit inside a field
+     (Мария, 2026-12-04, option A). */
+  .prose[data-size='field'] {
+    --prose-h1: var(--typography-heading-heading-m-size);
+    --prose-h1-lh: var(--typography-heading-heading-m-line-height);
+    --prose-h1-weight: var(--typography-heading-heading-m-weight);
+    --prose-h2: var(--typography-heading-heading-s-size);
+    --prose-h2-lh: var(--typography-heading-heading-s-line-height);
+    --prose-h2-weight: var(--typography-heading-heading-s-weight);
+    --prose-h3: var(--typography-heading-heading-xs-size);
+    --prose-h3-lh: var(--typography-heading-heading-xs-line-height);
+    --prose-h3-weight: var(--typography-heading-heading-xs-weight);
+    --prose-h4: var(--typography-body-m-size);
+    --prose-h4-lh: var(--typography-body-m-line-height);
+    --prose-h4-weight: var(--typography-body-m-weight-strong);
+  }
+
   .prose[data-size='lg'] {
     --prose-fs: var(--typography-body-l-size);
     --prose-weight: var(--typography-body-l-weight);

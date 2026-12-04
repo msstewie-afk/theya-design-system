@@ -43,7 +43,8 @@ const PRESSED = cn(
  *
  * The value is HTML (`value` / `defaultValue` / `onValueChange`); content is
  * styled with the same `.prose` rules as <Prose>, so what the user types
- * looks like what gets rendered later.
+ * looks like what gets rendered later: the same body-m text, with headings one
+ * step smaller so they fit inside a field (`data-size="field"`).
  *
  * Toolbar: text style (Paragraph / Heading 2 / Heading 3), bold, italic,
  * underline, strike, inline code, link, bullet / numbered list, quote, code
@@ -433,7 +434,8 @@ export function RichTextEditor({
     ...(required ? { 'aria-required': 'true' } : {}),
     ...(disabled ? { 'aria-disabled': 'true' } : {}),
     class: 'prose max-w-none min-h-full px-3 py-2.5 outline-none',
-    'data-size': 'sm',
+    // Body-m text with field-sized headings (prose.css, data-size='field').
+    'data-size': 'field',
   };
   const attributesKey = JSON.stringify(attributes);
 
