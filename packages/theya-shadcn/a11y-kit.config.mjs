@@ -161,7 +161,7 @@ const config = {
       page: 'background',
       // Product themes (packages/tokens/src/profiles → profiles.css, <html data-brand>).
       brands: {
-        list: ['iris', 'lime', 'ember', 'dusk', 'lagoon', 'ochre'],
+        list: ['iris', 'lime', 'ember', 'ash', 'dusk', 'lagoon', 'ochre'],
         light: ['[data-brand="{brand}"]'],
         dark: ['[data-brand="{brand}"]', '[data-theme="dark"] [data-brand="{brand}"]'],
       },
