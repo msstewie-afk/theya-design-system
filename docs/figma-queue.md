@@ -15,6 +15,8 @@ Russian version: [figma-queue.ru.md](./figma-queue.ru.md).
 
 | Since | Area | What | Needs |
 |---|---|---|---|
+| 0.7.2 | Theme ash (agent 1; added by agent 4 at release) | Ash light: `text/placeholder` #685d51 instead of #6a6561 (4.71:1 on sunken, WCAG 1.4.3). | Agent 2: `figma-run sync`. |
+| 0.7.2 | RichTextEditor (agent 3; added by agent 4 at release) | Editor text is body-m (15px) instead of body-s (13px); headings unchanged (Мария 04.12, option A). | Agent 2: body text style in RichTextEditor — body-m. |
 | 0.7.0 | Theme ash (agent 1, for FUME; added by agent 4 at release) | New theme `data-brand="ash"`: near-monochrome warm, dark first; Bona Nova headings, Commissioner text; radius 0; body 15/24; labels in tracked caps; own variables `--ash-bar`, `--ash-band`, `--ash-sample`. The `--display-*` scale now lives in @theya/tokens. | Agent 2: ash mode in the theme collections (`figma-run sync`); Bona Nova and Commissioner fonts in the file. |
 | 0.7.0 | Role text-on-media (agent 1; added by agent 4 at release) | New `text/on-media` and `text/subtle-on-media`: text over photos and video, the same in light and dark (cream in ash). | Agent 2: variables via `figma-run sync`. |
 | 0.7.0 | Toggle, ToggleGroup (agent 3; added by agent 4 at release) | The selected item is semibold (WCAG 1.4.1, Мария 01.12); item width doesn't change. | Agent 2: On state — semibold weight. |
