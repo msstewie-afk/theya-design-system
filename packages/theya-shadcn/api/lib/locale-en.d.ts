@@ -109,6 +109,9 @@ export declare const en: {
         pause: string;
         play: string;
     };
+    collage: {
+        label: string;
+    };
     upload: {
         of: (done: string, total: string) => string;
         paused: string;
@@ -782,6 +785,9 @@ export declare const enLocale: {
         marquee: {
             pause: string;
             play: string;
+        };
+        collage: {
+            label: string;
         };
         upload: {
             of: (done: string, total: string) => string;
