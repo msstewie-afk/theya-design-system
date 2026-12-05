@@ -19,8 +19,9 @@ export const productCollageGuidelines: ComponentGuidelines = {
   doDont: [],
   a11y: [
     'The cards rise in one after another when the collage scrolls into view; with reduced motion they are there at once and do not drift.',
-    'Reading order is the order of the items, also when they float: put the most telling card first.',
-    'A photo that is mood only takes alt="".',
+    'For a screen reader the whole collage is one image named by `label` (default: the locale\'s "Product screenshot"); say what the shot shows when it matters. `label={false}` hides a purely decorative collage.',
+    'The cards inside are a picture of the product, not a working UI: they are inert — Tab never stops on their buttons and they are not read one by one (Maria, 01.12, option A).',
+    'Keep the order of the items meaningful anyway: on a narrow screen they stack in that order; put the most telling card first.',
     'Under 512px the cards stack in reading order; hideNarrow drops the extras so the stack stays short.',
   ],
 };

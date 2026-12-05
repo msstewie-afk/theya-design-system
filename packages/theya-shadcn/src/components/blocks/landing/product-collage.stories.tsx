@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, userEvent, within } from '@storybook/test';
 import { ArrowRight } from 'iconoir-react';
 import { Avatar } from '../../ui/avatar';
 import { AvatarGroup } from '../../ui/avatar-group';
@@ -100,13 +101,24 @@ export const OnGradient: Story = {
       <ProductCollage {...args}>{items}</ProductCollage>
     </div>
   ),
+  // One image for a screen reader; Tab never stops on the cards' buttons.
+  play: async ({ canvasElement }) => {
+    const shot = within(canvasElement).getByRole('img', { name: 'Product screenshot' });
+    await expect(within(shot).queryAllByRole('button')).toHaveLength(0);
+    await userEvent.tab();
+    await expect(shot.contains(document.activeElement)).toBe(false);
+  },
 };
 
 /** A photo as the ground (alt "" when it is mood only): the cards turn frosted, as on the gradient. */
 export const OnPhoto: Story = {
   render: (args) => (
     <div className="mx-auto max-w-5xl">
-      <ProductCollage {...args} image={{ src: 'asset-examples/photos/hero-woman-laptop.webp', alt: '' }}>
+      <ProductCollage
+        {...args}
+        image={{ src: 'asset-examples/photos/hero-woman-laptop.webp', alt: '' }}
+        label="Reading app: today's article, the saved list and the weekly digest"
+      >
         {/* Placed off the faces: the shelves top left, the wall top right, the desk bottom left. */}
         <CollageItem x={4} y={4} width={38} depth={0.3}>
           <ReadingCard />

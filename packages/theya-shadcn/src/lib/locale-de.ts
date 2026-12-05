@@ -82,6 +82,7 @@ export const de: TheyaMessages = {
   dataTableCell: { unlimited: 'Unbegrenzt', badges: (n) => `${n} ${plural(n, 'Eintrag', 'Einträge')}` },
   table: { columnPages: 'Tabellenspalten', showColumns: (from, to, total) => (from === to ? `Spalte ${from} von ${total} anzeigen` : `Spalten ${from}–${to} von ${total} anzeigen`) },
   marquee: { pause: 'Animation anhalten', play: 'Animation abspielen' },
+  collage: { label: 'Produkt-Screenshot' },
   upload: {
     of: (done, total) => `${done} von ${total}`,
     paused: 'Pausiert',

@@ -2,6 +2,7 @@
 
 import { Children, createContext, useContext, useRef } from 'react';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
+import { useTheyaI18n } from '../../../lib/i18n';
 import { cn } from '../../../lib/utils';
 import { useInView, useReducedMotion } from '../../ui/use-in-view';
 import { useScrollFrame } from '../../ui/use-scroll-frame';
@@ -18,6 +19,14 @@ export interface ProductCollageProps extends ComponentProps<'div'> {
   ratio?: string;
   /** CollageItem elements, in reading order: the first one floats in first. */
   children: ReactNode;
+  /**
+   * What a screen reader hears: the whole collage is one image with this
+   * name (default: the locale's "Product screenshot"). Say what the shot
+   * shows when it matters ("Dashboard with this week's orders"). `false`
+   * when the collage is decoration only: it is hidden from screen readers.
+   * The cards inside are never reached by Tab or read one by one.
+   */
+  label?: string | false;
 }
 
 /**
@@ -29,7 +38,9 @@ export interface ProductCollageProps extends ComponentProps<'div'> {
  * Under 512px of its own width the cards stop floating and stack inside
  * the ground in reading order (CollageItem hideNarrow drops the extras).
  */
-export function ProductCollage({ image, ratio = '4 / 3', className, style, children, ...props }: ProductCollageProps) {
+export function ProductCollage({ image, ratio = '4 / 3', label, className, style, children, ...props }: ProductCollageProps) {
+  const { t } = useTheyaI18n();
+  const name = label === false ? undefined : (label ?? t.collage.label);
   const ref = useRef<HTMLDivElement>(null);
   const shown = useInView(ref, { threshold: 0.25 });
   const reduced = useReducedMotion();
@@ -49,6 +60,9 @@ export function ProductCollage({ image, ratio = '4 / 3', className, style, child
         data-shown={shown || reduced || undefined}
         data-canvas={image ? undefined : 'gradient'}
         data-canvas-blooms={image ? undefined : ''}
+        // A picture of the product, not a working UI (Maria, 01.12, option A):
+        // one image for screen readers, the live cards inside are inert.
+        {...(name ? { role: 'img', 'aria-label': name } : { 'aria-hidden': true })}
         className={cn(
           'group/collage relative isolate flex flex-col gap-4 overflow-hidden rounded-[var(--size-border-radius-border-radius-5xl)] p-5',
           // On a photo the cards are the same frosted sheets as on the gradient
@@ -65,11 +79,13 @@ export function ProductCollage({ image, ratio = '4 / 3', className, style, child
         style={{ '--collage-ratio': ratio } as CSSProperties}
       >
         {image && <img src={image.src} alt={image.alt} className="absolute inset-0 -z-10 size-full object-cover" />}
-        {Children.toArray(children).map((child, i) => (
-          <IndexContext.Provider key={i} value={i}>
-            {child}
-          </IndexContext.Provider>
-        ))}
+        <div inert className="contents">
+          {Children.toArray(children).map((child, i) => (
+            <IndexContext.Provider key={i} value={i}>
+              {child}
+            </IndexContext.Provider>
+          ))}
+        </div>
       </div>
     </div>
   );

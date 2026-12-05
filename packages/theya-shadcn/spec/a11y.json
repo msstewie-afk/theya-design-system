@@ -20085,8 +20085,8 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 0,
-        "playTests": 0
+        "tested": 1,
+        "playTests": 1
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
