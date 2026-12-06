@@ -4,6 +4,7 @@
 
 ### Minor Changes
 
+- 04ffbd4: Token names are now a checked contract (VERSIONING.md): `contract/tokens.json` lists every public name, `contract/deprecated.json` the ones on their way out. `theya-theme` warns when your theme file uses a deprecated token and builds it with the replacement.
 - b267dca: `theya-theme`: a product builds its own theme outside Theya — `npx theya-theme ./theme/brand.json --out ./src/theme/brand.css` — from the same JSON as Theya's profiles, against the installed tokens, with the same contrast checks (it fails and writes nothing on a broken pair). `--name`, `--json` for the values as data. A font Theya does not ship is allowed; the app loads it. See PROFILES.md, "A theme outside Theya".
 - 7a9bf6b: `theya-theme --dtcg <dir>`: a product theme as design tokens on top of Theya's — W3C DTCG 2025.10 (`dir/dtcg`) and Tokens Studio / Style Dictionary 4 string values (`dir/tokens-studio`), with a manifest of the Theya sets to load underneath. A theme's own `vars` become `<theme>.<name>` colors in `brand-<theme>-own-light` / `-dark` sets; Theya's own themes export them too (ash).
 

@@ -47,8 +47,9 @@ const packages = [
     edit(pkg) {
       // build/ is git-ignored, so list what ships explicitly: npm then packs
       // these even though .gitignore excludes them. src/ and scripts/ are
-      // what theya-theme reads and runs.
-      pkg.files = ['build', 'fonts', 'scripts', 'src', 'CHANGELOG.md'];
+      // what theya-theme reads and runs; contract/ holds the public token
+      // names and deprecations (theya-theme and check-contract read it).
+      pkg.files = ['build', 'contract', 'fonts', 'scripts', 'src', 'CHANGELOG.md'];
       // style-dictionary only builds the repo's own CSS; theya-theme doesn't need it.
       delete pkg.devDependencies;
     },

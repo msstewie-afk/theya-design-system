@@ -114,6 +114,12 @@ jobs:
         working-directory: packages/theya-shadcn
         run: node scripts/check-package.mjs
 
+      # VERSIONING.md, "Releasing": pack both packages, install them into an
+      # empty app, run theya-theme with --out/--json/--dtcg, build a stylesheet
+      # on globals.css, import a component. A failure blocks the publish.
+      - name: Outside-team check
+        run: node scripts/check-outside-app.mjs
+
       - name: Publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -166,4 +172,35 @@ jobs:
             git tag "$tag" "$sha"
             git push origin "refs/tags/$tag"
             echo "Tagged **$tag** at \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      # A GitHub release per tag, with that version's CHANGELOG entry, so teams
+      # outside the repo see what changed (VERSIONING.md, "Releasing").
+      - name: GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for dir in packages/theya-shadcn packages/tokens; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            tag="$name@$version"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag already exists" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            # The "## <version>" section of the package's CHANGELOG.
+            node -e '
+              const [file, v] = process.argv.slice(1);
+              const text = require("fs").readFileSync(file, "utf8");
+              const start = text.indexOf("\n## " + v + "\n");
+              if (start < 0) { console.log("See CHANGELOG.md."); process.exit(0); }
+              const rest = text.slice(start + 1);
+              const end = rest.indexOf("\n## ", 3);
+              console.log((end < 0 ? rest : rest.slice(0, end)).replace(/^## .*\n/, "").trim());
+            ' "$dir/CHANGELOG.md" "$version" > notes.md
+            npm_name=$(echo "$name" | sed 's#^@theya/#@theya-ds/#')
+            printf '\n\nnpm: [`%s@%s`](https://www.npmjs.com/package/%s/v/%s)\n' "$npm_name" "$version" "$npm_name" "$version" >> notes.md
+            gh release create "$tag" --title "$tag" --notes-file notes.md --verify-tag
+            echo "Released **$tag** on GitHub" >> "$GITHUB_STEP_SUMMARY"
           done
