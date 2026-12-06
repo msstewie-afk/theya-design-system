@@ -165,5 +165,6 @@ npx theya-theme ./theme/brand.json --out ./src/theme/brand.css
 - The command fails, and writes nothing, when the theme breaks a check (text 4.5:1, controls and borders 3:1, the primary's distance from status colours) — read the list it prints, fix the colours or `accept` a deviation with a reason.
 - A `font` or `headingFont` Theya does not ship is allowed: the app loads its `@font-face` itself.
 - Load the CSS after Theya's styles and set `<html data-brand="brand">` (plus `data-theme="dark"` for dark).
-- `--json theme.vars.json` writes the same values as data (CSS var → value, light and dark), for a non-web client or a Figma bridge.
+- `--json theme.vars.json` writes the same values as data (CSS var → value, light and dark), for a non-web client.
+- `--dtcg ./tokens` writes the theme as design tokens on top of Theya's: `tokens/dtcg/` (W3C Design Tokens 2025.10) and `tokens/tokens-studio/` (string values, for Tokens Studio, Figma and Style Dictionary 4), sets `brand-<theme>`, `-light`, `-dark` and `-own-light` / `-own-dark` (the theme's own `vars` as `<theme>.<name>` colors); `manifest.json` says which sets to load from `@theya/tokens/build/…` underneath. Checked: the taxi sample through Style Dictionary 4 gives a Compose `Theme.kt` with the theme's primary and its own colors.
 - Rebuild the theme after you update `@theya/tokens`: it is built against the tokens you have installed.
