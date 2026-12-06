@@ -1,5 +1,13 @@
 # @theya/tokens
 
+## 0.9.0
+
+### Minor Changes
+
+- 7e17d09: Column grid (FUME T4): tokens `--layout-grid-columns` (4 / 8 / 12), `--layout-grid-gap` (16 / 24 / 24 px), `--layout-grid-margin` (the page gutter) and `--layout-grid-max` in display.css; `LayoutGrid` / `LayoutGridItem` and the class `.layout-grid` place items by first and last column per breakpoint and can bleed to the screen edge. Opt-in: nothing changes on pages that don't use it. LANDING.md §5a.
+- b9b9f58: Light islands: `[data-theme="light"]` inside a dark page now resolves every token to its light value (variables.css and each theme in profiles.css), as `[data-theme="dark"]` already did for dark islands. SectionPanel `contentTheme="light"` uses it: dark text on a light picture in either site theme (ld-09, agent 3's scan 25.11: 1.0–3.4:1 in dark).
+- 509da6b: A theme can bring its own column grid: `grid` in the profile (and in a `theya-theme` file) sets columns and gap per breakpoint. ash has 18 columns from 1024 px and 6 from 768 px (FUME, 06.12). `LayoutGrid gap="none"` (or `data-gap="none"`) lets blocks meet edge to edge while the outer margin stays.
+
 ## 0.8.1
 
 ### Patch Changes
