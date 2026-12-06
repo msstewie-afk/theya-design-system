@@ -11,7 +11,8 @@
 # an app installs it with a personal access token (classic) that has
 # read:packages. The publish job can't reach the public npm registry: the
 # registry is fixed in the published manifest and the monorepo package stays
-# "private"; only publish-npm, with NPM_TOKEN, publishes there.
+# "private"; only publish-npm (Trusted Publishing, approved in the `npm`
+# environment) publishes there.
 name: Release
 
 on:
@@ -87,13 +88,16 @@ jobs:
   # The public npm registry, under the theya-ds organization: @theya-ds/shadcn
   # and @theya-ds/tokens (scripts/npm-package.mjs rewrites the manifests on
   # this checkout only). Teams outside this account install without a GitHub
-  # token. NPM_TOKEN is a granular token with read and write on @theya-ds,
-  # set by the repository owner. A version already on npm is skipped.
+  # token. No npm token anywhere: npm Trusted Publishing (OIDC) trusts this
+  # repository, release.yml and the environment `npm`, which waits for the
+  # owner's approval before the job runs. A version already on npm is skipped.
   publish-npm:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    environment: npm
     permissions:
       contents: read
+      id-token: write # the OIDC token npm exchanges for a one-off publish token
     steps:
       - uses: actions/checkout@v5
       - uses: pnpm/action-setup@v5
@@ -103,7 +107,8 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
-          registry-url: https://registry.npmjs.org
+      # Trusted Publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@^11.15.0 && npm --version
       - run: pnpm install --frozen-lockfile
       - run: pnpm build:tokens
 
@@ -120,11 +125,13 @@ jobs:
       - name: Outside-team check
         run: node scripts/check-outside-app.mjs
 
+      # pnpm pack (it applies publishConfig.exports, as the smoke test did),
+      # then npm publish the tarball: npm's CLI does the OIDC exchange and
+      # attaches provenance (which repository and commit built it).
       - name: Publish
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           set -euo pipefail
+          packs="$RUNNER_TEMP/packs"; mkdir -p "$packs"
           for dir in packages/tokens packages/theya-shadcn; do
             name=$(node -p "require('./$dir/package.json').name")
             version=$(node -p "require('./$dir/package.json').version")
@@ -132,7 +139,9 @@ jobs:
               echo "$name@$version is already on npm" >> "$GITHUB_STEP_SUMMARY"
               continue
             fi
-            (cd "$dir" && pnpm publish --access public --no-git-checks)
+            rm -f "$packs"/*.tgz
+            (cd "$dir" && pnpm pack --pack-destination "$packs")
+            npm publish "$packs"/*.tgz --access public --provenance
             echo "Published **$name@$version** to npm" >> "$GITHUB_STEP_SUMMARY"
           done
 
