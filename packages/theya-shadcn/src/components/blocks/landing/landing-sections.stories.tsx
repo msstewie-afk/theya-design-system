@@ -104,6 +104,11 @@ export const FaqChat: Story = {
     await expect(tabs).toHaveLength(5);
     await userEvent.click(tabs[2]);
     await expect(tabs[2]).toHaveAttribute('aria-selected', 'true');
+    // The chosen question is semibold (1.4.11), and the hidden bold copy is not in its name.
+    // (Theya's semibold is a theme value — 475 in Geologica — so compare, don't hard-code 600.)
+    await expect(Number(getComputedStyle(tabs[2]).fontWeight)).toBeGreaterThan(Number(getComputedStyle(tabs[0]).fontWeight));
+    const question = tabs[2].querySelector('span > span')?.textContent ?? '';
+    await expect(tabs[2]).toHaveAccessibleName(question);
     await waitFor(() => expect(within(section).getByRole('tabpanel')).toHaveTextContent(/Only you/), { timeout: 2000 });
     // Leave no focus ring behind: the story opens at rest, as a reader would see it.
     resetFocus();

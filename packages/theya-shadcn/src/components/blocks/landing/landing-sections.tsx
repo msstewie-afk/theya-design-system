@@ -165,11 +165,22 @@ function FaqChat({ items, avatar, author }: { items: FaqItem[]; avatar?: ReactNo
             className={cn(
               'w-full cursor-pointer rounded-[var(--size-border-radius-border-radius-2xl)] border-0 bg-transparent px-4 py-3 text-start font-body text-body-l text-[var(--color-text-text-subtle)] outline-none',
               'hover:bg-[var(--color-bg-neutral-bg-neutral-subtle)] focus-visible:focus-ring',
-              'data-[state=active]:bg-[var(--color-bg-primary-bg-primary-subtle)] data-[state=active]:font-medium data-[state=active]:text-[var(--color-text-text-link-on-tonal)]',
+              // The chosen question is semibold, as a chosen Toggle / ToggleGroup
+              // item is (Maria 06.12): the fill alone is 1.18:1 to the page and
+              // can't carry the state (WCAG 1.4.11, 1.4.1).
+              'data-[state=active]:bg-[var(--color-bg-primary-bg-primary-subtle)] data-[state=active]:font-semibold data-[state=active]:text-[var(--color-text-text-link-on-tonal)]',
               'motion-safe:transition-colors motion-safe:duration-standard',
             )}
           >
-            {it.question}
+            {/* A hidden semibold copy in the same grid cell: the row is as tall
+                as its bold self, so choosing a question that wraps doesn't
+                push the list down. visibility:hidden keeps it out of the name. */}
+            <span className="grid">
+              <span className="[grid-area:1/1]">{it.question}</span>
+              <span aria-hidden className="invisible font-semibold select-none [grid-area:1/1]">
+                {it.question}
+              </span>
+            </span>
           </TabsPrimitive.Trigger>
         ))}
       </TabsPrimitive.List>
