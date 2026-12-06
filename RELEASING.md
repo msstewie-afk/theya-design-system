@@ -11,7 +11,7 @@ Packages are versioned with semver using [Changesets](https://github.com/changes
 
 `@theya/sandbox` (the sandbox) is not versioned.
 
-Apps in `apps/*` consume the packages from source via `workspace:*`. Apps outside the monorepo install `@theya/shadcn` from GitHub Packages (below). Versions show what changed and when.
+Apps in `apps/*` consume the packages from source via `workspace:*`. Apps outside the monorepo install from the public npm registry: `@theya-ds/shadcn` and `@theya-ds/tokens` (below). Our own products still on GitHub Packages keep working until they switch. Versions show what changed and when.
 
 ## What counts as major, minor, patch
 
@@ -88,6 +88,16 @@ Changesets collects all entries, bumps the versions in `package.json`, appends t
 
 ```
 git add -A && git commit -m "release: version packages" && pnpm tag-release && git push --follow-tags
+```
+
+## Publishing to npm
+
+`.github/workflows/release.yml` (job `publish-npm`) publishes both packages to the public npm registry under the `theya-ds` organization: **`@theya-ds/shadcn`** and **`@theya-ds/tokens`** (the `@theya` scope on npm belongs to someone else). `scripts/npm-package.mjs` rewrites the two manifests on the release checkout only; in the monorepo the names stay `@theya/*`. Before publishing, `scripts/check-outside-app.mjs` packs both, installs them into an empty app, runs `theya-theme` and builds a stylesheet on `globals.css`; a failure blocks the release. The token is the `NPM_TOKEN` repository secret (a granular npm token with read and write on `@theya-ds`, set by the owner). A version already on npm is skipped. The `tag` job then tags the versions and creates a GitHub release per tag with its CHANGELOG entry. The release rules are in [VERSIONING.md](VERSIONING.md), "Releasing (agent 4)".
+
+An app installs with an alias, so its imports stay `@theya/shadcn/...`:
+
+```bash
+pnpm add @theya/shadcn@npm:@theya-ds/shadcn
 ```
 
 ## Publishing to GitHub Packages
