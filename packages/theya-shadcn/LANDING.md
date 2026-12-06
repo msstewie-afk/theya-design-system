@@ -84,6 +84,12 @@ Open these first, pick the closest one, then change its content. Don't lay out a
 - Few sizes: blocks take 3, 4, 6, 8 or 12 of the 12 columns (a quarter, a third, a half…), not whatever is left over.
 - Keep the source order the reading order; do not move blocks around with columns.
 
+### Cards over a photo (ProductCollage)
+
+- Group, don't scatter: an anchor card and one or two smaller satellites (15–30% smaller), each overlapping a corner of the anchor by 20–40% on one axis and sticking out past its edge.
+- Positions are chosen for the picture by the designer: cards on its empty parts, flowing towards the subject; a desk or a shoulder may be covered, a face never.
+- On a narrow screen the photo comes first and the cards stack under it.
+
 ## 6. Motion
 
 - UI durations stop at 450 ms. Landings have two more: `--transition-duration-journey` (1600 ms, an object travelling a long path, with `--ease-travel`; `glide` is too sharp for that) and `--transition-duration-ambient` (16 s, one loop of a ground that breathes: `AmbientBlobs`). Never use them for UI feedback.

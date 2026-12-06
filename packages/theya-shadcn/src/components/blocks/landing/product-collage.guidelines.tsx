@@ -7,6 +7,8 @@ export const productCollageGuidelines: ComponentGuidelines = {
     "The hero picture of a product landing: two to four real UI cards floating over a photo or the theme's gradient.",
     'Inside Hero (media slot) or FeatureSplit, in place of a flat screenshot.',
     'Give the cards different depths (0.2 to 1) so they part while the page scrolls.',
+    'Group, do not scatter: one larger anchor card and one or two smaller satellites. A satellite covers a corner of the anchor (20–40% on one axis) and sticks out past its edge; sizes differ by 15–30%.',
+    'On a photo, place the cards for that picture: on its empty parts, flowing towards the subject. They may cover a desk or a shoulder, never a face.',
   ],
   whenNotToUse: [
     { text: 'A whole app screen', instead: 'DeviceFrame' },

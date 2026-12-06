@@ -20077,7 +20077,7 @@
       "name": "ProductCollage",
       "title": "Patterns: Landing/ProductCollage",
       "axe": {
-        "stories": 3,
+        "stories": 4,
         "themes": [
           "light",
           "dark"
@@ -20086,7 +20086,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 1
+        "playTests": 2
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
