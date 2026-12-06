@@ -1,5 +1,11 @@
 # @theya/tokens
 
+## 0.8.1
+
+### Patch Changes
+
+- Each package has a README on npm: how to install (with the `@theya` alias), the one stylesheet, a first component, `npx theya-theme` for your own theme, what each folder holds, and links to the guides.
+
 ## 0.8.0
 
 ### Minor Changes
