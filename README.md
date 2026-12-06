@@ -112,4 +112,4 @@ Every guide is in English and Russian.
 
 ## License
 
-All rights reserved — the repository is public for viewing, not for reuse. See [LICENSE](LICENSE). Parts adapted from open-source projects keep their own licenses ([third-party notices](packages/theya-shadcn/THIRD-PARTY-NOTICES.md)).
+Licensed under the [Apache License 2.0](LICENSE) — see [NOTICE](NOTICE) for attribution. Parts adapted from open-source projects keep their own licenses ([third-party notices](packages/theya-shadcn/THIRD-PARTY-NOTICES.md)).
