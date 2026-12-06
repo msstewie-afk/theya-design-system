@@ -702,6 +702,11 @@ for (const profile of profiles) {
     // included, so the island repeats the theme's own primitives, shared
     // values and dark colors.
     `[data-brand='${profile.name}'] [data-theme='dark'] {\n${primitives.join('\n')}${shared.size ? `\n${decl(shared)}` : ''}\n${decl(dark)}\n}`,
+    // And a light island inside a dark branded page (SectionPanel
+    // contentTheme="light": dark text on a light picture): variables.css
+    // re-declares every token on [data-theme='light'] too, so the island
+    // repeats the theme's primitives, shared values and light colors.
+    `[data-brand='${profile.name}'] [data-theme='light'] {\n${primitives.join('\n')}${shared.size ? `\n${decl(shared)}` : ''}\n${decl(light)}\n}`,
   );
 }
 

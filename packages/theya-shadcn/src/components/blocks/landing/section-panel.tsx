@@ -46,9 +46,11 @@ export interface SectionPanelProps extends ComponentProps<'section'> {
   /**
    * The text and controls on the panel: `page` (default) follows the site's
    * theme; `dark` renders them as in the dark theme (light text) — for a dark
-   * picture or tint. tone="inverse" implies it.
+   * picture or tint; `light` renders them as in the light theme (dark text)
+   * in either site theme — for a light picture, which stays light when the
+   * site turns dark. tone="inverse" implies `dark`.
    */
-  contentTheme?: 'page' | 'dark';
+  contentTheme?: 'page' | 'dark' | 'light';
 }
 
 const TONE: Record<SectionPanelTone, string> = {
@@ -88,7 +90,7 @@ export function SectionPanel({ tone = 'default', overlap = false, padding = 'sec
     <section
       data-slot="section-panel"
       data-scale="display"
-      data-theme={tone === 'inverse' || contentTheme === 'dark' ? 'dark' : undefined}
+      data-theme={tone === 'inverse' || contentTheme === 'dark' ? 'dark' : contentTheme === 'light' ? 'light' : undefined}
       data-surface={tone === 'primary' ? 'primary' : undefined}
       data-canvas={tone === 'gradient' ? 'gradient' : undefined}
       // Light blooms where only cards lie (Dusk: the bottom left corner).
@@ -102,6 +104,7 @@ export function SectionPanel({ tone = 'default', overlap = false, padding = 'sec
         overlap && shape === 'sheet' && '-mt-[var(--size-border-radius-border-radius-5xl)]',
         TONE[tone],
         contentTheme === 'dark' && tone !== 'inverse' && 'text-[var(--color-text-text)] [color-scheme:dark]',
+        contentTheme === 'light' && tone !== 'inverse' && 'text-[var(--color-text-text)] [color-scheme:light]',
         className,
       )}
       style={{ ...ground, ...style }}

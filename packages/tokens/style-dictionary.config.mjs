@@ -34,7 +34,7 @@ export default {
         {
           destination: 'variables.css',
           format: 'css/variables',
-          options: { selector: ':root' },
+          options: { selector: ':root, [data-theme="light"]' },
         },
       ],
     },

@@ -19380,7 +19380,7 @@
       "name": "ImageGround",
       "title": "Patterns: Landing/ImageGround",
       "axe": {
-        "stories": 5,
+        "stories": 6,
         "themes": [
           "light",
           "dark"
@@ -19389,7 +19389,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 1
+        "playTests": 2
       },
       "reducedMotion": "none",
       "forcedColors": "global",
