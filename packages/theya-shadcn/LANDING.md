@@ -73,6 +73,16 @@ Open these first, pick the closest one, then change its content. Don't lay out a
 - On a coloured ground, use coloured shadows (the ground's darkest colour), never grey.
 - Pastel accents for stickers, stamps and playful cards: `--color-bg-accent-{pink,cream,orange,yellow}` with text in `--color-text-on-accent-*` (at least 4.5:1, the same in light and dark). Landing only — never in product screens; don't take raw primitives for this.
 
+## 5a. The column grid
+
+`LayoutGrid` (or the class `.layout-grid`) puts a page or section on shared columns: 4 on a phone, 8 from 768 px, 12 from 1024 px; gaps 16 / 24 / 24 px; the outer margin is the page gutter. It is opt-in: nothing else changes.
+
+- Take the columns from the grid, never your own `--grid-*` values on one screen. If the content needs another grid, ask for it (a request to Theya).
+- An item names its first and last column per breakpoint: `<LayoutGridItem lg={{ from: 1, to: 7 }}>`. Stay within the breakpoint's count: a phone has 4 columns.
+- One element may leave the grid on purpose: `bleed="start" | "end" | "both"` runs it through the margin to the screen edge (a photo beside text). If several do, there is no grid.
+- Few sizes: blocks take 3, 4, 6, 8 or 12 of the 12 columns (a quarter, a third, a half…), not whatever is left over.
+- Keep the source order the reading order; do not move blocks around with columns.
+
 ## 6. Motion
 
 - UI durations stop at 450 ms. Landings have two more: `--transition-duration-journey` (1600 ms, an object travelling a long path, with `--ease-travel`; `glide` is too sharp for that) and `--transition-duration-ambient` (16 s, one loop of a ground that breathes: `AmbientBlobs`). Never use them for UI feedback.

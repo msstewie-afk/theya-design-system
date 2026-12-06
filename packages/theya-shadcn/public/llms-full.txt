@@ -5361,6 +5361,78 @@ Also accepts the props of: ButtonHTMLAttributes, HTMLAttributes, LabelHTMLAttrib
 - Radix controls that render a button (Switch, Checkbox) may also need `aria-label` — check the name in the a11y panel.
 - Short all-required forms (sign-in) can skip both marks.
 
+## LayoutGrid
+
+`import { LayoutGrid, LayoutGridItem } from '@theya/shadcn/ui/layout-grid';`
+
+Status: beta · Category: Layout
+Docs: ./?path=/docs/layout-layoutgrid--docs
+
+**When to use**
+
+- Laying out a page or a landing section on shared columns, so blocks in different sections line up.
+- A block that runs to the screen edge through the margin (a full-bleed photo next to text on the columns).
+
+**When not to use**
+
+- A row of equal cards → use a plain CSS grid or Bento
+- Layout inside a component (a form, a card) → use flex / gap from the spacing tokens
+
+**Anatomy**
+
+- Columns: 4 on a phone, 8 from 768 px, 12 from 1024 px (`--layout-grid-columns`).
+- Gap: 16 / 24 / 24 px between columns (`--layout-grid-gap`).
+- Margin: the fluid page gutter, 16–40 px (`--display-gutter`); past 1440 px the extra width goes here.
+- Item: `cols` / `md` / `lg` = first and last column; `bleed` runs it to the screen edge.
+
+**LayoutGrid props**
+
+- `asChild?`: `boolean` — Render the child element as the grid (a <section>, <main>).
+
+**LayoutGridItem props**
+
+- `asChild?`: `boolean`
+- `bleed?`: `"both" | "end" | "start"` — Bleed at every width.
+- `bleedLg?`: `"none" | "both" | "end" | "start"` — Bleed from 1024 px; `none` returns to the columns.
+- `bleedMd?`: `"none" | "both" | "end" | "start"` — Bleed from 768 px; `none` returns to the columns.
+- `cols?`: `GridColumns` — Columns on a phone (4 columns) and up. Default: all.
+- `lg?`: `GridColumns` — Columns from 1024 px (12 columns). Default: as `md`.
+- `md?`: `GridColumns` — Columns from 768 px (8 columns). Default: as `cols`.
+
+Also accepts the props of: HTMLAttributes.
+
+**Do / Don’t**
+
+- Do: One element leaves the grid on purpose; the rest share its columns.
+
+  ```tsx
+  <span>Photo: bleed start, lg 1–7 · Cards: lg 8–12</span>
+  ```
+
+- Don’t: If everything breaks the grid, there is no grid.
+
+  ```tsx
+  <span>Every block with its own width and margin</span>
+  ```
+
+- Do: Each breakpoint within its own column count.
+
+  ```tsx
+  <span>Phone 1–4, md 1–4, lg 1–6</span>
+  ```
+
+- Don’t: A phone has 4 columns: line 8 does not exist and adds columns of its own.
+
+  ```tsx
+  <span>Phone 1–7</span>
+  ```
+
+
+**Accessibility**
+
+- Layout only: no roles, no landmarks. Reading and tab order follow the source order, so keep the source order the visual order.
+- Do not reorder with grid-row or a later from than an earlier sibling to move something visually ahead of what is read first.
+
 ## Lightbox
 
 `import { Lightbox } from '@theya/shadcn/ui/lightbox';`

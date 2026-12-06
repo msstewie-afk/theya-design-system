@@ -1,24 +1,104 @@
 {
   "$description": "Fluid display scale for landing pages (ld-01, retuned 2026-10-26; moved to @theya/tokens 2026-12-01 for FUME T2.6). Each value grows linearly from the phone width to the desktop width and stops at both ends; `round` is the step it snaps to (sizes 1 px, line-heights and spacing 4 px). `cap` lets a value keep growing past the desktop width up to that limit. Built into build/css/display.css by scripts/build-display.mjs. Figma carries the same values in the 8. Breakpoint collection (360 / 768 / 1440).",
-  "viewport": { "min": 360, "max": 1440 },
+  "viewport": {
+    "min": 360,
+    "max": 1440
+  },
   "tokens": {
-    "display-2xl-size": { "min": 72, "max": 192, "cap": 200, "round": 1 },
-    "display-xl-size": { "min": 56, "max": 128, "round": 1 },
-    "display-xl-line-height": { "min": 60, "max": 128, "round": 4 },
-    "heading-3xl-size": { "min": 44, "max": 96, "round": 1 },
-    "heading-3xl-line-height": { "min": 48, "max": 100, "round": 4 },
-    "heading-2xl-size": { "min": 36, "max": 64, "round": 1 },
-    "heading-2xl-line-height": { "min": 40, "max": 68, "round": 4 },
-    "heading-xl-size": { "min": 26, "max": 36, "round": 1 },
-    "heading-xl-line-height": { "min": 32, "max": 44, "round": 4 },
-    "body-l-size": { "min": 17, "max": 20, "round": 1 },
-    "body-l-line-height": { "min": 24, "max": 28, "round": 4 },
-    "gutter": { "min": 16, "max": 40, "round": 4 },
-    "section-padding": { "min": 64, "max": 128, "round": 4 }
+    "display-2xl-size": {
+      "min": 72,
+      "max": 192,
+      "cap": 200,
+      "round": 1
+    },
+    "display-xl-size": {
+      "min": 56,
+      "max": 128,
+      "round": 1
+    },
+    "display-xl-line-height": {
+      "min": 60,
+      "max": 128,
+      "round": 4
+    },
+    "heading-3xl-size": {
+      "min": 44,
+      "max": 96,
+      "round": 1
+    },
+    "heading-3xl-line-height": {
+      "min": 48,
+      "max": 100,
+      "round": 4
+    },
+    "heading-2xl-size": {
+      "min": 36,
+      "max": 64,
+      "round": 1
+    },
+    "heading-2xl-line-height": {
+      "min": 40,
+      "max": 68,
+      "round": 4
+    },
+    "heading-xl-size": {
+      "min": 26,
+      "max": 36,
+      "round": 1
+    },
+    "heading-xl-line-height": {
+      "min": 32,
+      "max": 44,
+      "round": 4
+    },
+    "body-l-size": {
+      "min": 17,
+      "max": 20,
+      "round": 1
+    },
+    "body-l-line-height": {
+      "min": 24,
+      "max": 28,
+      "round": 4
+    },
+    "gutter": {
+      "min": 16,
+      "max": 40,
+      "round": 4
+    },
+    "section-padding": {
+      "min": 64,
+      "max": 128,
+      "round": 4
+    }
   },
   "fixed": {
     "container-narrow": "720px",
     "container": "1200px",
     "container-wide": "1440px"
+  },
+  "grid": {
+    "$description": "Column grid for pages (FUME T4, 2026-12-06). Opt-in: only `.layout-grid` (@theya/shadcn styles/layout-grid.css) reads these. Every column count is a multiple of the phone's 4, so a quarter of the page is whole columns at every width. The outer margin is --display-gutter; past `max` the extra width goes to the margins.",
+    "max": "1440px",
+    "breakpoints": [
+      {
+        "name": "sm",
+        "min": 0,
+        "columns": 4,
+        "gap": 16
+      },
+      {
+        "name": "md",
+        "min": 768,
+        "columns": 8,
+        "gap": 24
+      },
+      {
+        "name": "lg",
+        "min": 1024,
+        "columns": 12,
+        "gap": 24
+      }
+    ]
   }
 }
