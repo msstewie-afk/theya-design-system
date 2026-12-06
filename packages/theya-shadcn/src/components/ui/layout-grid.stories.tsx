@@ -39,7 +39,8 @@ export const Columns: Story = {
     const grid = canvasElement.querySelector('.layout-grid') as HTMLElement;
     const cols = Number(getComputedStyle(grid).getPropertyValue('--layout-grid-columns'));
     const expected = matchMedia('(min-width: 1024px)').matches ? 12 : matchMedia('(min-width: 768px)').matches ? 8 : 4;
-    await expect(cols).toBe(expected);
+    // A theme may bring its own grid (ash: 6 / 18); Theya's counts hold without one.
+    if (!document.documentElement.dataset.brand) await expect(cols).toBe(expected);
     // Margin + gap = the page gutter, and nothing overflows.
     const first = grid.children[0].getBoundingClientRect();
     // --display-gutter is a clamp() expression: resolve it through a probe.
@@ -53,7 +54,7 @@ export const Columns: Story = {
   },
 };
 
-const PHOTO = '/asset-examples/photos/hands-dough.webp';
+const PHOTO = 'asset-examples/photos/hands-dough.webp';
 
 /**
  * A collection block (FUME T4): the photo runs from the screen edge through
@@ -87,6 +88,48 @@ export const BleedSplit: Story = {
     await expect(Math.round(r.left)).toBe(Math.round(g.left));
     if (!matchMedia('(min-width: 1024px)').matches) await expect(Math.round(r.right)).toBe(Math.round(g.right));
     else await expect(r.right).toBeLessThan(g.right);
+    await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
+  },
+};
+
+/**
+ * A theme's own grid: ash (FUME) has 18 columns from 1024 px and 6 from 768 px
+ * (its profile's `grid`). A collection block: photo 8 columns, cards 10, no
+ * gap between them, mirrored on the next row.
+ */
+export const ThemeGrid18: Story = {
+  name: 'Theme grid (ash, 18 columns)',
+  parameters: { globals: { brand: 'ash' } },
+  render: () => (
+    <div className="grid gap-6 py-8">
+      {[false, true].map((mirrored) => (
+        <LayoutGrid key={String(mirrored)} gap="none">
+          <LayoutGridItem lg={mirrored ? { from: 11, to: 18 } : { from: 1, to: 8 }} bleed="both" bleedLg={mirrored ? 'end' : 'start'} className="lg:row-start-1">
+            <img src={PHOTO} alt="" className="block aspect-[4/3] h-full w-full object-cover" />
+          </LayoutGridItem>
+          <LayoutGridItem lg={mirrored ? { from: 1, to: 10 } : { from: 9, to: 18 }} className="grid content-center gap-4 bg-[var(--color-bg-surface-bg-surface-sunken)] p-6 lg:row-start-1">
+            <h2 className="m-0 font-heading text-heading-l text-[var(--color-text-text)]">{mirrored ? 'Gifts' : 'Winter collection'}</h2>
+            <div className="grid grid-cols-2 gap-4">
+              <div className={cell}>Card</div>
+              <div className={cell}>Card</div>
+            </div>
+          </LayoutGridItem>
+        </LayoutGrid>
+      ))}
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const grid = canvasElement.querySelector('.layout-grid') as HTMLElement;
+    const cols = Number(getComputedStyle(grid).getPropertyValue('--layout-grid-columns'));
+    if (document.documentElement.dataset.brand === 'ash') {
+      await expect(cols).toBe(matchMedia('(min-width: 1024px)').matches ? 18 : matchMedia('(min-width: 768px)').matches ? 6 : 4);
+    }
+    // No gap: the photo and the cards meet.
+    if (matchMedia('(min-width: 1024px)').matches) {
+      const [photo, cards] = Array.from(grid.children).map((el) => el.getBoundingClientRect());
+      await expect(Math.round(cards.left)).toBe(Math.round(photo.right));
+      await expect(Math.round(cards.top)).toBe(Math.round(photo.top));
+    }
     await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(document.documentElement.clientWidth);
   },
 };

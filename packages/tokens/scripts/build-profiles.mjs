@@ -273,6 +273,35 @@ if (EXTERNAL && !/^[a-z][a-z0-9-]*$/.test(profiles[0].name)) {
 const problems = [];
 const accepted = [];
 
+// A theme's column grid (`grid` in the profile): { sm|md|lg: { columns, gap } }.
+// Theya's own grid keeps 4 / 8 / 12 (multiples of the phone's 4); a theme may
+// pick counts that don't nest, such as 18, for its own pages only.
+const DISPLAY_GRID = read('src/display/display.json').grid;
+function profileGrid(profile) {
+  if (!profile.grid) return '';
+  const blocks = [];
+  for (const [name, value] of Object.entries(profile.grid)) {
+    const bp = DISPLAY_GRID?.breakpoints.find((b) => b.name === name);
+    if (!bp) {
+      problems.push(`${profile.name}: grid breakpoint "${name}" is not one of ${DISPLAY_GRID?.breakpoints.map((b) => b.name).join(', ')}`);
+      continue;
+    }
+    const lines = [];
+    if (value.columns !== undefined) {
+      if (!Number.isInteger(value.columns) || value.columns < 1 || value.columns > 24) problems.push(`${profile.name}: grid ${name} columns must be a whole number from 1 to 24`);
+      else lines.push(`    --layout-grid-columns: ${value.columns};`);
+    }
+    if (value.gap !== undefined) {
+      if (typeof value.gap !== 'number' || value.gap < 0 || value.gap > 64) problems.push(`${profile.name}: grid ${name} gap must be 0–64 (px)`);
+      else lines.push(`    --layout-grid-gap: ${value.gap}px;`);
+    }
+    if (!lines.length) continue;
+    const rule = `  :root[data-brand='${profile.name}'],\n  [data-brand='${profile.name}'] {\n${lines.join('\n')}\n  }`;
+    blocks.push(bp.min === 0 ? rule.replace(/^  /gm, '') : `@media (min-width: ${bp.min}px) {\n${rule}\n}`);
+  }
+  return blocks.length ? `/* ${profile.name}: column grid */\n${blocks.join('\n')}` : '';
+}
+
 // Deprecated token names (contract/deprecated.json, VERSIONING.md): a theme
 // that still uses one gets a warning and the new name, so it keeps building
 // until the major version that removes the old one.
@@ -708,6 +737,14 @@ for (const profile of profiles) {
     // repeats the theme's primitives, shared values and light colors.
     `[data-brand='${profile.name}'] [data-theme='light'] {\n${primitives.join('\n')}${shared.size ? `\n${decl(shared)}` : ''}\n${decl(light)}\n}`,
   );
+  // `grid`: the theme's own column grid (FUME's 18 columns, 06.12), per
+  // breakpoint of display.json; what it leaves out keeps Theya's grid.
+  // :root[data-brand] outranks display.css's :root, which loads later.
+  const gridCss = profileGrid(profile);
+  if (gridCss) {
+    css.push(gridCss);
+    exported.at(-1).grid = profile.grid;
+  }
 }
 
 if (deprecations.length) console.error(`${EXTERNAL ? 'theya-theme' : 'profiles'}: deprecated tokens in use:\n  ${[...new Set(deprecations)].join('\n  ')}`);

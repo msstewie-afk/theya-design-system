@@ -4,9 +4,11 @@
 import * as React from 'react';
 export type LayoutGridProps = React.HTMLAttributes<HTMLDivElement> & {
     asChild?: boolean;
+    gap?: 'default' | 'none';
 };
 export declare const LayoutGrid: React.ForwardRefExoticComponent<React.HTMLAttributes<HTMLDivElement> & {
     asChild?: boolean;
+    gap?: "default" | "none";
 } & React.RefAttributes<HTMLDivElement>>;
 export interface GridColumns {
     from?: number;
@@ -31,3 +33,6 @@ export declare const LayoutGridItem: React.ForwardRefExoticComponent<React.HTMLA
     bleedLg?: GridBleed | "none";
     asChild?: boolean;
 } & React.RefAttributes<HTMLDivElement>>;
+
+// Defaults
+// LayoutGrid.gap = default

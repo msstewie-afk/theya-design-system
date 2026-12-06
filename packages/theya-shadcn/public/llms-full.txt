@@ -5388,6 +5388,7 @@ Docs: ./?path=/docs/layout-layoutgrid--docs
 **LayoutGrid props**
 
 - `asChild?`: `boolean` — Render the child element as the grid (a <section>, <main>).
+- `gap?`: `"none" | "default"`, default `default` — `none`: columns meet edge to edge (a photo against its cards); the outer margin stays.
 
 **LayoutGridItem props**
 

@@ -72,6 +72,17 @@
           "type": "boolean",
           "required": false,
           "description": "Render the child element as the grid (a <section>, <main>)."
+        },
+        {
+          "name": "gap",
+          "type": "\"none\" | \"default\"",
+          "values": [
+            "none",
+            "default"
+          ],
+          "required": false,
+          "default": "default",
+          "description": "`none`: columns meet edge to edge (a photo against its cards); the outer margin stays."
         }
       ]
     },
@@ -153,6 +164,10 @@
       {
         "name": "BleedSplit",
         "id": "layout-layoutgrid--bleed-split"
+      },
+      {
+        "name": "ThemeGrid18",
+        "id": "layout-layoutgrid--theme-grid-18"
       }
     ]
   }

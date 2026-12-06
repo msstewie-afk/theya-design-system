@@ -83,6 +83,7 @@ Open these first, pick the closest one, then change its content. Don't lay out a
 - One element may leave the grid on purpose: `bleed="start" | "end" | "both"` runs it through the margin to the screen edge (a photo beside text). If several do, there is no grid.
 - Few sizes: blocks take 3, 4, 6, 8 or 12 of the 12 columns (a quarter, a third, a half…), not whatever is left over.
 - Keep the source order the reading order; do not move blocks around with columns.
+- A theme may bring its own grid (`grid` in its profile; ash has 18 columns from 1024 px). `gap="none"` on the grid lets blocks meet edge to edge (a photo against its cards); the outer margin stays.
 
 ### Cards over a photo (ProductCollage)
 

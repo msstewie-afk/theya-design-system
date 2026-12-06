@@ -12,11 +12,13 @@ import { cn } from '../../lib/utils';
 export type LayoutGridProps = React.HTMLAttributes<HTMLDivElement> & {
   /** Render the child element as the grid (a <section>, <main>). */
   asChild?: boolean;
+  /** `none`: columns meet edge to edge (a photo against its cards); the outer margin stays. */
+  gap?: 'default' | 'none';
 };
 
-export const LayoutGrid = React.forwardRef<HTMLDivElement, LayoutGridProps>(({ asChild, className, ...props }, ref) => {
+export const LayoutGrid = React.forwardRef<HTMLDivElement, LayoutGridProps>(({ asChild, gap = 'default', className, ...props }, ref) => {
   const Comp = asChild ? Slot : 'div';
-  return <Comp ref={ref} data-slot="layout-grid" className={cn('layout-grid', className)} {...props} />;
+  return <Comp ref={ref} data-slot="layout-grid" data-gap={gap === 'none' ? 'none' : undefined} className={cn('layout-grid', className)} {...props} />;
 });
 LayoutGrid.displayName = 'LayoutGrid';
 

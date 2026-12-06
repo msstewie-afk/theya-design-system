@@ -8,6 +8,9 @@
   --display-gutter. Past --layout-grid-max the extra width goes to the
   margins, so text columns stop growing on wide screens.
 
+  A theme may bring its own grid (`grid` in its profile, e.g. ash: 18
+  columns from 1024 px); it overrides --layout-grid-columns / -gap.
+
   Tracks: [full-start] margin [content-start] N x ([col-start] 1fr [col-end])
   [content-end] margin [full-end]. The column gap also runs between the
   margin and the first column, so the margin track is the margin minus one
@@ -22,7 +25,9 @@
     data-bleed="start|end|both"  run through the margin to the screen edge;
     data-bleed-md, data-bleed-lg the same from 768 / 1024 px ("none" resets)
   Keep phone values within 4 columns and md within 8: a line past the last
-  column would add columns of its own.
+  column would add columns of its own. Items placed side by side out of
+  source order (a mirrored row) need the same row (row-start-1): auto
+  placement only moves forward.
 */
 @layer components {
   .layout-grid {
@@ -33,6 +38,12 @@
       [full-start] var(--_margin)
       [content-start] repeat(var(--layout-grid-columns), [col-start] minmax(0, 1fr) [col-end])
       [content-end] var(--_margin) [full-end];
+  }
+
+  /* No gap between columns: blocks that meet edge to edge (a photo against
+     its cards). Set on the grid, so the margin stays the page gutter. */
+  .layout-grid[data-gap='none'] {
+    --layout-grid-gap: 0px;
   }
 
   .layout-grid > * {
