@@ -49,6 +49,13 @@ import { WorkspaceLayout } from '@theya/shadcn/blocks/workspace-layout';
 
 The packages are not on npm yet; apps in `apps/*` take them from source through the pnpm workspace. Step by step, with theme, language and a checklist: [GETTING-STARTED.md](GETTING-STARTED.md).
 
+
+## Using Theya in your product
+
+- **Your own theme** without changing Theya: `npx theya-theme my-theme.json --out my-theme.css` — [PROFILES.md](PROFILES.md#a-theme-outside-theya-theya-theme).
+- **Updates:** what Theya promises not to break, and how renamed or removed things reach you — [VERSIONING.md](VERSIONING.md). Pin a range (`^0.8.0`) and read the CHANGELOG before updating.
+- **Need something, found a bug, have a question:** [open an issue](https://github.com/msstewie-afk/theya-design-system/issues/new/choose) — three short forms.
+
 ## Foundations
 
 **Tokens.** Every semantic token is a reference to a primitive (`{color.blue.blue-500}`), never a copied value. One source builds CSS custom properties, JS/TS, a Tailwind theme, and W3C DTCG / Tokens Studio files for Figma Variables. A build check confirms that every DTCG value matches its CSS counterpart.
@@ -108,6 +115,7 @@ More in [AI.md](AI.md).
 | [TOKENS-EXPORT.md](TOKENS-EXPORT.md) | DTCG and Tokens Studio export | [TOKENS-EXPORT.ru.md](TOKENS-EXPORT.ru.md) |
 | [AI.md](AI.md) | Spec, llms.txt and the MCP server | [AI.ru.md](AI.ru.md) |
 | [RELEASING.md](RELEASING.md) | Versioning and changelogs | [RELEASING.ru.md](RELEASING.ru.md) |
+| [VERSIONING.md](VERSIONING.md) | The contract with products, deprecations, releasing, issues | [VERSIONING.ru.md](VERSIONING.ru.md) |
 
 Every guide is in English and Russian.
 
