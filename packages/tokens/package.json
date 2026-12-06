@@ -22,5 +22,8 @@
   },
   "devDependencies": {
     "style-dictionary": "^4.4.0"
+  },
+  "bin": {
+    "theya-theme": "scripts/build-profiles.mjs"
   }
 }
