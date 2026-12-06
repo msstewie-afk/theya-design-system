@@ -1,4 +1,6 @@
-# Publishes @theya/shadcn to GitHub Packages as @msstewie-afk/theya-shadcn.
+# Publishes @theya/shadcn to GitHub Packages as @msstewie-afk/theya-shadcn,
+# and both packages to the public npm registry as @theya-ds/shadcn and
+# @theya-ds/tokens (job publish-npm).
 #
 # Starts on a release tag (`pnpm tag-release && git push --follow-tags` after
 # `pnpm version-packages`, see RELEASING.md), or by hand from the Actions tab
@@ -7,8 +9,9 @@
 #
 # The package is private on GitHub Packages (the default for a first publish):
 # an app installs it with a personal access token (classic) that has
-# read:packages. Nothing here can reach the public npm registry: the registry
-# is fixed in the published manifest and the monorepo package stays "private".
+# read:packages. The publish job can't reach the public npm registry: the
+# registry is fixed in the published manifest and the monorepo package stays
+# "private"; only publish-npm, with NPM_TOKEN, publishes there.
 name: Release
 
 on:
@@ -81,6 +84,52 @@ jobs:
           pnpm publish --no-git-checks
           echo "Published **${{ steps.manifest.outputs.name }}@${{ steps.manifest.outputs.version }}** to GitHub Packages" >> "$GITHUB_STEP_SUMMARY"
 
+  # The public npm registry, under the theya-ds organization: @theya-ds/shadcn
+  # and @theya-ds/tokens (scripts/npm-package.mjs rewrites the manifests on
+  # this checkout only). Teams outside this account install without a GitHub
+  # token. NPM_TOKEN is a granular token with read and write on @theya-ds,
+  # set by the repository owner. A version already on npm is skipped.
+  publish-npm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:tokens
+
+      - name: Manifests for npm
+        run: node scripts/npm-package.mjs
+
+      - name: Check the build
+        working-directory: packages/theya-shadcn
+        run: node scripts/check-package.mjs
+
+      - name: Publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          set -euo pipefail
+          for dir in packages/tokens packages/theya-shadcn; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already on npm" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            (cd "$dir" && pnpm publish --access public --no-git-checks)
+            echo "Published **$name@$version** to npm" >> "$GITHUB_STEP_SUMMARY"
+          done
+
   # Release tags (@theya/shadcn@<version>, @theya/tokens@<version>), so nobody
   # has to create them by hand. Each tag goes on the commit that set that
   # version in the package's package.json (the "release: version packages"
@@ -88,7 +137,7 @@ jobs:
   # alone, so re-running is safe. Tags pushed with the workflow's own token do
   # not start other workflows, so this does not re-trigger the release.
   tag:
-    needs: publish
+    needs: [publish, publish-npm]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
