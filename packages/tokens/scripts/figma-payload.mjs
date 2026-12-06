@@ -159,7 +159,11 @@ for (const [k, v] of Object.entries(flatten(read('src/semantic/typography.json')
 // - Radius roles with no variable of their own (--theme-radius-field /
 //   -button) live in "9." too, with Theya's fallback from the components.
 const BRAND_FILE = join(ROOT, 'build/css/profiles.json');
-const brands = JSON.parse(readFileSync(BRAND_FILE, 'utf8')).profiles;
+// The THEIA file's plan allows 10 modes per collection, so only the brands in
+// FIGMA_BRANDS reach Figma (default/dark + two modes each). Мария 06.12.2026:
+// ember (PlateCovery) and ash (FUME); the landing themes stay code-only.
+const FIGMA_BRANDS = ['ember', 'ash'];
+const brands = JSON.parse(readFileSync(BRAND_FILE, 'utf8')).profiles.filter((b) => FIGMA_BRANDS.includes(b.name));
 const BRAND_NAMES = brands.map((b) => b.name);
 // Same naming as scripts/figma/lib.js cssName(): Figma variable path -> CSS variable.
 const cssOf = (key, name) => {
