@@ -51,8 +51,8 @@ FAMILIES = [
     {"family": "Onest", "dir": "onest", "normal": "Onest[wght].ttf", "weights": NOMINAL},
     {"family": "Schibsted Grotesk", "dir": "schibstedgrotesk", "normal": "SchibstedGrotesk[wght].ttf",
      "italic": "SchibstedGrotesk-Italic[wght].ttf", "weights": NOMINAL, "italicWeights": {400: 400, 700: 700},
-     # No Cyrillic in this family: the web falls back to Geologica, so should apps.
-     "cyrillicFallback": "Geologica"},
+     # No Cyrillic in this family: the web falls back to Manrope (Maria 06.12), so should apps.
+     "cyrillicFallback": "Manrope"},
     {"family": "Playfair Display", "dir": "playfairdisplay", "normal": "PlayfairDisplay[wght].ttf",
      "italic": "PlayfairDisplay-Italic[wght].ttf", "weights": NOMINAL, "italicWeights": {400: 400}},
     # Static upstream: taken as is.
