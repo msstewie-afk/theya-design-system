@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Playground app: uses @theya/shadcn from source via the workspace, to check the DS works outside Storybook.",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter @theya/tokens build && vite --port 5180",

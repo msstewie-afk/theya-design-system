@@ -3,7 +3,7 @@
   "version": "0.0.1",
   "private": true,
   "description": "Theya — a shadcn/Radix/Tailwind design system",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "scripts": {
     "build:tokens": "pnpm --filter @theya/tokens build",
     "changeset": "changeset",

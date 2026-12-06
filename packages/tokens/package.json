@@ -2,7 +2,7 @@
   "name": "@theya/tokens",
   "version": "0.7.1",
   "description": "Design tokens for the Theya landing-page design system",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "main": "build/js/tokens.js",
   "types": "build/js/tokens.d.ts",
   "scripts": {

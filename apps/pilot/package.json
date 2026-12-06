@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Pilot consumer: a Next.js app that installs @theya/shadcn from a packed tarball, as an app outside the monorepo would.",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "scripts": {
     "theya": "node scripts/install-theya.mjs",
     "dev": "next dev --port 5190",

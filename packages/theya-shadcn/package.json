@@ -3,7 +3,7 @@
   "version": "0.7.2",
   "private": true,
   "description": "Theya design system, rebuilt on shadcn/ui (Radix + Tailwind v4)",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "sideEffects": [
     "**/*.css"
   ],
