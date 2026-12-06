@@ -151,3 +151,19 @@ CI runs step 2 for `iris` and `lime` in both themes on every pull request and on
 - A profile does not change chart colors (`--color-bg-chart-*`). Status colors change only through `status`, one family at a time, by hue.
 - A theme does not set density — that is a separate layer (`data-density`, see DENSITY.md), and you can combine it with any theme.
 - The typeface and radii, like the shadcn variables, work when `data-brand` is on `<html>`.
+
+## A theme outside Theya (`theya-theme`)
+
+A product can build its own theme in its own repository, from the same JSON, with the same checks, without adding it to Theya (Maria, 06.12.2026). The command ships with `@theya/tokens`:
+
+```
+npx theya-theme ./theme/brand.json --out ./src/theme/brand.css
+```
+
+- The theme name (`data-brand`) is the file name, or `--name brand`; lowercase letters, digits and dashes. Pick a name Theya does not ship, so the two never clash.
+- The format is this file's: `primary`, `neutral`, `light` / `dark` (`tokens`, `vars`), `font`, `headingFont`, `radius`, `typography`, `accept`, `vars.contrast`.
+- The command fails, and writes nothing, when the theme breaks a check (text 4.5:1, controls and borders 3:1, the primary's distance from status colours) — read the list it prints, fix the colours or `accept` a deviation with a reason.
+- A `font` or `headingFont` Theya does not ship is allowed: the app loads its `@font-face` itself.
+- Load the CSS after Theya's styles and set `<html data-brand="brand">` (plus `data-theme="dark"` for dark).
+- `--json theme.vars.json` writes the same values as data (CSS var → value, light and dark), for a non-web client or a Figma bridge.
+- Rebuild the theme after you update `@theya/tokens`: it is built against the tokens you have installed.
