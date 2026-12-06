@@ -187,3 +187,15 @@ Native apps (React Native, iOS, Android) need static `.ttf` files, one per weigh
 - Each family folder has its `OFL.txt`; keep it with the fonts in the app.
 - Landing display faces (Archivo, Bodoni Moda, Bowlby One and others) are web only.
 - Theya maintainers: `python3 scripts/native-fonts.py` in `packages/tokens` rebuilds the folder from google/fonts.
+
+### Values for a native app
+
+`theya-theme --json` adds a `mobile` block to the theme file; Theya's default theme has the same in `@theya/tokens/build/mobile/mobile.json`, and the static values are the DTCG set `mobile`. 1 here = 1 pt on iOS = 1 dp on Android.
+
+| Value | What to do with it |
+| --- | --- |
+| `touchTarget` — `ios` 44, `android` 48, `min` 48 | Every tappable thing is at least this big. One codebase for both platforms: `min`. A smaller visible control (an icon button of 32) keeps its size and gets `hitSlop` up to 48 (8 on each side). |
+| `screenMargin` 16 | Content padding = max(the device's safe-area inset, 16) — the notch, rounded corners and the home indicator come from the device. |
+| `bottomBarExtra` 8 | Bottom bar padding = the device's bottom inset + 8. |
+| `fontScaleMax` — `body` 2, `heading` 1.5 | Text follows the system font size: body, labels and buttons up to 200% (WCAG 1.4.4), headings and display sizes up to 150% (React Native: `maxFontSizeMultiplier`). Controls have no fixed height, so they grow with their text. |
+| `elevation.light` / `.dark` — `xs` … `xl` | Each shadow level three ways: `ios` (one shadow: color, opacity, radius, offset — iOS draws one per view, so the web's layers are folded into one), `android` (`elevation` 1, 2, 4, 8, 12 dp and the theme's shadow color, Android 9+), and `boxShadow` (the web value; React Native 0.76+ on the New Architecture takes it as is). |

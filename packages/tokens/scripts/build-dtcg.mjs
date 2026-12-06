@@ -116,6 +116,11 @@ const SETS = [
     const json = read(`src/density/${mode}.json`);
     return { name: `density-${mode}`, description: json.description, sources: [omit(json, ['description'])], override: mode !== 'default' };
   }),
+  // Native apps only; in no theme group, so web themes and Figma sync are unchanged.
+  (() => {
+    const json = read('src/mobile/mobile.json');
+    return { name: 'mobile', description: json.description, sources: [omit(json, ['description'])] };
+  })(),
 ];
 
 /** Theme combinations: one set from each group, in this order. */
@@ -160,6 +165,7 @@ function typeOf(p) {
   if (a === 'motion' && b === 'duration') return 'duration';
   if (a === 'motion' && b === 'easing') return 'cubicBezier';
   if (a === 'layer') return 'number';
+  if (a === 'mobile') return b === 'font-scale-max' || b === 'elevation-android' ? 'number' : 'dimension';
   throw new Error(`No DTCG type rule for ${p.join('.')} — add one to typeOf()`);
 }
 
