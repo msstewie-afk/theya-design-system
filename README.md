@@ -60,7 +60,8 @@ The packages are not on npm yet; apps in `apps/*` take them from source through 
 ```
 
 - `data-theme` — light or dark
-- `data-brand` — Theya (default), Iris or Lime: primary color, neutrals, surfaces, typeface and radii, separately tuned for light and dark; or your own theme, step by step ([PROFILES.md](PROFILES.md))
+- `data-brand` — Theya's own themes (Iris, Lime, Ember, Ash and others): primary color, neutrals, surfaces, typeface and radii, separately tuned for light and dark.
+- Your own theme for your product, built in your repository without changing Theya: `npx theya-theme ./theme/brand.json --out ./src/theme/brand.css` (CSS, plus `--json` and `--dtcg` for mobile, Figma and Style Dictionary) — [A theme outside Theya](PROFILES.md#a-theme-outside-theya-theya-theme)
 - `data-density` — compact, default or comfortable: controls, table rows, menu items and spacing ([DENSITY.md](DENSITY.md))
 
 **Components.** Actions, text input, selection, date and time, files, form structure, search and filter, navigation, menus, overlays, status and feedback, labels, data, charts, code, AI and chat, layout, motion. Each component ships with guidelines — when to use it, when to use something else instead, anatomy, accessibility notes and do/don't pairs — shown on its Docs page in Storybook.
@@ -101,7 +102,7 @@ More in [AI.md](AI.md).
 | [WRITING.md](WRITING.md) | Interface text: buttons, fields, errors, dialogs, empty states | [WRITING.ru.md](WRITING.ru.md) |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Changing Theya: component files, design rules, checks before a commit | [CONTRIBUTING.ru.md](CONTRIBUTING.ru.md) |
 | [TESTING.md](TESTING.md) | Running behaviour, accessibility and visual tests | [TESTING.ru.md](TESTING.ru.md) |
-| [PROFILES.md](PROFILES.md) | Brand themes and how to add one | [PROFILES.ru.md](PROFILES.ru.md) |
+| [PROFILES.md](PROFILES.md) | Brand themes, and your own theme outside Theya (`theya-theme`) | [PROFILES.ru.md](PROFILES.ru.md) |
 | [DENSITY.md](DENSITY.md) | Density modes | [DENSITY.ru.md](DENSITY.ru.md) |
 | [LOCALIZATION.md](LOCALIZATION.md) | Built-in strings and locales | [LOCALIZATION.ru.md](LOCALIZATION.ru.md) |
 | [TOKENS-EXPORT.md](TOKENS-EXPORT.md) | DTCG and Tokens Studio export | [TOKENS-EXPORT.ru.md](TOKENS-EXPORT.ru.md) |
