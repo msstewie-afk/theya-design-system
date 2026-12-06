@@ -3,6 +3,7 @@
 import { Children, createContext, useContext, useRef } from 'react';
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { useTheyaI18n } from '../../../lib/i18n';
+import { inertProps } from '../../../lib/inert';
 import { cn } from '../../../lib/utils';
 import { useInView, useReducedMotion } from '../../ui/use-in-view';
 import { useScrollFrame } from '../../ui/use-scroll-frame';
@@ -79,7 +80,7 @@ export function ProductCollage({ image, ratio = '4 / 3', label, className, style
         style={{ '--collage-ratio': ratio } as CSSProperties}
       >
         {image && <img src={image.src} alt={image.alt} className="absolute inset-0 -z-10 size-full object-cover" />}
-        <div inert className="contents">
+        <div {...inertProps(true)} className="contents">
           {Children.toArray(children).map((child, i) => (
             <IndexContext.Provider key={i} value={i}>
               {child}
