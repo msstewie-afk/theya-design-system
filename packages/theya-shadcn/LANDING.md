@@ -31,6 +31,7 @@ Open these first, pick the closest one, then change its content. Don't lay out a
 
 | Task | Block |
 |---|---|
+| A wide picture, film or slides under the first screen's heading | `MediaStage` (Pause built in) |
 | Logos of customers or press | `LogoStrip` (static or marquee) |
 | Three to six features | `FeatureCard` in a grid, `BentoGrid` for unequal weight |
 | One feature with its visual | `FeatureSplit` |
