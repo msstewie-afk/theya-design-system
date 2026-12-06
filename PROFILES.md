@@ -168,3 +168,22 @@ npx theya-theme ./theme/brand.json --out ./src/theme/brand.css
 - `--json theme.vars.json` writes the same values as data (CSS var → value, light and dark), for a non-web client.
 - `--dtcg ./tokens` writes the theme as design tokens on top of Theya's: `tokens/dtcg/` (W3C Design Tokens 2025.10) and `tokens/tokens-studio/` (string values, for Tokens Studio, Figma and Style Dictionary 4), sets `brand-<theme>`, `-light`, `-dark` and `-own-light` / `-own-dark` (the theme's own `vars` as `<theme>.<name>` colors); `manifest.json` says which sets to load from `@theya/tokens/build/…` underneath. Checked: the taxi sample through Style Dictionary 4 gives a Compose `Theme.kt` with the theme's primary and its own colors.
 - Rebuild the theme after you update `@theya/tokens`: it is built against the tokens you have installed.
+
+### Fonts in a native app
+
+Native apps (React Native, iOS, Android) need static `.ttf` files, one per weight and style; the web's variable `.woff2` files do not work there. They ship in `@theya/tokens/fonts/native/`:
+
+| Family | Faces |
+| --- | --- |
+| Geologica (Theya's default) | ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold, Black |
+| Commissioner, Manrope, Onest | Regular, Medium, SemiBold, Bold |
+| Schibsted Grotesk | Regular, Medium, SemiBold, Bold, Italic, Bold Italic — no Cyrillic: use Geologica for Cyrillic text, as the web does |
+| Playfair Display | Regular, Medium, SemiBold, Bold, Italic |
+| Bona Nova | Regular, Italic, Bold |
+
+- Latin and Cyrillic, with every OpenType feature (Bulgarian letter forms included).
+- **The file name is the PostScript name** (`Geologica-Medium.ttf` → `Geologica-Medium`), so one value works as `fontFamily` on both platforms. In React Native, pick the face by `fontFamily` (`'Geologica-Medium'`), not by `fontWeight`.
+- `fonts/native/manifest.json` maps each family to its faces: `weight` is the role (400 Regular … 700 Bold), `axisWeight` the weight the web draws it at. Geologica's Regular is drawn at 275, the value in `--typography-weight-regular`; the file is still "Regular". So a weight token from `theme.vars.json` finds its file through `axisWeight`.
+- Each family folder has its `OFL.txt`; keep it with the fonts in the app.
+- Landing display faces (Archivo, Bodoni Moda, Bowlby One and others) are web only.
+- Theya maintainers: `python3 scripts/native-fonts.py` in `packages/tokens` rebuilds the folder from google/fonts.
