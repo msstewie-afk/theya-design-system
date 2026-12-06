@@ -2531,7 +2531,7 @@
       "name": "Button",
       "title": "Actions/Button",
       "axe": {
-        "stories": 20,
+        "stories": 21,
         "themes": [
           "light",
           "dark"
@@ -2540,7 +2540,7 @@
       },
       "keyboard": {
         "tested": 2,
-        "playTests": 5
+        "playTests": 6
       },
       "reducedMotion": "respected",
       "forcedColors": "global",

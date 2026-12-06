@@ -235,6 +235,10 @@
         "id": "actions-button--with-badge"
       },
       {
+        "name": "IconCounter",
+        "id": "actions-button--icon-counter"
+      },
+      {
         "name": "OpticalIcon",
         "id": "actions-button--optical-icon"
       },

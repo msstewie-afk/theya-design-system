@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, fn, userEvent, waitFor, within } from '@storybook/test';
-import { Star, Check, ArrowRight, ArrowLeft, NavArrowLeft, NavArrowRight, Xmark, Trash, Plus, Bell } from 'iconoir-react';
+import { Star, Check, ArrowRight, ArrowLeft, NavArrowLeft, NavArrowRight, Xmark, Trash, Plus, Bell, Cart } from 'iconoir-react';
 import { Button } from './button';
 import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
 import { buttonGuidelines } from './button.guidelines';
@@ -269,6 +269,40 @@ export const WithBadge: Story = {
     // The sr-only badge text sits inside the label span, so the name reads
     // "Drafts, 3 drafts" (whitespace around the comma isn't meaningful).
     await expect(canvas.getByRole('button', { name: /^Drafts\s*,\s*3 drafts$/ })).toBeInTheDocument();
+  },
+};
+
+/**
+ * A cart counter on an icon button (FUME T3): a square badge takes its corners
+ * from the theme's radius (square in a radius-0 theme), and at 0 it is not
+ * rendered — pass `badge={count || undefined}`.
+ */
+export const IconCounter: Story = {
+  render: function Render() {
+    const [count, setCount] = useState(2);
+    return (
+      <div style={{ display: 'flex', gap: 16, alignItems: 'center', padding: 8 }}>
+        <Button
+          iconOnly
+          leftIcon={<Cart />}
+          appearance="ghost"
+          tone="neutral"
+          aria-label="Cart"
+          badge={count ? { value: count, shape: 'square', tone: 'neutral' } : undefined}
+          badgeLabel={count ? `${count} items` : undefined}
+        />
+        <Button size="sm" appearance="outlined" tone="neutral" onClick={() => setCount((n) => (n ? 0 : 2))}>
+          {count ? 'Empty the cart' : 'Add two'}
+        </Button>
+      </div>
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole('button', { name: 'Cart, 2 items' })).toBeInTheDocument();
+    await userEvent.click(canvas.getByRole('button', { name: 'Empty the cart' }));
+    await expect(canvas.getByRole('button', { name: 'Cart' })).toBeInTheDocument();
+    await expect(canvasElement.querySelector('[data-slot="button-badge"]')).toBeNull();
   },
 };
 
