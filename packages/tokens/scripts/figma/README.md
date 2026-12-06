@@ -24,7 +24,10 @@ run it in the Figma plugin console. The script returns a JSON report.
 ## Brand themes
 
 Brands (`src/profiles/*.json`) reach Figma as modes, from the built values in
-`build/css/profiles.json`:
+`build/css/profiles.json`. Only the brands in `FIGMA_BRANDS` (`../figma-payload.mjs`)
+do: the THEIA plan allows 10 modes per collection, and each brand takes two
+(Мария 06.12.2026: ember for PlateCovery, ash for FUME; dusk, iris, lagoon, lime
+and ochre stay in code only):
 
 - colors: modes of `2.` — `<brand>` and `<brand> dark` beside `default` / `dark`.
   A mode a profile leaves alone is not in the payload; `want()` in `lib.js` falls
