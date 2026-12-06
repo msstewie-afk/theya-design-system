@@ -39,6 +39,11 @@ Storybook serves both files:
 - `http://localhost:6008/llms.txt`
 - `http://localhost:6008/llms-full.txt`
 
+## Agents working on Theya
+
+- **Updates** follow [VERSIONING.md](VERSIONING.md): token names, the theme format, component props and package exports are a contract. No silent rename or removal — deprecate with an alias first; a removal needs Maria's yes. `contract:check` and `api:check` enforce it.
+- **Issues.** Outside teams ask through GitHub Issues (three forms). GitHub emails Maria; when she wakes you with "check Issues", answer the ones in your zone there (`gh issue list`, `gh issue comment`), and put accepted work on the board. Our own products keep their `docs/theya_requests.*.md`.
+
 ## Landing pages
 
 `packages/theya-shadcn/LANDING.md` (also shipped in the published package): which block to pick for which task, the first-screen defaults, and the "not X for Y" rules. Read it before building a landing page.

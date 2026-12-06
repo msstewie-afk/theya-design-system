@@ -76,7 +76,7 @@ Target: WCAG 2.2 AA, in light and dark.
 
 - A new color is a semantic token that references a primitive (`{color.blue.blue-500}`), with a value for both `color.default.json` and `color.dark.json`. Not a primitive used directly in a component.
 - Before adding a token, look for an existing one: Storybook → Design System / Foundations.
-- Renaming or removing a token is a breaking change: a changeset with a rename table.
+- Token names are a contract with products ([VERSIONING.md](VERSIONING.md)). Never rename or remove one in a single step: keep the old name as an alias and list it in `packages/tokens/contract/deprecated.json`. A new public name: `npm run contract:update` in `packages/tokens`, commit `contract/tokens.json`. A removal needs Maria's yes.
 - The Figma variables are synced from the same source ([TOKENS-EXPORT.md](TOKENS-EXPORT.md)).
 
 ## Before a commit

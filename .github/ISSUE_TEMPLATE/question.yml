@@ -1,0 +1,22 @@
+name: Question about a theme or tokens
+description: How to do something with Theya, or why something looks the way it does.
+title: "[Question] "
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+    validations:
+      required: true
+  - type: textarea
+    id: theme
+    attributes:
+      label: Your theme file
+      description: Paste it, if the question is about your theme.
+      render: json
+  - type: input
+    id: version
+    attributes:
+      label: Theya version
+      placeholder: "@theya-ds/tokens 0.8.0"

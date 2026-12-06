@@ -76,7 +76,7 @@ Node 22, pnpm 11. После любого изменения в `packages/tokens
 
 - Новый цвет — семантический токен со ссылкой на примитив (`{color.blue.blue-500}`), со значением и в `color.default.json`, и в `color.dark.json`. А не примитив прямо в компоненте.
 - Прежде чем добавить токен, поищите подходящий: Storybook → Design System / Foundations.
-- Переименование или удаление токена — ломающее изменение: changeset с таблицей переименований.
+- Имена токенов — контракт с продуктами ([VERSIONING.ru.md](VERSIONING.ru.md)). Никогда не переименовывать и не удалять за один шаг: старое имя остаётся ссылкой и записывается в `packages/tokens/contract/deprecated.json`. Новое публичное имя: `npm run contract:update` в `packages/tokens`, закоммитить `contract/tokens.json`. Удаление — только с «да» Марии.
 - Переменные в Figma синхронизируются из того же источника ([TOKENS-EXPORT.ru.md](TOKENS-EXPORT.ru.md)).
 
 ## Перед коммитом

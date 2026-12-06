@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: How Theya updates (versions, deprecations)
+    url: https://github.com/msstewie-afk/theya-design-system/blob/main/VERSIONING.md
+    about: What Theya promises not to break, and how to update safely.
+  - name: Your own theme (theya-theme)
+    url: https://github.com/msstewie-afk/theya-design-system/blob/main/PROFILES.md#a-theme-outside-theya-theya-theme
+    about: Build a theme for your product without changing Theya.

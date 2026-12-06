@@ -1,0 +1,40 @@
+name: Something is broken
+description: A token, component, the theme command or the docs behave wrongly.
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Theya version
+      placeholder: "@theya-ds/tokens 0.8.0, @theya-ds/shadcn 0.8.0"
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Where
+      description: Component, token, or command — and the platform (browser, Android, iOS, other).
+      placeholder: "Select, Chrome 131 on Android"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to repeat it
+      placeholder: |
+        1. …
+        2. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected, and what happened
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot, console output, your theme file
+      description: For a theme problem, attach your theme JSON and the full output of theya-theme.
