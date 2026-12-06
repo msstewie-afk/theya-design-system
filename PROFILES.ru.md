@@ -168,3 +168,22 @@ npx theya-theme ./theme/brand.json --out ./src/theme/brand.css
 - `--json theme.vars.json` пишет те же значения данными (CSS-переменная → значение, светлая и тёмная) — для не-веб-клиента.
 - `--dtcg ./tokens` пишет тему токенами поверх токенов Theya: `tokens/dtcg/` (W3C Design Tokens 2025.10) и `tokens/tokens-studio/` (значения строками — для Tokens Studio, Figma и Style Dictionary 4), наборы `brand-<тема>`, `-light`, `-dark` и `-own-light` / `-own-dark` (свои `vars` темы как цвета `<тема>.<имя>`); `manifest.json` говорит, какие наборы взять из `@theya/tokens/build/…` под ними. Проверено: пример такси через Style Dictionary 4 даёт `Theme.kt` для Compose с основным цветом темы и её своими цветами.
 - После обновления `@theya/tokens` тему пересобрать: она собирается по установленным токенам.
+
+### Шрифты в нативном приложении
+
+Нативным приложениям (React Native, iOS, Android) нужны статические файлы `.ttf`, по одному на начертание; переменные `.woff2` из веба там не работают. Они лежат в `@theya/tokens/fonts/native/`:
+
+| Семейство | Начертания |
+| --- | --- |
+| Geologica (шрифт Theya по умолчанию) | ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold, Black |
+| Commissioner, Manrope, Onest | Regular, Medium, SemiBold, Bold |
+| Schibsted Grotesk | Regular, Medium, SemiBold, Bold, Italic, Bold Italic — без кириллицы: кириллический текст — Geologica, как в вебе |
+| Playfair Display | Regular, Medium, SemiBold, Bold, Italic |
+| Bona Nova | Regular, Italic, Bold |
+
+- Латиница и кириллица, все возможности OpenType (болгарские формы букв тоже).
+- **Имя файла — это PostScript-имя** (`Geologica-Medium.ttf` → `Geologica-Medium`), поэтому одно значение `fontFamily` работает на обеих платформах. В React Native начертание выбирают через `fontFamily` (`'Geologica-Medium'`), а не через `fontWeight`.
+- `fonts/native/manifest.json` — начертания каждого семейства: `weight` — роль (400 Regular … 700 Bold), `axisWeight` — вес, которым его рисует веб. Regular у Geologica нарисован весом 275, как в `--typography-weight-regular`, но файл всё равно «Regular». Так токен веса из `theme.vars.json` находит свой файл через `axisWeight`.
+- В папке каждого семейства — его `OFL.txt`; держите его вместе со шрифтами в приложении.
+- Шрифты для лендингов (Archivo, Bodoni Moda, Bowlby One и другие) — только для веба.
+- Тем, кто делает Theya: `python3 scripts/native-fonts.py` в `packages/tokens` пересобирает папку из google/fonts.
