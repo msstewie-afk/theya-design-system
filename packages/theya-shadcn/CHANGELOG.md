@@ -1,9 +1,10 @@
 # @theya/shadcn
 
-## 0.8.0
+## 0.9.0
 
 ### Minor Changes
 
+- Rewritten release. Version 0.8.0 was already taken in GitHub Packages by an earlier build from the old history, so this release ships as 0.9.0; 0.7.3, 0.7.4 and that 0.8.0 should not be used.
 - 58002e1: Removed the deprecated re-exports of renamed components. Import the new names instead:
 
   - `ui/usage-bar` (UsageBar) → `ui/quota-bar` (QuotaBar)
