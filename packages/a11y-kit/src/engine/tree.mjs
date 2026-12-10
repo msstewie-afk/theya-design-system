@@ -29,7 +29,9 @@ const CONTROL_ROLES = new Set([
 ]);
 const FIELD_ROLES = new Set(['textbox', 'searchbox', 'combobox', 'slider', 'spinbutton']);
 // Composite widgets that ARIA does not oblige to carry a name: their items do.
-const NAME_OPTIONAL = new Set(['menu', 'menubar', 'tree', 'grid', 'treegrid', 'tablist', 'radiogroup', 'listbox']);
+// Not listbox: ARIA requires a listbox to have a name (the A11y fixtures
+// "listbox without a name" and "aria-labelledby points to nothing" expect it).
+const NAME_OPTIONAL = new Set(['menu', 'menubar', 'tree', 'grid', 'treegrid', 'tablist', 'radiogroup']);
 const TOAST_REGION = /^\s*- region "Notifications/;
 
 // ---------------------------------------------------------------------------
