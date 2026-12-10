@@ -6,7 +6,7 @@ export const teamGridGuidelines: ComponentGuidelines = {
   whenToUse: ['The people behind a product, studio or workshop: an About page, a "who makes it" section.'],
   whenNotToUse: [
     { text: 'Quotes from customers', instead: 'QuoteCard / TestimonialCase' },
-    { text: 'A directory people search and filter', instead: 'DataTable or a list with Filter' },
+    { text: 'A directory people search and filter', instead: 'DataGrid or a list with Filter' },
   ],
   anatomy: [
     { part: 'Head', description: 'eyebrow, title, description; an action (jobs) at the end.' },

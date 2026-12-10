@@ -39,7 +39,7 @@ export interface MediaStageProps {
   className?: string;
 }
 
-// Glass button over the media, as in LoginFormSplit: a dark film keeps the
+// Glass button over the media, as in SignInFormSplit: a dark film keeps the
 // white icon at 4.5:1 over a bright frame too (WCAG 1.4.3 / 1.4.11).
 const onDarkButton =
   'border-[var(--color-border-border-on-dark)] bg-[color-mix(in_srgb,var(--color-slate-slate-900)_60%,transparent)] text-[var(--color-text-text-on-dark)] backdrop-blur-sm hover:bg-[color-mix(in_srgb,var(--color-slate-slate-900)_72%,transparent)] [&_svg]:text-[var(--color-icon-icon-on-dark)]! focus-visible:focus-ring-on-primary!';

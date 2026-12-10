@@ -1,29 +1,5 @@
 # @theya/tokens
 
-## 0.9.0
-
-### Minor Changes
-
-- 7e17d09: Column grid (FUME T4): tokens `--layout-grid-columns` (4 / 8 / 12), `--layout-grid-gap` (16 / 24 / 24 px), `--layout-grid-margin` (the page gutter) and `--layout-grid-max` in display.css; `LayoutGrid` / `LayoutGridItem` and the class `.layout-grid` place items by first and last column per breakpoint and can bleed to the screen edge. Opt-in: nothing changes on pages that don't use it. LANDING.md §5a.
-- b9b9f58: Light islands: `[data-theme="light"]` inside a dark page now resolves every token to its light value (variables.css and each theme in profiles.css), as `[data-theme="dark"]` already did for dark islands. SectionPanel `contentTheme="light"` uses it: dark text on a light picture in either site theme (ld-09, agent 3's scan 25.11: 1.0–3.4:1 in dark).
-- 509da6b: A theme can bring its own column grid: `grid` in the profile (and in a `theya-theme` file) sets columns and gap per breakpoint. ash has 18 columns from 1024 px and 6 from 768 px (FUME, 06.12). `LayoutGrid gap="none"` (or `data-gap="none"`) lets blocks meet edge to edge while the outer margin stays.
-
-## 0.8.1
-
-### Patch Changes
-
-- Each package has a README on npm: how to install (with the `@theya` alias), the one stylesheet, a first component, `npx theya-theme` for your own theme, what each folder holds, and links to the guides.
-
-## 0.8.0
-
-### Minor Changes
-
-- bfe2cb2: Static `.ttf` fonts for native apps in `fonts/native/` (Geologica, Commissioner, Manrope, Onest, Schibsted Grotesk, Playfair Display, Bona Nova), with `manifest.json`. React Native: use the file name as `fontFamily`. PROFILES.md, "Fonts in a native app".
-- 6e9aa2b: Values for native apps: touch targets (44 iOS / 48 Android), screen margin, system font scale limits (body 200%, headings 150%), and each elevation level as an iOS shadow, an Android elevation and a `boxShadow`. In `build/mobile/mobile.json`, the DTCG set `mobile`, and a `mobile` block in `theya-theme --json`. PROFILES.md, "Values for a native app".
-- 04ffbd4: Token names are now a checked contract (VERSIONING.md): `contract/tokens.json` lists every public name, `contract/deprecated.json` the ones on their way out. `theya-theme` warns when your theme file uses a deprecated token and builds it with the replacement.
-- b267dca: `theya-theme`: a product builds its own theme outside Theya — `npx theya-theme ./theme/brand.json --out ./src/theme/brand.css` — from the same JSON as Theya's profiles, against the installed tokens, with the same contrast checks (it fails and writes nothing on a broken pair). `--name`, `--json` for the values as data. A font Theya does not ship is allowed; the app loads it. See PROFILES.md, "A theme outside Theya".
-- 7a9bf6b: `theya-theme --dtcg <dir>`: a product theme as design tokens on top of Theya's — W3C DTCG 2025.10 (`dir/dtcg`) and Tokens Studio / Style Dictionary 4 string values (`dir/tokens-studio`), with a manifest of the Theya sets to load underneath. A theme's own `vars` become `<theme>.<name>` colors in `brand-<theme>-own-light` / `-dark` sets; Theya's own themes export them too (ash).
-
 ## 0.7.1
 
 ### Patch Changes
