@@ -1,6 +1,6 @@
 # Theya
 
-> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v0.9.0, 163 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
+> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v0.9.0, 164 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
 
 Rules for building UI with Theya:
 
@@ -113,6 +113,7 @@ Full text of every component: [llms-full.txt](llms-full.txt). Machine-readable r
 - [Card](./?path=/docs/layout-card--docs): A self-contained unit people scan and compare: an item in a grid, the summary of one object, a settings section.
 - [Carousel](./?path=/docs/layout-carousel--docs): A set of similar, optional items seen one or a few at a time: templates, screenshots, product photos.
 - [Collapsible](./?path=/docs/layout-collapsible--docs): One optional region people expand on demand: “Advanced settings”, “Show 12 more”, technical details.
+- [LayoutGrid](./?path=/docs/layout-layoutgrid--docs) (beta): Laying out a page or a landing section on shared columns, so blocks in different sections line up.
 - [PageHeader](./?path=/docs/layout-pageheader--docs): The top of a page or major section: title, a line of description, and the page’s main action on the right.
 - [Prose](./?path=/docs/layout-prose--docs): Long-form content Theya doesn’t lay out itself: help articles, changelogs, legal pages, rendered Markdown or CMS HTML.
 - [Resizable](./?path=/docs/layout-resizable--docs): Work views where people balance two or three panes themselves: file tree + editor, list + details, editor + preview.
