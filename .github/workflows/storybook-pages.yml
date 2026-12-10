@@ -1,9 +1,12 @@
 # Publishes the static Storybook to GitHub Pages:
 #   https://msstewie-afk.github.io/theya-design-system/
 #
-# Runs after CI has passed on main, so only a green commit is published
-# (CI itself builds and tests Storybook; this workflow only builds and
-# deploys). Can also be started by hand from the Actions tab.
+# Runs after CI has passed on main, so only a green commit is published.
+# On a push CI is the fast set (under 15 minutes; the heavy accessibility and
+# contrast passes run on pull requests and nightly), so Pages doesn't wait for
+# them. It publishes the Storybook CI already built and tested (the
+# storybook-static artifact of that run) instead of building it again.
+# Started by hand from the Actions tab, it builds main itself.
 #
 # One-time setup in the repository: Settings → Pages → Source:
 # "GitHub Actions". Until then the deploy step fails with a 404.
@@ -22,6 +25,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -52,8 +56,20 @@ jobs:
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
-      - run: pnpm install --frozen-lockfile
+      # After CI: the exact Storybook that run built and tested.
+      - name: Download the Storybook CI built
+        if: github.event_name == 'workflow_run'
+        uses: actions/download-artifact@v7
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ github.token }}
+      # By hand: build it here.
+      - if: github.event_name == 'workflow_dispatch'
+        run: pnpm install --frozen-lockfile
       - name: Build Storybook
+        if: github.event_name == 'workflow_dispatch'
         working-directory: packages/theya-shadcn
         run: pnpm build-storybook --quiet
       - uses: actions/configure-pages@v5

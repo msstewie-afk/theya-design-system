@@ -1,48 +1,59 @@
 # CI for the Theya monorepo.
 #
-# checks     — every run: types, generated spec and public API report are
-#              up to date, the publishable dist/ build imports in Node
-#              (scripts/check-package.mjs), the sandbox app builds.
-# storybook  — after checks, on four machines (--shard 1/4…4/4, each a
-#              quarter of the story files): static Storybook, then the
-#              test-runner on it: play + axe in light and dark, visual
-#              regression in both.
-# visual-baselines — after storybook (main only): writes the four shards'
-#              snapshots to the visual-baselines branch in one commit.
-# react-18   — after checks, alongside storybook, on two machines: the same
-#              code with React 18 forced across the workspace (the package
-#              supports 18 and 19; dev and the main jobs run on 19 since
-#              2026-11-08): types, then play + axe (--shard 1/2, 2/2).
-# brands     — after checks, one job per product theme (iris, lime, ember): play +
-#              axe in its light and dark variants. No visual baselines: the
-#              storybook job's are for Theya's own look.
-# a11y       — after checks: scripts/a11y-tree.mjs (accessibility tree:
-#              names, unnamed images, table headers, error association) and
-#              scripts/a11y-auto.mjs (label in name, focus visible, text
-#              spacing, 200% text, Tab order), both in --ci mode: nothing is
-#              written, any finding fails the job and is listed in the run
-#              summary. The committed a11y/*.json stay the local runs' record.
-# mobile     — after checks: play + axe at 360px (the narrowest common phone)
-#              in light and dark; the test-runner also fails a story that
-#              scrolls the page sideways there. Stories tagged desktop-play
-#              (their play test drives a desktop-only layout) are skipped.
+# Two sets of jobs (decided 2026-12-10: a full run on every push took over an
+# hour, and with cancel-in-progress no run on main finished for a whole day).
 #
-# The repo is public, so Actions minutes are free: every push to main and
-# every pull request runs all the jobs. The weekly run catches drift that
-# comes from outside the repo (runner image, browser, fonts).
-# Docs-only changes (*.md, .claude/, .changeset/) start nothing.
+# Fast set — every event, push to main included (target: under 15 minutes):
+# checks          — types, generated spec and public API report are up to
+#                   date, a11y-kit's code reader and token contrast, the
+#                   publishable dist/ build imports in Node, the sandbox builds.
+# build-storybook — the static Storybook, built once, alongside checks, and
+#                   passed to every job below as the storybook-static artifact
+#                   (Storybook on Pages publishes the same artifact).
+# storybook       — four machines (--shard 1/4…4/4, a quarter of the story
+#                   files each): play + axe in light and dark, visual
+#                   regression in both.
+# visual-baselines — after storybook (main only): writes the four shards'
+#                   snapshots to the visual-baselines branch in one commit.
+# react-18        — two machines: the same code with React 18 forced across
+#                   the workspace (the package supports 18 and 19): types, then
+#                   play + axe. Builds its own Storybook (a React 18 bundle).
+# a11y-tree       — four machines: calibration of the a11y-kit checks against
+#                   their fixtures (first machine), then the accessibility tree
+#                   (names, images, headers, error association), --ci.
+#
+# Full set — pull requests, the nightly run and a manual run (not on push):
+# a11y-browser    — the browser checks, six machines per check: label in name,
+#                   focus visible, text spacing, 200% text, Tab (light and dark
+#                   as separate checks), ARIA states and keyboard model,
+#                   forced colors.
+# brands          — one job per product theme: play + axe, light and dark.
+# mobile          — play + axe at 360px, light and dark; fails a story that
+#                   scrolls the page sideways. desktop-play stories are skipped.
+# contrast        — rendered text (1.4.3) and non-text (1.4.11) contrast, one
+#                   job per theme × kind × light/dark.
+# Every part of the full set is meant to stay under 20 minutes; when one grows
+# past that, add machines to its matrix rather than raising its timeout.
+#
+# The repo is public, so Actions minutes are free. The nightly run (02:17 UTC)
+# runs the full set on main once a day and also catches drift from outside the
+# repo (runner image, browser, fonts). Docs-only changes (*.md, .claude/,
+# .changeset/) start nothing.
 #
 # Visual baselines are rendered on this runner and kept in git, in the
 # visual-baselines branch (not on main: macOS and Linux render fonts
 # differently, so local baselines stay local and git-ignored).
 # - Pull requests compare against that branch and fail on a change.
-# - main (push, weekly run, manual run) records instead of comparing: what
+# - main (push, nightly run, manual run) records instead of comparing: what
 #   is on main is the accepted look. Changed, new and removed snapshots are
 #   committed to visual-baselines by the visual-baselines job, after all four
 #   storybook shards (one commit per run: GitHub shows each
 #   PNG before / after), listed in the run summary and uploaded as
 #   "visual-changes", so a change is visible and reviewable but never turns
 #   main red and never needs a manual re-run.
+#   The storybook shards upload only the snapshots that changed, so a
+#   "No files were found" warning on a shard without changes is expected
+#   (if-no-files-found: warn).
 name: CI
 
 on:
@@ -51,17 +62,19 @@ on:
     paths-ignore: ['**/*.md', '.claude/**', '.changeset/**']
   pull_request:
     paths-ignore: ['**/*.md', '.claude/**', '.changeset/**']
-  # Weekly full run (Monday 05:17 UTC): drift from outside the repo.
+  # Nightly full run (02:17 UTC).
   schedule:
-    - cron: '17 5 * * 1'
+    - cron: '17 2 * * *'
   workflow_dispatch:
 
-# A newer push to the same branch cancels the run still in progress.
+# A newer push to the same branch cancels the run still in progress. The event
+# is part of the group, so a push never cancels the nightly or a manual full
+# run on main.
 # Runner image pinned: visual baselines are only comparable on the same
 # OS image (fonts, anti-aliasing). Moving to a newer one re-records them on
 # the next main run (every snapshot shows up as changed once).
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.event_name }}
   cancel-in-progress: true
 
 env:
@@ -119,14 +132,43 @@ jobs:
       - name: Sandbox app builds against the package
         run: pnpm --filter @theya/sandbox build
 
+  # The static Storybook, once per run, alongside checks. Every job that tests
+  # stories downloads it instead of building its own (react-18 excepted: it
+  # needs a React 18 bundle). Storybook on Pages publishes this artifact too.
+  build-storybook:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/theya-shadcn
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - name: Build Storybook
+        run: pnpm build-storybook --quiet
+      - name: Upload Storybook
+        uses: actions/upload-artifact@v6
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static/
+          if-no-files-found: error
+          retention-days: 7
+
   # Four machines, each one quarter of the story files (the test-runner's
   # --shard: jest splits by file, so all stories of a component stay on one
-  # machine). Every shard builds Storybook itself: the build is ~2 minutes,
-  # less than passing it between jobs. Each shard compares or records only its
-  # own snapshots and uploads what changed; visual-baselines then writes them
-  # to the baselines branch in one commit, as before.
+  # machine). Each shard compares or records only its own snapshots and uploads
+  # what changed; visual-baselines then writes them to the baselines branch in
+  # one commit.
   storybook:
-    needs: checks
+    needs: [checks, build-storybook]
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     strategy:
@@ -159,8 +201,11 @@ jobs:
           echo "playwright $(node -p "require('$PW_DIR/package.json').version") at $PW_DIR"
           node "$PW_DIR/cli.js" install --with-deps chromium
 
-      - name: Build Storybook
-        run: pnpm build-storybook --quiet
+      - name: Download Storybook (built once by build-storybook)
+        uses: actions/download-artifact@v7
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static
 
       - name: Serve Storybook on :6008
         id: serve
@@ -375,10 +420,132 @@ jobs:
             fi
           } >> "$GITHUB_STEP_SUMMARY"
 
-  brands:
-    needs: checks
+  # Fast accessibility set: the a11y-kit checks against their fixtures (known
+  # defects caught, clean fixtures quiet; once, on the first machine), then the
+  # accessibility tree on a quarter of the components per machine.
+  a11y-tree:
+    needs: [checks, build-storybook]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    name: accessibility tree (${{ matrix.shard }}/4)
+    defaults:
+      run:
+        working-directory: packages/theya-shadcn
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm build:tokens
+        working-directory: .
+
+      - name: Install Chromium for the test-runner
+        run: |
+          PW_DIR=$(node -e "const r=require.resolve('@storybook/test-runner');console.log(require('path').dirname(require.resolve('playwright/package.json',{paths:[r]})))")
+          node "$PW_DIR/cli.js" install --with-deps chromium
+
+      - name: Download Storybook (built once by build-storybook)
+        uses: actions/download-artifact@v7
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static
+
+      - name: Serve Storybook on :6008
+        id: serve
+        run: |
+          python3 -m http.server 6008 --directory storybook-static >/dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:6008/index.json >/dev/null && exit 0; sleep 1; done
+          echo "Storybook did not start" && exit 1
+
+      - name: Calibrate the checks (known defects caught, clean fixtures quiet)
+        if: ${{ matrix.shard == 1 }}
+        run: |
+          node scripts/a11y-tree.mjs --url http://localhost:6008 --fixtures
+          node scripts/a11y-auto.mjs --url http://localhost:6008 --fixtures
+          node scripts/a11y-states.mjs --url http://localhost:6008 --fixtures
+          node scripts/a11y-forced.mjs --url http://localhost:6008 --fixtures
+
+      - name: Accessibility tree (names, images, headers, error association)
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/a11y-tree.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/4
+
+  # Full set: the browser checks, one job per check and sixth of the
+  # components (each part ~10 minutes; light auto took 12–17 on a quarter).
+  a11y-browser:
+    if: ${{ github.event_name != 'push' }}
+    needs: [checks, build-storybook]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        check: [auto-light, auto-dark, states, forced]
+        shard: [1, 2, 3, 4, 5, 6]
+    name: a11y ${{ matrix.check }} (${{ matrix.shard }}/6)
+    defaults:
+      run:
+        working-directory: packages/theya-shadcn
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+      - run: pnpm build:tokens
+        working-directory: .
+
+      - name: Install Chromium for the test-runner
+        run: |
+          PW_DIR=$(node -e "const r=require.resolve('@storybook/test-runner');console.log(require('path').dirname(require.resolve('playwright/package.json',{paths:[r]})))")
+          node "$PW_DIR/cli.js" install --with-deps chromium
+
+      - name: Download Storybook (built once by build-storybook)
+        uses: actions/download-artifact@v7
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static
+
+      - name: Serve Storybook on :6008
+        id: serve
+        run: |
+          python3 -m http.server 6008 --directory storybook-static >/dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:6008/index.json >/dev/null && exit 0; sleep 1; done
+          echo "Storybook did not start" && exit 1
+
+      # auto: label in name, focus visible, text spacing, 200% text, Tab (dark:
+      # focus visible and text spacing depend on colour). states: ARIA states and
+      # keyboard model (popups opened, typed into, closed; APG keys). forced:
+      # controls keep an edge, focus shows, icons and checked states survive.
+      - name: ${{ matrix.check }} (${{ matrix.shard }}/6)
+        run: |
+          case "${{ matrix.check }}" in
+            auto-light) node scripts/a11y-auto.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/6 ;;
+            auto-dark)  node scripts/a11y-auto.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/6 --theme dark ;;
+            states)     node scripts/a11y-states.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/6 ;;
+            forced)     node scripts/a11y-forced.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/6 ;;
+          esac
+
+  # Full set: one job per product theme (~12 minutes each).
+  brands:
+    if: ${{ github.event_name != 'push' }}
+    needs: [checks, build-storybook]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -410,8 +577,11 @@ jobs:
           PW_DIR=$(node -e "const r=require.resolve('@storybook/test-runner');console.log(require('path').dirname(require.resolve('playwright/package.json',{paths:[r]})))")
           node "$PW_DIR/cli.js" install --with-deps chromium
 
-      - name: Build Storybook
-        run: pnpm build-storybook --quiet
+      - name: Download Storybook (built once by build-storybook)
+        uses: actions/download-artifact@v7
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static
 
       - name: Serve Storybook on :6008
         id: serve
@@ -427,10 +597,12 @@ jobs:
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: pnpm test-storybook:dark
 
+  # Full set: the phone width (~13 minutes).
   mobile:
-    needs: checks
+    if: ${{ github.event_name != 'push' }}
+    needs: [checks, build-storybook]
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 30
     name: phone (360)
     env:
       THEYA_VIEWPORT: 360
@@ -456,8 +628,11 @@ jobs:
           PW_DIR=$(node -e "const r=require.resolve('@storybook/test-runner');console.log(require('path').dirname(require.resolve('playwright/package.json',{paths:[r]})))")
           node "$PW_DIR/cli.js" install --with-deps chromium
 
-      - name: Build Storybook
-        run: pnpm build-storybook --quiet
+      - name: Download Storybook (built once by build-storybook)
+        uses: actions/download-artifact@v7
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static
 
       - name: Serve Storybook on :6008
         id: serve
@@ -473,20 +648,24 @@ jobs:
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: pnpm test-storybook:dark
 
-  a11y:
-    needs: checks
+  # Full set: text (1.4.3) and non-text (1.4.11) contrast as rendered, every
+  # story (scripts/contrast-scan.mjs --ci). One job per theme × kind × light/dark:
+  # light and dark of one kind together took ~21 minutes. Gates: a finding not on
+  # the known list (a11y-kit.config.mjs contrast.known, each entry with its
+  # owner) fails; known ones print as warnings, and an entry this job covered that
+  # matched nothing is flagged for removal.
+  contrast:
+    if: ${{ github.event_name != 'push' }}
+    needs: [checks, build-storybook]
     runs-on: ubuntu-24.04
-    # 45: a11y-states (2026-11-12) reloads a story per widget it drives; a
-    # shard took ~14 min before it. 60 with a11y-forced (2026-11-16).
-    timeout-minutes: 60
-    # Four machines, every 4th component each (--shard): the browser checks
-    # took ~39 min on one runner and set the length of the whole run.
-    # Nothing is skipped; each shard runs both scripts on its components.
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
-    name: accessibility checks (${{ matrix.shard }}/4)
+        brand: [theya, iris, lime, ember, ash, dusk, lagoon, ochre]
+        kind: [text, nontext]
+        mode: [light, dark]
+    name: contrast (${{ matrix.brand }}, ${{ matrix.kind }}, ${{ matrix.mode }})
     defaults:
       run:
         working-directory: packages/theya-shadcn
@@ -509,8 +688,11 @@ jobs:
           PW_DIR=$(node -e "const r=require.resolve('@storybook/test-runner');console.log(require('path').dirname(require.resolve('playwright/package.json',{paths:[r]})))")
           node "$PW_DIR/cli.js" install --with-deps chromium
 
-      - name: Build Storybook
-        run: pnpm build-storybook --quiet
+      - name: Download Storybook (built once by build-storybook)
+        uses: actions/download-artifact@v7
+        with:
+          name: storybook-static
+          path: packages/theya-shadcn/storybook-static
 
       - name: Serve Storybook on :6008
         id: serve
@@ -519,89 +701,10 @@ jobs:
           for i in $(seq 1 30); do curl -sf http://localhost:6008/index.json >/dev/null && exit 0; sleep 1; done
           echo "Storybook did not start" && exit 1
 
-      # The scripts against stories with known defects (src/test/a11y-fixtures):
-      # a rule that stopped catching its defect, or one that misfires on a
-      # clean fixture, fails here. Once, on the first shard.
-      - name: Calibrate the checks (known defects caught, clean fixtures quiet)
-        if: ${{ matrix.shard == 1 }}
-        run: |
-          node scripts/a11y-tree.mjs --url http://localhost:6008 --fixtures
-          node scripts/a11y-auto.mjs --url http://localhost:6008 --fixtures
-          node scripts/a11y-states.mjs --url http://localhost:6008 --fixtures
-          node scripts/a11y-forced.mjs --url http://localhost:6008 --fixtures
-
-      - name: Accessibility tree (names, images, headers, error association)
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/a11y-tree.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/4
-
-      - name: Browser checks (label in name, focus visible, text spacing, 200% text, Tab)
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/a11y-auto.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/4
-
-      # The same in the dark theme (focus visible and text spacing depend on colour).
-      - name: Browser checks, dark theme
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/a11y-auto.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/4 --theme dark
-
-      - name: ARIA states and keyboard model (popups opened, typed into, closed; APG keys)
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/a11y-states.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/4
-
-      - name: Forced colors (controls keep an edge, focus shows, icons and checked states survive)
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/a11y-forced.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/4
-
-  # Text (1.4.3) and non-text (1.4.11) contrast as rendered, every story, light and dark,
-  # one machine per theme (scripts/contrast-scan.mjs --ci). Gates: a finding not on the
-  # known list (a11y-kit.config.mjs contrast.known, each entry with its owner) fails;
-  # known ones print as warnings, and an entry that matched nothing is flagged for removal.
-  contrast:
-    needs: checks
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        brand: [theya, iris, lime, ember, ash, dusk, lagoon, ochre]
-    name: contrast (${{ matrix.brand }})
-    defaults:
-      run:
-        working-directory: packages/theya-shadcn
-    steps:
-      - uses: actions/checkout@v5
-      - uses: pnpm/action-setup@v5
-        with:
-          version: ${{ env.PNPM_VERSION }}
-      - uses: actions/setup-node@v5
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: pnpm
-      - run: pnpm install --frozen-lockfile
-        working-directory: .
-      - run: pnpm build:tokens
-        working-directory: .
-      - name: Install Chromium
-        run: |
-          PW_DIR=$(node -e "const r=require.resolve('@storybook/test-runner');console.log(require('path').dirname(require.resolve('playwright/package.json',{paths:[r]})))")
-          node "$PW_DIR/cli.js" install --with-deps chromium
-      - name: Build Storybook
-        run: pnpm build-storybook --quiet
-      - name: Serve Storybook on :6008
-        id: serve
-        run: |
-          python3 -m http.server 6008 --directory storybook-static >/dev/null 2>&1 &
-          for i in $(seq 1 30); do curl -sf http://localhost:6008/index.json >/dev/null && exit 0; sleep 1; done
-          echo "Storybook did not start" && exit 1
-      - name: Text contrast, ${{ matrix.brand }} light and dark
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+      - name: Contrast, ${{ matrix.brand }} ${{ matrix.kind }} ${{ matrix.mode }}
         # bash: pipefail, so the scan's exit code survives the tee.
         shell: bash
-        run: node scripts/contrast-scan.mjs --url http://localhost:6008 --workers 4 --ci --brands ${{ matrix.brand }} | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Non-text contrast, ${{ matrix.brand }} light and dark
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        # bash: pipefail, so the scan's exit code survives the tee.
-        shell: bash
-        run: node scripts/contrast-scan.mjs --url http://localhost:6008 --workers 4 --ci --nontext --brands ${{ matrix.brand }} | tee -a "$GITHUB_STEP_SUMMARY"
+        run: node scripts/contrast-scan.mjs --url http://localhost:6008 --workers 4 --ci --brands ${{ matrix.brand }} --themes ${{ matrix.mode }} ${{ matrix.kind == 'nontext' && '--nontext' || '' }} | tee -a "$GITHUB_STEP_SUMMARY"
 
   react-18:
     needs: checks
