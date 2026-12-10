@@ -5,7 +5,7 @@
  * BarChart): value ticks, label thinning by real width, reduced motion,
  * a private data copy and the tooltip box.
  */
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { useMediaQuery } from '../components/ui/use-media-query';
 import { SeriesKey } from './chart-series';
 import { cn } from './utils';
@@ -55,7 +55,9 @@ export function thinLabels(labels: string[], width: number) {
 }
 
 /** The element's real width, kept up to date with a ResizeObserver. */
-export function useWidth<T extends HTMLElement>(): [RefObject<T | null>, number] {
+// Returned as Ref<T> (not RefObject<T | null>): React 18's `ref` prop types
+// reject RefObject<T | null>; Ref<T> fits the ref prop under both 18 and 19.
+export function useWidth<T extends HTMLElement>(): [Ref<T>, number] {
   const ref = useRef<T>(null);
   const [width, setWidth] = useState(0);
   useEffect(() => {
