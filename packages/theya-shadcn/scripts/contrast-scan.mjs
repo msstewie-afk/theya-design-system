@@ -447,7 +447,9 @@ if (CI) {
   if (known.size) console.log(`\nKnown (warnings, tracked):`);
   for (const [k, gs] of known) console.log(`- ${k.title ?? `${k.fg} on ${k.bg}`}${k.brands ? ` [${k.brands.join(', ')}]` : ''}${k.themes ? ` ${k.themes.join('/')}` : ''}: ${gs.length} finding(s), ${gs[0].ratio.toFixed(2)}–${gs.at(-1).ratio.toFixed(2)}:1 — ${k.why}`);
   // Entries this run covered (its brands and modes, every story) that matched nothing: fixed, so remove them.
-  const covered = (k) => !ONLY && (!k.brands || k.brands.some((b) => BRANDS.includes(b))) && (!k.themes || k.themes.some((t) => THEMES.includes(t)));
+  // A job that ran only one of light/dark (CI splits them) hasn't covered an entry
+  // that applies to both: it could still match in the other one.
+  const covered = (k) => !ONLY && (!k.brands || k.brands.some((b) => BRANDS.includes(b))) && (k.themes ?? ['light', 'dark']).every((t) => THEMES.includes(t));
   const stale = KNOWN.filter((k) => covered(k) && !known.has(k));
   for (const k of stale) console.log(`::warning::contrast known entry matched nothing, remove it: ${k.title ?? `${k.fg} on ${k.bg}`}${k.brands ? ` [${k.brands.join(', ')}]` : ''} — ${k.why}`);
   console.log(`\n${summary}, ${fresh.length} new finding(s), ${[...known.values()].flat().length} known, ${errors} load error(s)`);
