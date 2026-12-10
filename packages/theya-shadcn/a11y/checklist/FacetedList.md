@@ -1,0 +1,2267 @@
+# FacetedList: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## Test: chip focus (`patterns-catalog-facetedlist--chip-focus`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+- **24 products**, polite announcement
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **24 products**, polite announcement
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+- **24 products**, polite announcement
+
+## Default (`patterns-catalog-facetedlist--default`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+
+## Test: empty state clear focus (`patterns-catalog-facetedlist--empty-state-clear-focus`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+- **24 products**, polite announcement
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **24 products**, polite announcement
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+- **24 products**, polite announcement
+
+## Narrow (`patterns-catalog-facetedlist--narrow`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- "4 products" — plain text (no role)
+- **Filters (1)**, button
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- **Applied filters**, group
+- **Clear all**, button
+- (no name), list
+- (no name), list item
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- "Showing 4 of 4" — plain text (no role)
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- "4 products" — plain text (no role)
+- **Filters (1)**, button
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- **Applied filters**, group
+- **Clear all**, button
+- (no name), list
+- (no name), list item
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- "Showing 4 of 4" — plain text (no role)
+
+## No Results (`patterns-catalog-facetedlist--no-results`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox, dimmed
+- "Free 0 results" — plain text (no role)
+- **Paid**, checkbox, dimmed
+- "Paid 0 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "0 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- "No products match" — plain text (no role)
+- "Remove a filter or two to see more." — plain text (no role)
+- **Clear all filters**, button
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox, dimmed
+- "Free 0 results" — plain text (no role)
+- **Paid**, checkbox, dimmed
+- "Paid 0 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "0 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- "No products match" — plain text (no role)
+- "Remove a filter or two to see more." — plain text (no role)
+- **Clear all filters**, button
+
+## Test: show more focus (`patterns-catalog-facetedlist--show-more-focus`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Wedding album by Folio**, link
+- "Wedding album" — plain text (no role)
+- "Folio" — plain text (no role)
+- "Two linen-covered albums a month for wedding clients." — plain text (no role)
+- "Works with Business plan" — plain text (no role)
+- "Rated 4.2 out of 5 from 188 reviews. 7.6k subscribers" — plain text (no role)
+- "$49 / mo" — plain text (no role)
+- **Proof book by Folio**, link
+- "Proof book" — plain text (no role)
+- "A softcover contact book of a whole shoot, for review." — plain text (no role)
+- "Rated 4.0 out of 5 from 143 reviews. 6.1k subscribers" — plain text (no role)
+- **Fine-art print club by Phoebe Light Lab**, link
+- "Fine-art print club" — plain text (no role)
+- "Two giclée prints a month on cotton rag paper." — plain text (no role)
+- "Rated 4.7 out of 5 from 1530 reviews. 70k subscribers" — plain text (no role)
+- "$35 / mo" — plain text (no role)
+- **Metal prints by Lumen**, link
+- "Metal prints" — plain text (no role)
+- "Lumen" — plain text (no role)
+- "One 12 × 16 in print on aluminum a month." — plain text (no role)
+- "Rated 4.6 out of 5 from 702 reviews. 39k subscribers" — plain text (no role)
+- "$24 / mo" — plain text (no role)
+- **Canvas prints by Fjord**, link
+- "Canvas prints" — plain text (no role)
+- "One stretched 16 × 20 in canvas a month, ready to hang." — plain text (no role)
+- "Rated 4.4 out of 5 from 455 reviews. 26k subscribers" — plain text (no role)
+- "$28 / mo" — plain text (no role)
+- **Print proofs by Phoebe Light Lab**, link
+- "Print proofs" — plain text (no role)
+- "Five small test prints a month to check color first." — plain text (no role)
+- "Rated 4.3 out of 5 from 260 reviews. 13k subscribers" — plain text (no role)
+- **Studio L4 hours by Studio L4**, link
+- "Studio L4 hours" — plain text (no role)
+- "Studio L4" — plain text (no role)
+- "Eight hours a month in Studio L4, lights and backdrops included." — plain text (no role)
+- "Rated 4.5 out of 5 from 377 reviews. 19k members" — plain text (no role)
+- "$120 / mo" — plain text (no role)
+- **Location days by Othrys Lodge**, link
+- "Location days" — plain text (no role)
+- "Othrys Lodge" — plain text (no role)
+- "One day a month at Othrys Lodge, rooms and grounds included." — plain text (no role)
+- "Rated 4.1 out of 5 from 164 reviews. 8.8k members" — plain text (no role)
+- "$90 / mo" — plain text (no role)
+- **Portrait prime rental by Glassworks**, link
+- "Portrait prime rental" — plain text (no role)
+- "Glassworks" — plain text (no role)
+- "An 85mm f/1.4 prime, swapped for another lens any month." — plain text (no role)
+- "Works with Sony E, Canon RF" — plain text (no role)
+- "Rated 4.8 out of 5 from 990 reviews. 42k renters" — plain text (no role)
+- "$45 / mo" — plain text (no role)
+- **Wide zoom rental by Glassworks**, link
+- "Wide zoom rental" — plain text (no role)
+- "A 16–35mm f/2.8 zoom for interiors and landscapes." — plain text (no role)
+- "Works with Sony E, Canon RF, Nikon Z" — plain text (no role)
+- "Rated 4.4 out of 5 from 310 reviews. 15k renters" — plain text (no role)
+- "$55 / mo" — plain text (no role)
+- **Telephoto rental by Orbit**, link
+- "Telephoto rental" — plain text (no role)
+- "Orbit" — plain text (no role)
+- "A 70–200mm f/2.8 zoom for ceremonies and events." — plain text (no role)
+- "Works with Sony E, Nikon Z" — plain text (no role)
+- "Rated 4.0 out of 5 from 120 reviews. 5.6k renters" — plain text (no role)
+- "$79 / mo" — plain text (no role)
+- **Macro lens rental by Orbit**, link
+- "Macro lens rental" — plain text (no role)
+- "A 100mm f/2.8 macro for rings, details and products." — plain text (no role)
+- "Works with Canon RF" — plain text (no role)
+- "Rated 3.8 out of 5 from 66 reviews. 2.9k renters" — plain text (no role)
+- "$39 / mo" — plain text (no role)
+- **Tilt-shift rental by Tern**, link
+- "Tilt-shift rental" — plain text (no role)
+- "Tern" — plain text (no role)
+- "A 24mm tilt-shift for architecture without converging lines." — plain text (no role)
+- "Rated 4.6 out of 5 from 540 reviews. 23k renters" — plain text (no role)
+- "$65 / mo" — plain text (no role)
+- **Film emulation pack by Phoebe Light Lab**, link
+- "Film emulation pack" — plain text (no role)
+- "Grain and color from six classic film stocks." — plain text (no role)
+- "Rated 4.2 out of 5 from 233 reviews. 11k installs" — plain text (no role)
+- **Black and white set by Willow**, link
+- "Black and white set" — plain text (no role)
+- "Willow" — plain text (no role)
+- "Ten monochrome looks, from soft matte to deep contrast." — plain text (no role)
+- "Rated 4.5 out of 5 from 405 reviews. 17k installs" — plain text (no role)
+- "Showing 24 of 24" — plain text (no role)
+- **Show 6 more**, polite announcement
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **Show 6 more**, polite announcement
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Wedding album by Folio**, link
+- "Wedding album" — plain text (no role)
+- "Folio" — plain text (no role)
+- "Two linen-covered albums a month for wedding clients." — plain text (no role)
+- "Works with Business plan" — plain text (no role)
+- "Rated 4.2 out of 5 from 188 reviews. 7.6k subscribers" — plain text (no role)
+- "$49 / mo" — plain text (no role)
+- **Proof book by Folio**, link
+- "Proof book" — plain text (no role)
+- "A softcover contact book of a whole shoot, for review." — plain text (no role)
+- "Rated 4.0 out of 5 from 143 reviews. 6.1k subscribers" — plain text (no role)
+- **Fine-art print club by Phoebe Light Lab**, link
+- "Fine-art print club" — plain text (no role)
+- "Two giclée prints a month on cotton rag paper." — plain text (no role)
+- "Rated 4.7 out of 5 from 1530 reviews. 70k subscribers" — plain text (no role)
+- "$35 / mo" — plain text (no role)
+- **Metal prints by Lumen**, link
+- "Metal prints" — plain text (no role)
+- "Lumen" — plain text (no role)
+- "One 12 × 16 in print on aluminum a month." — plain text (no role)
+- "Rated 4.6 out of 5 from 702 reviews. 39k subscribers" — plain text (no role)
+- "$24 / mo" — plain text (no role)
+- **Canvas prints by Fjord**, link
+- "Canvas prints" — plain text (no role)
+- "One stretched 16 × 20 in canvas a month, ready to hang." — plain text (no role)
+- "Rated 4.4 out of 5 from 455 reviews. 26k subscribers" — plain text (no role)
+- "$28 / mo" — plain text (no role)
+- **Print proofs by Phoebe Light Lab**, link
+- "Print proofs" — plain text (no role)
+- "Five small test prints a month to check color first." — plain text (no role)
+- "Rated 4.3 out of 5 from 260 reviews. 13k subscribers" — plain text (no role)
+- **Studio L4 hours by Studio L4**, link
+- "Studio L4 hours" — plain text (no role)
+- "Studio L4" — plain text (no role)
+- "Eight hours a month in Studio L4, lights and backdrops included." — plain text (no role)
+- "Rated 4.5 out of 5 from 377 reviews. 19k members" — plain text (no role)
+- "$120 / mo" — plain text (no role)
+- **Location days by Othrys Lodge**, link
+- "Location days" — plain text (no role)
+- "Othrys Lodge" — plain text (no role)
+- "One day a month at Othrys Lodge, rooms and grounds included." — plain text (no role)
+- "Rated 4.1 out of 5 from 164 reviews. 8.8k members" — plain text (no role)
+- "$90 / mo" — plain text (no role)
+- **Portrait prime rental by Glassworks**, link
+- "Portrait prime rental" — plain text (no role)
+- "Glassworks" — plain text (no role)
+- "An 85mm f/1.4 prime, swapped for another lens any month." — plain text (no role)
+- "Works with Sony E, Canon RF" — plain text (no role)
+- "Rated 4.8 out of 5 from 990 reviews. 42k renters" — plain text (no role)
+- "$45 / mo" — plain text (no role)
+- **Wide zoom rental by Glassworks**, link
+- "Wide zoom rental" — plain text (no role)
+- "A 16–35mm f/2.8 zoom for interiors and landscapes." — plain text (no role)
+- "Works with Sony E, Canon RF, Nikon Z" — plain text (no role)
+- "Rated 4.4 out of 5 from 310 reviews. 15k renters" — plain text (no role)
+- "$55 / mo" — plain text (no role)
+- **Telephoto rental by Orbit**, link
+- "Telephoto rental" — plain text (no role)
+- "Orbit" — plain text (no role)
+- "A 70–200mm f/2.8 zoom for ceremonies and events." — plain text (no role)
+- "Works with Sony E, Nikon Z" — plain text (no role)
+- "Rated 4.0 out of 5 from 120 reviews. 5.6k renters" — plain text (no role)
+- "$79 / mo" — plain text (no role)
+- **Macro lens rental by Orbit**, link
+- "Macro lens rental" — plain text (no role)
+- "A 100mm f/2.8 macro for rings, details and products." — plain text (no role)
+- "Works with Canon RF" — plain text (no role)
+- "Rated 3.8 out of 5 from 66 reviews. 2.9k renters" — plain text (no role)
+- "$39 / mo" — plain text (no role)
+- **Tilt-shift rental by Tern**, link
+- "Tilt-shift rental" — plain text (no role)
+- "Tern" — plain text (no role)
+- "A 24mm tilt-shift for architecture without converging lines." — plain text (no role)
+- "Rated 4.6 out of 5 from 540 reviews. 23k renters" — plain text (no role)
+- "$65 / mo" — plain text (no role)
+- **Film emulation pack by Phoebe Light Lab**, link
+- "Film emulation pack" — plain text (no role)
+- "Grain and color from six classic film stocks." — plain text (no role)
+- "Rated 4.2 out of 5 from 233 reviews. 11k installs" — plain text (no role)
+- **Black and white set by Willow**, link
+- "Black and white set" — plain text (no role)
+- "Willow" — plain text (no role)
+- "Ten monochrome looks, from soft matte to deep contrast." — plain text (no role)
+- "Rated 4.5 out of 5 from 405 reviews. 17k installs" — plain text (no role)
+- "Showing 24 of 24" — plain text (no role)
+- **Show 6 more**, polite announcement
+
+## Test: interactions (`patterns-catalog-facetedlist--test-interactions`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Wedding album by Folio**, link
+- "Wedding album" — plain text (no role)
+- "Folio" — plain text (no role)
+- "Two linen-covered albums a month for wedding clients." — plain text (no role)
+- "Works with Business plan" — plain text (no role)
+- "Rated 4.2 out of 5 from 188 reviews. 7.6k subscribers" — plain text (no role)
+- "$49 / mo" — plain text (no role)
+- **Proof book by Folio**, link
+- "Proof book" — plain text (no role)
+- "A softcover contact book of a whole shoot, for review." — plain text (no role)
+- "Rated 4.0 out of 5 from 143 reviews. 6.1k subscribers" — plain text (no role)
+- **Fine-art print club by Phoebe Light Lab**, link
+- "Fine-art print club" — plain text (no role)
+- "Two giclée prints a month on cotton rag paper." — plain text (no role)
+- "Rated 4.7 out of 5 from 1530 reviews. 70k subscribers" — plain text (no role)
+- "$35 / mo" — plain text (no role)
+- **Metal prints by Lumen**, link
+- "Metal prints" — plain text (no role)
+- "Lumen" — plain text (no role)
+- "One 12 × 16 in print on aluminum a month." — plain text (no role)
+- "Rated 4.6 out of 5 from 702 reviews. 39k subscribers" — plain text (no role)
+- "$24 / mo" — plain text (no role)
+- **Canvas prints by Fjord**, link
+- "Canvas prints" — plain text (no role)
+- "One stretched 16 × 20 in canvas a month, ready to hang." — plain text (no role)
+- "Rated 4.4 out of 5 from 455 reviews. 26k subscribers" — plain text (no role)
+- "$28 / mo" — plain text (no role)
+- **Print proofs by Phoebe Light Lab**, link
+- "Print proofs" — plain text (no role)
+- "Five small test prints a month to check color first." — plain text (no role)
+- "Rated 4.3 out of 5 from 260 reviews. 13k subscribers" — plain text (no role)
+- **Studio L4 hours by Studio L4**, link
+- "Studio L4 hours" — plain text (no role)
+- "Studio L4" — plain text (no role)
+- "Eight hours a month in Studio L4, lights and backdrops included." — plain text (no role)
+- "Rated 4.5 out of 5 from 377 reviews. 19k members" — plain text (no role)
+- "$120 / mo" — plain text (no role)
+- **Location days by Othrys Lodge**, link
+- "Location days" — plain text (no role)
+- "Othrys Lodge" — plain text (no role)
+- "One day a month at Othrys Lodge, rooms and grounds included." — plain text (no role)
+- "Rated 4.1 out of 5 from 164 reviews. 8.8k members" — plain text (no role)
+- "$90 / mo" — plain text (no role)
+- **Portrait prime rental by Glassworks**, link
+- "Portrait prime rental" — plain text (no role)
+- "Glassworks" — plain text (no role)
+- "An 85mm f/1.4 prime, swapped for another lens any month." — plain text (no role)
+- "Works with Sony E, Canon RF" — plain text (no role)
+- "Rated 4.8 out of 5 from 990 reviews. 42k renters" — plain text (no role)
+- "$45 / mo" — plain text (no role)
+- "Showing 18 of 24" — plain text (no role)
+- **Show 6 more**, button
+- **24 products**, polite announcement
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **24 products**, polite announcement
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Wedding album by Folio**, link
+- "Wedding album" — plain text (no role)
+- "Folio" — plain text (no role)
+- "Two linen-covered albums a month for wedding clients." — plain text (no role)
+- "Works with Business plan" — plain text (no role)
+- "Rated 4.2 out of 5 from 188 reviews. 7.6k subscribers" — plain text (no role)
+- "$49 / mo" — plain text (no role)
+- **Proof book by Folio**, link
+- "Proof book" — plain text (no role)
+- "A softcover contact book of a whole shoot, for review." — plain text (no role)
+- "Rated 4.0 out of 5 from 143 reviews. 6.1k subscribers" — plain text (no role)
+- **Fine-art print club by Phoebe Light Lab**, link
+- "Fine-art print club" — plain text (no role)
+- "Two giclée prints a month on cotton rag paper." — plain text (no role)
+- "Rated 4.7 out of 5 from 1530 reviews. 70k subscribers" — plain text (no role)
+- "$35 / mo" — plain text (no role)
+- **Metal prints by Lumen**, link
+- "Metal prints" — plain text (no role)
+- "Lumen" — plain text (no role)
+- "One 12 × 16 in print on aluminum a month." — plain text (no role)
+- "Rated 4.6 out of 5 from 702 reviews. 39k subscribers" — plain text (no role)
+- "$24 / mo" — plain text (no role)
+- **Canvas prints by Fjord**, link
+- "Canvas prints" — plain text (no role)
+- "One stretched 16 × 20 in canvas a month, ready to hang." — plain text (no role)
+- "Rated 4.4 out of 5 from 455 reviews. 26k subscribers" — plain text (no role)
+- "$28 / mo" — plain text (no role)
+- **Print proofs by Phoebe Light Lab**, link
+- "Print proofs" — plain text (no role)
+- "Five small test prints a month to check color first." — plain text (no role)
+- "Rated 4.3 out of 5 from 260 reviews. 13k subscribers" — plain text (no role)
+- **Studio L4 hours by Studio L4**, link
+- "Studio L4 hours" — plain text (no role)
+- "Studio L4" — plain text (no role)
+- "Eight hours a month in Studio L4, lights and backdrops included." — plain text (no role)
+- "Rated 4.5 out of 5 from 377 reviews. 19k members" — plain text (no role)
+- "$120 / mo" — plain text (no role)
+- **Location days by Othrys Lodge**, link
+- "Location days" — plain text (no role)
+- "Othrys Lodge" — plain text (no role)
+- "One day a month at Othrys Lodge, rooms and grounds included." — plain text (no role)
+- "Rated 4.1 out of 5 from 164 reviews. 8.8k members" — plain text (no role)
+- "$90 / mo" — plain text (no role)
+- **Portrait prime rental by Glassworks**, link
+- "Portrait prime rental" — plain text (no role)
+- "Glassworks" — plain text (no role)
+- "An 85mm f/1.4 prime, swapped for another lens any month." — plain text (no role)
+- "Works with Sony E, Canon RF" — plain text (no role)
+- "Rated 4.8 out of 5 from 990 reviews. 42k renters" — plain text (no role)
+- "$45 / mo" — plain text (no role)
+- "Showing 18 of 24" — plain text (no role)
+- **Show 6 more**, button
+- **24 products**, polite announcement
+
+## Test: untick keeps focus (`patterns-catalog-facetedlist--untick-keeps-focus`)
+
+### As rendered
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+- **24 products**, polite announcement
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Products**, region
+- **Filters**, region
+- **Category**, group
+- **Vendor**, group
+- **Works with**, group
+- **24 products**, polite announcement
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Highest rated**, option
+- **Most popular**, option
+- **Newest**, option
+
+### Type "zqxjv"
+
+- **Products**, region
+- **Products**, heading, level 2
+- **Filters**, region
+- **Category**, group
+- "Category" — plain text (no role)
+- **Presets**, checkbox
+- "Presets 6 results" — plain text (no role)
+- **Lens rentals**, checkbox
+- "Lens rentals 5 results" — plain text (no role)
+- **Fine-art prints**, checkbox
+- "Fine-art prints 4 results" — plain text (no role)
+- **Plan add-ons**, checkbox
+- "Plan add-ons 4 results" — plain text (no role)
+- **Photo books**, checkbox
+- "Photo books 3 results" — plain text (no role)
+- **Show 1 more**, button
+- **Vendor**, group
+- "Vendor" — plain text (no role)
+- **Search vendor**, edit text
+- **Phoebe Light Lab**, checkbox
+- "Phoebe Light Lab 4 results" — plain text (no role)
+- **Aether**, checkbox
+- "Aether 3 results" — plain text (no role)
+- **Fjord**, checkbox
+- "Fjord 2 results" — plain text (no role)
+- **Folio**, checkbox
+- "Folio 2 results" — plain text (no role)
+- **Glassworks**, checkbox
+- "Glassworks 2 results" — plain text (no role)
+- **Show 10 more**, button
+- **Works with**, group
+- "Works with" — plain text (no role)
+- **Business plan**, checkbox
+- "Business plan 11 results" — plain text (no role)
+- **Pro plan**, checkbox
+- "Pro plan 11 results" — plain text (no role)
+- **Lightroom**, checkbox
+- "Lightroom 6 results" — plain text (no role)
+- **Canon RF**, checkbox
+- "Canon RF 4 results" — plain text (no role)
+- **Capture One**, checkbox
+- "Capture One 4 results" — plain text (no role)
+- **Show 3 more**, button
+- **Price**, group
+- "Price" — plain text (no role)
+- **Free**, checkbox
+- "Free 5 results" — plain text (no role)
+- **Paid**, checkbox
+- "Paid 19 results" — plain text (no role)
+- **Price per month**, group
+- "Price per month Any" — plain text (no role)
+- **Price per month minimum**, slider
+- **Price per month maximum**, slider
+- "From" — plain text (no role)
+- **Decrease**, button, dimmed
+- **From**, stepper
+- **Increase**, button
+- "To" — plain text (no role)
+- **Decrease**, button
+- **To**, stepper
+- **Increase**, button, dimmed
+- **Rating**, group
+- "Rating" — plain text (no role)
+- **Rating**, radio group
+- **Any rating**, radio button, checked
+- "Any rating" — plain text (no role)
+- **4.5 ★ & up**, radio button
+- "4.5 ★ & up" — plain text (no role)
+- **4 ★ & up**, radio button
+- "4 ★ & up" — plain text (no role)
+- **3 ★ & up**, radio button
+- "3 ★ & up" — plain text (no role)
+- "24 products" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- **Layout**, radio group
+- **Grid**, radio button, checked
+- **List**, radio button
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- "Showing 9 of 24" — plain text (no role)
+- **Show 9 more**, button
+- **24 products**, polite announcement

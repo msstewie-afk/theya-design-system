@@ -1,0 +1,187 @@
+/*
+  Display scale for landing pages (ld-01, retuned 2026-10-26 against the
+  references in the project doc landing-references.md).
+
+  data-scale="display" on a section (or any wrapper) makes the big type fluid:
+  it grows with the viewport from a phone (360 px) to a desktop (1440 px) and
+  stops at both ends. Components stay the same — a Button, Accordion or Card
+  inside a display section is the product one; only the large text steps up.
+
+                     360 px      1440 px    weight   tracking
+    display-2xl      72 / 0.9 →  192 / 0.9  medium   −0.04em    wordmarks, statements (caps:
+                                                                display-caps, line-height 0.85)
+    display-xl       56 / 60  →  128 / 128   medium   −0.035em   statements, closing CTA
+    heading-3xl      44 / 48  →   96 / 100   medium   −0.03em    centred hero
+    heading-2xl      36 / 40  →   64 / 68    medium   −0.025em   split hero, section titles
+    heading-xl       26 / 32  →   36 / 44    semibold −0.015em   card and column titles
+    body-l (lead)    17 / 24  →   20 / 28    regular             under a headline
+
+  Why: the product headings are extralight / bold with positive tracking,
+  which looks loose and thin at display sizes. Every reference (monday,
+  Linear, Granola, Wispr) sets display type at a regular-to-medium weight
+  with negative tracking and a line-height near 1.0; the title is 3–5 times
+  the lead (56/17, 64/17, 86/20, 96/20).
+
+  --font-display-serif: EB Garamond (self-hosted in @theya/tokens/fonts) for
+  a serif headline or a serif line inside a sans one (HeroAccent).
+
+  Sizes round to 1 px and line-heights to 4 px, so every line box stays on
+  the 4 px grid. Outside data-scale="display" nothing changes.
+
+  Layout for landing sections, usable anywhere:
+    section-display        vertical padding 64 → 128 px
+    container-display      centred column, max 1200 px, side gutter 16 → 40 px
+    container-display-narrow / -wide   720 / 1440 px
+
+  The values live in @theya/tokens (src/display/display.json →
+  build/css/display.css, --display-*; moved 2026-12-01 for FUME T2.6), so an
+  app on tokens alone gets the same scale. This file maps them onto the
+  Tailwind --text-* utilities. Figma carries them in the "8. Breakpoint"
+  collection, modes 360 / 768 / 1440. Change both together.
+*/
+
+:root {
+  --font-display-serif: 'EB Garamond', ui-serif, Georgia, serif;
+  /* The brand's display face (profile `displayFont`, ld-02); by default the
+     theme's own heading face. */
+  --font-display: var(--typography-display-display-s-font);
+  /* Display pairs from the Awwwards 2026 atlas (ld-02), self-hosted in
+     @theya/tokens/fonts: a Didone, a script, a wide/narrow grotesque with a
+     width axis, a tight grotesque. For first screens and display lines only. */
+  --font-display-didone: 'Bodoni Moda', 'Didot', ui-serif, serif;
+  --font-display-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --font-display-wide: 'Archivo', 'Arial Narrow', Geologica, sans-serif;
+  --font-display-tight: 'Inter Tight', Geologica, sans-serif;
+  /* Heavy rounded display (tok-display-heavy, 2026-11-26): a Latin face per
+     theme (profile `displayHeavyFont`) and one shared Cyrillic face, Rubik
+     Black, sized to the Latin face's cap height. For big landing lines only. */
+  --font-display-heavy: 'Bowlby One', 'Theya Heavy Cyrillic Bowlby', Geologica, sans-serif;
+}
+
+/* Tailwind utilities: text-display-xl, text-display-2xl. display-2xl
+   reaches 192 px at 1440 and stops at 200 (ld-02, after the Awwwards 2026
+   atlas: presentation sites set 130–200 px); its line-height is unitless
+   so it follows the size. */
+@theme {
+  --text-display-2xl: var(--display-display-2xl-size);
+  --text-display-2xl--line-height: 0.9;
+  --text-display-2xl--letter-spacing: -0.04em;
+  --text-display-2xl--font-weight: var(--typography-weight-medium);
+  --text-display-xl: var(--display-display-xl-size);
+  --text-display-xl--line-height: var(--display-display-xl-line-height);
+  --text-display-xl--letter-spacing: -0.035em;
+  --text-display-xl--font-weight: var(--typography-weight-medium);
+}
+
+/* The utilities read --text-*, so the remap is on those (the --typography-*
+   tokens resolve at :root and would not follow a nested attribute). */
+[data-scale='display'] {
+  --text-heading-3xl: var(--display-heading-3xl-size);
+  --text-heading-3xl--line-height: var(--display-heading-3xl-line-height);
+  --text-heading-3xl--letter-spacing: -0.03em;
+  --text-heading-3xl--font-weight: var(--typography-weight-medium);
+  --text-heading-2xl: var(--display-heading-2xl-size);
+  --text-heading-2xl--line-height: var(--display-heading-2xl-line-height);
+  --text-heading-2xl--letter-spacing: -0.025em;
+  --text-heading-2xl--font-weight: var(--typography-weight-medium);
+  --text-heading-xl: var(--display-heading-xl-size);
+  --text-heading-xl--line-height: var(--display-heading-xl-line-height);
+  --text-heading-xl--letter-spacing: -0.015em;
+  --text-heading-xl--font-weight: var(--typography-weight-semibold);
+  --text-body-l: var(--display-body-l-size);
+  --text-body-l--line-height: var(--display-body-l-line-height);
+}
+
+/* Serif display face. A book face sits smaller on the line than Geologica at
+   the same size, so inside a sans headline (HeroAccent variant="serif") it
+   steps up by 1.12em to match the cap height; on its own it keeps the size. */
+@utility font-display-serif {
+  font-family: var(--font-display-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Atlas pairs (ld-02). Each sets the family only; size, weight, width
+   (font-stretch, for the wide face) and case come from the line. */
+@utility font-display-didone {
+  font-family: var(--font-display-didone);
+  font-optical-sizing: auto;
+}
+@utility font-display-script {
+  font-family: var(--font-display-script);
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+@utility font-display-wide {
+  font-family: var(--font-display-wide);
+}
+@utility font-display-tight {
+  font-family: var(--font-display-tight);
+}
+/* Each heavy face is a single cut declared at 400, so weight stays normal
+   (no faux bold); line-height and case come from the line. */
+@utility font-display-heavy {
+  font-family: var(--font-display-heavy);
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+@utility section-display {
+  padding-block: var(--display-section-padding);
+}
+
+@utility container-display {
+  box-sizing: content-box;
+  max-width: var(--display-container);
+  margin-inline: auto;
+  padding-inline: var(--display-gutter);
+}
+
+@utility container-display-narrow {
+  box-sizing: content-box;
+  max-width: var(--display-container-narrow);
+  margin-inline: auto;
+  padding-inline: var(--display-gutter);
+}
+
+@utility container-display-wide {
+  box-sizing: content-box;
+  max-width: var(--display-container-wide);
+  margin-inline: auto;
+  padding-inline: var(--display-gutter);
+}
+
+/* Display caps (ld-02): uppercase set tight, line-height 0.85 and tracking
+   −0.04em, as the atlas measured (0.80–0.90, −0.02…−0.06em). Goes with any
+   text-display-* or heading size; it sets Tailwind's leading and tracking
+   variables, so it wins over the size's own values in any order. */
+@utility display-caps {
+  text-transform: uppercase;
+  --tw-leading: 0.85;
+  line-height: 0.85;
+  --tw-tracking: -0.04em;
+  letter-spacing: -0.04em;
+}
+
+/* The brand's display face (ld-02): the family, its width axis and weight
+   from the profile's `displayFont` (--font-display, --display-stretch,
+   --display-weight). Without one it is the theme's heading face and the
+   size's own weight. The weight goes through --tw-font-weight, which the
+   text-* utilities read first. */
+@utility font-display {
+  font-family: var(--font-display);
+  font-stretch: var(--display-stretch, normal);
+  --tw-font-weight: var(--display-weight);
+}
+
+/* Mono caption (ld-02): the UI's small voice next to display type: labels,
+   numbers, section indices. Caps, 12/16, +0.1em, the code face. */
+@utility caption-mono {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: var(--typography-weight-medium);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}

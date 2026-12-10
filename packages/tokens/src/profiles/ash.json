@@ -1,0 +1,133 @@
+{
+  "description": "Ash: near-monochrome warm theme, dark first (FUME request T2, Maria 27.11 and 01.12.2026; values from the FUMÉ brand book v2 and layout A). Dark is the main look: warm black page, cream text; light is rough paper with near-black text. No coloured accent: the primary fill is the text colour, so it has no hue (status gap accepted). Two border roles: controls (fields, chips, date rows) get border at 3:1, dividers stay quiet on border-subtler. Site chrome as theme-own variables (--ash-bar, --ash-bar-text, --ash-bar-hint, --ash-band) and the sample mark (--ash-sample); text on photos is cream (text-on-media). Square corners everywhere; round stays round. Bona Nova headings (400 and italic only), Commissioner text 400/500, labels in tracked caps (0.2em) in the text face, body 15/24.",
+  "primary": "#1c1814",
+  "onPrimary": "#efe8dc",
+  "neutral": {
+    "hue": 60,
+    "chroma": 0.12
+  },
+  "accept": [
+    "primary hue vs warning"
+  ],
+  "font": "Commissioner",
+  "headingFont": "Bona Nova",
+  "shadow": {
+    "chroma": 0.3
+  },
+  "typography": {
+    "body-m-line-height": "24px",
+    "heading-heading-3xl-letter-spacing": "0px",
+    "heading-heading-2xl-letter-spacing": "0px",
+    "eyebrow-eyebrow-s-font": "'Commissioner', Geologica, ui-sans-serif, system-ui, sans-serif",
+    "eyebrow-eyebrow-m-font": "'Commissioner', Geologica, ui-sans-serif, system-ui, sans-serif",
+    "eyebrow-eyebrow-s-weight": "500",
+    "eyebrow-eyebrow-m-weight": "500",
+    "eyebrow-eyebrow-s-letter-spacing": "2.6px",
+    "eyebrow-eyebrow-m-letter-spacing": "3px"
+  },
+  "radius": {
+    "steps": {
+      "sm": 0,
+      "md": 0,
+      "lg": 0,
+      "xl": 0,
+      "2xl": 0,
+      "3xl": 0,
+      "4xl": 0,
+      "5xl": 0
+    },
+    "button": 0,
+    "field": 0
+  },
+  "light": {
+    "tokens": {
+      "bg-surface-bg-surface-base": "#efe8dc",
+      "bg-surface-bg-surface-page": "#efe8dc",
+      "bg-surface-bg-surface": "#e4dccd",
+      "bg-surface-bg-surface-overlay": "#efe8dc",
+      "bg-surface-bg-surface-sunken": "#e4dccd",
+      "bg-surface-bg-surface-sunken-on-page": "#e4dccd",
+      "text-text": "#1c1814",
+      "text-text-subtle": "#5e5245",
+      "text-text-subtler": "#5e5245",
+      "text-text-placeholder": "#685d51",
+      "text-text-link": "#1c1814",
+      "text-text-link-hover": "#5e5245",
+      "text-text-danger": "#9a1b12",
+      "border-border": "#7f7262",
+      "border-border-subtle": "#7f7262",
+      "border-border-subtler": "#c9bead",
+      "border-border-strong": "#1c1814",
+      "text-text-on-media": "#f2eadd",
+      "text-text-subtle-on-media": "#d6c9b4"
+    },
+    "vars": {
+      "bar": "#1c1814",
+      "bar-text": "#efe8dc",
+      "bar-hint": "#cbbba5",
+      "band": "#ddd3c2",
+      "sample": "#9a1b12"
+    }
+  },
+  "dark": {
+    "primary": "#e5dbca",
+    "onPrimary": "#12100e",
+    "tokens": {
+      "bg-surface-bg-surface-base": "#12100e",
+      "bg-surface-bg-surface-page": "#12100e",
+      "bg-surface-bg-surface": "#1c1915",
+      "bg-surface-bg-surface-overlay": "#24201b",
+      "bg-surface-bg-surface-sunken": "#0d0b0a",
+      "bg-surface-bg-surface-sunken-on-page": "#0d0b0a",
+      "text-text": "#e5dbca",
+      "text-text-subtle": "#bdac97",
+      "text-text-subtler": "#bdac97",
+      "text-text-link": "#e5dbca",
+      "text-text-link-hover": "#bdac97",
+      "text-text-danger": "#ffb4a3",
+      "border-border": "#80725f",
+      "border-border-subtle": "#80725f",
+      "border-border-subtler": "#3a332b",
+      "border-border-strong": "#e5dbca",
+      "text-text-on-media": "#f2eadd",
+      "text-text-subtle-on-media": "#d6c9b4"
+    },
+    "vars": {
+      "bar": "#060505",
+      "bar-text": "#e5dbca",
+      "bar-hint": "#bdac97",
+      "band": "#2b2620",
+      "sample": "#ff9e8a"
+    }
+  },
+  "vars": {
+    "$comment": "Theme-own variables, --ash-<name> (Maria 02.12: not in Theya's shared semantics). bar: the bar above the header, the darkest strip of the page; band: the menu band under the logo; sample: the «[примерно]» mark on sample data (temporary, FUME).",
+    "contrast": [
+      [
+        "bar-text",
+        "bar",
+        4.5
+      ],
+      [
+        "bar-hint",
+        "bar",
+        4.5
+      ],
+      [
+        "text-text",
+        "band",
+        4.5
+      ],
+      [
+        "text-text-subtle",
+        "band",
+        4.5
+      ],
+      [
+        "sample",
+        "bg-surface-bg-surface-base",
+        4.5
+      ]
+    ]
+  }
+}

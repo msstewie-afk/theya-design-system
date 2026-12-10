@@ -1,0 +1,611 @@
+# ItemPage: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## Default (`patterns-catalog-itempage--default`)
+
+### As rendered
+
+- **Client proofing**, article
+- **Breadcrumb**, navigation
+- (no name), list
+- (no name), list item
+- **Shop**, link
+- **Plan add-ons**, link
+- **Client proofing**, link, dimmed
+- **Client proofing screenshots**, group
+- **Pale blue silk**, image
+- **Previous screenshot**, button
+- **Next screenshot**, button
+- "Screenshot 1 of 4: Pale blue silk" — plain text (no role)
+- **Client proofing**, heading, level 1
+- "by Aether" — plain text (no role)
+- **4.6 · 640 reviews**, link
+- "$8 / mo" — plain text (no role)
+- "Free for 14 days, then billed monthly. Cancel anytime." — plain text (no role)
+- **Start free trial**, button
+- "Works with" — plain text (no role)
+- "Pro plan, Business plan" — plain text (no role)
+- **Clients pick favorites and send them back in one step**, list item
+- **Notes on a single frame or the whole gallery**, list item
+- **Watermarked previews until you approve the picks**, list item
+- **Works with every gallery you already have**, list item
+- "30k installsPlan add-ons" — plain text (no role)
+- **On this page**, navigation
+- **Overview**, link
+- **Specifications**, link
+- **Reviews (640)**, link
+- **Overview**, region
+- **Overview**, heading, level 2
+- "Client proofing turns any gallery into a shortlist. Clients mark the photos they want, leave notes on single frames and send their picks back in one step, so nobody has to email lists of file names." — plain text (no role)
+- **Notes on every frame**, heading, level 3
+- "Clients can comment on one photo or on the whole gallery. The notes show beside each frame while you edit, and you mark them done as you retouch." — plain text (no role)
+- **Read the full description**, button
+- **Specifications**, region
+- **Specifications**, heading, level 2
+- **Proofing**, region
+- **Proofing**, heading, level 3
+- "Galleries in proofing" — plain text (no role)
+- "Unlimited" — plain text (no role)
+- "Clients per gallery" — plain text (no role)
+- "Up to 20" — plain text (no role)
+- "Default selection limit" — plain text (no role)
+- **About Default selection limit**, button
+- "50 photos" — plain text (no role)
+- "Download formats" — plain text (no role)
+- "JPEG, TIFF" — plain text (no role)
+- "Link expiry" — plain text (no role)
+- "Up to 90 days" — plain text (no role)
+- **Requirements**, region
+- **Requirements**, heading, level 3
+- "Plan" — plain text (no role)
+- "Pro or Business" — plain text (no role)
+- "Largest photo" — plain text (no role)
+- "200 MB" — plain text (no role)
+- "Preview size" — plain text (no role)
+- **About Preview size**, button
+- "2,048 px" — plain text (no role)
+- **Show all 13 specifications**, button
+- **Reviews**, region
+- **Reviews**, heading, level 2
+- **Write a review**, button
+- "4.6" — plain text (no role)
+- "640 reviews" — plain text (no role)
+- **Filter by rating**, group
+- **5 stars 452 reviews**, button
+- **4 stars 118 reviews**, button
+- **3 stars 38 reviews**, button
+- **2 stars 17 reviews**, button
+- **1 star 15 reviews**, button
+- "8 reviews" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- "5 out of 5 stars Cut a week out of every wedding" — plain text (no role)
+- "Dana K.Sep 20, 2026" — plain text (no role)
+- "Couples used to email me lists of file names. Now they mark the frames they want and I get one clean shortlist. Exactly what proofing should be." — plain text (no role)
+- "5 out of 5 stars" — plain text (no role)
+- "Lina S.Aug 28, 2026" — plain text (no role)
+- "Forty galleries in proofing at once and nothing gets lost. Clients find their way without instructions." — plain text (no role)
+- "4 out of 5 stars Solid, setup could be clearer" — plain text (no role)
+- "Marco P.Sep 2, 2026" — plain text (no role)
+- "Works well on our Business plan. It took me a while to find where to set the selection limit — the first screen only shows the gallery picker." — plain text (no role)
+- "Aether Developer Sep 4, 2026" — plain text (no role)
+- "Thanks, Marco — the next version puts the limit on the first screen." — plain text (no role)
+- "1 out of 5 stars The selection limit stopped my client" — plain text (no role)
+- "Sam O.Jun 3, 2026" — plain text (no role)
+- "The default limit is 50 photos and my client hit it halfway through the gallery. Check the limit before you send the link." — plain text (no role)
+- **Show 4 more reviews**, button
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Client proofing**, article
+- **Client proofing screenshots**, group
+- "Screenshot 1 of 4: Pale blue silk" — plain text (no role)
+- **Reviews**, region
+- "8 reviews" — plain text (no role)
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Newest**, option
+- **Lowest rated**, option
+- **Highest rated**, option
+
+### Type "zqxjv"
+
+- **Client proofing**, article
+- **Breadcrumb**, navigation
+- (no name), list
+- (no name), list item
+- **Shop**, link
+- **Plan add-ons**, link
+- **Client proofing**, link, dimmed
+- **Client proofing screenshots**, group
+- **Pale blue silk**, image
+- **Previous screenshot**, button
+- **Next screenshot**, button
+- "Screenshot 1 of 4: Pale blue silk" — plain text (no role)
+- **Client proofing**, heading, level 1
+- "by Aether" — plain text (no role)
+- **4.6 · 640 reviews**, link
+- "$8 / mo" — plain text (no role)
+- "Free for 14 days, then billed monthly. Cancel anytime." — plain text (no role)
+- **Start free trial**, button
+- "Works with" — plain text (no role)
+- "Pro plan, Business plan" — plain text (no role)
+- **Clients pick favorites and send them back in one step**, list item
+- **Notes on a single frame or the whole gallery**, list item
+- **Watermarked previews until you approve the picks**, list item
+- **Works with every gallery you already have**, list item
+- "30k installsPlan add-ons" — plain text (no role)
+- **On this page**, navigation
+- **Overview**, link
+- **Specifications**, link
+- **Reviews (640)**, link
+- **Overview**, region
+- **Overview**, heading, level 2
+- "Client proofing turns any gallery into a shortlist. Clients mark the photos they want, leave notes on single frames and send their picks back in one step, so nobody has to email lists of file names." — plain text (no role)
+- **Notes on every frame**, heading, level 3
+- "Clients can comment on one photo or on the whole gallery. The notes show beside each frame while you edit, and you mark them done as you retouch." — plain text (no role)
+- **Read the full description**, button
+- **Specifications**, region
+- **Specifications**, heading, level 2
+- **Proofing**, region
+- **Proofing**, heading, level 3
+- "Galleries in proofing" — plain text (no role)
+- "Unlimited" — plain text (no role)
+- "Clients per gallery" — plain text (no role)
+- "Up to 20" — plain text (no role)
+- "Default selection limit" — plain text (no role)
+- **About Default selection limit**, button
+- "50 photos" — plain text (no role)
+- "Download formats" — plain text (no role)
+- "JPEG, TIFF" — plain text (no role)
+- "Link expiry" — plain text (no role)
+- "Up to 90 days" — plain text (no role)
+- **Requirements**, region
+- **Requirements**, heading, level 3
+- "Plan" — plain text (no role)
+- "Pro or Business" — plain text (no role)
+- "Largest photo" — plain text (no role)
+- "200 MB" — plain text (no role)
+- "Preview size" — plain text (no role)
+- **About Preview size**, button
+- "2,048 px" — plain text (no role)
+- **Show all 13 specifications**, button
+- **Reviews**, region
+- **Reviews**, heading, level 2
+- **Write a review**, button
+- "4.6" — plain text (no role)
+- "640 reviews" — plain text (no role)
+- **Filter by rating**, group
+- **5 stars 452 reviews**, button
+- **4 stars 118 reviews**, button
+- **3 stars 38 reviews**, button
+- **2 stars 17 reviews**, button
+- **1 star 15 reviews**, button
+- "8 reviews" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- "5 out of 5 stars Cut a week out of every wedding" — plain text (no role)
+- "Dana K.Sep 20, 2026" — plain text (no role)
+- "Couples used to email me lists of file names. Now they mark the frames they want and I get one clean shortlist. Exactly what proofing should be." — plain text (no role)
+- "5 out of 5 stars" — plain text (no role)
+- "Lina S.Aug 28, 2026" — plain text (no role)
+- "Forty galleries in proofing at once and nothing gets lost. Clients find their way without instructions." — plain text (no role)
+- "4 out of 5 stars Solid, setup could be clearer" — plain text (no role)
+- "Marco P.Sep 2, 2026" — plain text (no role)
+- "Works well on our Business plan. It took me a while to find where to set the selection limit — the first screen only shows the gallery picker." — plain text (no role)
+- "Aether Developer Sep 4, 2026" — plain text (no role)
+- "Thanks, Marco — the next version puts the limit on the first screen." — plain text (no role)
+- "1 out of 5 stars The selection limit stopped my client" — plain text (no role)
+- "Sam O.Jun 3, 2026" — plain text (no role)
+- "The default limit is 50 photos and my client hit it halfway through the gallery. Check the limit before you send the link." — plain text (no role)
+- **Show 4 more reviews**, button
+
+## Free (`patterns-catalog-itempage--free`)
+
+### As rendered
+
+- **Client proofing**, article
+- **Breadcrumb**, navigation
+- (no name), list
+- (no name), list item
+- **Shop**, link
+- **Plan add-ons**, link
+- **Client proofing**, link, dimmed
+- **Client proofing screenshots**, group
+- **Pale blue silk**, image
+- "Screenshot 1 of 1: Pale blue silk" — plain text (no role)
+- **Client proofing**, heading, level 1
+- "by Aether" — plain text (no role)
+- **4.6 · 640 reviews**, link
+- "Free" — plain text (no role)
+- **Install**, button
+- "Works with" — plain text (no role)
+- "Pro plan, Business plan" — plain text (no role)
+- **Clients pick favorites and send them back in one step**, list item
+- **Notes on a single frame or the whole gallery**, list item
+- **Watermarked previews until you approve the picks**, list item
+- **Works with every gallery you already have**, list item
+- "30k installsPlan add-ons" — plain text (no role)
+- **On this page**, navigation
+- **Overview**, link
+- **Specifications**, link
+- **Reviews (640)**, link
+- **Overview**, region
+- **Overview**, heading, level 2
+- "Client proofing turns any gallery into a shortlist. Clients mark the photos they want, leave notes on single frames and send their picks back in one step, so nobody has to email lists of file names." — plain text (no role)
+- **Notes on every frame**, heading, level 3
+- "Clients can comment on one photo or on the whole gallery. The notes show beside each frame while you edit, and you mark them done as you retouch." — plain text (no role)
+- **Read the full description**, button
+- **Specifications**, region
+- **Specifications**, heading, level 2
+- **Proofing**, region
+- **Proofing**, heading, level 3
+- "Galleries in proofing" — plain text (no role)
+- "Unlimited" — plain text (no role)
+- "Clients per gallery" — plain text (no role)
+- "Up to 20" — plain text (no role)
+- "Default selection limit" — plain text (no role)
+- **About Default selection limit**, button
+- "50 photos" — plain text (no role)
+- "Download formats" — plain text (no role)
+- "JPEG, TIFF" — plain text (no role)
+- "Link expiry" — plain text (no role)
+- "Up to 90 days" — plain text (no role)
+- **Requirements**, region
+- **Requirements**, heading, level 3
+- "Plan" — plain text (no role)
+- "Pro or Business" — plain text (no role)
+- "Largest photo" — plain text (no role)
+- "200 MB" — plain text (no role)
+- "Preview size" — plain text (no role)
+- **About Preview size**, button
+- "2,048 px" — plain text (no role)
+- **Show all 13 specifications**, button
+- **Reviews**, region
+- **Reviews**, heading, level 2
+- **Write a review**, button
+- "4.6" — plain text (no role)
+- "640 reviews" — plain text (no role)
+- **Filter by rating**, group
+- **5 stars 452 reviews**, button
+- **4 stars 118 reviews**, button
+- **3 stars 38 reviews**, button
+- **2 stars 17 reviews**, button
+- **1 star 15 reviews**, button
+- "8 reviews" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- "5 out of 5 stars Cut a week out of every wedding" — plain text (no role)
+- "Dana K.Sep 20, 2026" — plain text (no role)
+- "Couples used to email me lists of file names. Now they mark the frames they want and I get one clean shortlist. Exactly what proofing should be." — plain text (no role)
+- "5 out of 5 stars" — plain text (no role)
+- "Lina S.Aug 28, 2026" — plain text (no role)
+- "Forty galleries in proofing at once and nothing gets lost. Clients find their way without instructions." — plain text (no role)
+- "4 out of 5 stars Solid, setup could be clearer" — plain text (no role)
+- "Marco P.Sep 2, 2026" — plain text (no role)
+- "Works well on our Business plan. It took me a while to find where to set the selection limit — the first screen only shows the gallery picker." — plain text (no role)
+- "Aether Developer Sep 4, 2026" — plain text (no role)
+- "Thanks, Marco — the next version puts the limit on the first screen." — plain text (no role)
+- "1 out of 5 stars The selection limit stopped my client" — plain text (no role)
+- "Sam O.Jun 3, 2026" — plain text (no role)
+- "The default limit is 50 photos and my client hit it halfway through the gallery. Check the limit before you send the link." — plain text (no role)
+- **Show 4 more reviews**, button
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Client proofing**, article
+- **Client proofing screenshots**, group
+- "Screenshot 1 of 1: Pale blue silk" — plain text (no role)
+- **Reviews**, region
+- "8 reviews" — plain text (no role)
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Newest**, option
+- **Lowest rated**, option
+- **Highest rated**, option
+
+### Type "zqxjv"
+
+- **Client proofing**, article
+- **Breadcrumb**, navigation
+- (no name), list
+- (no name), list item
+- **Shop**, link
+- **Plan add-ons**, link
+- **Client proofing**, link, dimmed
+- **Client proofing screenshots**, group
+- **Pale blue silk**, image
+- "Screenshot 1 of 1: Pale blue silk" — plain text (no role)
+- **Client proofing**, heading, level 1
+- "by Aether" — plain text (no role)
+- **4.6 · 640 reviews**, link
+- "Free" — plain text (no role)
+- **Install**, button
+- "Works with" — plain text (no role)
+- "Pro plan, Business plan" — plain text (no role)
+- **Clients pick favorites and send them back in one step**, list item
+- **Notes on a single frame or the whole gallery**, list item
+- **Watermarked previews until you approve the picks**, list item
+- **Works with every gallery you already have**, list item
+- "30k installsPlan add-ons" — plain text (no role)
+- **On this page**, navigation
+- **Overview**, link
+- **Specifications**, link
+- **Reviews (640)**, link
+- **Overview**, region
+- **Overview**, heading, level 2
+- "Client proofing turns any gallery into a shortlist. Clients mark the photos they want, leave notes on single frames and send their picks back in one step, so nobody has to email lists of file names." — plain text (no role)
+- **Notes on every frame**, heading, level 3
+- "Clients can comment on one photo or on the whole gallery. The notes show beside each frame while you edit, and you mark them done as you retouch." — plain text (no role)
+- **Read the full description**, button
+- **Specifications**, region
+- **Specifications**, heading, level 2
+- **Proofing**, region
+- **Proofing**, heading, level 3
+- "Galleries in proofing" — plain text (no role)
+- "Unlimited" — plain text (no role)
+- "Clients per gallery" — plain text (no role)
+- "Up to 20" — plain text (no role)
+- "Default selection limit" — plain text (no role)
+- **About Default selection limit**, button
+- "50 photos" — plain text (no role)
+- "Download formats" — plain text (no role)
+- "JPEG, TIFF" — plain text (no role)
+- "Link expiry" — plain text (no role)
+- "Up to 90 days" — plain text (no role)
+- **Requirements**, region
+- **Requirements**, heading, level 3
+- "Plan" — plain text (no role)
+- "Pro or Business" — plain text (no role)
+- "Largest photo" — plain text (no role)
+- "200 MB" — plain text (no role)
+- "Preview size" — plain text (no role)
+- **About Preview size**, button
+- "2,048 px" — plain text (no role)
+- **Show all 13 specifications**, button
+- **Reviews**, region
+- **Reviews**, heading, level 2
+- **Write a review**, button
+- "4.6" — plain text (no role)
+- "640 reviews" — plain text (no role)
+- **Filter by rating**, group
+- **5 stars 452 reviews**, button
+- **4 stars 118 reviews**, button
+- **3 stars 38 reviews**, button
+- **2 stars 17 reviews**, button
+- **1 star 15 reviews**, button
+- "8 reviews" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- "5 out of 5 stars Cut a week out of every wedding" — plain text (no role)
+- "Dana K.Sep 20, 2026" — plain text (no role)
+- "Couples used to email me lists of file names. Now they mark the frames they want and I get one clean shortlist. Exactly what proofing should be." — plain text (no role)
+- "5 out of 5 stars" — plain text (no role)
+- "Lina S.Aug 28, 2026" — plain text (no role)
+- "Forty galleries in proofing at once and nothing gets lost. Clients find their way without instructions." — plain text (no role)
+- "4 out of 5 stars Solid, setup could be clearer" — plain text (no role)
+- "Marco P.Sep 2, 2026" — plain text (no role)
+- "Works well on our Business plan. It took me a while to find where to set the selection limit — the first screen only shows the gallery picker." — plain text (no role)
+- "Aether Developer Sep 4, 2026" — plain text (no role)
+- "Thanks, Marco — the next version puts the limit on the first screen." — plain text (no role)
+- "1 out of 5 stars The selection limit stopped my client" — plain text (no role)
+- "Sam O.Jun 3, 2026" — plain text (no role)
+- "The default limit is 50 photos and my client hit it halfway through the gallery. Check the limit before you send the link." — plain text (no role)
+- **Show 4 more reviews**, button
+
+## Test: interactions (`patterns-catalog-itempage--test-interactions`)
+
+### As rendered
+
+- **Client proofing**, article
+- **Breadcrumb**, navigation
+- (no name), list
+- (no name), list item
+- **Shop**, link
+- **Plan add-ons**, link
+- **Client proofing**, link, dimmed
+- **Client proofing screenshots**, group
+- **Soft blue silk glow**, image
+- **Previous screenshot**, button
+- **Next screenshot**, button
+- "Screenshot 2 of 4: Soft blue silk glow" — plain text (no role)
+- **Client proofing**, heading, level 1
+- "by Aether" — plain text (no role)
+- **4.6 · 640 reviews**, link
+- "$8 / mo" — plain text (no role)
+- "Free for 14 days, then billed monthly. Cancel anytime." — plain text (no role)
+- **Start free trial**, button
+- "Works with" — plain text (no role)
+- "Pro plan, Business plan" — plain text (no role)
+- **Clients pick favorites and send them back in one step**, list item
+- **Notes on a single frame or the whole gallery**, list item
+- **Watermarked previews until you approve the picks**, list item
+- **Works with every gallery you already have**, list item
+- "30k installsPlan add-ons" — plain text (no role)
+- **On this page**, navigation
+- **Overview**, link
+- **Specifications**, link
+- **Reviews (640)**, link
+- **Overview**, region
+- **Overview**, heading, level 2
+- "Client proofing turns any gallery into a shortlist. Clients mark the photos they want, leave notes on single frames and send their picks back in one step, so nobody has to email lists of file names." — plain text (no role)
+- **Notes on every frame**, heading, level 3
+- "Clients can comment on one photo or on the whole gallery. The notes show beside each frame while you edit, and you mark them done as you retouch." — plain text (no role)
+- **Downloads and licenses**, heading, level 3
+- "Approved picks download as JPEG or TIFF, each with a web or print license attached. Previews stay watermarked until you approve the selection." — plain text (no role)
+- **Privacy**, heading, level 3
+- "Proofing galleries are private by default. Each client opens theirs from a link sent to their email, and you choose when the link expires." — plain text (no role)
+- **Show less**, button, expanded
+- **Specifications**, region
+- **Specifications**, heading, level 2
+- **Proofing**, region
+- **Proofing**, heading, level 3
+- "Galleries in proofing" — plain text (no role)
+- "Unlimited" — plain text (no role)
+- "Clients per gallery" — plain text (no role)
+- "Up to 20" — plain text (no role)
+- "Default selection limit" — plain text (no role)
+- **About Default selection limit**, button
+- "50 photos" — plain text (no role)
+- "Download formats" — plain text (no role)
+- "JPEG, TIFF" — plain text (no role)
+- "Link expiry" — plain text (no role)
+- "Up to 90 days" — plain text (no role)
+- **Requirements**, region
+- **Requirements**, heading, level 3
+- "Plan" — plain text (no role)
+- "Pro or Business" — plain text (no role)
+- "Largest photo" — plain text (no role)
+- "200 MB" — plain text (no role)
+- "Preview size" — plain text (no role)
+- **About Preview size**, button
+- "2,048 px" — plain text (no role)
+- **Show all 13 specifications**, button
+- **Reviews**, region
+- **Reviews**, heading, level 2
+- **Write a review**, button
+- "4.6" — plain text (no role)
+- "640 reviews" — plain text (no role)
+- **Filter by rating**, group
+- **5 stars 452 reviews**, button
+- **4 stars 118 reviews**, button
+- **3 stars 38 reviews**, button
+- **2 stars 17 reviews**, button
+- **1 star 15 reviews**, button
+- "8 reviews" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- "5 out of 5 stars Cut a week out of every wedding" — plain text (no role)
+- "Dana K.Sep 20, 2026" — plain text (no role)
+- "Couples used to email me lists of file names. Now they mark the frames they want and I get one clean shortlist. Exactly what proofing should be." — plain text (no role)
+- "5 out of 5 stars" — plain text (no role)
+- "Lina S.Aug 28, 2026" — plain text (no role)
+- "Forty galleries in proofing at once and nothing gets lost. Clients find their way without instructions." — plain text (no role)
+- "4 out of 5 stars Solid, setup could be clearer" — plain text (no role)
+- "Marco P.Sep 2, 2026" — plain text (no role)
+- "Works well on our Business plan. It took me a while to find where to set the selection limit — the first screen only shows the gallery picker." — plain text (no role)
+- "Aether Developer Sep 4, 2026" — plain text (no role)
+- "Thanks, Marco — the next version puts the limit on the first screen." — plain text (no role)
+- "1 out of 5 stars The selection limit stopped my client" — plain text (no role)
+- "Sam O.Jun 3, 2026" — plain text (no role)
+- "The default limit is 50 photos and my client hit it halfway through the gallery. Check the limit before you send the link." — plain text (no role)
+- **Show 4 more reviews**, button
+
+### Focus combobox "Sort by", press ArrowDown
+
+- **Client proofing**, article
+- **Client proofing screenshots**, group
+- "Screenshot 2 of 4: Soft blue silk glow" — plain text (no role)
+- **Reviews**, region
+- "8 reviews" — plain text (no role)
+- **Sort by**, list box
+- **Most relevant**, option, selected
+- **Newest**, option
+- **Lowest rated**, option
+- **Highest rated**, option
+
+### Type "zqxjv"
+
+- **Client proofing**, article
+- **Breadcrumb**, navigation
+- (no name), list
+- (no name), list item
+- **Shop**, link
+- **Plan add-ons**, link
+- **Client proofing**, link, dimmed
+- **Client proofing screenshots**, group
+- **Soft blue silk glow**, image
+- **Previous screenshot**, button
+- **Next screenshot**, button
+- "Screenshot 2 of 4: Soft blue silk glow" — plain text (no role)
+- **Client proofing**, heading, level 1
+- "by Aether" — plain text (no role)
+- **4.6 · 640 reviews**, link
+- "$8 / mo" — plain text (no role)
+- "Free for 14 days, then billed monthly. Cancel anytime." — plain text (no role)
+- **Start free trial**, button
+- "Works with" — plain text (no role)
+- "Pro plan, Business plan" — plain text (no role)
+- **Clients pick favorites and send them back in one step**, list item
+- **Notes on a single frame or the whole gallery**, list item
+- **Watermarked previews until you approve the picks**, list item
+- **Works with every gallery you already have**, list item
+- "30k installsPlan add-ons" — plain text (no role)
+- **On this page**, navigation
+- **Overview**, link
+- **Specifications**, link
+- **Reviews (640)**, link
+- **Overview**, region
+- **Overview**, heading, level 2
+- "Client proofing turns any gallery into a shortlist. Clients mark the photos they want, leave notes on single frames and send their picks back in one step, so nobody has to email lists of file names." — plain text (no role)
+- **Notes on every frame**, heading, level 3
+- "Clients can comment on one photo or on the whole gallery. The notes show beside each frame while you edit, and you mark them done as you retouch." — plain text (no role)
+- **Downloads and licenses**, heading, level 3
+- "Approved picks download as JPEG or TIFF, each with a web or print license attached. Previews stay watermarked until you approve the selection." — plain text (no role)
+- **Privacy**, heading, level 3
+- "Proofing galleries are private by default. Each client opens theirs from a link sent to their email, and you choose when the link expires." — plain text (no role)
+- **Show less**, button, expanded
+- **Specifications**, region
+- **Specifications**, heading, level 2
+- **Proofing**, region
+- **Proofing**, heading, level 3
+- "Galleries in proofing" — plain text (no role)
+- "Unlimited" — plain text (no role)
+- "Clients per gallery" — plain text (no role)
+- "Up to 20" — plain text (no role)
+- "Default selection limit" — plain text (no role)
+- **About Default selection limit**, button
+- "50 photos" — plain text (no role)
+- "Download formats" — plain text (no role)
+- "JPEG, TIFF" — plain text (no role)
+- "Link expiry" — plain text (no role)
+- "Up to 90 days" — plain text (no role)
+- **Requirements**, region
+- **Requirements**, heading, level 3
+- "Plan" — plain text (no role)
+- "Pro or Business" — plain text (no role)
+- "Largest photo" — plain text (no role)
+- "200 MB" — plain text (no role)
+- "Preview size" — plain text (no role)
+- **About Preview size**, button
+- "2,048 px" — plain text (no role)
+- **Show all 13 specifications**, button
+- **Reviews**, region
+- **Reviews**, heading, level 2
+- **Write a review**, button
+- "4.6" — plain text (no role)
+- "640 reviews" — plain text (no role)
+- **Filter by rating**, group
+- **5 stars 452 reviews**, button
+- **4 stars 118 reviews**, button
+- **3 stars 38 reviews**, button
+- **2 stars 17 reviews**, button
+- **1 star 15 reviews**, button
+- "8 reviews" — plain text (no role)
+- "Sort by" — plain text (no role)
+- **Sort by**, combo box, collapsed
+- "5 out of 5 stars Cut a week out of every wedding" — plain text (no role)
+- "Dana K.Sep 20, 2026" — plain text (no role)
+- "Couples used to email me lists of file names. Now they mark the frames they want and I get one clean shortlist. Exactly what proofing should be." — plain text (no role)
+- "5 out of 5 stars" — plain text (no role)
+- "Lina S.Aug 28, 2026" — plain text (no role)
+- "Forty galleries in proofing at once and nothing gets lost. Clients find their way without instructions." — plain text (no role)
+- "4 out of 5 stars Solid, setup could be clearer" — plain text (no role)
+- "Marco P.Sep 2, 2026" — plain text (no role)
+- "Works well on our Business plan. It took me a while to find where to set the selection limit — the first screen only shows the gallery picker." — plain text (no role)
+- "Aether Developer Sep 4, 2026" — plain text (no role)
+- "Thanks, Marco — the next version puts the limit on the first screen." — plain text (no role)
+- "1 out of 5 stars The selection limit stopped my client" — plain text (no role)
+- "Sam O.Jun 3, 2026" — plain text (no role)
+- "The default limit is 50 photos and my client hit it halfway through the gallery. Check the limit before you send the link." — plain text (no role)
+- **Show 4 more reviews**, button

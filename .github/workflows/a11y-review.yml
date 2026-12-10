@@ -1,0 +1,129 @@
+# Accessibility review of every change to main that touches components,
+# styles or tokens (a11y-kit's change review: packages/a11y-kit/review/agent.md).
+#
+# The review is an opinion, never a verdict: CI's a11y job decides. The agent
+# reads the change against WCAG 2.2 A/AA, minus what the scripts already prove,
+# and writes findings.json. A separate job, without the agent, checks the
+# findings (schema, level, pre-flight), opens one issue per violation or
+# design decision (label a11y-review; the same finding is not filed twice)
+# and posts one comment on the commit. Close an issue as completed when the
+# finding was right and as not planned when it was wrong;
+# `a11y-kit review-precision` counts them.
+#
+# Auth: the Claude subscription of the repository owner, through the
+# CLAUDE_CODE_OAUTH_TOKEN secret (made with `claude setup-token`), read by
+# Claude Code (`claude -p`) on the runner. Without the
+# secret the workflow does nothing. The agent job can only read the
+# repository; it has no GitHub token with write access and no network tools.
+#
+# Manual run: Actions → a11y review → Run workflow, with a commit range.
+
+name: a11y review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/theya-shadcn/src/components/**'
+      - 'packages/theya-shadcn/src/styles/**'
+      - 'packages/tokens/src/**'
+  workflow_dispatch:
+    inputs:
+      from:
+        description: 'Review from this commit (exclusive)'
+        required: true
+      to:
+        description: 'Review up to this commit (default: main)'
+        required: false
+
+# One review at a time, oldest first: agents push often.
+concurrency:
+  group: a11y-review
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      HAS_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+    outputs:
+      files: ${{ steps.review.outputs.files }}
+      from: ${{ steps.range.outputs.from }}
+      to: ${{ steps.range.outputs.to }}
+    steps:
+      - name: No token, no review
+        if: env.HAS_TOKEN != 'true'
+        run: echo "::notice::CLAUDE_CODE_OAUTH_TOKEN is not set — skipping the accessibility review."
+
+      - uses: actions/checkout@v4
+        if: env.HAS_TOKEN == 'true'
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.to || github.sha }}
+
+      # A manual run on an older commit reviews that commit's files with today's
+      # kit, registry and accepted deviations (the commit may predate them).
+      - name: Kit from main
+        if: env.HAS_TOKEN == 'true' && inputs.to != ''
+        run: |
+          git fetch -q origin main
+          git checkout origin/main -- .github/actions/a11y-review packages/a11y-kit packages/theya-shadcn/a11y-kit.config.mjs packages/theya-shadcn/a11y/registry.json packages/theya-shadcn/a11y/manual.json
+          git reset -q
+
+      - name: Range
+        id: range
+        if: env.HAS_TOKEN == 'true'
+        env:
+          FROM: ${{ inputs.from || github.event.before }}
+        run: |
+          TO=$(git rev-parse HEAD)
+          # A new branch or a force-push leaves no usable "before": review the last commit.
+          if [ -z "$FROM" ] || ! git cat-file -e "$FROM^{commit}" 2>/dev/null; then FROM=$(git rev-parse HEAD~1); fi
+          echo "from=$FROM" >> "$GITHUB_OUTPUT"
+          echo "to=$TO" >> "$GITHUB_OUTPUT"
+
+      - name: Review
+        id: review
+        if: env.HAS_TOKEN == 'true'
+        uses: ./.github/actions/a11y-review
+        with:
+          from: ${{ steps.range.outputs.from }}
+          to: ${{ steps.range.outputs.to }}
+          oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_TOKEN == 'true' && steps.review.outputs.files != '0'
+        with:
+          name: a11y-review
+          path: a11y-review-run/
+          if-no-files-found: warn
+
+  post:
+    needs: review
+    if: needs.review.outputs.files != '' && needs.review.outputs.files != '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write # commit comments
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: a11y-review
+          path: ${{ runner.temp }}/review
+      - name: Check findings, open issues, comment
+        working-directory: packages/theya-shadcn
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # The agent's raw findings, for the run log (the posted comment shows what survived the check).
+          cat "$RUNNER_TEMP/review/findings.json" || true
+          node ../a11y-kit/bin/a11y-kit.mjs review-post ${{ github.event_name == 'workflow_dispatch' && '--always' || '' }} \
+            --findings "$RUNNER_TEMP/review/findings.json" \
+            --sha ${{ needs.review.outputs.to }} \
+            --change "${{ needs.review.outputs.from }}..${{ needs.review.outputs.to }}" \
+            --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"

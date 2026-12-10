@@ -1,0 +1,210 @@
+/*
+ * Gradient canvas (gr-01, 2026-11-14).
+ *
+ * `data-canvas="gradient"` on a page, hero or app screen paints the theme's
+ * gradient (profile field `gradient` → --gradient-canvas, see PROFILES.md;
+ * a theme without one falls back to its flat primary fill) with a grain
+ * overlay. `data-canvas-blooms` adds the theme's light patches (see
+ * below). What lies
+ * directly on it is white: text, icons, borders, the
+ * focus ring, and buttons (filled = white pill with ink text, tonal and
+ * outlined = glass, ghost = white text). White cards (Card, or any
+ * container with data-surface="card") bring back the theme's own values,
+ * so everything inside a card is the regular light theme.
+ *
+ * Dark ink (profile `gradient.ink`, ember): a bright canvas where all of
+ * the above is that dark color instead, glass is white 20% without
+ * dimming, and the filled button is an ink pill with white text.
+ * Every gradient theme writes its whole --gradient-ink* / --gradient-glass*
+ * / --gradient-pill* set (build-profiles.mjs). The defaults below are for
+ * a theme without a gradient: the flat primary with the theme's own
+ * on-primary ink, and glass reduced to an outline (any fill over the flat
+ * primary pulled white text under 4.5:1, a11y scan 23.11).
+ *
+ * Contrast: build-profiles.mjs checks white text (or the ink) 4.5:1 on the base and
+ * every spot color, bare and under glass (backdrop brightness 0.85 + white
+ * 12%, the values below — keep them in sync with GLASS_DIM / GLASS_ALPHA).
+ *
+ * Unlayered, like the token files: it beats Button's layered utilities
+ * without !important.
+ */
+
+/* The theme's own values, captured where the theme is set, so a card on
+   the canvas can restore them. */
+:where(:root, [data-theme], [data-brand]):not([data-canvas='gradient'] *) {
+  --theya-own-text: var(--color-text-text);
+  --theya-own-text-subtle: var(--color-text-text-subtle);
+  --theya-own-text-subtler: var(--color-text-text-subtler);
+  --theya-own-icon: var(--color-icon-icon);
+  --theya-own-icon-subtle: var(--color-icon-icon-subtle);
+  --theya-own-border-subtle: var(--color-border-border-subtle);
+  --theya-own-border-subtler: var(--color-border-border-subtler);
+  --theya-own-focus-ring: var(--color-focus-focus-ring);
+  --theya-own-neutral-subtle: var(--color-bg-neutral-bg-neutral-subtle);
+  --theya-own-icon-primary: var(--color-icon-icon-primary);
+}
+
+[data-canvas='gradient'] {
+  position: relative;
+  isolation: isolate;
+  /* The gradient is painted by ::after, a descendant, so it can follow the
+     canvas's own width through a container query (see below). */
+  container-type: inline-size;
+  background-color: var(--gradient-canvas-base, var(--color-bg-primary-bg-primary));
+  color: var(--gradient-ink, var(--color-text-text-on-primary));
+
+  --glass-bg: var(--gradient-glass-bg, transparent);
+  --glass-bg-hover: var(--gradient-glass-bg-hover, color-mix(in srgb, var(--color-text-text-on-primary) 12%, transparent));
+  --glass-bg-pressed: var(--gradient-glass-bg-pressed, color-mix(in srgb, var(--color-text-text-on-primary) 8%, transparent));
+  --glass-border: var(--gradient-glass-border, color-mix(in srgb, var(--color-text-text-on-primary) 45%, transparent));
+  --glass-filter: var(--gradient-glass-filter, none);
+  /* Card shadow tinted with the canvas's darkest color: a gray shadow on a
+     colored ground reads as dirt. */
+  --gradient-card-shadow: 0 24px 48px -16px color-mix(in oklab, var(--gradient-canvas-shadow, #000) 55%, transparent),
+    0 4px 12px -4px color-mix(in oklab, var(--gradient-canvas-shadow, #000) 30%, transparent);
+
+  --color-text-text: var(--gradient-ink, var(--color-text-text-on-primary));
+  /* Secondary text is the full ink: the build checks the ink at 4.5:1 on
+     the canvas's lightest point, and anything paler failed there (white
+     86% on the flat primary fallback 4.25:1, a11y scan 23.11). Hierarchy
+     on the canvas comes from size and weight. */
+  --color-text-text-subtle: var(--gradient-ink, var(--color-text-text-on-primary));
+  --color-text-text-subtler: var(--gradient-ink, var(--color-text-text-on-primary));
+  --color-icon-icon: var(--gradient-ink, var(--color-text-text-on-primary));
+  --color-icon-icon-subtle: var(--gradient-ink, var(--color-text-text-on-primary));
+  --color-border-border-subtle: var(--gradient-ink-line, color-mix(in srgb, var(--color-text-text-on-primary) 30%, transparent));
+  --color-border-border-subtler: var(--gradient-ink-line-subtler, color-mix(in srgb, var(--color-text-text-on-primary) 18%, transparent));
+  --color-focus-focus-ring: var(--gradient-ink-focus, color-mix(in srgb, var(--color-text-text-on-primary) 85%, transparent));
+  /* Tracks (Progress, Slider) and their fill: ink on ink. */
+  --color-bg-neutral-bg-neutral-subtle: var(--gradient-ink-track, color-mix(in srgb, var(--color-text-text-on-primary) 22%, transparent));
+  --color-icon-icon-primary: var(--gradient-ink, var(--color-text-text-on-primary));
+}
+
+/* Blooms (landing heroes): light patches the theme places where only
+   cards lie, such as Dusk's gray-lilac bottom left corner (profile
+   `gradient.spots[].bloom`). Not on app screens, where buttons sit there. */
+[data-canvas='gradient']::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  border-radius: inherit;
+  background-image: var(--gradient-canvas, none);
+}
+[data-canvas='gradient'][data-canvas-blooms]::after {
+  background-image: var(--gradient-canvas-blooms, var(--gradient-canvas, none));
+}
+/* The mesh is drawn for a landscape box (spot sizes are % of each side). On
+   a narrow, tall canvas (an app screen) the spots would stretch into
+   vertical streaks: draw it about square instead and show its left part,
+   with the coral, as the reference does on phones. */
+@container (max-width: 640px) {
+  [data-canvas='gradient']::after {
+    background-size: 220% 100%;
+    background-position: 30% 0;
+  }
+}
+
+/* Grain: breaks up banding and makes the gradient read as material. */
+[data-canvas='gradient']::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: var(--gradient-grain, 0.14);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.2 -0.1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+[data-canvas='gradient'] [data-surface='card'] {
+  color: var(--theya-own-text);
+  --color-text-text: var(--theya-own-text);
+  --color-text-text-subtle: var(--theya-own-text-subtle);
+  --color-text-text-subtler: var(--theya-own-text-subtler);
+  --color-icon-icon: var(--theya-own-icon);
+  --color-icon-icon-subtle: var(--theya-own-icon-subtle);
+  --color-border-border-subtle: var(--theya-own-border-subtle);
+  --color-border-border-subtler: var(--theya-own-border-subtler);
+  --color-focus-focus-ring: var(--theya-own-focus-ring);
+  --color-bg-neutral-bg-neutral-subtle: var(--theya-own-neutral-subtle);
+  --color-icon-icon-primary: var(--theya-own-icon-primary);
+}
+
+/* White cards on the canvas: no gray border, a tinted soft shadow, the
+   largest radius, and 90% white over a blur, so the canvas glows through a
+   little. Worst case for text: text-subtler on 90% white over the darkest
+   canvas color (Dusk #3b2b50) is 4.8:1. */
+[data-canvas='gradient'] [data-slot='card'][data-surface='card'] {
+  border-color: transparent;
+  border-radius: var(--size-border-radius-border-radius-5xl);
+  background-color: color-mix(in srgb, var(--color-bg-surface-bg-surface) 90%, transparent);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  box-shadow: var(--gradient-card-shadow);
+}
+
+/* Glass: a translucent white panel over the canvas (rows, chips, nav). */
+.glass {
+  background-color: var(--glass-bg, rgb(255 255 255 / 0.12));
+  border: 1px solid var(--glass-border, rgb(255 255 255 / 0.3));
+  -webkit-backdrop-filter: var(--glass-filter, blur(24px) brightness(0.85));
+  backdrop-filter: var(--glass-filter, blur(24px) brightness(0.85));
+}
+
+/* Buttons lying on the canvas (not inside a card on it). */
+[data-canvas='gradient'] [data-slot='button']:not([data-canvas='gradient'] [data-surface='card'] *) {
+  &[data-appearance='filled'] {
+    background-color: var(--gradient-pill-bg, var(--color-text-text-on-primary));
+    /* The canvas's darkest color, not the theme's text: in the dark theme
+       that is light, and it would vanish on the white pill. */
+    color: var(--gradient-pill-text, var(--color-bg-primary-bg-primary));
+    border-color: transparent;
+    &:hover:not(:disabled, [aria-disabled='true']) { background-color: var(--gradient-pill-bg-hover, color-mix(in srgb, var(--color-text-text-on-primary) 90%, transparent)); }
+    &:active:not(:disabled, [aria-disabled='true']) { background-color: var(--gradient-pill-bg-pressed, color-mix(in srgb, var(--color-text-text-on-primary) 80%, transparent)); }
+    & svg { color: currentColor; }
+  }
+  &:is([data-appearance='tonal'], [data-appearance='outlined']) {
+    background-color: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    color: var(--gradient-ink, var(--color-text-text-on-primary));
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    &:hover:not(:disabled, [aria-disabled='true']) { background-color: var(--glass-bg-hover); }
+    &:active:not(:disabled, [aria-disabled='true']) { background-color: var(--glass-bg-pressed); }
+    & svg { color: currentColor; }
+  }
+  &[data-appearance='ghost'] {
+    color: var(--gradient-ink, var(--color-text-text-on-primary));
+    &:hover:not(:disabled, [aria-disabled='true']) { background-color: var(--glass-bg); }
+    &:active:not(:disabled, [aria-disabled='true']) { background-color: var(--glass-bg-pressed); }
+    & svg { color: currentColor; }
+  }
+}
+
+@media (forced-colors: active) {
+  [data-canvas='gradient']::before { display: none; }
+}
+
+/* A photo ground (SectionPanel image) is its own layer, ImageGround, under
+   the grain; SectionPanel sets --gradient-canvas to none so the mesh is not
+   drawn beneath it. */
+
+/* Toggle groups lying on the canvas (the pricing period switch): the
+   theme's tonal "on" fill would sit under the canvas ink. Off = glass with
+   the ink; on = the same pill as a filled button. */
+[data-canvas='gradient'] [data-slot='toggle-group-item']:not([data-canvas='gradient'] [data-surface='card'] *) {
+  color: var(--gradient-ink, var(--color-text-text-on-primary));
+  background-color: var(--glass-bg);
+  --tw-shadow: inset 0 0 0 1px var(--glass-border);
+  box-shadow: inset 0 0 0 1px var(--glass-border);
+  &:hover:not(:disabled) { background-color: var(--glass-bg-hover); }
+  &[data-state='on'] {
+    background-color: var(--gradient-pill-bg, var(--color-text-text-on-primary));
+    color: var(--gradient-pill-text, var(--color-bg-primary-bg-primary));
+    box-shadow: none;
+  }
+  & svg { color: currentColor; }
+}

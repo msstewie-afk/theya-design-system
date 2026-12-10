@@ -1,0 +1,1018 @@
+# DataGridCell: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## All Kinds (`data-datagridcell--all-kinds`)
+
+### As rendered
+
+- (no name), table
+- (no name), rowgroup
+- **text Golden hour**, row
+- **text**, row header
+- **Golden hour**, cell
+- **mono a1b2c3d4**, row
+- **mono**, row header
+- **a1b2c3d4**, cell
+- **primary Golden hour Helios Studio**, row
+- **primary**, row header
+- **Golden hour Helios Studio**, cell
+- **status Active**, row
+- **status**, row header
+- **Active**, cell
+- **badge Active**, row
+- **badge**, row header
+- **usage**, row header
+- **input Golden hour Clear Title**, row
+- **input**, row header
+- **Golden hour Clear Title**, cell
+- **Title**, edit text
+- **Clear Title**, button
+- **select**, row
+- **select**, row header
+- (no name), cell
+- **Status**, combo box, collapsed
+- **switch Downloads**, row
+- **switch**, row header
+- **Downloads**, cell
+- **Downloads**, switch, checked
+- **slider 40%**, row
+- **slider**, row header
+- **40%**, cell
+- **Watermark opacity**, slider
+- **loading**, row
+- **loading**, row header
+
+### Focus combobox "Status", press ArrowDown
+
+- **Status**, list box
+- **Active**, option, selected
+- **Paused**, option
+
+### Type "zqxjv"
+
+- (no name), table
+- (no name), rowgroup
+- **text Golden hour**, row
+- **text**, row header
+- **Golden hour**, cell
+- **mono a1b2c3d4**, row
+- **mono**, row header
+- **a1b2c3d4**, cell
+- **primary Golden hour Helios Studio**, row
+- **primary**, row header
+- **Golden hour Helios Studio**, cell
+- **status Active**, row
+- **status**, row header
+- **Active**, cell
+- **badge Active**, row
+- **badge**, row header
+- **usage**, row header
+- **input Golden hour Clear Title**, row
+- **input**, row header
+- **Golden hour Clear Title**, cell
+- **Title**, edit text
+- **Clear Title**, button
+- **select**, row
+- **select**, row header
+- (no name), cell
+- **Status**, combo box, collapsed
+- **switch Downloads**, row
+- **switch**, row header
+- **Downloads**, cell
+- **Downloads**, switch, checked
+- **slider 40%**, row
+- **slider**, row header
+- **40%**, cell
+- **Watermark opacity**, slider
+- **loading**, row
+- **loading**, row header
+
+## Editable (`data-datagridcell--editable`)
+
+### As rendered
+
+- (no name), table
+- (no name), rowgroup
+- **kind=\"input\" Golden hour at the lake Clear Title for Golden hour**, row
+- **kind=\"input\"**, row header
+- **Golden hour at the lake Clear Title for Golden hour**, cell
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **mono helios.aether.photo Clear Client portal for Golden hour**, row
+- **mono**, row header
+- **helios.aether.photo Clear Client portal for Golden hour**, cell
+- **Client portal for Golden hour**, edit text
+- **Clear Client portal for Golden hour**, button
+- **invalid selene weddings A portal address cannot contain spaces**, row
+- **invalid**, row header
+- **selene weddings A portal address cannot contain spaces**, cell
+- **Client portal for Blue hour**, edit text, invalid
+- "A portal address cannot contain spaces" — plain text (no role)
+- **disabled eos-portraits.aether.photo**, row
+- **disabled**, row header
+- **eos-portraits.aether.photo**, cell
+- **Client portal for First light**, edit text, dimmed
+- **kind=\"select\"**, row
+- **kind=\"select\"**, row header
+- (no name), cell
+- **License for Golden hour**, combo box, collapsed
+- **invalid Choose a license**, row
+- **Choose a license**, cell
+- **License for Blue hour**, combo box, invalid, collapsed
+- "Choose a license" — plain text (no role)
+- **disabled**, row
+- **License for First light**, combo box, dimmed, collapsed
+- **kind=\"date-range\" Proofing period for Golden hour**, row
+- **kind=\"date-range\"**, row header
+- **Proofing period for Golden hour**, cell
+- **Proofing period for Golden hour**, button
+- **disabled Proofing period for First light**, row
+- **Proofing period for First light**, cell
+- **Proofing period for First light**, button, dimmed
+
+### Focus combobox "License for Golden hour", press ArrowDown
+
+- **License for Golden hour**, list box
+- **Web**, option, selected
+- **Personal**, option
+- **Print**, option
+
+### Type "zqxjv"
+
+- (no name), table
+- (no name), rowgroup
+- **kind=\"input\" Golden hour at the lake Clear Title for Golden hour**, row
+- **kind=\"input\"**, row header
+- **Golden hour at the lake Clear Title for Golden hour**, cell
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **mono helios.aether.photo Clear Client portal for Golden hour**, row
+- **mono**, row header
+- **helios.aether.photo Clear Client portal for Golden hour**, cell
+- **Client portal for Golden hour**, edit text
+- **Clear Client portal for Golden hour**, button
+- **invalid selene weddings A portal address cannot contain spaces**, row
+- **invalid**, row header
+- **selene weddings A portal address cannot contain spaces**, cell
+- **Client portal for Blue hour**, edit text, invalid
+- "A portal address cannot contain spaces" — plain text (no role)
+- **disabled eos-portraits.aether.photo**, row
+- **disabled**, row header
+- **eos-portraits.aether.photo**, cell
+- **Client portal for First light**, edit text, dimmed
+- **kind=\"select\"**, row
+- **kind=\"select\"**, row header
+- (no name), cell
+- **License for Golden hour**, combo box, collapsed
+- **invalid Choose a license**, row
+- **Choose a license**, cell
+- **License for Blue hour**, combo box, invalid, collapsed
+- "Choose a license" — plain text (no role)
+- **disabled**, row
+- **License for First light**, combo box, dimmed, collapsed
+- **kind=\"date-range\" Proofing period for Golden hour**, row
+- **kind=\"date-range\"**, row header
+- **Proofing period for Golden hour**, cell
+- **Proofing period for Golden hour**, button
+- **disabled Proofing period for First light**, row
+- **Proofing period for First light**, cell
+- **Proofing period for First light**, button, dimmed
+
+### Focus combobox "License for Blue hour", press ArrowDown
+
+- **License for Blue hour**, list box
+- **Web**, option
+- **Personal**, option
+- **Print**, option
+
+### Type "zqxjv"
+
+- (no name), table
+- (no name), rowgroup
+- **kind=\"input\" Golden hour at the lake Clear Title for Golden hour**, row
+- **kind=\"input\"**, row header
+- **Golden hour at the lake Clear Title for Golden hour**, cell
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **mono helios.aether.photo Clear Client portal for Golden hour**, row
+- **mono**, row header
+- **helios.aether.photo Clear Client portal for Golden hour**, cell
+- **Client portal for Golden hour**, edit text
+- **Clear Client portal for Golden hour**, button
+- **invalid selene weddings A portal address cannot contain spaces**, row
+- **invalid**, row header
+- **selene weddings A portal address cannot contain spaces**, cell
+- **Client portal for Blue hour**, edit text, invalid
+- "A portal address cannot contain spaces" — plain text (no role)
+- **disabled eos-portraits.aether.photo**, row
+- **disabled**, row header
+- **eos-portraits.aether.photo**, cell
+- **Client portal for First light**, edit text, dimmed
+- **kind=\"select\"**, row
+- **kind=\"select\"**, row header
+- (no name), cell
+- **License for Golden hour**, combo box, collapsed
+- **invalid Choose a license**, row
+- **Choose a license**, cell
+- **License for Blue hour**, combo box, invalid, collapsed
+- "Choose a license" — plain text (no role)
+- **disabled**, row
+- **License for First light**, combo box, dimmed, collapsed
+- **kind=\"date-range\" Proofing period for Golden hour**, row
+- **kind=\"date-range\"**, row header
+- **Proofing period for Golden hour**, cell
+- **Proofing period for Golden hour**, button
+- **disabled Proofing period for First light**, row
+- **Proofing period for First light**, cell
+- **Proofing period for First light**, button, dimmed
+
+### Focus button "Proofing period for Golden hour", press Enter
+
+- (no name), table
+- (no name), rowgroup
+- **kind=\"input\" Golden hour at the lake Clear Title for Golden hour**, row
+- **kind=\"input\"**, row header
+- **Golden hour at the lake Clear Title for Golden hour**, cell
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **mono helios.aether.photo Clear Client portal for Golden hour**, row
+- **mono**, row header
+- **helios.aether.photo Clear Client portal for Golden hour**, cell
+- **Client portal for Golden hour**, edit text
+- **Clear Client portal for Golden hour**, button
+- **invalid selene weddings A portal address cannot contain spaces**, row
+- **invalid**, row header
+- **selene weddings A portal address cannot contain spaces**, cell
+- **Client portal for Blue hour**, edit text, invalid
+- "A portal address cannot contain spaces" — plain text (no role)
+- **disabled eos-portraits.aether.photo**, row
+- **disabled**, row header
+- **eos-portraits.aether.photo**, cell
+- **Client portal for First light**, edit text, dimmed
+- **kind=\"select\"**, row
+- **kind=\"select\"**, row header
+- (no name), cell
+- **License for Golden hour**, combo box, collapsed
+- **invalid Choose a license**, row
+- **Choose a license**, cell
+- **License for Blue hour**, combo box, invalid, collapsed
+- "Choose a license" — plain text (no role)
+- **disabled**, row
+- **License for First light**, combo box, dimmed, collapsed
+- **kind=\"date-range\" Proofing period for Golden hour**, row
+- **kind=\"date-range\"**, row header
+- **Proofing period for Golden hour**, cell
+- **Proofing period for Golden hour**, button, expanded
+- **disabled Proofing period for First light**, row
+- **Proofing period for First light**, cell
+- **Proofing period for First light**, button, dimmed
+- **Proofing period for Golden hour**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **September 2026**, polite announcement
+- **September 2026**, grid
+- **Sunday, August 30th, 2026 Monday, August 31st, 2026 Tuesday, September 1st, 2026, selected Wednesday, September 2nd, 2026, selected Thursday, September 3rd, 2026, selected Friday, September 4th, 2026, selected Saturday, September 5th, 2026, selected**, row
+- **Sunday, August 30th, 2026**, gridcell
+- **Sunday, August 30th, 2026**, button
+- **Monday, August 31st, 2026**, gridcell
+- **Monday, August 31st, 2026**, button
+- **Tuesday, September 1st, 2026, selected**, gridcell, selected
+- **Tuesday, September 1st, 2026, selected**, button
+- **Wednesday, September 2nd, 2026, selected**, gridcell, selected
+- **Wednesday, September 2nd, 2026, selected**, button
+- **Thursday, September 3rd, 2026, selected**, gridcell, selected
+- **Thursday, September 3rd, 2026, selected**, button
+- **Friday, September 4th, 2026, selected**, gridcell, selected
+- **Friday, September 4th, 2026, selected**, button
+- **Saturday, September 5th, 2026, selected**, gridcell, selected
+- **Saturday, September 5th, 2026, selected**, button
+- **Sunday, September 6th, 2026, selected Monday, September 7th, 2026, selected Tuesday, September 8th, 2026, selected Wednesday, September 9th, 2026, selected Thursday, September 10th, 2026, selected Friday, September 11th, 2026, selected Saturday, September 12th, 2026, selected**, row
+- **Sunday, September 6th, 2026, selected**, gridcell, selected
+- **Sunday, September 6th, 2026, selected**, button
+- **Monday, September 7th, 2026, selected**, gridcell, selected
+- **Monday, September 7th, 2026, selected**, button
+- **Tuesday, September 8th, 2026, selected**, gridcell, selected
+- **Tuesday, September 8th, 2026, selected**, button
+- **Wednesday, September 9th, 2026, selected**, gridcell, selected
+- **Wednesday, September 9th, 2026, selected**, button
+- **Thursday, September 10th, 2026, selected**, gridcell, selected
+- **Thursday, September 10th, 2026, selected**, button
+- **Friday, September 11th, 2026, selected**, gridcell, selected
+- **Friday, September 11th, 2026, selected**, button
+- **Saturday, September 12th, 2026, selected**, gridcell, selected
+- **Saturday, September 12th, 2026, selected**, button
+- **Sunday, September 13th, 2026, selected Monday, September 14th, 2026, selected Tuesday, September 15th, 2026, selected Wednesday, September 16th, 2026, selected Thursday, September 17th, 2026, selected Friday, September 18th, 2026, selected Saturday, September 19th, 2026, selected**, row
+- **Sunday, September 13th, 2026, selected**, gridcell, selected
+- **Sunday, September 13th, 2026, selected**, button
+- **Monday, September 14th, 2026, selected**, gridcell, selected
+- **Monday, September 14th, 2026, selected**, button
+- **Tuesday, September 15th, 2026, selected**, gridcell, selected
+- **Tuesday, September 15th, 2026, selected**, button
+- **Wednesday, September 16th, 2026, selected**, gridcell, selected
+- **Wednesday, September 16th, 2026, selected**, button
+- **Thursday, September 17th, 2026, selected**, gridcell, selected
+- **Thursday, September 17th, 2026, selected**, button
+- **Friday, September 18th, 2026, selected**, gridcell, selected
+- **Friday, September 18th, 2026, selected**, button
+- **Saturday, September 19th, 2026, selected**, gridcell, selected
+- **Saturday, September 19th, 2026, selected**, button
+- **Sunday, September 20th, 2026, selected Monday, September 21st, 2026, selected Tuesday, September 22nd, 2026, selected Wednesday, September 23rd, 2026, selected Thursday, September 24th, 2026, selected Friday, September 25th, 2026, selected Saturday, September 26th, 2026, selected**, row
+- **Sunday, September 20th, 2026, selected**, gridcell, selected
+- **Sunday, September 20th, 2026, selected**, button
+- **Monday, September 21st, 2026, selected**, gridcell, selected
+- **Monday, September 21st, 2026, selected**, button
+- **Tuesday, September 22nd, 2026, selected**, gridcell, selected
+- **Tuesday, September 22nd, 2026, selected**, button
+- **Wednesday, September 23rd, 2026, selected**, gridcell, selected
+- **Wednesday, September 23rd, 2026, selected**, button
+- **Thursday, September 24th, 2026, selected**, gridcell, selected
+- **Thursday, September 24th, 2026, selected**, button
+- **Friday, September 25th, 2026, selected**, gridcell, selected
+- **Friday, September 25th, 2026, selected**, button
+- **Saturday, September 26th, 2026, selected**, gridcell, selected
+- **Saturday, September 26th, 2026, selected**, button
+- **Sunday, September 27th, 2026, selected Monday, September 28th, 2026, selected Tuesday, September 29th, 2026, selected Wednesday, September 30th, 2026, selected Thursday, October 1st, 2026 Friday, October 2nd, 2026 Saturday, October 3rd, 2026**, row
+- **Sunday, September 27th, 2026, selected**, gridcell, selected
+- **Sunday, September 27th, 2026, selected**, button
+- **Monday, September 28th, 2026, selected**, gridcell, selected
+- **Monday, September 28th, 2026, selected**, button
+- **Tuesday, September 29th, 2026, selected**, gridcell, selected
+- **Tuesday, September 29th, 2026, selected**, button
+- **Wednesday, September 30th, 2026, selected**, gridcell, selected
+- **Wednesday, September 30th, 2026, selected**, button
+- **Thursday, October 1st, 2026**, gridcell
+- **Thursday, October 1st, 2026**, button
+- **Friday, October 2nd, 2026**, gridcell
+- **Friday, October 2nd, 2026**, button
+- **Saturday, October 3rd, 2026**, gridcell
+- **Saturday, October 3rd, 2026**, button
+- **October 2026**, polite announcement
+- **October 2026**, grid
+- **Sunday, October 4th, 2026 Monday, October 5th, 2026 Tuesday, October 6th, 2026 Wednesday, October 7th, 2026 Thursday, October 8th, 2026 Friday, October 9th, 2026 Saturday, October 10th, 2026**, row
+- **Sunday, October 4th, 2026**, gridcell
+- **Sunday, October 4th, 2026**, button
+- **Monday, October 5th, 2026**, gridcell
+- **Monday, October 5th, 2026**, button
+- **Tuesday, October 6th, 2026**, gridcell
+- **Tuesday, October 6th, 2026**, button
+- **Wednesday, October 7th, 2026**, gridcell
+- **Wednesday, October 7th, 2026**, button
+- **Thursday, October 8th, 2026**, gridcell
+- **Thursday, October 8th, 2026**, button
+- **Friday, October 9th, 2026**, gridcell
+- **Friday, October 9th, 2026**, button
+- **Saturday, October 10th, 2026**, gridcell
+- **Saturday, October 10th, 2026**, button
+- **Sunday, October 11th, 2026 Monday, October 12th, 2026 Tuesday, October 13th, 2026 Wednesday, October 14th, 2026 Thursday, October 15th, 2026 Friday, October 16th, 2026 Saturday, October 17th, 2026**, row
+- **Sunday, October 11th, 2026**, gridcell
+- **Sunday, October 11th, 2026**, button
+- **Monday, October 12th, 2026**, gridcell
+- **Monday, October 12th, 2026**, button
+- **Tuesday, October 13th, 2026**, gridcell
+- **Tuesday, October 13th, 2026**, button
+- **Wednesday, October 14th, 2026**, gridcell
+- **Wednesday, October 14th, 2026**, button
+- **Thursday, October 15th, 2026**, gridcell
+- **Thursday, October 15th, 2026**, button
+- **Friday, October 16th, 2026**, gridcell
+- **Friday, October 16th, 2026**, button
+- **Saturday, October 17th, 2026**, gridcell
+- **Saturday, October 17th, 2026**, button
+- **Sunday, October 18th, 2026 Monday, October 19th, 2026 Tuesday, October 20th, 2026 Wednesday, October 21st, 2026 Thursday, October 22nd, 2026 Friday, October 23rd, 2026 Saturday, October 24th, 2026**, row
+- **Sunday, October 18th, 2026**, gridcell
+- **Sunday, October 18th, 2026**, button
+- **Monday, October 19th, 2026**, gridcell
+- **Monday, October 19th, 2026**, button
+- **Tuesday, October 20th, 2026**, gridcell
+- **Tuesday, October 20th, 2026**, button
+- **Wednesday, October 21st, 2026**, gridcell
+- **Wednesday, October 21st, 2026**, button
+- **Thursday, October 22nd, 2026**, gridcell
+- **Thursday, October 22nd, 2026**, button
+- **Friday, October 23rd, 2026**, gridcell
+- **Friday, October 23rd, 2026**, button
+- **Saturday, October 24th, 2026**, gridcell
+- **Saturday, October 24th, 2026**, button
+- **Sunday, October 25th, 2026 Monday, October 26th, 2026 Tuesday, October 27th, 2026 Wednesday, October 28th, 2026 Thursday, October 29th, 2026 Friday, October 30th, 2026 Saturday, October 31st, 2026**, row
+- **Sunday, October 25th, 2026**, gridcell
+- **Sunday, October 25th, 2026**, button
+- **Monday, October 26th, 2026**, gridcell
+- **Monday, October 26th, 2026**, button
+- **Tuesday, October 27th, 2026**, gridcell
+- **Tuesday, October 27th, 2026**, button
+- **Wednesday, October 28th, 2026**, gridcell
+- **Wednesday, October 28th, 2026**, button
+- **Thursday, October 29th, 2026**, gridcell
+- **Thursday, October 29th, 2026**, button
+- **Friday, October 30th, 2026**, gridcell
+- **Friday, October 30th, 2026**, button
+- **Saturday, October 31st, 2026**, gridcell
+- **Saturday, October 31st, 2026**, button
+
+## Kinds (`data-datagridcell--kinds`)
+
+### As rendered
+
+- "kind one line two lines kind="text" Helios Studio Helios Studio helios.aether.photo text + mono DAWN_0412.jpg DAWN_0412.jpg First light · 24 MB text + muted Updated 2 hours ago Updated 2 hours ago by thea@aether.photo kind="mono" GOLDEN_0907.tif GOLDEN_0907.tif Golden hour mono + muted L4_moonrise.raw L4_moonrise.raw Uploaded 3 days ago kind="primary" Golden hour Golden hour Helios Studio kind="status" Active Active kind="badge" Pro Pro badge + badges Expiring soon Print 2 more Expiring soon Print 2 more kind="usage" — plain text (no role)
+- "kind="sparkline" 1.2k" — plain text (no role)
+- **Views rising over two weeks**, image
+- "1.2k" — plain text (no role)
+- "kind="input" — plain text (no role)
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **Title for Blue hour**, edit text
+- **Clear Title for Blue hour**, button
+- "kind="select" — plain text (no role)
+- **License for Golden hour**, combo box, collapsed
+- **License for Blue hour**, combo box, collapsed
+- "kind="number" — plain text (no role)
+- **Decrease Photos in Golden hour**, button
+- **Photos in Golden hour**, stepper
+- **Increase Photos in Golden hour**, button
+- **Decrease Photos in Blue hour**, button
+- **Photos in Blue hour**, stepper
+- **Increase Photos in Blue hour**, button
+- "kind="combobox" — plain text (no role)
+- **Studio for Golden hour**, combo box, collapsed
+- **Open options**, button
+- **Studio for Blue hour**, combo box, collapsed
+- "kind="autocomplete" — plain text (no role)
+- **Photographer for Golden hour**, combo box, collapsed
+- **Clear Photographer for Golden hour**, button
+- **Photographer for Blue hour**, combo box, collapsed
+- "kind="tags" raw" — plain text (no role)
+- **Remove raw**, button
+- "web" — plain text (no role)
+- **Remove web**, button
+- **Tags for Golden hour**, combo box, collapsed
+- "wedding" — plain text (no role)
+- **Remove wedding**, button
+- **Tags for Blue hour**, combo box, collapsed
+- "kind="date-range" — plain text (no role)
+- **Proofing period for Golden hour**, button
+- **Proofing period for Blue hour**, button
+- "kind="switch" — plain text (no role)
+- **Downloads for Golden hour**, switch, checked
+- **Downloads for Blue hour**, switch
+- "kind="slider" — plain text (no role)
+- **Watermark opacity for Golden hour**, slider
+- **Watermark opacity for Blue hour**, slider
+- "kind="selector" — plain text (no role)
+- **Select Golden hour**, checkbox
+- **Select Blue hour**, checkbox
+- "kind="custom" Anything you render yourself Anything you render yourself" — plain text (no role)
+
+### Focus combobox "License for Golden hour", press ArrowDown
+
+- **License for Golden hour**, list box
+- **Web**, option, selected
+- **Personal**, option
+- **Print**, option
+
+### Type "zqxjv"
+
+- "kind one line two lines kind="text" Helios Studio Helios Studio helios.aether.photo text + mono DAWN_0412.jpg DAWN_0412.jpg First light · 24 MB text + muted Updated 2 hours ago Updated 2 hours ago by thea@aether.photo kind="mono" GOLDEN_0907.tif GOLDEN_0907.tif Golden hour mono + muted L4_moonrise.raw L4_moonrise.raw Uploaded 3 days ago kind="primary" Golden hour Golden hour Helios Studio kind="status" Active Active kind="badge" Pro Pro badge + badges Expiring soon Print 2 more Expiring soon Print 2 more kind="usage" — plain text (no role)
+- "kind="sparkline" 1.2k" — plain text (no role)
+- **Views rising over two weeks**, image
+- "1.2k" — plain text (no role)
+- "kind="input" — plain text (no role)
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **Title for Blue hour**, edit text
+- **Clear Title for Blue hour**, button
+- "kind="select" — plain text (no role)
+- **License for Golden hour**, combo box, collapsed
+- **License for Blue hour**, combo box, collapsed
+- "kind="number" — plain text (no role)
+- **Decrease Photos in Golden hour**, button
+- **Photos in Golden hour**, stepper
+- **Increase Photos in Golden hour**, button
+- **Decrease Photos in Blue hour**, button
+- **Photos in Blue hour**, stepper
+- **Increase Photos in Blue hour**, button
+- "kind="combobox" — plain text (no role)
+- **Studio for Golden hour**, combo box, collapsed
+- **Open options**, button
+- **Studio for Blue hour**, combo box, collapsed
+- "kind="autocomplete" — plain text (no role)
+- **Photographer for Golden hour**, combo box, collapsed
+- **Clear Photographer for Golden hour**, button
+- **Photographer for Blue hour**, combo box, collapsed
+- "kind="tags" raw" — plain text (no role)
+- **Remove raw**, button
+- "web" — plain text (no role)
+- **Remove web**, button
+- **Tags for Golden hour**, combo box, collapsed
+- "wedding" — plain text (no role)
+- **Remove wedding**, button
+- **Tags for Blue hour**, combo box, collapsed
+- "kind="date-range" — plain text (no role)
+- **Proofing period for Golden hour**, button
+- **Proofing period for Blue hour**, button
+- "kind="switch" — plain text (no role)
+- **Downloads for Golden hour**, switch, checked
+- **Downloads for Blue hour**, switch
+- "kind="slider" — plain text (no role)
+- **Watermark opacity for Golden hour**, slider
+- **Watermark opacity for Blue hour**, slider
+- "kind="selector" — plain text (no role)
+- **Select Golden hour**, checkbox
+- **Select Blue hour**, checkbox
+- "kind="custom" Anything you render yourself Anything you render yourself" — plain text (no role)
+
+### Focus combobox "License for Blue hour", press ArrowDown
+
+- **License for Blue hour**, list box
+- **Web**, option
+- **Personal**, option, selected
+- **Print**, option
+
+### Type "zqxjv"
+
+- "kind one line two lines kind="text" Helios Studio Helios Studio helios.aether.photo text + mono DAWN_0412.jpg DAWN_0412.jpg First light · 24 MB text + muted Updated 2 hours ago Updated 2 hours ago by thea@aether.photo kind="mono" GOLDEN_0907.tif GOLDEN_0907.tif Golden hour mono + muted L4_moonrise.raw L4_moonrise.raw Uploaded 3 days ago kind="primary" Golden hour Golden hour Helios Studio kind="status" Active Active kind="badge" Pro Pro badge + badges Expiring soon Print 2 more Expiring soon Print 2 more kind="usage" — plain text (no role)
+- "kind="sparkline" 1.2k" — plain text (no role)
+- **Views rising over two weeks**, image
+- "1.2k" — plain text (no role)
+- "kind="input" — plain text (no role)
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **Title for Blue hour**, edit text
+- **Clear Title for Blue hour**, button
+- "kind="select" — plain text (no role)
+- **License for Golden hour**, combo box, collapsed
+- **License for Blue hour**, combo box, collapsed
+- "kind="number" — plain text (no role)
+- **Decrease Photos in Golden hour**, button
+- **Photos in Golden hour**, stepper
+- **Increase Photos in Golden hour**, button
+- **Decrease Photos in Blue hour**, button
+- **Photos in Blue hour**, stepper
+- **Increase Photos in Blue hour**, button
+- "kind="combobox" — plain text (no role)
+- **Studio for Golden hour**, combo box, collapsed
+- **Open options**, button
+- **Studio for Blue hour**, combo box, collapsed
+- "kind="autocomplete" — plain text (no role)
+- **Photographer for Golden hour**, combo box, collapsed
+- **Clear Photographer for Golden hour**, button
+- **Photographer for Blue hour**, combo box, collapsed
+- "kind="tags" raw" — plain text (no role)
+- **Remove raw**, button
+- "web" — plain text (no role)
+- **Remove web**, button
+- **Tags for Golden hour**, combo box, collapsed
+- "wedding" — plain text (no role)
+- **Remove wedding**, button
+- **Tags for Blue hour**, combo box, collapsed
+- "kind="date-range" — plain text (no role)
+- **Proofing period for Golden hour**, button
+- **Proofing period for Blue hour**, button
+- "kind="switch" — plain text (no role)
+- **Downloads for Golden hour**, switch, checked
+- **Downloads for Blue hour**, switch
+- "kind="slider" — plain text (no role)
+- **Watermark opacity for Golden hour**, slider
+- **Watermark opacity for Blue hour**, slider
+- "kind="selector" — plain text (no role)
+- **Select Golden hour**, checkbox
+- **Select Blue hour**, checkbox
+- "kind="custom" Anything you render yourself Anything you render yourself" — plain text (no role)
+
+### Focus button "Proofing period for Golden hour", press Enter
+
+- "kind one line two lines kind="text" Helios Studio Helios Studio helios.aether.photo text + mono DAWN_0412.jpg DAWN_0412.jpg First light · 24 MB text + muted Updated 2 hours ago Updated 2 hours ago by thea@aether.photo kind="mono" GOLDEN_0907.tif GOLDEN_0907.tif Golden hour mono + muted L4_moonrise.raw L4_moonrise.raw Uploaded 3 days ago kind="primary" Golden hour Golden hour Helios Studio kind="status" Active Active kind="badge" Pro Pro badge + badges Expiring soon Print 2 more Expiring soon Print 2 more kind="usage" — plain text (no role)
+- "kind="sparkline" 1.2k" — plain text (no role)
+- **Views rising over two weeks**, image
+- "1.2k" — plain text (no role)
+- "kind="input" — plain text (no role)
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **Title for Blue hour**, edit text
+- **Clear Title for Blue hour**, button
+- "kind="select" — plain text (no role)
+- **License for Golden hour**, combo box, collapsed
+- **License for Blue hour**, combo box, collapsed
+- "kind="number" — plain text (no role)
+- **Decrease Photos in Golden hour**, button
+- **Photos in Golden hour**, stepper
+- **Increase Photos in Golden hour**, button
+- **Decrease Photos in Blue hour**, button
+- **Photos in Blue hour**, stepper
+- **Increase Photos in Blue hour**, button
+- "kind="combobox" — plain text (no role)
+- **Studio for Golden hour**, combo box, collapsed
+- **Open options**, button
+- **Studio for Blue hour**, combo box, collapsed
+- "kind="autocomplete" — plain text (no role)
+- **Photographer for Golden hour**, combo box, collapsed
+- **Clear Photographer for Golden hour**, button
+- **Photographer for Blue hour**, combo box, collapsed
+- "kind="tags" raw" — plain text (no role)
+- **Remove raw**, button
+- "web" — plain text (no role)
+- **Remove web**, button
+- **Tags for Golden hour**, combo box, collapsed
+- "wedding" — plain text (no role)
+- **Remove wedding**, button
+- **Tags for Blue hour**, combo box, collapsed
+- "kind="date-range" — plain text (no role)
+- **Proofing period for Golden hour**, button, expanded
+- **Proofing period for Blue hour**, button
+- "kind="switch" — plain text (no role)
+- **Downloads for Golden hour**, switch, checked
+- **Downloads for Blue hour**, switch
+- "kind="slider" — plain text (no role)
+- **Watermark opacity for Golden hour**, slider
+- **Watermark opacity for Blue hour**, slider
+- "kind="selector" — plain text (no role)
+- **Select Golden hour**, checkbox
+- **Select Blue hour**, checkbox
+- "kind="custom" Anything you render yourself Anything you render yourself" — plain text (no role)
+- **Proofing period for Golden hour**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **September 2026**, polite announcement
+- **September 2026**, grid
+- (no name), rowgroup
+- **Sunday, August 30th, 2026 Monday, August 31st, 2026 Tuesday, September 1st, 2026, selected Wednesday, September 2nd, 2026, selected Thursday, September 3rd, 2026, selected Friday, September 4th, 2026, selected Saturday, September 5th, 2026, selected**, row
+- **Sunday, August 30th, 2026**, gridcell
+- **Sunday, August 30th, 2026**, button
+- **Monday, August 31st, 2026**, gridcell
+- **Monday, August 31st, 2026**, button
+- **Tuesday, September 1st, 2026, selected**, gridcell, selected
+- **Tuesday, September 1st, 2026, selected**, button
+- **Wednesday, September 2nd, 2026, selected**, gridcell, selected
+- **Wednesday, September 2nd, 2026, selected**, button
+- **Thursday, September 3rd, 2026, selected**, gridcell, selected
+- **Thursday, September 3rd, 2026, selected**, button
+- **Friday, September 4th, 2026, selected**, gridcell, selected
+- **Friday, September 4th, 2026, selected**, button
+- **Saturday, September 5th, 2026, selected**, gridcell, selected
+- **Saturday, September 5th, 2026, selected**, button
+- **Sunday, September 6th, 2026, selected Monday, September 7th, 2026, selected Tuesday, September 8th, 2026, selected Wednesday, September 9th, 2026, selected Thursday, September 10th, 2026, selected Friday, September 11th, 2026, selected Saturday, September 12th, 2026, selected**, row
+- **Sunday, September 6th, 2026, selected**, gridcell, selected
+- **Sunday, September 6th, 2026, selected**, button
+- **Monday, September 7th, 2026, selected**, gridcell, selected
+- **Monday, September 7th, 2026, selected**, button
+- **Tuesday, September 8th, 2026, selected**, gridcell, selected
+- **Tuesday, September 8th, 2026, selected**, button
+- **Wednesday, September 9th, 2026, selected**, gridcell, selected
+- **Wednesday, September 9th, 2026, selected**, button
+- **Thursday, September 10th, 2026, selected**, gridcell, selected
+- **Thursday, September 10th, 2026, selected**, button
+- **Friday, September 11th, 2026, selected**, gridcell, selected
+- **Friday, September 11th, 2026, selected**, button
+- **Saturday, September 12th, 2026, selected**, gridcell, selected
+- **Saturday, September 12th, 2026, selected**, button
+- **Sunday, September 13th, 2026, selected Monday, September 14th, 2026, selected Tuesday, September 15th, 2026, selected Wednesday, September 16th, 2026, selected Thursday, September 17th, 2026, selected Friday, September 18th, 2026, selected Saturday, September 19th, 2026, selected**, row
+- **Sunday, September 13th, 2026, selected**, gridcell, selected
+- **Sunday, September 13th, 2026, selected**, button
+- **Monday, September 14th, 2026, selected**, gridcell, selected
+- **Monday, September 14th, 2026, selected**, button
+- **Tuesday, September 15th, 2026, selected**, gridcell, selected
+- **Tuesday, September 15th, 2026, selected**, button
+- **Wednesday, September 16th, 2026, selected**, gridcell, selected
+- **Wednesday, September 16th, 2026, selected**, button
+- **Thursday, September 17th, 2026, selected**, gridcell, selected
+- **Thursday, September 17th, 2026, selected**, button
+- **Friday, September 18th, 2026, selected**, gridcell, selected
+- **Friday, September 18th, 2026, selected**, button
+- **Saturday, September 19th, 2026, selected**, gridcell, selected
+- **Saturday, September 19th, 2026, selected**, button
+- **Sunday, September 20th, 2026, selected Monday, September 21st, 2026, selected Tuesday, September 22nd, 2026, selected Wednesday, September 23rd, 2026, selected Thursday, September 24th, 2026, selected Friday, September 25th, 2026, selected Saturday, September 26th, 2026, selected**, row
+- **Sunday, September 20th, 2026, selected**, gridcell, selected
+- **Sunday, September 20th, 2026, selected**, button
+- **Monday, September 21st, 2026, selected**, gridcell, selected
+- **Monday, September 21st, 2026, selected**, button
+- **Tuesday, September 22nd, 2026, selected**, gridcell, selected
+- **Tuesday, September 22nd, 2026, selected**, button
+- **Wednesday, September 23rd, 2026, selected**, gridcell, selected
+- **Wednesday, September 23rd, 2026, selected**, button
+- **Thursday, September 24th, 2026, selected**, gridcell, selected
+- **Thursday, September 24th, 2026, selected**, button
+- **Friday, September 25th, 2026, selected**, gridcell, selected
+- **Friday, September 25th, 2026, selected**, button
+- **Saturday, September 26th, 2026, selected**, gridcell, selected
+- **Saturday, September 26th, 2026, selected**, button
+- **Sunday, September 27th, 2026, selected Monday, September 28th, 2026, selected Tuesday, September 29th, 2026, selected Wednesday, September 30th, 2026, selected Thursday, October 1st, 2026 Friday, October 2nd, 2026 Saturday, October 3rd, 2026**, row
+- **Sunday, September 27th, 2026, selected**, gridcell, selected
+- **Sunday, September 27th, 2026, selected**, button
+- **Monday, September 28th, 2026, selected**, gridcell, selected
+- **Monday, September 28th, 2026, selected**, button
+- **Tuesday, September 29th, 2026, selected**, gridcell, selected
+- **Tuesday, September 29th, 2026, selected**, button
+- **Wednesday, September 30th, 2026, selected**, gridcell, selected
+- **Wednesday, September 30th, 2026, selected**, button
+- **Thursday, October 1st, 2026**, gridcell
+- **Thursday, October 1st, 2026**, button
+- **Friday, October 2nd, 2026**, gridcell
+- **Friday, October 2nd, 2026**, button
+- **Saturday, October 3rd, 2026**, gridcell
+- **Saturday, October 3rd, 2026**, button
+- **October 2026**, polite announcement
+- **October 2026**, grid
+- **Sunday, October 4th, 2026 Monday, October 5th, 2026 Tuesday, October 6th, 2026 Wednesday, October 7th, 2026 Thursday, October 8th, 2026 Friday, October 9th, 2026 Saturday, October 10th, 2026**, row
+- **Sunday, October 4th, 2026**, gridcell
+- **Sunday, October 4th, 2026**, button
+- **Monday, October 5th, 2026**, gridcell
+- **Monday, October 5th, 2026**, button
+- **Tuesday, October 6th, 2026**, gridcell
+- **Tuesday, October 6th, 2026**, button
+- **Wednesday, October 7th, 2026**, gridcell
+- **Wednesday, October 7th, 2026**, button
+- **Thursday, October 8th, 2026**, gridcell
+- **Thursday, October 8th, 2026**, button
+- **Friday, October 9th, 2026**, gridcell
+- **Friday, October 9th, 2026**, button
+- **Saturday, October 10th, 2026**, gridcell
+- **Saturday, October 10th, 2026**, button
+- **Sunday, October 11th, 2026 Monday, October 12th, 2026 Tuesday, October 13th, 2026 Wednesday, October 14th, 2026 Thursday, October 15th, 2026 Friday, October 16th, 2026 Saturday, October 17th, 2026**, row
+- **Sunday, October 11th, 2026**, gridcell
+- **Sunday, October 11th, 2026**, button
+- **Monday, October 12th, 2026**, gridcell
+- **Monday, October 12th, 2026**, button
+- **Tuesday, October 13th, 2026**, gridcell
+- **Tuesday, October 13th, 2026**, button
+- **Wednesday, October 14th, 2026**, gridcell
+- **Wednesday, October 14th, 2026**, button
+- **Thursday, October 15th, 2026**, gridcell
+- **Thursday, October 15th, 2026**, button
+- **Friday, October 16th, 2026**, gridcell
+- **Friday, October 16th, 2026**, button
+- **Saturday, October 17th, 2026**, gridcell
+- **Saturday, October 17th, 2026**, button
+- **Sunday, October 18th, 2026 Monday, October 19th, 2026 Tuesday, October 20th, 2026 Wednesday, October 21st, 2026 Thursday, October 22nd, 2026 Friday, October 23rd, 2026 Saturday, October 24th, 2026**, row
+- **Sunday, October 18th, 2026**, gridcell
+- **Sunday, October 18th, 2026**, button
+- **Monday, October 19th, 2026**, gridcell
+- **Monday, October 19th, 2026**, button
+- **Tuesday, October 20th, 2026**, gridcell
+- **Tuesday, October 20th, 2026**, button
+- **Wednesday, October 21st, 2026**, gridcell
+- **Wednesday, October 21st, 2026**, button
+- **Thursday, October 22nd, 2026**, gridcell
+- **Thursday, October 22nd, 2026**, button
+- **Friday, October 23rd, 2026**, gridcell
+- **Friday, October 23rd, 2026**, button
+- **Saturday, October 24th, 2026**, gridcell
+- **Saturday, October 24th, 2026**, button
+- **Sunday, October 25th, 2026 Monday, October 26th, 2026 Tuesday, October 27th, 2026 Wednesday, October 28th, 2026 Thursday, October 29th, 2026 Friday, October 30th, 2026 Saturday, October 31st, 2026**, row
+- **Sunday, October 25th, 2026**, gridcell
+- **Sunday, October 25th, 2026**, button
+- **Monday, October 26th, 2026**, gridcell
+- **Monday, October 26th, 2026**, button
+- **Tuesday, October 27th, 2026**, gridcell
+- **Tuesday, October 27th, 2026**, button
+- **Wednesday, October 28th, 2026**, gridcell
+- **Wednesday, October 28th, 2026**, button
+- **Thursday, October 29th, 2026**, gridcell
+- **Thursday, October 29th, 2026**, button
+- **Friday, October 30th, 2026**, gridcell
+- **Friday, October 30th, 2026**, button
+- **Saturday, October 31st, 2026**, gridcell
+- **Saturday, October 31st, 2026**, button
+
+### Focus button "Proofing period for Blue hour", press Enter
+
+- "kind one line two lines kind="text" Helios Studio Helios Studio helios.aether.photo text + mono DAWN_0412.jpg DAWN_0412.jpg First light · 24 MB text + muted Updated 2 hours ago Updated 2 hours ago by thea@aether.photo kind="mono" GOLDEN_0907.tif GOLDEN_0907.tif Golden hour mono + muted L4_moonrise.raw L4_moonrise.raw Uploaded 3 days ago kind="primary" Golden hour Golden hour Helios Studio kind="status" Active Active kind="badge" Pro Pro badge + badges Expiring soon Print 2 more Expiring soon Print 2 more kind="usage" — plain text (no role)
+- "kind="sparkline" 1.2k" — plain text (no role)
+- **Views rising over two weeks**, image
+- "1.2k" — plain text (no role)
+- "kind="input" — plain text (no role)
+- **Title for Golden hour**, edit text
+- **Clear Title for Golden hour**, button
+- **Title for Blue hour**, edit text
+- **Clear Title for Blue hour**, button
+- "kind="select" — plain text (no role)
+- **License for Golden hour**, combo box, collapsed
+- **License for Blue hour**, combo box, collapsed
+- "kind="number" — plain text (no role)
+- **Decrease Photos in Golden hour**, button
+- **Photos in Golden hour**, stepper
+- **Increase Photos in Golden hour**, button
+- **Decrease Photos in Blue hour**, button
+- **Photos in Blue hour**, stepper
+- **Increase Photos in Blue hour**, button
+- "kind="combobox" — plain text (no role)
+- **Studio for Golden hour**, combo box, collapsed
+- **Open options**, button
+- **Studio for Blue hour**, combo box, collapsed
+- "kind="autocomplete" — plain text (no role)
+- **Photographer for Golden hour**, combo box, collapsed
+- **Clear Photographer for Golden hour**, button
+- **Photographer for Blue hour**, combo box, collapsed
+- "kind="tags" raw" — plain text (no role)
+- **Remove raw**, button
+- "web" — plain text (no role)
+- **Remove web**, button
+- **Tags for Golden hour**, combo box, collapsed
+- "wedding" — plain text (no role)
+- **Remove wedding**, button
+- **Tags for Blue hour**, combo box, collapsed
+- "kind="date-range" — plain text (no role)
+- **Proofing period for Golden hour**, button
+- **Proofing period for Blue hour**, button, expanded
+- "kind="switch" — plain text (no role)
+- **Downloads for Golden hour**, switch, checked
+- **Downloads for Blue hour**, switch
+- "kind="slider" — plain text (no role)
+- **Watermark opacity for Golden hour**, slider
+- **Watermark opacity for Blue hour**, slider
+- "kind="selector" — plain text (no role)
+- **Select Golden hour**, checkbox
+- **Select Blue hour**, checkbox
+- "kind="custom" Anything you render yourself Anything you render yourself" — plain text (no role)
+- **Proofing period for Blue hour**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## Loading (`data-datagridcell--loading`)
+
+### As rendered
+
+- "kind one line two lines kind="text" kind="mono" kind="primary" kind="status" kind="badge" kind="usage" kind="sparkline" kind="input" kind="select" kind="slider" kind="selector" kind="custom" — plain text (no role)
+
+## Multiple Badges (`data-datagridcell--multiple-badges`)
+
+### As rendered
+
+- **Cell widths**, region
+
+## Read Only (`data-datagridcell--read-only`)
+
+### As rendered
+
+- (no name), table
+- (no name), rowgroup
+- **kind=\"select\"**, row
+- **kind=\"select\"**, row header
+- (no name), cell
+- **License for Golden hour**, combo box, collapsed

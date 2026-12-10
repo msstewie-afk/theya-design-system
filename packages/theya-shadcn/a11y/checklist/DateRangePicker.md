@@ -1,0 +1,1115 @@
+# DateRangePicker: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## Default (`date-time-daterangepicker--default`)
+
+### As rendered
+
+- **Pick a date range**, button
+
+### Focus button "Pick a date range", press Enter
+
+- **Pick a date range**, button, expanded
+- **Pick a date range**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## Disabled (`date-time-daterangepicker--disabled`)
+
+### As rendered
+
+- **Report period**, button, dimmed
+
+## Error (`date-time-daterangepicker--error-state`)
+
+### As rendered
+
+- "Report period" — plain text (no role)
+- **Report period**, button
+- **Pick a start and an end date.**, announced at once
+
+### Focus button "Report period", press Enter
+
+- "Report period" — plain text (no role)
+- **Report period**, button, expanded
+- **Pick a start and an end date.**, announced at once
+- **Report period**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## Past dates only, single month (`date-time-daterangepicker--past-only-single-month`)
+
+### As rendered
+
+- **Log date range**, button
+
+### Focus button "Log date range", press Enter
+
+- **Log date range**, button, expanded
+- **Log date range**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button, dimmed
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button, dimmed
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button, dimmed
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button, dimmed
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button, dimmed
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button, dimmed
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button, dimmed
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button, dimmed
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button, dimmed
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button, dimmed
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button, dimmed
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button, dimmed
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button, dimmed
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button, dimmed
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button, dimmed
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button, dimmed
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button, dimmed
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button, dimmed
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button, dimmed
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button, dimmed
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button, dimmed
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button, dimmed
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button, dimmed
+
+## Test: interactions (`date-time-daterangepicker--test-interactions`)
+
+### As rendered
+
+- **Pick a date range**, button
+
+### Focus button "Pick a date range", press Enter
+
+- **Pick a date range**, button, expanded
+- **Pick a date range**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026, selected Friday, December 11th, 2026, selected Saturday, December 12th, 2026, selected**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026, selected**, gridcell, selected
+- **Today, Thursday, December 10th, 2026, selected**, button
+- **Friday, December 11th, 2026, selected**, gridcell, selected
+- **Friday, December 11th, 2026, selected**, button
+- **Saturday, December 12th, 2026, selected**, gridcell, selected
+- **Saturday, December 12th, 2026, selected**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## With clear button (`date-time-daterangepicker--with-clear`)
+
+### As rendered
+
+- **Report period**, button
+
+### Focus button "Report period", press Enter
+
+- **Report period**, button, expanded
+- **Report period**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## With Label (`date-time-daterangepicker--with-label`)
+
+### As rendered
+
+- "Report period" — plain text (no role)
+- **Report period**, button
+
+### Focus button "Report period", press Enter
+
+- "Report period" — plain text (no role)
+- **Report period**, button, expanded
+- **Report period**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## With value (`date-time-daterangepicker--with-value`)
+
+### As rendered
+
+- **Report period**, button
+
+### Focus button "Report period", press Enter
+
+- **Report period**, button, expanded
+- **Report period**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **June 2026**, polite announcement
+- **June 2026**, grid
+- (no name), rowgroup
+- **Sunday, May 31st, 2026 Monday, June 1st, 2026 Tuesday, June 2nd, 2026, selected Wednesday, June 3rd, 2026, selected Thursday, June 4th, 2026, selected Friday, June 5th, 2026, selected Saturday, June 6th, 2026, selected**, row
+- **Sunday, May 31st, 2026**, gridcell
+- **Sunday, May 31st, 2026**, button
+- **Monday, June 1st, 2026**, gridcell
+- **Monday, June 1st, 2026**, button
+- **Tuesday, June 2nd, 2026, selected**, gridcell, selected
+- **Tuesday, June 2nd, 2026, selected**, button
+- **Wednesday, June 3rd, 2026, selected**, gridcell, selected
+- **Wednesday, June 3rd, 2026, selected**, button
+- **Thursday, June 4th, 2026, selected**, gridcell, selected
+- **Thursday, June 4th, 2026, selected**, button
+- **Friday, June 5th, 2026, selected**, gridcell, selected
+- **Friday, June 5th, 2026, selected**, button
+- **Saturday, June 6th, 2026, selected**, gridcell, selected
+- **Saturday, June 6th, 2026, selected**, button
+- **Sunday, June 7th, 2026, selected Monday, June 8th, 2026, selected Tuesday, June 9th, 2026, selected Wednesday, June 10th, 2026 Thursday, June 11th, 2026 Friday, June 12th, 2026 Saturday, June 13th, 2026**, row
+- **Sunday, June 7th, 2026, selected**, gridcell, selected
+- **Sunday, June 7th, 2026, selected**, button
+- **Monday, June 8th, 2026, selected**, gridcell, selected
+- **Monday, June 8th, 2026, selected**, button
+- **Tuesday, June 9th, 2026, selected**, gridcell, selected
+- **Tuesday, June 9th, 2026, selected**, button
+- **Wednesday, June 10th, 2026**, gridcell
+- **Wednesday, June 10th, 2026**, button
+- **Thursday, June 11th, 2026**, gridcell
+- **Thursday, June 11th, 2026**, button
+- **Friday, June 12th, 2026**, gridcell
+- **Friday, June 12th, 2026**, button
+- **Saturday, June 13th, 2026**, gridcell
+- **Saturday, June 13th, 2026**, button
+- **Sunday, June 14th, 2026 Monday, June 15th, 2026 Tuesday, June 16th, 2026 Wednesday, June 17th, 2026 Thursday, June 18th, 2026 Friday, June 19th, 2026 Saturday, June 20th, 2026**, row
+- **Sunday, June 14th, 2026**, gridcell
+- **Sunday, June 14th, 2026**, button
+- **Monday, June 15th, 2026**, gridcell
+- **Monday, June 15th, 2026**, button
+- **Tuesday, June 16th, 2026**, gridcell
+- **Tuesday, June 16th, 2026**, button
+- **Wednesday, June 17th, 2026**, gridcell
+- **Wednesday, June 17th, 2026**, button
+- **Thursday, June 18th, 2026**, gridcell
+- **Thursday, June 18th, 2026**, button
+- **Friday, June 19th, 2026**, gridcell
+- **Friday, June 19th, 2026**, button
+- **Saturday, June 20th, 2026**, gridcell
+- **Saturday, June 20th, 2026**, button
+- **Sunday, June 21st, 2026 Monday, June 22nd, 2026 Tuesday, June 23rd, 2026 Wednesday, June 24th, 2026 Thursday, June 25th, 2026 Friday, June 26th, 2026 Saturday, June 27th, 2026**, row
+- **Sunday, June 21st, 2026**, gridcell
+- **Sunday, June 21st, 2026**, button
+- **Monday, June 22nd, 2026**, gridcell
+- **Monday, June 22nd, 2026**, button
+- **Tuesday, June 23rd, 2026**, gridcell
+- **Tuesday, June 23rd, 2026**, button
+- **Wednesday, June 24th, 2026**, gridcell
+- **Wednesday, June 24th, 2026**, button
+- **Thursday, June 25th, 2026**, gridcell
+- **Thursday, June 25th, 2026**, button
+- **Friday, June 26th, 2026**, gridcell
+- **Friday, June 26th, 2026**, button
+- **Saturday, June 27th, 2026**, gridcell
+- **Saturday, June 27th, 2026**, button
+- **Sunday, June 28th, 2026 Monday, June 29th, 2026 Tuesday, June 30th, 2026 Wednesday, July 1st, 2026 Thursday, July 2nd, 2026 Friday, July 3rd, 2026 Saturday, July 4th, 2026**, row
+- **Sunday, June 28th, 2026**, gridcell
+- **Sunday, June 28th, 2026**, button
+- **Monday, June 29th, 2026**, gridcell
+- **Monday, June 29th, 2026**, button
+- **Tuesday, June 30th, 2026**, gridcell
+- **Tuesday, June 30th, 2026**, button
+- **Wednesday, July 1st, 2026**, gridcell
+- **Wednesday, July 1st, 2026**, button
+- **Thursday, July 2nd, 2026**, gridcell
+- **Thursday, July 2nd, 2026**, button
+- **Friday, July 3rd, 2026**, gridcell
+- **Friday, July 3rd, 2026**, button
+- **Saturday, July 4th, 2026**, gridcell
+- **Saturday, July 4th, 2026**, button
+- **July 2026**, polite announcement
+- **July 2026**, grid
+- **Sunday, July 5th, 2026 Monday, July 6th, 2026 Tuesday, July 7th, 2026 Wednesday, July 8th, 2026 Thursday, July 9th, 2026 Friday, July 10th, 2026 Saturday, July 11th, 2026**, row
+- **Sunday, July 5th, 2026**, gridcell
+- **Sunday, July 5th, 2026**, button
+- **Monday, July 6th, 2026**, gridcell
+- **Monday, July 6th, 2026**, button
+- **Tuesday, July 7th, 2026**, gridcell
+- **Tuesday, July 7th, 2026**, button
+- **Wednesday, July 8th, 2026**, gridcell
+- **Wednesday, July 8th, 2026**, button
+- **Thursday, July 9th, 2026**, gridcell
+- **Thursday, July 9th, 2026**, button
+- **Friday, July 10th, 2026**, gridcell
+- **Friday, July 10th, 2026**, button
+- **Saturday, July 11th, 2026**, gridcell
+- **Saturday, July 11th, 2026**, button
+- **Sunday, July 12th, 2026 Monday, July 13th, 2026 Tuesday, July 14th, 2026 Wednesday, July 15th, 2026 Thursday, July 16th, 2026 Friday, July 17th, 2026 Saturday, July 18th, 2026**, row
+- **Sunday, July 12th, 2026**, gridcell
+- **Sunday, July 12th, 2026**, button
+- **Monday, July 13th, 2026**, gridcell
+- **Monday, July 13th, 2026**, button
+- **Tuesday, July 14th, 2026**, gridcell
+- **Tuesday, July 14th, 2026**, button
+- **Wednesday, July 15th, 2026**, gridcell
+- **Wednesday, July 15th, 2026**, button
+- **Thursday, July 16th, 2026**, gridcell
+- **Thursday, July 16th, 2026**, button
+- **Friday, July 17th, 2026**, gridcell
+- **Friday, July 17th, 2026**, button
+- **Saturday, July 18th, 2026**, gridcell
+- **Saturday, July 18th, 2026**, button
+- **Sunday, July 19th, 2026 Monday, July 20th, 2026 Tuesday, July 21st, 2026 Wednesday, July 22nd, 2026 Thursday, July 23rd, 2026 Friday, July 24th, 2026 Saturday, July 25th, 2026**, row
+- **Sunday, July 19th, 2026**, gridcell
+- **Sunday, July 19th, 2026**, button
+- **Monday, July 20th, 2026**, gridcell
+- **Monday, July 20th, 2026**, button
+- **Tuesday, July 21st, 2026**, gridcell
+- **Tuesday, July 21st, 2026**, button
+- **Wednesday, July 22nd, 2026**, gridcell
+- **Wednesday, July 22nd, 2026**, button
+- **Thursday, July 23rd, 2026**, gridcell
+- **Thursday, July 23rd, 2026**, button
+- **Friday, July 24th, 2026**, gridcell
+- **Friday, July 24th, 2026**, button
+- **Saturday, July 25th, 2026**, gridcell
+- **Saturday, July 25th, 2026**, button
+- **Sunday, July 26th, 2026 Monday, July 27th, 2026 Tuesday, July 28th, 2026 Wednesday, July 29th, 2026 Thursday, July 30th, 2026 Friday, July 31st, 2026 Saturday, August 1st, 2026**, row
+- **Sunday, July 26th, 2026**, gridcell
+- **Sunday, July 26th, 2026**, button
+- **Monday, July 27th, 2026**, gridcell
+- **Monday, July 27th, 2026**, button
+- **Tuesday, July 28th, 2026**, gridcell
+- **Tuesday, July 28th, 2026**, button
+- **Wednesday, July 29th, 2026**, gridcell
+- **Wednesday, July 29th, 2026**, button
+- **Thursday, July 30th, 2026**, gridcell
+- **Thursday, July 30th, 2026**, button
+- **Friday, July 31st, 2026**, gridcell
+- **Friday, July 31st, 2026**, button
+- **Saturday, August 1st, 2026**, gridcell
+- **Saturday, August 1st, 2026**, button

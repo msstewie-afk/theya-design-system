@@ -1,0 +1,47 @@
+Abstract backgrounds generated with ChatGPT for Theya (24.11.2026). Demo content for Storybook and reference-build tests; not shipped in the npm package.
+Columns: file, tone, where text fits, palette (nearest Theya theme), notes.
+
+peach-pink-glow.webp	light	left half, centre	peach, pink, orange (ember)	soft blur, no hard edges
+lilac-pink-curve.webp	light	top left	lilac, pink, violet (iris)	one wide curve; 3:2
+glass-cubes.webp	light	small, top centre only	sky blue, lilac, pink	busy glass objects: use behind a panel or cropped
+blue-glass-arcs.webp	light	top third	sky blue, lavender	glass arcs rise from the bottom
+violet-orange-lines.webp	dark	top half	violet, magenta, orange	thin light lines low on the right
+violet-silk-waves.webp	dark	little — busy	violet, blue, gold	full-frame ribbons: behind cards, not text
+blue-waves.webp	dark	top fifth	navy, blue, cyan	wave across the middle
+blue-ribbon.webp	dark	top third	navy, blue, violet	single ribbon across the middle
+magenta-blur.webp	dark	centre bottom	indigo, magenta, orange	soft blur, no hard edges
+violet-particle-wave.webp	dark	top third, bottom fifth	black, violet, magenta	sparkle particles along the wave
+orange-paper-waves.webp	dark	none	orange, red, violet	full-frame folds: decorative strip only
+teal-orange-fiber-wave.webp	dark	top fifth	teal, pink, orange	fibre texture
+magenta-dunes.webp	dark	bottom third	indigo, magenta, pink	wide 3:1 band
+network-wave.webp	dark	top fifth, bottom fifth	navy, cyan, magenta	nodes-and-lines "data" look
+blue-sky-blur.webp	mid	right half (white text), left (dark text)	sky blue, azure	soft blur
+aqua-mist-blur.webp	light	anywhere	aqua, cyan, pale blue (lagoon)	soft blur
+lime-mist-blur.webp	light	left half	lime, pale yellow (lime)	soft blur
+olive-blur.webp	mid	top left	olive, moss, mustard	soft blur; check contrast for both inks
+red-orange-blur.webp	bright	left third	red, orange, pink (ember)	soft blur; bright ink like ember
+sunshine-blur.webp	light	left half	yellow, amber, peach (ochre)	soft blur
+tangerine-blur.webp	bright	top left	tangerine, peach, coral (ember)	soft blur
+coral-magenta-blur.webp	bright	top left	coral, pink, magenta	soft blur
+glass-blocks-right.webp	light	left half	pale blue, cobalt (iris)	glass blocks on the right; wide 7:3
+glass-rings.webp	light	none — centred object	red, violet, blue	product-shot style object; wide 7:3
+glass-streams.webp	light	left third	sky blue, magenta	glass streams and cubes from the right; wide 7:3
+glass-bars-curve.webp	light	top left	sky blue, violet, pink	glass bars sweeping in from the right; wide 7:3
+white-silk.webp	light	top right only	white, silver, pearl	full-width silk
+pastel-wave-sheet.webp	light	top third	white, cyan, pink, orange	one glass sheet curving up to the right
+blue-red-grain.webp	light centre	top centre	blue, white, red	film grain; heavier file
+glass-cubes-amber.webp	light	right half	cream, amber, peach	glass cubes on the left with light rays
+cream-silk-ribbons.webp	light	top centre-right	cream, champagne	soft ribbons
+sand-silk-wave.webp	mid	top right	sand, taupe, cream	soft ribbons; muted
+teal-fiber-dark.webp	dark	centre, top right	black, teal, amber glow	thin fibres
+violet-glass-planes.webp	mid-dark	little — busy	violet, blue, peach	glass planes over the whole frame
+steel-blue-lines.webp	dark	top centre	navy, steel blue	thin light lines, calm
+violet-indigo-blur.webp	mid-bright	right half (white text), top left (dark text)	lilac, violet, indigo (iris)	soft blur
+gray-mist-blur.webp	light	anywhere	neutral gray, a trace of blue	soft blur; the neutral demo ground (ImageGround stories)
+gray-glass-blocks.webp	light	left half	neutral gray, white	glass blocks on the right; wide 7:3; neutral demo
+graphite-lines.webp	dark	top centre	graphite, white lines	thin light lines; neutral dark demo
+silver-mist.webp	light	left two thirds	silver, cool blue-gray	soft blur; the neutral demo ground of the ImageGround playground (ChatGPT)
+gray-mist-mid.webp	mid	top left	gray, slate	soft blur, desaturated (ChatGPT)
+gray-mist-dark.webp	mid-dark	top left (dark text), right (white text)	graphite gray	soft blur, darker (ChatGPT)
+cool-blue-mist.webp	light-mid	left half	muted sky blue	soft blur (ChatGPT)
+glass-rings-object.webp	light	none (object to its left edge)	red, violet, blue on white	glass-rings cropped to the object, for ImageGround fill="edge"

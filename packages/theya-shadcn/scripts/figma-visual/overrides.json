@@ -1,0 +1,782 @@
+{
+  "AccordionItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "AlertDialog": {
+    "story": "overlays-confirmdialog--playground",
+    "args": {
+      "confirmValue": "",
+      "confirmLabel": "Delete"
+    },
+    "selector": "[role=alertdialog]",
+    "text": false,
+    "width": false
+  },
+  "AnnouncementBar": {
+    "args": {
+      "appearance": "tonal"
+    },
+    "values": {
+      "tone=filled": {
+        "tone": "primary",
+        "appearance": "filled"
+      }
+    }
+  },
+  "Autocomplete": {
+    "selector": "@field"
+  },
+  "BadgeIndicator": {
+    "values": {
+      "content=dot": {
+        "dot": true
+      },
+      "content=value": {},
+      "content=icon": {}
+    }
+  },
+  "BreadcrumbEllipsis": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "BreadcrumbLink": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "BreadcrumbPage": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "BreadcrumbSeparator": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Button/on-primary": {
+    "skip": "drawn on the primary fill (data-surface=primary); the Playground story renders on the page surface"
+  },
+  "Card": {
+    "story": "layout-card--playground",
+    "selector": "[data-slot=card]",
+    "values": {
+      "severity=default": {
+        "tone": "neutral"
+      },
+      "severity=info": {
+        "tone": "info"
+      },
+      "severity=success": {
+        "tone": "success"
+      },
+      "severity=warning": {
+        "tone": "warning"
+      },
+      "severity=danger": {
+        "tone": "danger"
+      },
+      "selectable=none": {}
+    }
+  },
+  "CardAvatar": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "CardMedia": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "CarouselIndicators": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "ChartTooltip": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Checkbox": {
+    "selector": "[role=checkbox]",
+    "values": {
+      "checked=true": {
+        "checked": true
+      },
+      "checked=false": {
+        "checked": false
+      },
+      "checked=indeterminate": {
+        "checked": "indeterminate"
+      }
+    }
+  },
+  "Combobox": {
+    "selector": "@field",
+    "story": "selection-combobox--playground",
+    "values": {
+      "filled=true": {
+        "filled": true
+      },
+      "filled=false": {
+        "filled": false
+      }
+    }
+  },
+  "ComboboxContent": {
+    "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
+  },
+  "ConfirmDialog": {
+    "story": "overlays-confirmdialog--playground",
+    "selector": "[role=alertdialog]",
+    "text": false,
+    "width": false,
+    "values": {
+      "typeToConfirm=false": {
+        "confirmValue": ""
+      },
+      "typeToConfirm=true": {}
+    }
+  },
+  "ContextMenu": {
+    "story": "menus-contextmenu--figma-reference",
+    "selector": "[role=menu]",
+    "text": false,
+    "width": false,
+    "steps": [
+      {
+        "click": "text=Right-click here",
+        "button": "right"
+      },
+      {
+        "hover": {
+          "role": "menuitem",
+          "name": "Open"
+        }
+      }
+    ]
+  },
+  "DataTableColumnHeader": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DataTableSelectCell": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DatePicker": {
+    "selector": "@field",
+    "values": {
+      "value=empty": {},
+      "value=filled": {}
+    }
+  },
+  "DateRangePicker": {
+    "selector": "@field",
+    "values": {
+      "value=empty": {},
+      "value=filled": {}
+    }
+  },
+  "Dialog": {
+    "story": "overlays-dialog--figma-reference",
+    "selector": "[role=dialog]",
+    "text": false,
+    "width": false,
+    "values": {
+      "size=full": {
+        "$story": "overlays-dialog--figma-reference-full"
+      },
+      "size=md": {}
+    },
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    }
+  },
+  "DialogClose": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DiffGapRow": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DiffLine": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Drawer": {
+    "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
+  },
+  "DropdownMenu": {
+    "story": "menus-dropdownmenu--figma-reference",
+    "selector": "[role=menu]",
+    "text": false,
+    "width": false
+  },
+  "DropdownMenuCheckboxItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DropdownMenuItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DropdownMenuLabel": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DropdownMenuRadioItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DropdownMenuSeparator": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "DropdownMenuSubTrigger": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "FAB": {
+    "component": "Fab",
+    "values": {
+      "extended=false": {
+        "label": ""
+      }
+    }
+  },
+  "FilterField": {
+    "selector": "@field"
+  },
+  "Form (example)": {
+    "skip": "a composition example, not a component"
+  },
+  "HoverCardContent": {
+    "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
+  },
+  "InputGroup": {
+    "selector": "@field"
+  },
+  "KanbanCard": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "KeyboardShortcuts": {
+    "story": "overlays-keyboardshortcuts--open",
+    "selector": "[role=dialog]",
+    "text": false,
+    "width": false,
+    "args": {
+      "description": "",
+      "groups": [
+        {
+          "heading": "Navigation",
+          "shortcuts": [
+            {
+              "keys": [
+                "G",
+                "then",
+                "D"
+              ],
+              "description": "Go to dashboard"
+            },
+            {
+              "keys": [
+                "⌘",
+                "K"
+              ],
+              "description": "Search"
+            },
+            {
+              "keys": [
+                "⌘",
+                ","
+              ],
+              "description": "Open settings"
+            }
+          ]
+        },
+        {
+          "heading": "Editing",
+          "shortcuts": [
+            {
+              "keys": [
+                "⌘",
+                "S"
+              ],
+              "description": "Save"
+            },
+            {
+              "keys": [
+                "⌘",
+                "Z"
+              ],
+              "description": "Undo"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Lightbox": {
+    "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
+  },
+  "LightboxControl": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "MaskedInput": {
+    "selector": "@field"
+  },
+  "MessagePopup": {
+    "story": "overlays-messagepopup--open",
+    "selector": "[role=dialog]",
+    "text": false,
+    "width": false,
+    "viewport": {
+      "height": 1400
+    }
+  },
+  "NumberField": {
+    "selector": "@field"
+  },
+  "PasswordToggle": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "PhoneField": {
+    "selector": "@field"
+  },
+  "PopoverContent": {
+    "component": "Popover",
+    "story": "overlays-popover--open",
+    "selector": "[role=dialog]",
+    "text": false,
+    "width": false
+  },
+  "ProductTour": {
+    "story": "overlays-producttour--on-step",
+    "selector": "[role=dialog]",
+    "text": false,
+    "width": false,
+    "values": {
+      "step=first": {},
+      "step=middle": {},
+      "step=last": {}
+    }
+  },
+  "PromptSuggestion": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "PushSheet": {
+    "story": "overlays-pushsheet--figma-reference",
+    "selector": "[role=dialog]",
+    "text": false,
+    "width": false,
+    "values": {
+      "side=left": {
+        "side": "left"
+      },
+      "side=right": {
+        "side": "right"
+      }
+    }
+  },
+  "Radio": {
+    "story": "selection-radio--states",
+    "values": {
+      "checked=true": {
+        "$selector": "[role=radio][data-state=checked]"
+      },
+      "checked=false": {
+        "$selector": "[role=radio][data-state=unchecked]:not([disabled])"
+      }
+    }
+  },
+  "RatingStar": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "SchedulerEvent": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Select": {
+    "selector": "@field"
+  },
+  "SelectContent": {
+    "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
+  },
+  "SelectItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "SelectLabel": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "SelectSeparator": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Sidebar": {
+    "selector": "aside",
+    "width": false
+  },
+  "SidebarItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "SidebarSectionLabel": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Slider": {
+    "bleed": true,
+    "values": {
+      "thumbs=1": {
+        "value": [
+          60
+        ]
+      },
+      "thumbs=2": {
+        "value": [
+          25,
+          60
+        ]
+      }
+    }
+  },
+  "StatusDot": {
+    "selector": "[data-slot=status-dot]"
+  },
+  "Switch": {
+    "selector": "[role=switch]",
+    "values": {
+      "checked=true": {
+        "checked": true
+      },
+      "checked=false": {
+        "checked": false
+      }
+    }
+  },
+  "TableCell": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "TableHead": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "TabsTrigger": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "TagInput": {
+    "selector": "@field",
+    "values": {
+      "filled=false": {
+        "defaultValue": []
+      },
+      "filled=true": {
+        "defaultValue": [
+          "design",
+          "tokens"
+        ]
+      }
+    }
+  },
+  "TerminalLine": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "TextArea": {
+    "selector": "@field"
+  },
+  "TextField": {
+    "selector": "@field",
+    "values": {
+      "validation=error": {
+        "error": "Error"
+      },
+      "validation=success": {
+        "success": true
+      },
+      "validation=none": {}
+    }
+  },
+  "TimeField": {
+    "selector": "@field"
+  },
+  "TimeRangePicker": {
+    "selector": "[role=group]"
+  },
+  "TimelineItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Toast": {
+    "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
+  },
+  "ToolbarLink": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "ToolbarSeparator": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "Tooltip": {
+    "component": "TooltipContent",
+    "story": "overlays-tooltip--open",
+    "selector": "[data-radix-popper-content-wrapper] > *",
+    "bleed": true,
+    "width": false,
+    "values": {
+      "arrow=top": {
+        "side": "top"
+      },
+      "arrow=bottom": {
+        "side": "bottom"
+      },
+      "arrow=none": {
+        "showArrow": false
+      }
+    }
+  },
+  "Topbar": {
+    "selector": "header"
+  },
+  "TopbarAction": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "TreeItem": {
+    "skip": "a part drawn inside its parent's story; compared through the parent"
+  },
+  "UndoToast": {
+    "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
+  },
+  "Rating": {
+    "args": {
+      "readOnly": true
+    }
+  },
+  "Button/primary": {
+    "values": {
+      "iconOnly=true": {
+        "iconOnly": true,
+        "leftIconName": "star",
+        "aria-label": "Star"
+      }
+    }
+  },
+  "Button/secondary": {
+    "values": {
+      "iconOnly=true": {
+        "iconOnly": true,
+        "leftIconName": "star",
+        "aria-label": "Star"
+      }
+    }
+  },
+  "Button/neutral": {
+    "values": {
+      "iconOnly=true": {
+        "iconOnly": true,
+        "leftIconName": "star",
+        "aria-label": "Star"
+      }
+    }
+  },
+  "Button/success": {
+    "values": {
+      "iconOnly=true": {
+        "iconOnly": true,
+        "leftIconName": "star",
+        "aria-label": "Star"
+      }
+    }
+  },
+  "Button/warning": {
+    "values": {
+      "iconOnly=true": {
+        "iconOnly": true,
+        "leftIconName": "star",
+        "aria-label": "Star"
+      }
+    }
+  },
+  "Button/danger": {
+    "values": {
+      "iconOnly=true": {
+        "iconOnly": true,
+        "leftIconName": "star",
+        "aria-label": "Star"
+      }
+    }
+  },
+  "Button/info": {
+    "values": {
+      "iconOnly=true": {
+        "iconOnly": true,
+        "leftIconName": "star",
+        "aria-label": "Star"
+      }
+    }
+  },
+  "ColorPicker": {
+    "story": "selection-colorpicker--default",
+    "args": {
+      "alpha": false,
+      "defaultFormat": "hex"
+    },
+    "selector": "#storybook-root .w-fit > *",
+    "width": false
+  },
+  "Price": {
+    "args": {
+      "amount": 19.9,
+      "compareAt": 29,
+      "showDiscount": true,
+      "currency": "USD",
+      "locale": "en-US",
+      "period": "month"
+    },
+    "text": false,
+    "width": false
+  },
+  "Toggle": {
+    "values": {
+      "pressed=true": {
+        "pressed": true
+      },
+      "pressed=false": {
+        "pressed": false
+      },
+      "iconOnly=true": {
+        "iconOnly": true,
+        "children": ""
+      }
+    }
+  },
+  "ToggleGroup": {
+    "story": "actions-togglegroup--text"
+  },
+  "AvatarGroup": {
+    "story": "labels-avatargroup--overflow"
+  },
+  "ColorField": {
+    "story": "selection-colorpicker--field",
+    "selector": "#storybook-root .w-64 > :first-child",
+    "text": false
+  },
+  "Message": {
+    "story": "ai-chat-message--playground",
+    "text": false,
+    "values": {
+      "variant=sent": {
+        "variant": "sent",
+        "author": "You",
+        "timestamp": "09:41",
+        "children": "Can you summarise last week’s failed payments?"
+      },
+      "variant=received": {
+        "variant": "received",
+        "author": "Theya Assistant",
+        "timestamp": "09:41",
+        "children": "Sure — 14 payments failed last week, 9 of them on expired cards. Want me to draft a reminder email?"
+      }
+    }
+  },
+  "BarChart": {
+    "values": {
+      "orientation=horizontal": {
+        "$story": "charts-barchart--horizontal"
+      }
+    }
+  },
+  "Separator": {
+    "selector": "[data-slot=separator]",
+    "values": {
+      "orientation=vertical": {
+        "orientation": "vertical",
+        "$story": "layout-separator--vertical"
+      }
+    }
+  },
+  "DotSeparator": {
+    "selector": "[data-slot=dot-separator]"
+  },
+  "QrCode": {
+    "args": {
+      "value": "https://theya.dev"
+    },
+    "text": false
+  },
+  "CodeEditor": {
+    "values": {
+      "inverse=true": {
+        "$story": "code-codeeditor--inverse"
+      }
+    }
+  },
+  "RangeField": {
+    "values": {
+      "histogram=true": {
+        "$story": "selection-rangefield--price-filter"
+      }
+    }
+  },
+  "ChartRangeSelection": {
+    "selector": "#storybook-root .flex.flex-col.gap-3 > :nth-child(2)"
+  },
+  "FeedbackWidget": {
+    "selector": "[data-slot=feedback-widget]",
+    "values": {
+      "step=details": {
+        "$steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "No"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Hard to follow"
+            }
+          }
+        ]
+      },
+      "step=done": {
+        "$steps": [
+          {
+            "click": {
+              "role": "button",
+              "name": "No"
+            }
+          },
+          {
+            "click": {
+              "role": "button",
+              "name": "Skip"
+            }
+          }
+        ]
+      }
+    },
+    "args": {
+      "reasons": [
+        "Hard to follow",
+        "Out of date",
+        "Missing info"
+      ]
+    }
+  },
+  "ImageCropper": {
+    "args": {
+      "grid": "always"
+    }
+  },
+  "Sparkline": {
+    "args": {
+      "width": 120
+    }
+  },
+  "TabsList": {
+    "selector": "[role=tablist]"
+  },
+  "ProgressSegments": {
+    "component": "Progress",
+    "args": {
+      "segments": 5
+    },
+    "values": {
+      "filled=0": {
+        "value": 0
+      },
+      "filled=1": {
+        "value": 20
+      },
+      "filled=2": {
+        "value": 40
+      },
+      "filled=3": {
+        "value": 60
+      },
+      "filled=4": {
+        "value": 80
+      },
+      "filled=5": {
+        "value": 100
+      }
+    }
+  },
+  "Status": {
+    "component": "StatusDot",
+    "story": "status-feedback-statusdot--default"
+  }
+}

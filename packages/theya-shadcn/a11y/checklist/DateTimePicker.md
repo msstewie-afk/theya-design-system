@@ -1,0 +1,1197 @@
+# DateTimePicker: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## Date First (`date-time-datetimepicker--date-first`)
+
+### As rendered
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+
+### Focus combobox "Appointment Time", press ArrowDown
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded
+- **Open options**, button
+- **Appointment Time**, dialog
+- **Appointment Time**, list box
+- **12:00 AM**, option
+- **12:30 AM**, option
+- **1:00 AM**, option
+- **1:30 AM**, option
+- **2:00 AM**, option
+- **2:30 AM**, option
+- **3:00 AM**, option
+- **3:30 AM**, option
+- **4:00 AM**, option
+- **4:30 AM**, option
+- **5:00 AM**, option
+- **5:30 AM**, option
+- **6:00 AM**, option
+- **6:30 AM**, option
+- **7:00 AM**, option
+- **7:30 AM**, option
+- **8:00 AM**, option
+- **8:30 AM**, option
+- **9:00 AM**, option, selected
+- **9:30 AM**, option
+- **10:00 AM**, option
+- **10:30 AM**, option
+- **11:00 AM**, option
+- **11:30 AM**, option
+- **12:00 PM**, option
+- **12:30 PM**, option
+- **1:00 PM**, option
+- **1:30 PM**, option
+- **2:00 PM**, option
+- **2:30 PM**, option
+- **3:00 PM**, option
+- **3:30 PM**, option
+- **4:00 PM**, option
+- **4:30 PM**, option
+- **5:00 PM**, option
+- **5:30 PM**, option
+- **6:00 PM**, option
+- **6:30 PM**, option
+- **7:00 PM**, option
+- **7:30 PM**, option
+- **8:00 PM**, option
+- **8:30 PM**, option
+- **9:00 PM**, option
+- **9:30 PM**, option
+- **10:00 PM**, option
+- **10:30 PM**, option
+- **11:00 PM**, option
+- **11:30 PM**, option
+
+### Type "zqxjv"
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded, invalid
+- **Open options**, button
+- "Not a valid time. Type it like 9:30 or pick one from the list." — plain text (no role)
+- **Not a valid time. Type it like 9:30 or pick one from the list.**, announced at once
+- **Appointment Time**, dialog
+- **No matching time.**, polite announcement
+- **Appointment Time**, list box
+
+### Focus button "Appointment", press Enter
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button, expanded
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+- **Appointment**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026, selected Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026, selected**, gridcell, selected
+- **Friday, December 11th, 2026, selected**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+
+## Default (`date-time-datetimepicker--default`)
+
+### As rendered
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+
+### Focus combobox "Appointment Time", press ArrowDown
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded
+- **Open options**, button
+- **Appointment Time**, dialog
+- **Appointment Time**, list box
+- **12:00 AM**, option
+- **12:30 AM**, option
+- **1:00 AM**, option
+- **1:30 AM**, option
+- **2:00 AM**, option
+- **2:30 AM**, option
+- **3:00 AM**, option
+- **3:30 AM**, option
+- **4:00 AM**, option
+- **4:30 AM**, option
+- **5:00 AM**, option
+- **5:30 AM**, option
+- **6:00 AM**, option
+- **6:30 AM**, option
+- **7:00 AM**, option
+- **7:30 AM**, option
+- **8:00 AM**, option
+- **8:30 AM**, option
+- **9:00 AM**, option, selected
+- **9:30 AM**, option
+- **10:00 AM**, option
+- **10:30 AM**, option
+- **11:00 AM**, option
+- **11:30 AM**, option
+- **12:00 PM**, option
+- **12:30 PM**, option
+- **1:00 PM**, option
+- **1:30 PM**, option
+- **2:00 PM**, option
+- **2:30 PM**, option
+- **3:00 PM**, option
+- **3:30 PM**, option
+- **4:00 PM**, option
+- **4:30 PM**, option
+- **5:00 PM**, option
+- **5:30 PM**, option
+- **6:00 PM**, option
+- **6:30 PM**, option
+- **7:00 PM**, option
+- **7:30 PM**, option
+- **8:00 PM**, option
+- **8:30 PM**, option
+- **9:00 PM**, option
+- **9:30 PM**, option
+- **10:00 PM**, option
+- **10:30 PM**, option
+- **11:00 PM**, option
+- **11:30 PM**, option
+
+### Type "zqxjv"
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded, invalid
+- **Open options**, button
+- "Not a valid time. Type it like 9:30 or pick one from the list." — plain text (no role)
+- **Not a valid time. Type it like 9:30 or pick one from the list.**, announced at once
+- **Appointment Time**, dialog
+- **No matching time.**, polite announcement
+- **Appointment Time**, list box
+
+### Focus button "Appointment", press Enter
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button, expanded
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+- **Appointment**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026, selected Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026, selected**, gridcell, selected
+- **Friday, December 11th, 2026, selected**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+
+## Disabled (`date-time-datetimepicker--disabled`)
+
+### As rendered
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button, dimmed
+- **Appointment Time**, combo box, dimmed, collapsed
+- **Open options**, button, dimmed
+
+## 24-hour (`date-time-datetimepicker--hour-cycle-24`)
+
+### As rendered
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+
+### Focus combobox "Appointment Time", press ArrowDown
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded
+- **Open options**, button
+- **Appointment Time**, dialog
+- **Appointment Time**, list box
+- **00:00**, option
+- **00:30**, option
+- **01:00**, option
+- **01:30**, option
+- **02:00**, option
+- **02:30**, option
+- **03:00**, option
+- **03:30**, option
+- **04:00**, option
+- **04:30**, option
+- **05:00**, option
+- **05:30**, option
+- **06:00**, option
+- **06:30**, option
+- **07:00**, option
+- **07:30**, option
+- **08:00**, option
+- **08:30**, option
+- **09:00**, option
+- **09:30**, option
+- **10:00**, option
+- **10:30**, option
+- **11:00**, option
+- **11:30**, option
+- **12:00**, option
+- **12:30**, option
+- **13:00**, option
+- **13:30**, option
+- **14:00**, option
+- **14:30**, option
+- **15:00**, option
+- **15:30**, option
+- **16:00**, option
+- **16:30**, option
+- **17:00**, option
+- **17:30**, option
+- **18:00**, option
+- **18:30**, option
+- **19:00**, option
+- **19:30**, option
+- **20:00**, option
+- **20:30**, option
+- **21:00**, option
+- **21:30**, option
+- **22:00**, option
+- **22:30**, option
+- **23:00**, option
+- **23:30**, option
+
+### Type "zqxjv"
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded, invalid
+- **Open options**, button
+- "Not a valid time. Type it like 9:30 or pick one from the list." — plain text (no role)
+- **Not a valid time. Type it like 9:30 or pick one from the list.**, announced at once
+- **Appointment Time**, dialog
+- **No matching time.**, polite announcement
+- **Appointment Time**, list box
+
+### Focus button "Appointment", press Enter
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button, expanded
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+- **Appointment**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+
+## Invalid (`date-time-datetimepicker--invalid`)
+
+### As rendered
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, invalid, collapsed
+- **Open options**, button
+- "That slot is already booked." — plain text (no role)
+
+### Focus combobox "Appointment Time", press ArrowDown
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded, invalid
+- **Open options**, button
+- "That slot is already booked." — plain text (no role)
+- **Appointment Time**, dialog
+- **Appointment Time**, list box
+- **12:00 AM**, option
+- **12:30 AM**, option
+- **1:00 AM**, option
+- **1:30 AM**, option
+- **2:00 AM**, option
+- **2:30 AM**, option
+- **3:00 AM**, option
+- **3:30 AM**, option
+- **4:00 AM**, option
+- **4:30 AM**, option
+- **5:00 AM**, option
+- **5:30 AM**, option
+- **6:00 AM**, option
+- **6:30 AM**, option
+- **7:00 AM**, option
+- **7:30 AM**, option
+- **8:00 AM**, option
+- **8:30 AM**, option
+- **9:00 AM**, option
+- **9:30 AM**, option, selected
+- **10:00 AM**, option
+- **10:30 AM**, option
+- **11:00 AM**, option
+- **11:30 AM**, option
+- **12:00 PM**, option
+- **12:30 PM**, option
+- **1:00 PM**, option
+- **1:30 PM**, option
+- **2:00 PM**, option
+- **2:30 PM**, option
+- **3:00 PM**, option
+- **3:30 PM**, option
+- **4:00 PM**, option
+- **4:30 PM**, option
+- **5:00 PM**, option
+- **5:30 PM**, option
+- **6:00 PM**, option
+- **6:30 PM**, option
+- **7:00 PM**, option
+- **7:30 PM**, option
+- **8:00 PM**, option
+- **8:30 PM**, option
+- **9:00 PM**, option
+- **9:30 PM**, option
+- **10:00 PM**, option
+- **10:30 PM**, option
+- **11:00 PM**, option
+- **11:30 PM**, option
+
+### Type "zqxjv"
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded, invalid
+- **Open options**, button
+- "Not a valid time. Type it like 9:30 or pick one from the list." — plain text (no role)
+- "That slot is already booked." — plain text (no role)
+- **Not a valid time. Type it like 9:30 or pick one from the list.**, announced at once
+- **Appointment Time**, dialog
+- **No matching time.**, polite announcement
+- **Appointment Time**, list box
+
+### Focus button "Appointment", press Enter
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button, expanded
+- **Appointment Time**, combo box, invalid, collapsed
+- **Open options**, button
+- "That slot is already booked." — plain text (no role)
+- **Appointment**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **July 2026**, polite announcement
+- **July 2026**, grid
+- (no name), rowgroup
+- **Sunday, June 28th, 2026 Monday, June 29th, 2026 Tuesday, June 30th, 2026 Wednesday, July 1st, 2026 Thursday, July 2nd, 2026 Friday, July 3rd, 2026 Saturday, July 4th, 2026**, row
+- **Sunday, June 28th, 2026**, gridcell
+- **Sunday, June 28th, 2026**, button
+- **Monday, June 29th, 2026**, gridcell
+- **Monday, June 29th, 2026**, button
+- **Tuesday, June 30th, 2026**, gridcell
+- **Tuesday, June 30th, 2026**, button
+- **Wednesday, July 1st, 2026**, gridcell
+- **Wednesday, July 1st, 2026**, button
+- **Thursday, July 2nd, 2026**, gridcell
+- **Thursday, July 2nd, 2026**, button
+- **Friday, July 3rd, 2026**, gridcell
+- **Friday, July 3rd, 2026**, button
+- **Saturday, July 4th, 2026**, gridcell
+- **Saturday, July 4th, 2026**, button
+- **Sunday, July 5th, 2026 Monday, July 6th, 2026 Tuesday, July 7th, 2026 Wednesday, July 8th, 2026 Thursday, July 9th, 2026 Friday, July 10th, 2026 Saturday, July 11th, 2026**, row
+- **Sunday, July 5th, 2026**, gridcell
+- **Sunday, July 5th, 2026**, button
+- **Monday, July 6th, 2026**, gridcell
+- **Monday, July 6th, 2026**, button
+- **Tuesday, July 7th, 2026**, gridcell
+- **Tuesday, July 7th, 2026**, button
+- **Wednesday, July 8th, 2026**, gridcell
+- **Wednesday, July 8th, 2026**, button
+- **Thursday, July 9th, 2026**, gridcell
+- **Thursday, July 9th, 2026**, button
+- **Friday, July 10th, 2026**, gridcell
+- **Friday, July 10th, 2026**, button
+- **Saturday, July 11th, 2026**, gridcell
+- **Saturday, July 11th, 2026**, button
+- **Sunday, July 12th, 2026 Monday, July 13th, 2026 Tuesday, July 14th, 2026 Wednesday, July 15th, 2026 Thursday, July 16th, 2026 Friday, July 17th, 2026 Saturday, July 18th, 2026, selected**, row
+- **Sunday, July 12th, 2026**, gridcell
+- **Sunday, July 12th, 2026**, button
+- **Monday, July 13th, 2026**, gridcell
+- **Monday, July 13th, 2026**, button
+- **Tuesday, July 14th, 2026**, gridcell
+- **Tuesday, July 14th, 2026**, button
+- **Wednesday, July 15th, 2026**, gridcell
+- **Wednesday, July 15th, 2026**, button
+- **Thursday, July 16th, 2026**, gridcell
+- **Thursday, July 16th, 2026**, button
+- **Friday, July 17th, 2026**, gridcell
+- **Friday, July 17th, 2026**, button
+- **Saturday, July 18th, 2026, selected**, gridcell, selected
+- **Saturday, July 18th, 2026, selected**, button
+- **Sunday, July 19th, 2026 Monday, July 20th, 2026 Tuesday, July 21st, 2026 Wednesday, July 22nd, 2026 Thursday, July 23rd, 2026 Friday, July 24th, 2026 Saturday, July 25th, 2026**, row
+- **Sunday, July 19th, 2026**, gridcell
+- **Sunday, July 19th, 2026**, button
+- **Monday, July 20th, 2026**, gridcell
+- **Monday, July 20th, 2026**, button
+- **Tuesday, July 21st, 2026**, gridcell
+- **Tuesday, July 21st, 2026**, button
+- **Wednesday, July 22nd, 2026**, gridcell
+- **Wednesday, July 22nd, 2026**, button
+- **Thursday, July 23rd, 2026**, gridcell
+- **Thursday, July 23rd, 2026**, button
+- **Friday, July 24th, 2026**, gridcell
+- **Friday, July 24th, 2026**, button
+- **Saturday, July 25th, 2026**, gridcell
+- **Saturday, July 25th, 2026**, button
+- **Sunday, July 26th, 2026 Monday, July 27th, 2026 Tuesday, July 28th, 2026 Wednesday, July 29th, 2026 Thursday, July 30th, 2026 Friday, July 31st, 2026 Saturday, August 1st, 2026**, row
+- **Sunday, July 26th, 2026**, gridcell
+- **Sunday, July 26th, 2026**, button
+- **Monday, July 27th, 2026**, gridcell
+- **Monday, July 27th, 2026**, button
+- **Tuesday, July 28th, 2026**, gridcell
+- **Tuesday, July 28th, 2026**, button
+- **Wednesday, July 29th, 2026**, gridcell
+- **Wednesday, July 29th, 2026**, button
+- **Thursday, July 30th, 2026**, gridcell
+- **Thursday, July 30th, 2026**, button
+- **Friday, July 31st, 2026**, gridcell
+- **Friday, July 31st, 2026**, button
+- **Saturday, August 1st, 2026**, gridcell
+- **Saturday, August 1st, 2026**, button
+
+## Preselected (`date-time-datetimepicker--preselected`)
+
+### As rendered
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+
+### Focus combobox "Appointment Time", press ArrowDown
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded
+- **Open options**, button
+- **Appointment Time**, dialog
+- **Appointment Time**, list box
+- **12:00 AM**, option
+- **12:30 AM**, option
+- **1:00 AM**, option
+- **1:30 AM**, option
+- **2:00 AM**, option
+- **2:30 AM**, option
+- **3:00 AM**, option
+- **3:30 AM**, option
+- **4:00 AM**, option
+- **4:30 AM**, option
+- **5:00 AM**, option
+- **5:30 AM**, option
+- **6:00 AM**, option
+- **6:30 AM**, option
+- **7:00 AM**, option
+- **7:30 AM**, option
+- **8:00 AM**, option
+- **8:30 AM**, option
+- **9:00 AM**, option
+- **9:30 AM**, option
+- **10:00 AM**, option
+- **10:30 AM**, option
+- **11:00 AM**, option
+- **11:30 AM**, option
+- **12:00 PM**, option
+- **12:30 PM**, option
+- **1:00 PM**, option
+- **1:30 PM**, option
+- **2:00 PM**, option, selected
+- **2:30 PM**, option
+- **3:00 PM**, option
+- **3:30 PM**, option
+- **4:00 PM**, option
+- **4:30 PM**, option
+- **5:00 PM**, option
+- **5:30 PM**, option
+- **6:00 PM**, option
+- **6:30 PM**, option
+- **7:00 PM**, option
+- **7:30 PM**, option
+- **8:00 PM**, option
+- **8:30 PM**, option
+- **9:00 PM**, option
+- **9:30 PM**, option
+- **10:00 PM**, option
+- **10:30 PM**, option
+- **11:00 PM**, option
+- **11:30 PM**, option
+
+### Type "zqxjv"
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded, invalid
+- **Open options**, button
+- "Not a valid time. Type it like 9:30 or pick one from the list." — plain text (no role)
+- **Not a valid time. Type it like 9:30 or pick one from the list.**, announced at once
+- **Appointment Time**, dialog
+- **No matching time.**, polite announcement
+- **Appointment Time**, list box
+
+### Focus button "Appointment", press Enter
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button, expanded
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+- **Appointment**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **July 2026**, polite announcement
+- **July 2026**, grid
+- (no name), rowgroup
+- **Sunday, June 28th, 2026 Monday, June 29th, 2026 Tuesday, June 30th, 2026 Wednesday, July 1st, 2026 Thursday, July 2nd, 2026 Friday, July 3rd, 2026 Saturday, July 4th, 2026**, row
+- **Sunday, June 28th, 2026**, gridcell
+- **Sunday, June 28th, 2026**, button
+- **Monday, June 29th, 2026**, gridcell
+- **Monday, June 29th, 2026**, button
+- **Tuesday, June 30th, 2026**, gridcell
+- **Tuesday, June 30th, 2026**, button
+- **Wednesday, July 1st, 2026**, gridcell
+- **Wednesday, July 1st, 2026**, button
+- **Thursday, July 2nd, 2026**, gridcell
+- **Thursday, July 2nd, 2026**, button
+- **Friday, July 3rd, 2026**, gridcell
+- **Friday, July 3rd, 2026**, button
+- **Saturday, July 4th, 2026**, gridcell
+- **Saturday, July 4th, 2026**, button
+- **Sunday, July 5th, 2026 Monday, July 6th, 2026 Tuesday, July 7th, 2026 Wednesday, July 8th, 2026 Thursday, July 9th, 2026 Friday, July 10th, 2026 Saturday, July 11th, 2026**, row
+- **Sunday, July 5th, 2026**, gridcell
+- **Sunday, July 5th, 2026**, button
+- **Monday, July 6th, 2026**, gridcell
+- **Monday, July 6th, 2026**, button
+- **Tuesday, July 7th, 2026**, gridcell
+- **Tuesday, July 7th, 2026**, button
+- **Wednesday, July 8th, 2026**, gridcell
+- **Wednesday, July 8th, 2026**, button
+- **Thursday, July 9th, 2026**, gridcell
+- **Thursday, July 9th, 2026**, button
+- **Friday, July 10th, 2026**, gridcell
+- **Friday, July 10th, 2026**, button
+- **Saturday, July 11th, 2026**, gridcell
+- **Saturday, July 11th, 2026**, button
+- **Sunday, July 12th, 2026 Monday, July 13th, 2026 Tuesday, July 14th, 2026 Wednesday, July 15th, 2026 Thursday, July 16th, 2026 Friday, July 17th, 2026 Saturday, July 18th, 2026**, row
+- **Sunday, July 12th, 2026**, gridcell
+- **Sunday, July 12th, 2026**, button
+- **Monday, July 13th, 2026**, gridcell
+- **Monday, July 13th, 2026**, button
+- **Tuesday, July 14th, 2026**, gridcell
+- **Tuesday, July 14th, 2026**, button
+- **Wednesday, July 15th, 2026**, gridcell
+- **Wednesday, July 15th, 2026**, button
+- **Thursday, July 16th, 2026**, gridcell
+- **Thursday, July 16th, 2026**, button
+- **Friday, July 17th, 2026**, gridcell
+- **Friday, July 17th, 2026**, button
+- **Saturday, July 18th, 2026**, gridcell
+- **Saturday, July 18th, 2026**, button
+- **Sunday, July 19th, 2026, selected Monday, July 20th, 2026 Tuesday, July 21st, 2026 Wednesday, July 22nd, 2026 Thursday, July 23rd, 2026 Friday, July 24th, 2026 Saturday, July 25th, 2026**, row
+- **Sunday, July 19th, 2026, selected**, gridcell, selected
+- **Sunday, July 19th, 2026, selected**, button
+- **Monday, July 20th, 2026**, gridcell
+- **Monday, July 20th, 2026**, button
+- **Tuesday, July 21st, 2026**, gridcell
+- **Tuesday, July 21st, 2026**, button
+- **Wednesday, July 22nd, 2026**, gridcell
+- **Wednesday, July 22nd, 2026**, button
+- **Thursday, July 23rd, 2026**, gridcell
+- **Thursday, July 23rd, 2026**, button
+- **Friday, July 24th, 2026**, gridcell
+- **Friday, July 24th, 2026**, button
+- **Saturday, July 25th, 2026**, gridcell
+- **Saturday, July 25th, 2026**, button
+- **Sunday, July 26th, 2026 Monday, July 27th, 2026 Tuesday, July 28th, 2026 Wednesday, July 29th, 2026 Thursday, July 30th, 2026 Friday, July 31st, 2026 Saturday, August 1st, 2026**, row
+- **Sunday, July 26th, 2026**, gridcell
+- **Sunday, July 26th, 2026**, button
+- **Monday, July 27th, 2026**, gridcell
+- **Monday, July 27th, 2026**, button
+- **Tuesday, July 28th, 2026**, gridcell
+- **Tuesday, July 28th, 2026**, button
+- **Wednesday, July 29th, 2026**, gridcell
+- **Wednesday, July 29th, 2026**, button
+- **Thursday, July 30th, 2026**, gridcell
+- **Thursday, July 30th, 2026**, button
+- **Friday, July 31st, 2026**, gridcell
+- **Friday, July 31st, 2026**, button
+- **Saturday, August 1st, 2026**, gridcell
+- **Saturday, August 1st, 2026**, button
+
+## Preselected Midnight (`date-time-datetimepicker--preselected-midnight`)
+
+### As rendered
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+
+### Focus combobox "Appointment Time", press ArrowDown
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded
+- **Open options**, button
+- **Appointment Time**, dialog
+- **Appointment Time**, list box
+- **12:00 AM**, option, selected
+- **12:30 AM**, option
+- **1:00 AM**, option
+- **1:30 AM**, option
+- **2:00 AM**, option
+- **2:30 AM**, option
+- **3:00 AM**, option
+- **3:30 AM**, option
+- **4:00 AM**, option
+- **4:30 AM**, option
+- **5:00 AM**, option
+- **5:30 AM**, option
+- **6:00 AM**, option
+- **6:30 AM**, option
+- **7:00 AM**, option
+- **7:30 AM**, option
+- **8:00 AM**, option
+- **8:30 AM**, option
+- **9:00 AM**, option
+- **9:30 AM**, option
+- **10:00 AM**, option
+- **10:30 AM**, option
+- **11:00 AM**, option
+- **11:30 AM**, option
+- **12:00 PM**, option
+- **12:30 PM**, option
+- **1:00 PM**, option
+- **1:30 PM**, option
+- **2:00 PM**, option
+- **2:30 PM**, option
+- **3:00 PM**, option
+- **3:30 PM**, option
+- **4:00 PM**, option
+- **4:30 PM**, option
+- **5:00 PM**, option
+- **5:30 PM**, option
+- **6:00 PM**, option
+- **6:30 PM**, option
+- **7:00 PM**, option
+- **7:30 PM**, option
+- **8:00 PM**, option
+- **8:30 PM**, option
+- **9:00 PM**, option
+- **9:30 PM**, option
+- **10:00 PM**, option
+- **10:30 PM**, option
+- **11:00 PM**, option
+- **11:30 PM**, option
+
+### Type "zqxjv"
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button
+- **Appointment Time**, combo box, expanded, invalid
+- **Open options**, button
+- "Not a valid time. Type it like 9:30 or pick one from the list." — plain text (no role)
+- **Not a valid time. Type it like 9:30 or pick one from the list.**, announced at once
+- **Appointment Time**, dialog
+- **No matching time.**, polite announcement
+- **Appointment Time**, list box
+
+### Focus button "Appointment", press Enter
+
+- "Appointment" — plain text (no role)
+- **Appointment**, button, expanded
+- **Appointment Time**, combo box, collapsed
+- **Open options**, button
+- **Appointment**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **July 2026**, polite announcement
+- **July 2026**, grid
+- (no name), rowgroup
+- **Sunday, June 28th, 2026 Monday, June 29th, 2026 Tuesday, June 30th, 2026 Wednesday, July 1st, 2026 Thursday, July 2nd, 2026 Friday, July 3rd, 2026 Saturday, July 4th, 2026**, row
+- **Sunday, June 28th, 2026**, gridcell
+- **Sunday, June 28th, 2026**, button
+- **Monday, June 29th, 2026**, gridcell
+- **Monday, June 29th, 2026**, button
+- **Tuesday, June 30th, 2026**, gridcell
+- **Tuesday, June 30th, 2026**, button
+- **Wednesday, July 1st, 2026**, gridcell
+- **Wednesday, July 1st, 2026**, button
+- **Thursday, July 2nd, 2026**, gridcell
+- **Thursday, July 2nd, 2026**, button
+- **Friday, July 3rd, 2026**, gridcell
+- **Friday, July 3rd, 2026**, button
+- **Saturday, July 4th, 2026**, gridcell
+- **Saturday, July 4th, 2026**, button
+- **Sunday, July 5th, 2026 Monday, July 6th, 2026 Tuesday, July 7th, 2026 Wednesday, July 8th, 2026 Thursday, July 9th, 2026 Friday, July 10th, 2026 Saturday, July 11th, 2026**, row
+- **Sunday, July 5th, 2026**, gridcell
+- **Sunday, July 5th, 2026**, button
+- **Monday, July 6th, 2026**, gridcell
+- **Monday, July 6th, 2026**, button
+- **Tuesday, July 7th, 2026**, gridcell
+- **Tuesday, July 7th, 2026**, button
+- **Wednesday, July 8th, 2026**, gridcell
+- **Wednesday, July 8th, 2026**, button
+- **Thursday, July 9th, 2026**, gridcell
+- **Thursday, July 9th, 2026**, button
+- **Friday, July 10th, 2026**, gridcell
+- **Friday, July 10th, 2026**, button
+- **Saturday, July 11th, 2026**, gridcell
+- **Saturday, July 11th, 2026**, button
+- **Sunday, July 12th, 2026 Monday, July 13th, 2026 Tuesday, July 14th, 2026 Wednesday, July 15th, 2026 Thursday, July 16th, 2026 Friday, July 17th, 2026 Saturday, July 18th, 2026, selected**, row
+- **Sunday, July 12th, 2026**, gridcell
+- **Sunday, July 12th, 2026**, button
+- **Monday, July 13th, 2026**, gridcell
+- **Monday, July 13th, 2026**, button
+- **Tuesday, July 14th, 2026**, gridcell
+- **Tuesday, July 14th, 2026**, button
+- **Wednesday, July 15th, 2026**, gridcell
+- **Wednesday, July 15th, 2026**, button
+- **Thursday, July 16th, 2026**, gridcell
+- **Thursday, July 16th, 2026**, button
+- **Friday, July 17th, 2026**, gridcell
+- **Friday, July 17th, 2026**, button
+- **Saturday, July 18th, 2026, selected**, gridcell, selected
+- **Saturday, July 18th, 2026, selected**, button
+- **Sunday, July 19th, 2026 Monday, July 20th, 2026 Tuesday, July 21st, 2026 Wednesday, July 22nd, 2026 Thursday, July 23rd, 2026 Friday, July 24th, 2026 Saturday, July 25th, 2026**, row
+- **Sunday, July 19th, 2026**, gridcell
+- **Sunday, July 19th, 2026**, button
+- **Monday, July 20th, 2026**, gridcell
+- **Monday, July 20th, 2026**, button
+- **Tuesday, July 21st, 2026**, gridcell
+- **Tuesday, July 21st, 2026**, button
+- **Wednesday, July 22nd, 2026**, gridcell
+- **Wednesday, July 22nd, 2026**, button
+- **Thursday, July 23rd, 2026**, gridcell
+- **Thursday, July 23rd, 2026**, button
+- **Friday, July 24th, 2026**, gridcell
+- **Friday, July 24th, 2026**, button
+- **Saturday, July 25th, 2026**, gridcell
+- **Saturday, July 25th, 2026**, button
+- **Sunday, July 26th, 2026 Monday, July 27th, 2026 Tuesday, July 28th, 2026 Wednesday, July 29th, 2026 Thursday, July 30th, 2026 Friday, July 31st, 2026 Saturday, August 1st, 2026**, row
+- **Sunday, July 26th, 2026**, gridcell
+- **Sunday, July 26th, 2026**, button
+- **Monday, July 27th, 2026**, gridcell
+- **Monday, July 27th, 2026**, button
+- **Tuesday, July 28th, 2026**, gridcell
+- **Tuesday, July 28th, 2026**, button
+- **Wednesday, July 29th, 2026**, gridcell
+- **Wednesday, July 29th, 2026**, button
+- **Thursday, July 30th, 2026**, gridcell
+- **Thursday, July 30th, 2026**, button
+- **Friday, July 31st, 2026**, gridcell
+- **Friday, July 31st, 2026**, button
+- **Saturday, August 1st, 2026**, gridcell
+- **Saturday, August 1st, 2026**, button
+
+## With Label (`date-time-datetimepicker--with-label`)
+
+### As rendered
+
+- "Schedule delivery" — plain text (no role)
+- **Schedule delivery**, button
+- **Schedule delivery Time**, combo box, collapsed
+- **Open options**, button
+- "Runs in your workspace's time zone." — plain text (no role)
+
+### Focus combobox "Schedule delivery Time", press ArrowDown
+
+- "Schedule delivery" — plain text (no role)
+- **Schedule delivery**, button
+- **Schedule delivery Time**, combo box, expanded
+- **Open options**, button
+- "Runs in your workspace's time zone." — plain text (no role)
+- **Schedule delivery Time**, dialog
+- **Schedule delivery Time**, list box
+- **00:00**, option
+- **00:30**, option
+- **01:00**, option
+- **01:30**, option
+- **02:00**, option
+- **02:30**, option
+- **03:00**, option
+- **03:30**, option
+- **04:00**, option
+- **04:30**, option
+- **05:00**, option
+- **05:30**, option
+- **06:00**, option
+- **06:30**, option
+- **07:00**, option
+- **07:30**, option
+- **08:00**, option
+- **08:30**, option
+- **09:00**, option
+- **09:30**, option
+- **10:00**, option
+- **10:30**, option
+- **11:00**, option
+- **11:30**, option
+- **12:00**, option
+- **12:30**, option
+- **13:00**, option
+- **13:30**, option
+- **14:00**, option
+- **14:30**, option
+- **15:00**, option
+- **15:30**, option
+- **16:00**, option
+- **16:30**, option
+- **17:00**, option
+- **17:30**, option
+- **18:00**, option
+- **18:30**, option
+- **19:00**, option
+- **19:30**, option
+- **20:00**, option
+- **20:30**, option
+- **21:00**, option
+- **21:30**, option
+- **22:00**, option
+- **22:30**, option
+- **23:00**, option
+- **23:30**, option
+
+### Type "zqxjv"
+
+- "Schedule delivery" — plain text (no role)
+- **Schedule delivery**, button
+- **Schedule delivery Time**, combo box, expanded, invalid
+- **Open options**, button
+- "Not a valid time. Type it like 9:30 or pick one from the list. Runs in your workspace's time zone." — plain text (no role)
+- **Not a valid time. Type it like 9:30 or pick one from the list.**, announced at once
+- **Schedule delivery Time**, dialog
+- **No matching time.**, polite announcement
+- **Schedule delivery Time**, list box
+
+### Focus button "Schedule delivery", press Enter
+
+- "Schedule delivery" — plain text (no role)
+- **Schedule delivery**, button, expanded
+- **Schedule delivery Time**, combo box, collapsed
+- **Open options**, button
+- "Runs in your workspace's time zone." — plain text (no role)
+- **Schedule delivery**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- (no name), rowgroup
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button

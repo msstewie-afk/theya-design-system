@@ -1,0 +1,509 @@
+# Comparison: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## Test: clear keeps focus (`patterns-catalog-comparison--clear-focus`)
+
+### As rendered
+
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Compare Golden hour presets**, checkbox
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Compare Blue hour presets**, checkbox
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Compare Skin tone essentials**, checkbox
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Compare Aether basics**, checkbox
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Compare Client proofing**, checkbox
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Compare Extra storage**, checkbox
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **Compare Watermark studio**, checkbox
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Compare License manager**, checkbox
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Compare Layflat album**, checkbox
+
+## Default (`patterns-catalog-comparison--default`)
+
+### As rendered
+
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Compare Golden hour presets**, checkbox
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Compare Blue hour presets**, checkbox
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Compare Skin tone essentials**, checkbox
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Compare Aether basics**, checkbox
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Compare Client proofing**, checkbox
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Compare Extra storage**, checkbox
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **Compare Watermark studio**, checkbox
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Compare License manager**, checkbox
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Compare Layflat album**, checkbox
+
+## Full (`patterns-catalog-comparison--full`)
+
+### As rendered
+
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Compare Golden hour presets**, checkbox, checked
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Compare Blue hour presets**, checkbox, checked
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Compare Skin tone essentials**, checkbox, checked
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Compare Aether basics**, checkbox
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Compare Client proofing**, checkbox
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Compare Extra storage**, checkbox
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **Compare Watermark studio**, checkbox
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Compare License manager**, checkbox
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Compare Layflat album**, checkbox
+- **Comparison**, region
+- **Remove Golden hour presets from comparison**, button
+- **Remove Blue hour presets from comparison**, button
+- **Remove Skin tone essentials from comparison**, button
+- "You can add up to 4." — plain text (no role)
+- **Clear**, button
+- **Compare (3)**, button
+- **3 of 4 selected for comparison**, polite announcement
+
+## Table (`patterns-catalog-comparison--table`)
+
+### As rendered
+
+- **Only differences**, switch
+- "Only differences" — plain text (no role)
+- **Comparison table**, region
+- **Comparing Client proofing, Extra storage, Watermark studio**, table
+- "Comparing Client proofing, Extra storage, Watermark studio" — plain text (no role)
+- (no name), rowgroup
+- **Client proofing Aether Extra storage Aether Watermark studio Quartz**, row
+- (no name), cell
+- **Client proofing Aether**, column header
+- **Client proofing**, link
+- "Aether" — plain text (no role)
+- **Extra storage Aether**, column header
+- **Extra storage**, link
+- **Watermark studio Quartz**, column header
+- **Watermark studio**, link
+- "Quartz" — plain text (no role)
+- **Price $8 / mo $12 / mo $5 / mo**, row
+- **Price**, row header
+- **$8 / mo**, cell
+- **$12 / mo**, cell
+- **$5 / mo**, cell
+- **Rating 4.6 of 5 (640 reviews) 4.3 of 5 (211 reviews) 4.1 of 5 (98 reviews)**, row
+- **Rating**, row header
+- **4.6 of 5 (640 reviews)**, cell
+- **4.3 of 5 (211 reviews)**, cell
+- **4.1 of 5 (98 reviews)**, cell
+- **Installs 30k 9.8k 4.2k**, row
+- **Installs**, row header
+- **30k**, cell
+- **9.8k**, cell
+- **4.2k**, cell
+- **Category Plan add-ons Plan add-ons Plan add-ons**, row
+- **Category**, row header
+- **Plan add-ons**, cell
+- **Developer Aether Aether Quartz**, row
+- **Developer**, row header
+- **Aether**, cell
+- **Quartz**, cell
+- **Added Jul 1, 2026 Sep 14, 2026 Mar 30, 2026**, row
+- **Added**, row header
+- **Jul 1, 2026**, cell
+- **Sep 14, 2026**, cell
+- **Mar 30, 2026**, cell
+- **Yes**, cell
+- **No**, cell
+
+## Test: table remove keeps focus (`patterns-catalog-comparison--table-remove-focus`)
+
+### As rendered
+
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Compare Golden hour presets**, checkbox
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Compare Blue hour presets**, checkbox, checked
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Compare Skin tone essentials**, checkbox
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Compare Aether basics**, checkbox
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Compare Client proofing**, checkbox
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Compare Extra storage**, checkbox
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **Compare Watermark studio**, checkbox
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Compare License manager**, checkbox
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Compare Layflat album**, checkbox
+- **Comparison**, region
+- **Remove Blue hour presets from comparison**, button
+- "Pick at least 2 to compare." — plain text (no role)
+- **Clear**, button
+- **Compare (1)**, button, dimmed
+
+## Test: interactions (`patterns-catalog-comparison--test-interactions`)
+
+### As rendered
+
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Compare Golden hour presets**, checkbox, checked
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Compare Blue hour presets**, checkbox
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Compare Skin tone essentials**, checkbox, checked
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Compare Aether basics**, checkbox
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Compare Client proofing**, checkbox
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Compare Extra storage**, checkbox
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **Compare Watermark studio**, checkbox
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Compare License manager**, checkbox
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Compare Layflat album**, checkbox
+- **Comparison**, region
+- **Remove Golden hour presets from comparison**, button
+- **Remove Skin tone essentials from comparison**, button
+- "You can add up to 4." — plain text (no role)
+- **Clear**, button
+- **Compare (2)**, button
+- **2 of 4 selected for comparison**, polite announcement
+
+## Test: tray remove keeps focus (`patterns-catalog-comparison--tray-remove-focus`)
+
+### As rendered
+
+- (no name), list
+- (no name), list item
+- **Golden hour presets by Helios Studio**, link
+- "Golden hour presets" — plain text (no role)
+- "Helios Studio" — plain text (no role)
+- "Twelve warm looks for late-afternoon light." — plain text (no role)
+- "Works with Lightroom, Capture One" — plain text (no role)
+- "Rated 4.7 out of 5 from 812 reviews. 48k installs" — plain text (no role)
+- "Free" — plain text (no role)
+- **Compare Golden hour presets**, checkbox
+- **Blue hour presets by Selene Weddings**, link
+- "Blue hour presets" — plain text (no role)
+- "Selene Weddings" — plain text (no role)
+- "Cool, low-contrast looks for dusk and night shoots." — plain text (no role)
+- "Works with Lightroom, Capture One, Photoshop" — plain text (no role)
+- "Rated 4.4 out of 5 from 356 reviews. 22k installs" — plain text (no role)
+- "$6 / mo" — plain text (no role)
+- **Compare Blue hour presets**, checkbox
+- **Skin tone essentials by Eos Portraits**, link
+- "Skin tone essentials" — plain text (no role)
+- "Eos Portraits" — plain text (no role)
+- "Even, natural skin tones in window and mixed light." — plain text (no role)
+- "Works with Lightroom, Photoshop" — plain text (no role)
+- "Rated 4.8 out of 5 from 1204 reviews. 64k installs" — plain text (no role)
+- **Compare Skin tone essentials**, checkbox
+- **Aether basics by Aether**, link
+- "Aether basics" — plain text (no role)
+- "Aether" — plain text (no role)
+- "Clean color and contrast for any shoot, applied on import." — plain text (no role)
+- "Rated 4.9 out of 5 from 2210 reviews. 91k installs" — plain text (no role)
+- **Compare Aether basics**, checkbox
+- **Client proofing by Aether**, link
+- "Client proofing" — plain text (no role)
+- "Clients pick favorites and leave notes on any gallery." — plain text (no role)
+- "Works with Pro plan, Business plan" — plain text (no role)
+- "Rated 4.6 out of 5 from 640 reviews. 30k installs" — plain text (no role)
+- "$8 / mo" — plain text (no role)
+- **Compare Client proofing**, checkbox
+- **Extra storage by Aether**, link
+- "Extra storage" — plain text (no role)
+- "Another 1 TB in the Mnemosyne archive for raw files." — plain text (no role)
+- "Rated 4.3 out of 5 from 211 reviews. 9.8k installs" — plain text (no role)
+- "$12 / mo" — plain text (no role)
+- **Compare Extra storage**, checkbox
+- **Watermark studio by Quartz**, link
+- "Watermark studio" — plain text (no role)
+- "Quartz" — plain text (no role)
+- "Your own watermark on previews and client downloads." — plain text (no role)
+- "Works with Pro plan" — plain text (no role)
+- "Rated 4.1 out of 5 from 98 reviews. 4.2k installs" — plain text (no role)
+- "$5 / mo" — plain text (no role)
+- **Compare Watermark studio**, checkbox
+- **License manager by Fjord**, link
+- "License manager" — plain text (no role)
+- "Fjord" — plain text (no role)
+- "A print or web license attached to every client download." — plain text (no role)
+- "Rated 3.9 out of 5 from 57 reviews. 2.3k installs" — plain text (no role)
+- "$4 / mo" — plain text (no role)
+- **Compare License manager**, checkbox
+- **Layflat album by Phoebe Light Lab**, link
+- "Layflat album" — plain text (no role)
+- "Phoebe Light Lab" — plain text (no role)
+- "One 30-page layflat album a month, printed and bound." — plain text (no role)
+- "Rated 4.5 out of 5 from 930 reviews. 52k subscribers" — plain text (no role)
+- "$29 / mo" — plain text (no role)
+- **Compare Layflat album**, checkbox
+- **1 of 4 selected for comparison**, polite announcement

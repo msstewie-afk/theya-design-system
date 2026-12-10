@@ -1,0 +1,105 @@
+/*
+ * Storybook's "padded" layout puts its 1rem padding on <body>. Radix's
+ * scroll lock (Select, Dialog, menus…) resets <body>'s padding while it is
+ * open, so every story shifted by 16px when a Select opened. Pad the story
+ * root instead; <body> stays unpadded, as it should in a product.
+ */
+body.sb-main-padded {
+  padding: 0 !important;
+}
+body.sb-main-padded #storybook-root {
+  padding: 1rem;
+}
+
+/*
+ * Docs page typography. Storybook's docs blocks bring their own scale
+ * (14px text, 32/24/20px headings, emotion classes); these rules put the
+ * blocks' own prose on Theya's type tokens so it matches the guideline
+ * sections, which are Theya components (src/docs/guidelines.tsx, marked
+ * .sb-unstyled). Story previews (.docs-story) and Theya sections are left
+ * alone.
+ * - page title: heading-l; story headings: heading-s (same as guideline
+ *   section headings); weights come from the heading tokens, so a Docs
+ *   page and a Foundations page (docs-page.tsx) set headings the same way;
+ * - descriptions: body-m, 24px line;
+ * - inline code: one style everywhere (neutral fill, no border).
+ */
+.sbdocs.sbdocs-content {
+  color: var(--color-text-text);
+}
+.sbdocs-content h1:not(.sb-unstyled *):not(.docs-story *) {
+  font-family: var(--typography-font-family-heading);
+  font-size: var(--typography-heading-heading-l-size);
+  line-height: var(--typography-heading-heading-l-line-height);
+  font-weight: var(--typography-heading-heading-l-weight);
+  color: var(--color-text-text);
+  letter-spacing: normal;
+  margin-bottom: 12px;
+}
+.sbdocs-content h2:not(.sb-unstyled *):not(.docs-story *) {
+  font-family: var(--typography-font-family-heading);
+  font-size: var(--typography-heading-heading-m-size);
+  line-height: var(--typography-heading-heading-m-line-height);
+  font-weight: var(--typography-heading-heading-m-weight);
+  color: var(--color-text-text);
+  border-bottom-color: var(--color-border-border-subtler);
+  margin: 48px 0 12px;
+}
+.sbdocs-content h3:not(.sb-unstyled *):not(.docs-story *) {
+  font-family: var(--typography-font-family-heading);
+  font-size: var(--typography-heading-heading-s-size);
+  line-height: var(--typography-heading-heading-s-line-height);
+  font-weight: var(--typography-heading-heading-s-weight);
+  color: var(--color-text-text);
+  margin: 40px 0 12px;
+}
+.sbdocs-content :is(p, li):not(.sb-unstyled *):not(.docs-story *):not(.docblock-argstable *) {
+  font-size: var(--typography-body-m-size);
+  line-height: 24px;
+}
+.sbdocs-content p:not(.sb-unstyled *):not(.docs-story *):not(.docblock-argstable *) {
+  color: var(--color-text-text-subtle);
+}
+.sbdocs-content code:not(pre code):not(.docs-story *) {
+  border: 0;
+  border-radius: var(--size-border-radius-border-radius-sm);
+  background: var(--color-bg-neutral-bg-neutral-subtle);
+  color: var(--color-text-text);
+  padding: 1px 4px;
+  font-size: 0.85em;
+}
+/* Props table: scroll sideways on phones instead of being cut off. */
+@media (max-width: 640px) {
+  .sbdocs-content .docblock-argstable {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Demo pictures (public/asset-examples/silk) in the dark theme: each one is
+   swapped for its pre-darkened copy (-dark.webp: gamma 2.2, x0.85 — Maria's pick of
+   three — the light silk turned deep blue with the highlights kept), so a light picture
+   doesn't glare on a dark page (Maria, 2026-11-07). The swap is by file name,
+   so demo data keeps a single src. `content: url()` on <img> works in WebKit
+   and Chromium; elsewhere the light picture shows. */
+[data-theme="dark"] img[src$="/silk/1.webp"] { content: url("/asset-examples/silk/1-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/1-square.webp"] { content: url("/asset-examples/silk/1-square-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/1-portrait.webp"] { content: url("/asset-examples/silk/1-portrait-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/2.webp"] { content: url("/asset-examples/silk/2-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/2-square.webp"] { content: url("/asset-examples/silk/2-square-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/2-portrait.webp"] { content: url("/asset-examples/silk/2-portrait-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/3.webp"] { content: url("/asset-examples/silk/3-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/3-square.webp"] { content: url("/asset-examples/silk/3-square-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/3-portrait.webp"] { content: url("/asset-examples/silk/3-portrait-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/4.webp"] { content: url("/asset-examples/silk/4-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/4-square.webp"] { content: url("/asset-examples/silk/4-square-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/4-portrait.webp"] { content: url("/asset-examples/silk/4-portrait-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/5.webp"] { content: url("/asset-examples/silk/5-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/5-square.webp"] { content: url("/asset-examples/silk/5-square-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/5-portrait.webp"] { content: url("/asset-examples/silk/5-portrait-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/6.webp"] { content: url("/asset-examples/silk/6-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/6-square.webp"] { content: url("/asset-examples/silk/6-square-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/6-portrait.webp"] { content: url("/asset-examples/silk/6-portrait-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/4-vertical.webp"] { content: url("/asset-examples/silk/4-vertical-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/5-vertical.webp"] { content: url("/asset-examples/silk/5-vertical-dark.webp"); }
+[data-theme="dark"] img[src$="/silk/6-vertical.webp"] { content: url("/asset-examples/silk/6-vertical-dark.webp"); }

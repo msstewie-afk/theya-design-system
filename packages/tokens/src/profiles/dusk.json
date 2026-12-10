@@ -1,0 +1,112 @@
+{
+  "description": "Dusk (gr-01): mesh gradient after the Quizy reference (gray lilac top, vivid coral left of center, deep plum right, mauve and rose at the bottom), each point darkened in OKLCH to hold white text 4.5:1; light gray-lilac blooms in the bottom left corner on landing heroes only; flat gray-periwinkle primary (the reference's top right corner) inside white cards; soft lilac neutrals, round radii, plum-tinted shadows",
+  "primary": "#64668f",
+  "font": "Schibsted Grotesk",
+  "neutral": {
+    "hue": 300,
+    "chroma": 0.35
+  },
+  "shadow": {
+    "hue": 320,
+    "chroma": 0.8
+  },
+  "radius": {
+    "steps": {
+      "sm": 4,
+      "md": 6,
+      "lg": 8,
+      "xl": 12,
+      "2xl": 16,
+      "3xl": 20,
+      "4xl": 24,
+      "5xl": 32
+    },
+    "button": "max"
+  },
+  "gradient": {
+    "base": "#6d5578",
+    "spots": [
+      {
+        "color": "#cb4338",
+        "at": "26% 50%",
+        "size": "34% 48%"
+      },
+      {
+        "color": "#3b2b50",
+        "at": "80% 46%",
+        "size": "42% 55%"
+      },
+      {
+        "color": "#6b6c94",
+        "at": "55% 0%",
+        "size": "85% 45%"
+      },
+      {
+        "color": "#746b8c",
+        "at": "0% 0%",
+        "size": "45% 55%"
+      },
+      {
+        "color": "#a45d5c",
+        "at": "18% 80%",
+        "size": "30% 35%"
+      },
+      {
+        "color": "#a35a66",
+        "at": "50% 64%",
+        "size": "32% 42%"
+      },
+      {
+        "color": "#876475",
+        "at": "88% 100%",
+        "size": "45% 42%"
+      },
+      {
+        "color": "#9d6066",
+        "at": "45% 100%",
+        "size": "38% 38%"
+      },
+      {
+        "color": "#a99fba",
+        "at": "0% 100%",
+        "size": "30% 48%",
+        "bloom": true
+      },
+      {
+        "color": "#b7a4b0",
+        "at": "12% 100%",
+        "size": "16% 22%",
+        "bloom": true
+      }
+    ]
+  },
+  "typography": {
+    "display-display-s-weight": "500",
+    "display-display-s-size": "44px",
+    "display-display-s-line-height": "48px",
+    "display-display-s-letter-spacing": "-1.2px",
+    "heading-heading-2xl-weight": "500",
+    "heading-heading-xl-weight": "600",
+    "heading-heading-l-weight": "600",
+    "heading-heading-m-weight": "600",
+    "heading-heading-s-weight": "500",
+    "heading-heading-xs-weight": "600"
+  },
+  "light": {
+    "tokens": {
+      "border-border": "#9792a3",
+      "bg-primary-bg-primary-subtle": "#dddde6",
+      "bg-primary-bg-primary-subtle-hover": "#d4d4e0",
+      "bg-primary-bg-primary-subtle-pressed": "#cacbd9",
+      "text-text-link-on-tonal": "#45466a",
+      "text-text-subtler": "#635e6d",
+      "text-text-subtler-on-tonal": "#635e6d"
+    }
+  },
+  "dark": {
+    "tokens": {
+      "text-text-danger": "#f9a3bd"
+    }
+  },
+  "displayHeavyFont": "Bowlby One"
+}

@@ -1,0 +1,366 @@
+import { useState } from 'react';
+import type { Meta, StoryObj } from '@storybook/react';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
+import { Combobox, type ComboboxProps } from './combobox';
+import { comboboxGuidelines } from './combobox.guidelines';
+import { testOnly } from '../../lib/test-only';
+import { Field } from './field';
+import { Label } from './label';
+
+// Notes moved from the Docs description (the page now shows a reader-facing
+// summary):
+//   A searchable picker on the Theya Popover: type to filter, pick one value,
+//   or collect several as chips with `multiple`. Not included yet: animated
+//   chip changes, and a single-line scrolling chip row (chips always wrap).
+const meta: Meta<typeof Combobox> = {
+  title: 'Selection/Combobox',
+  tags: ['autodocs'],
+  parameters: {
+    guidelines: comboboxGuidelines,
+    docs: {
+      description: {
+        component:
+          "Picks from a long list people search rather than scroll — studios, people, client portals. One value, or several shown as chips.",
+      },
+    },
+  },
+  // Explicit argTypes because the props type is a discriminated union
+  // (ComboboxSingleProps | ComboboxMultipleProps) — Storybook's automatic
+  // react-docgen table inference is weak on unions like this, so without
+  // this the Docs page's props table came out far sparser than a plain
+  // interface would produce.
+  argTypes: {
+    options: { control: false, description: 'Selectable options ({ value, label, keywords?, disabled? }).', table: { category: 'Content' } },
+    multiple: { control: 'boolean', description: 'Multi-select with chips instead of a single value.', table: { category: 'Behavior' } },
+    value: { control: false, description: 'Controlled value — a string for single mode, a string[] for multiple.', table: { category: 'State' } },
+    defaultValue: { control: false, description: 'Uncontrolled initial value.', table: { category: 'State' } },
+    onValueChange: { control: false, description: 'Fires with the new value on selection change.', table: { category: 'Events' } },
+    placeholder: { control: 'text', description: 'Placeholder text shown when nothing is selected.', table: { category: 'Content' } },
+    emptyMessage: { control: 'text', description: 'Shown when no options match the query.', table: { category: 'Content' } },
+    loadingMessage: { control: 'text', description: 'Shown in the dropdown while loading is true.', table: { category: 'Content' } },
+    createOptionLabel: { control: false, description: 'Label for the create-option row in multiple mode. Defaults to Create "{query}".', table: { category: 'Content' } },
+    createOptionIcon: { control: false, description: 'Icon shown on the create-option row.', table: { category: 'Content' } },
+    clearLabel: { control: 'text', description: 'Accessible label for the clear button.', table: { category: 'Content' } },
+    chevronLabel: { control: 'text', description: 'Accessible label for the chevron button that opens the list.', table: { category: 'Content' } },
+    heightSize: {
+      control: 'radio',
+      options: ['md', 'sm'],
+      description: "Matches TextField's own heightSize: m (default) 40px, body-m | s 32px, body-s. Dropdown text size follows it too.",
+      table: { category: 'Appearance' },
+    },
+    allowCreate: { control: 'boolean', description: 'Allow the current input to be committed even if it matches no option.', table: { category: 'Behavior' } },
+    createOnDelimiter: { control: 'boolean', description: 'In multiple mode, commit the current input as a chip when space or comma is typed.', table: { category: 'Behavior' } },
+    showClear: { control: 'boolean', description: 'Shows the clear button when a value is selected.', table: { category: 'Behavior' } },
+    showChevron: { control: 'boolean', description: 'Shows the chevron button that opens the list.', table: { category: 'Behavior' } },
+    loading: { control: 'boolean', description: 'Shows loadingMessage in the dropdown instead of options.', table: { category: 'State' } },
+    disabled: { control: 'boolean', description: 'Disables the combobox.', table: { category: 'State' } },
+    readOnly: {
+      control: 'boolean',
+      description: 'Presentation-only: muted fill, no hover, no chevron/clear/chip-remove. Chips always wrap.',
+      table: { category: 'State' },
+    },
+    renderOption: { control: false, description: 'Custom renderer for a dropdown option.', table: { category: 'Advanced' } },
+    renderChip: { control: false, description: 'Custom renderer for a selected chip in multiple mode.', table: { category: 'Advanced' } },
+    filter: { control: false, description: 'Custom match function, overriding the default local keyword match.', table: { category: 'Advanced' } },
+    className: { control: false, description: 'Class on the root trigger element.', table: { category: 'Advanced' } },
+    contentClassName: { control: false, description: 'Class on the dropdown content.', table: { category: 'Advanced' } },
+  },
+};
+
+export default meta;
+type Story = StoryObj<typeof Combobox>;
+
+const FRAMEWORKS = [
+  { value: 'next', label: 'Next.js' },
+  { value: 'remix', label: 'Remix' },
+  { value: 'astro', label: 'Astro' },
+  { value: 'vite', label: 'Vite' },
+  { value: 'sveltekit', label: 'SvelteKit' },
+];
+
+function SingleDemo() {
+  const [value, setValue] = useState<string>('');
+  return (
+    <div className="w-[240px]">
+      <Field>
+        <Label htmlFor="meta-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} value={value} onValueChange={setValue} placeholder="Select framework…" id="meta-framework" />
+      </Field>
+    </div>
+  );
+}
+
+/** One value: type to filter, Enter picks the highlighted option, and Escape puts back the last committed label. */
+export const Single: Story = {
+  render: () => <SingleDemo />,
+  // Type to filter, Enter commits, Escape restores the committed label.
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(document.body);
+    const input = canvas.getByRole('combobox', { name: 'Framework' });
+
+    await userEvent.click(input);
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.type(input, 'rem');
+
+    const listbox = await body.findByRole('listbox');
+    const options = within(listbox).getAllByRole('option');
+    await expect(options).toHaveLength(1);
+    await expect(options[0]).toHaveTextContent('Remix');
+    // The highlighted option is exposed to assistive tech, not just painted.
+    await expect(input).toHaveAttribute('aria-activedescendant', options[0].id);
+
+    await userEvent.keyboard('{Enter}');
+    await expect(input).toHaveValue('Remix');
+    await expect(input).toHaveAttribute('aria-expanded', 'false');
+
+    await userEvent.click(input);
+    await userEvent.type(input, 'zzz');
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(input).toHaveValue('Remix'));
+  }),
+};
+
+function KeyboardDemo() {
+  const [value, setValue] = useState<string>('');
+  return (
+    <div className="w-[240px]">
+      <Field>
+        <Label htmlFor="single-framework">Framework</Label>
+        <Combobox
+          options={[
+            { value: 'next', label: 'Next.js' },
+            { value: 'remix', label: 'Remix', disabled: true },
+            { value: 'astro', label: 'Astro' },
+          ]}
+          value={value}
+          onValueChange={setValue}
+          placeholder="Select framework…"
+          id="single-framework"
+        />
+      </Field>
+    </div>
+  );
+}
+
+/**
+ * Keyboard check: the highlighted option is announced through
+ * aria-activedescendant, and Enter on a disabled option does nothing.
+ */
+export const KeyboardNavigation: Story = {
+  name: 'Test: keyboard navigation',
+  render: () => <KeyboardDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const body = within(document.body);
+    const input = canvas.getByRole('combobox', { name: 'Framework' });
+
+    await userEvent.click(input);
+    const listbox = await body.findByRole('listbox');
+    const [next, remix, astro] = within(listbox).getAllByRole('option');
+    await expect(input).toHaveAttribute('aria-activedescendant', next.id);
+
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(input).toHaveAttribute('aria-activedescendant', remix.id);
+    await expect(remix).toHaveAttribute('aria-disabled', 'true');
+    await userEvent.keyboard('{Enter}');
+    await expect(input).toHaveValue('');
+    await expect(input).toHaveAttribute('aria-expanded', 'true');
+
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(input).toHaveAttribute('aria-activedescendant', astro.id);
+    await userEvent.keyboard('{Enter}');
+    await expect(input).toHaveValue('Astro');
+  },
+};
+
+/** `heightSize="md"` (default) and `heightSize="sm"` — the same heights as TextField, so a combobox lines up with the inputs beside it. */
+export const HeightSizes: Story = {
+  name: 'Height sizes (m / s)',
+  render: () => (
+    <div className="flex flex-col gap-4 w-[240px]">
+      <Field>
+        <Label htmlFor="heightsizes-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} placeholder="Select framework… (m, default)" heightSize="md" id="heightsizes-framework" />
+      </Field>
+      <Field>
+        <Label htmlFor="heightsizes-framework-2">Framework</Label>
+        <Combobox options={FRAMEWORKS} placeholder="Select framework… (s)" heightSize="sm" id="heightsizes-framework-2" />
+      </Field>
+    </div>
+  ),
+};
+
+function SingleAllowCreateDemo() {
+  const [value, setValue] = useState('');
+  return (
+    <div className="w-[240px]">
+      <Field>
+        <Label htmlFor="heightsizes-framework-3">Framework</Label>
+        <Combobox
+          options={FRAMEWORKS}
+          value={value}
+          onValueChange={setValue}
+          allowCreate
+          placeholder="Select or type…"
+          id="heightsizes-framework-3"
+        />
+      </Field>
+      <p className="font-mono text-body-xs text-[var(--color-text-text-subtler)] mt-1">value: "{value}"</p>
+    </div>
+  );
+}
+
+/** `allowCreate`: whatever is typed becomes the value even when no option matches — for free-form entries with suggestions. */
+export const SingleAllowCreate: Story = {
+  name: 'Single — allowCreate',
+  render: () => <SingleAllowCreateDemo />,
+};
+
+function MultipleDemo() {
+  const [value, setValue] = useState<string[]>(['next']);
+  return (
+    <div className="w-[280px]">
+      <Field>
+        <Label htmlFor="singleallowcreate-frameworks">Frameworks</Label>
+        <Combobox
+          options={FRAMEWORKS}
+          multiple
+          value={value}
+          onValueChange={setValue}
+          placeholder="Select frameworks…"
+          id="singleallowcreate-frameworks"
+        />
+      </Field>
+    </div>
+  );
+}
+
+/** `multiple`: each pick becomes a chip, and Backspace in an empty field removes the last one. */
+export const Multiple: Story = {
+  render: () => <MultipleDemo />,
+  // Enter adds a chip, Backspace on an empty query removes the last one.
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const input = canvas.getByRole('combobox', { name: 'Frameworks' });
+    await expect(canvas.getByRole('button', { name: 'Remove Next.js' })).toBeInTheDocument();
+
+    await userEvent.click(input);
+    await userEvent.type(input, 'ast');
+    await userEvent.keyboard('{Enter}');
+    await expect(await canvas.findByRole('button', { name: 'Remove Astro' })).toBeInTheDocument();
+    await expect(input).toHaveValue('');
+
+    await userEvent.keyboard('{Backspace}');
+    await waitFor(() => expect(canvas.queryByRole('button', { name: 'Remove Astro' })).toBeNull());
+    await expect(canvas.getByRole('button', { name: 'Remove Next.js' })).toBeInTheDocument();
+  }),
+};
+
+function MultipleAllowCreateDemo() {
+  const [value, setValue] = useState<string[]>([]);
+  return (
+    <div className="w-[280px]">
+      <Field>
+        <Label htmlFor="multiple-frameworks">Frameworks</Label>
+        <Combobox
+          options={FRAMEWORKS}
+          multiple
+          value={value}
+          onValueChange={setValue}
+          allowCreate
+          createOnDelimiter
+          placeholder="Select or type new…"
+          id="multiple-frameworks"
+        />
+      </Field>
+    </div>
+  );
+}
+
+/** `allowCreate` with `createOnDelimiter`: a Create row commits new entries, and typing a space or comma turns the current text into a chip — handy for tags. */
+export const MultipleAllowCreate: Story = {
+  name: 'Multiple — allowCreate + delimiter',
+  render: () => <MultipleAllowCreateDemo />,
+};
+
+/** `showClear`: a clear button appears once a value is selected, so the choice can be reset in one click. */
+export const WithClear: Story = {
+  name: 'With clear button',
+  render: () => (
+    <div className="w-[240px]">
+      <Field>
+        <Label htmlFor="withclear-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} defaultValue="next" showClear placeholder="Select framework…" id="withclear-framework" />
+      </Field>
+    </div>
+  ),
+};
+
+/** `loading`: the dropdown shows a loading message instead of options while results are fetched. */
+export const Loading: Story = {
+  render: () => (
+    <div className="w-[240px]">
+      <Field>
+        <Label htmlFor="loading-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} loading placeholder="Select framework…" id="loading-framework" />
+      </Field>
+    </div>
+  ),
+};
+
+/** `readOnly`: chips stay readable on a muted fill, with no dropdown, clear or remove controls. */
+export const ReadOnly: Story = {
+  name: 'Read-only',
+  render: () => (
+    <div className="w-[280px]">
+      <Field>
+        <Label htmlFor="readonly-frameworks">Frameworks</Label>
+        <Combobox options={FRAMEWORKS} multiple value={['next', 'astro']} readOnly id="readonly-frameworks" />
+      </Field>
+    </div>
+  ),
+};
+
+/** `disabled`: the field is muted and can't be focused or opened. */
+export const Disabled: Story = {
+  render: () => (
+    <div className="w-[240px]">
+      <Field>
+        <Label htmlFor="disabled-framework">Framework</Label>
+        <Combobox options={FRAMEWORKS} disabled placeholder="Select framework…" id="disabled-framework" />
+      </Field>
+    </div>
+  ),
+};
+
+const TEAMS = [
+  { value: 'design', label: 'Design' },
+  { value: 'frontend', label: 'Frontend' },
+  { value: 'backend', label: 'Backend' },
+  { value: 'research', label: 'Research' },
+];
+
+type PlaygroundArgs = Pick<ComboboxProps, 'heightSize' | 'multiple' | 'disabled' | 'placeholder' | 'aria-label'> & {
+  /** Story-only: start with a value picked (one, or two chips in multiple mode). */
+  filled?: boolean;
+};
+
+/** Driven by the Controls: height, single or multiple, and empty or filled (a clear button shows once there is a value). */
+export const Playground: StoryObj<PlaygroundArgs> = {
+  args: { heightSize: 'md', multiple: false, filled: false, placeholder: 'Search…', 'aria-label': 'Team' },
+  argTypes: { filled: { control: 'boolean', description: 'Story-only: start with a value picked.' } },
+  // `key` remounts the field when `filled` or `multiple` changes, so the new
+  // defaultValue takes effect.
+  // The visible label says what goes in the field (WCAG 3.3.2; Мария, 2026-11-26: every example shows one).
+  render: ({ filled, multiple, 'aria-label': label, ...args }) => (
+    <Field>
+      <Label htmlFor="playground-team">{label}</Label>
+      {multiple ? (
+        <Combobox key={`m-${filled}`} {...args} id="playground-team" options={TEAMS} multiple defaultValue={filled ? ['design', 'frontend'] : []} showClear />
+      ) : (
+        <Combobox key={`s-${filled}`} {...args} id="playground-team" options={TEAMS} defaultValue={filled ? 'design' : undefined} showClear />
+      )}
+    </Field>
+  ),
+};

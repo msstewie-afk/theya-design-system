@@ -1,0 +1,264 @@
+# Landing page: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## Bookmarks (`patterns-landing-landing-page--bookmarks`)
+
+### As rendered
+
+- (no name), banner
+- **Skip to content**, link
+- **Bookmarks**, link
+- **Main**, navigation
+- (no name), list
+- (no name), list item
+- **Product**, button
+- **Pricing**, link
+- **Changelog**, link
+- **Blog**, link
+- **Log in**, button
+- **Get started**, button
+- (no name), main
+- **Save what you read, find it again**, heading, level 1
+- "Save what you read," — plain text (no role)
+- "find it again" — plain text (no role)
+- "Import from any browser, sort into folders, and find any page again in a keystroke." — plain text (no role)
+- **Get started free**, button
+- **See how it works**, button
+- "Chrome, Firefox, Safari and Edge · Free for up to 1,000 links" — plain text (no role)
+- (no name), image — **no name: check**
+- "Search 250 links ⌘K" — plain text (no role)
+- "Reading list 128" — plain text (no role)
+- "Design systems 64" — plain text (no role)
+- "Recipes 37" — plain text (no role)
+- "Trips 21" — plain text (no role)
+- **E The case for slow software essays.example longread**, list item
+- **R How we read on screens research.example study**, list item
+- **J A year without notifications journal.example habits**, list item
+- **L Notes on attention letters.example longread**, list item
+- "3 duplicates found Review" — plain text (no role)
+- **Readers at more than 2,000 teams keep their links here**, region
+- "Readers at more than 2,000 teams keep their links here" — plain text (no role)
+- "Northwind Fieldnote Quartz Lumen Kestrel Orbitly Greenhouse Loop & Co Bloom" — plain text (no role)
+- "Features" — plain text (no role)
+- **Everything you saved, in order**, heading, level 2
+- "Four things that keep a collection of thousands of links usable." — plain text (no role)
+- **Bring everything over**, heading, level 3
+- **Bring everything over**, button, dimmed, expanded
+- "Import from Chrome, Firefox, Safari and Edge at once, or from a bookmarks file. Folders come with it." — plain text (no role)
+- **Folders that sort themselves**, heading, level 3
+- **Folders that sort themselves**, button
+- **Search the words, not just the titles**, heading, level 3
+- **Search the words, not just the titles**, button
+- **One copy of everything**, heading, level 3
+- **One copy of everything**, button
+- "Importing bookmarks" — plain text (no role)
+- "580 of 738 links" — plain text (no role)
+- "Chrome" — plain text (no role)
+- **Chrome import**, progress bar
+- "Firefox" — plain text (no role)
+- **Firefox import**, progress bar
+- "168/230 Safari" — plain text (no role)
+- **Safari import**, progress bar
+- "0/96" — plain text (no role)
+- "Search" — plain text (no role)
+- **Search the words, not just the titles**, heading, level 2
+- "Every saved page is indexed, so a phrase you half remember finds it." — plain text (no role)
+- **Learn more**, link
+- "Search links" — plain text (no role)
+- **Search links**, search text field
+- **Folder**, radio group
+- **All links**, radio button, checked
+- **Reading list**, radio button
+- **Design systems**, radio button
+- **Recipes**, radio button
+- **Trips**, radio button
+- **Results**, region
+- "16 links" — plain text (no role)
+- **The case for slow software essays.example longread**, list item
+- **How we read on screens research.example study**, list item
+- **A year without notifications journal.example habits**, list item
+- **Notes on attention letters.example longread**, list item
+- **Spacing in design systems designnotes.dev tokens**, list item
+- **Colour contrast, explained a11y-basics.org a11y**, list item
+- **Naming tokens that last designnotes.dev tokens**, list item
+- **Focus rings people can see a11y-basics.org a11y**, list item
+- **Slow-roasted tomatoes kitchen.example summer**, list item
+- **Banitsa, step by step kitchen.example baking**, list item
+- **Cold cucumber soup pantry.example summer**, list item
+- **Weeknight lentils pantry.example quick**, list item
+- **Hiking the Rila lakes trails.example hiking**, list item
+- **Night trains in Europe rails.example rail**, list item
+- **Plovdiv in a weekend city.example city**, list item
+- **Packing light, really trails.example gear**, list item
+- **In numbers**, region
+- "links saved this year" — plain text (no role)
+- "12M" — plain text (no role)
+- "teams keep their links here" — plain text (no role)
+- "2,000+" — plain text (no role)
+- "average rating in the stores" — plain text (no role)
+- "4.8" — plain text (no role)
+- "to find any saved page" — plain text (no role)
+- "6 s" — plain text (no role)
+- **Customer story**, region
+- (no name), article
+- **LB Lea Brandt Head of research, Northwind**, figure
+- "I used to lose an afternoon a week hunting for sources. Now I type a word I remember from the page and it is there." — plain text (no role)
+- "LB Lea Brandt Head of research, Northwind" — plain text (no role)
+- "less time finding a source" — plain text (no role)
+- "90%" — plain text (no role)
+- "links moved over in a day" — plain text (no role)
+- "3,400" — plain text (no role)
+- **Questions, answered**, region
+- **Questions, answered**, heading, level 2
+- **Can I bring my bookmarks from Chrome?**, heading, level 3
+- **Can I bring my bookmarks from Chrome?**, button
+- **What happens to a page that disappears?**, heading, level 3
+- **What happens to a page that disappears?**, button
+- **Who can see my library?**, heading, level 3
+- **Who can see my library?**, button
+- **Is there a free plan?**, heading, level 3
+- **Is there a free plan?**, button
+- **Your reading list, finally in one place**, region
+- **Your reading list, finally in one place**, heading, level 2
+- "Free for one person. Mac, Windows, iPhone and Android." — plain text (no role)
+- (no name), content info
+- "A calm home for everything you meant to read." — plain text (no role)
+- **Footer**, navigation
+- **Product**, heading, level 2
+- **Product**, list
+- **Import**, link
+- **Search**, link
+- **Teams**, link
+- **Get the app**, heading, level 2
+- **Get the app**, list
+- **Chrome**, link
+- **Firefox**, link
+- **Safari**, link
+- **Edge**, link
+- **Resources**, heading, level 2
+- **Resources**, list
+- **Help centre**, link
+- **Company**, heading, level 2
+- **Company**, list
+- **About**, link
+- **Careers**, link
+- **Contact**, link
+- "© 2026 Bookmarks" — plain text (no role)
+- **Terms**, link
+- **Privacy**, link
+- **Bookmarks on GitHub**, link
+- **Bookmarks on X**, link
+
+## Gradient (`patterns-landing-landing-page--gradient`)
+
+### As rendered
+
+- (no name), banner
+- **Skip to content**, link
+- **Bookmarks**, link
+- **Main**, navigation
+- (no name), list
+- (no name), list item
+- **Product**, button
+- **Pricing**, link
+- **Changelog**, link
+- **Blog**, link
+- **Log in**, button
+- **Get started**, button
+- (no name), main
+- **Save what you read, find it again**, heading, level 1
+- "Import from any browser, sort into folders, and find any page again in a keystroke." — plain text (no role)
+- **Get started free**, button
+- **See how it works**, button
+- "Chrome, Firefox, Safari and Edge · Free for up to 1,000 links" — plain text (no role)
+- (no name), image — **no name: check**
+- "Search 250 links ⌘K" — plain text (no role)
+- "Reading list 128" — plain text (no role)
+- "Design systems 64" — plain text (no role)
+- "Recipes 37" — plain text (no role)
+- "Trips 21" — plain text (no role)
+- **E The case for slow software essays.example longread**, list item
+- **R How we read on screens research.example study**, list item
+- **J A year without notifications journal.example habits**, list item
+- **L Notes on attention letters.example longread**, list item
+- "3 duplicates found Review" — plain text (no role)
+- "Features" — plain text (no role)
+- **Everything you saved, in order**, heading, level 2
+- "Four things that keep a collection of thousands of links usable." — plain text (no role)
+- **Bring everything over**, heading, level 3
+- **Bring everything over**, button, dimmed, expanded
+- "Import from Chrome, Firefox, Safari and Edge at once, or from a bookmarks file. Folders come with it." — plain text (no role)
+- **Folders that sort themselves**, heading, level 3
+- **Folders that sort themselves**, button
+- **Search the words, not just the titles**, heading, level 3
+- **Search the words, not just the titles**, button
+- **One copy of everything**, heading, level 3
+- **One copy of everything**, button
+- "Importing bookmarks" — plain text (no role)
+- "580 of 738 links" — plain text (no role)
+- "Chrome" — plain text (no role)
+- **Chrome import**, progress bar
+- "Firefox" — plain text (no role)
+- **Firefox import**, progress bar
+- "168/230 Safari" — plain text (no role)
+- **Safari import**, progress bar
+- "0/96" — plain text (no role)
+- **In numbers**, region
+- "links saved this year" — plain text (no role)
+- "12M" — plain text (no role)
+- "teams keep their links here" — plain text (no role)
+- "2,000+" — plain text (no role)
+- "average rating in the stores" — plain text (no role)
+- "4.8" — plain text (no role)
+- "to find any saved page" — plain text (no role)
+- "6 s" — plain text (no role)
+- **Questions, answered**, region
+- **Questions, answered**, heading, level 2
+- **Can I bring my bookmarks from Chrome?**, heading, level 3
+- **Can I bring my bookmarks from Chrome?**, button
+- **What happens to a page that disappears?**, heading, level 3
+- **What happens to a page that disappears?**, button
+- **Who can see my library?**, heading, level 3
+- **Who can see my library?**, button
+- **Is there a free plan?**, heading, level 3
+- **Is there a free plan?**, button
+- **Your reading list, finally in one place**, region
+- **Your reading list, finally in one place**, heading, level 2
+- "Free for one person. Mac, Windows, iPhone and Android." — plain text (no role)
+- (no name), content info
+- "A calm home for everything you meant to read." — plain text (no role)
+- **Footer**, navigation
+- **Product**, heading, level 2
+- **Product**, list
+- **Import**, link
+- **Search**, link
+- **Teams**, link
+- **Get the app**, heading, level 2
+- **Get the app**, list
+- **Chrome**, link
+- **Firefox**, link
+- **Safari**, link
+- **Edge**, link
+- **Resources**, heading, level 2
+- **Resources**, list
+- **Help centre**, link
+- **Company**, heading, level 2
+- **Company**, list
+- **About**, link
+- **Careers**, link
+- **Contact**, link
+- "© 2026 Bookmarks" — plain text (no role)
+- **Terms**, link
+- **Privacy**, link
+- **Bookmarks on GitHub**, link
+- **Bookmarks on X**, link

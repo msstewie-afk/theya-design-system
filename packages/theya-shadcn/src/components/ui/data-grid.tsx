@@ -1,0 +1,1123 @@
+'use client';
+
+import {
+  Fragment,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ElementType,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
+import {
+  flexRender,
+  getCoreRowModel,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type Cell,
+  type Column,
+  type ColumnDef,
+  type ColumnFiltersState,
+  type OnChangeFn,
+  type PaginationState,
+  type Row,
+  type RowSelectionState,
+  type SortingState,
+  type Table as TanstackTable,
+  type Updater,
+} from '@tanstack/react-table';
+import { useVirtualizer } from '@tanstack/react-virtual';
+import { ArrowDown, ArrowUp, NavArrowLeft, NavArrowRight } from 'iconoir-react';
+import { cn } from '../../lib/utils';
+import { useTheyaI18n } from '../../lib/i18n';
+import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from './table';
+import { Checkbox } from './checkbox';
+import { Tooltip, TooltipContent, TooltipTrigger } from './tooltip';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrailing,
+  DropdownMenuTrigger,
+} from './dropdown-menu';
+import {
+  ContextMenu,
+  ContextMenuContent,
+  ContextMenuGroup,
+  ContextMenuItem,
+  ContextMenuLabel,
+  ContextMenuSeparator,
+  ContextMenuSub,
+  ContextMenuSubContent,
+  ContextMenuSubTrigger,
+  ContextMenuTrailing,
+  ContextMenuTrigger,
+} from './context-menu';
+import { DataGridCell, DataGridCellMenuTrigger, type DataGridCellKind } from './data-grid-cell';
+import { Spinner } from './spinner';
+import { SELECT_COLUMN_ID } from './data-grid-toolbar';
+import { useMediaQuery } from './use-media-query';
+
+// ---------------------------------------------------------------------------
+// Types
+// ---------------------------------------------------------------------------
+
+export type DataGridRowMenuItem<TData> =
+  | { type: 'content'; id: string; content: ReactNode }
+  | {
+      type?: 'item';
+      id: string;
+      label: ReactNode;
+      icon?: ReactNode;
+      trailing?: ReactNode;
+      tone?: 'neutral' | 'danger';
+      disabled?: boolean | ((row: TData) => boolean);
+      onSelect: (row: TData) => void;
+    }
+  | { type: 'submenu'; id: string; label: ReactNode; disabled?: boolean | ((row: TData) => boolean); items: DataGridRowMenuItem<TData>[] }
+  | { type: 'group'; id: string; label: ReactNode; items: DataGridRowMenuItem<TData>[] }
+  | { type: 'separator' };
+
+export interface DataGridRowMenu<TData> {
+  /** The same items on right-click or long press. */
+  contextual?: boolean;
+  label?: string | ((row: TData) => string);
+  items: DataGridRowMenuItem<TData>[] | ((row: TData) => DataGridRowMenuItem<TData>[]);
+}
+
+/** Column meta understood by DataGrid (set in the column definition). */
+export interface DataGridColumnMeta {
+  /** This cell becomes the link for the whole row. */
+  primary?: boolean;
+  /** An interactive cell, raised above the row link. */
+  control?: boolean;
+  align?: 'right';
+  hideBelow?: 'sm' | 'md' | 'lg';
+  /** Label for the phone layout. */
+  label?: string;
+  pin?: 'left' | 'right';
+  /** Which DataGridCell kind it draws; also shapes the loading placeholder. */
+  kind?: DataGridCellKind;
+  headClassName?: string;
+  cellClassName?: string;
+}
+
+export interface DataGridProps<TData> {
+  columns: ColumnDef<TData, unknown>[];
+  data: TData[];
+  rowMenu?: DataGridRowMenu<TData>;
+  /** The selection key. Needed whenever selection is on and data can change. */
+  getRowId?: (row: TData) => string;
+  loading?: boolean;
+  skeletonRows?: number;
+  enableSelection?: boolean;
+  pinSelection?: boolean;
+  /** Where "select all" lives. Default header. */
+  selectAll?: 'header' | 'toolbar' | 'none';
+  selectAllTooltip?: ReactNode;
+  lines?: 1 | 2;
+  hideHeader?: boolean;
+  hideFooter?: boolean;
+  /** Default 10. */
+  pageSize?: number;
+  /** Default true. */
+  stickyHeader?: boolean;
+  maxHeight?: number | string;
+  fillViewport?: boolean;
+  getRowHref?: (row: TData) => string;
+  onRowClick?: (row: TData) => void;
+  linkComponent?: ElementType;
+  /** The row's name for its checkbox, link, menu and clickable row. */
+  getRowLabel?: (row: TData) => string;
+  emptyMessage?: ReactNode;
+  emptyState?: (table: TanstackTable<TData>) => ReactNode;
+  ariaLabel?: string;
+  toolbar?: (table: TanstackTable<TData>) => ReactNode;
+  /** Controlled sort; set `manualSorting` when the server sorts. */
+  sorting?: SortingState;
+  onSortingChange?: OnChangeFn<SortingState>;
+  manualSorting?: boolean;
+  /** Controlled filters; set `manualFiltering` when the server filters. */
+  columnFilters?: ColumnFiltersState;
+  onColumnFiltersChange?: OnChangeFn<ColumnFiltersState>;
+  manualFiltering?: boolean;
+  /** Controlled paging; with `manualPagination` pass `pageCount` or `rowCount` from the server. */
+  pagination?: PaginationState;
+  onPaginationChange?: OnChangeFn<PaginationState>;
+  manualPagination?: boolean;
+  pageCount?: number;
+  rowCount?: number;
+  /** Controlled row selection. */
+  rowSelection?: RowSelectionState;
+  onRowSelectionChange?: OnChangeFn<RowSelectionState>;
+  onLoadMore?: () => void;
+  hasMore?: boolean;
+  loadingMore?: boolean;
+  virtualized?: boolean;
+  estimateRowHeight?: number;
+  overscan?: number;
+  mobileLayout?: 'stack' | 'paged' | 'scroll';
+  columnsPerPage?: number;
+  embedded?: boolean;
+  embeddedBottomRounded?: boolean;
+  className?: string;
+}
+
+const MENU_COLUMN_ID = '__menu';
+
+const PRIMARY_MIN_WIDTH = 200;
+
+/** Fixed layout: the checkbox and menu columns are narrow, the primary column takes the rest. */
+function columnWidth(id: string, meta: DataGridColumnMeta, size: number): number | undefined {
+  if (id === SELECT_COLUMN_ID) return 44;
+  if (id === MENU_COLUMN_ID) return 56;
+  if (meta.primary) return undefined;
+  return size;
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+
+/** A state that is controlled when `value` is given, internal otherwise. */
+function useMaybeControlled<T>(value: T | undefined, onChange: OnChangeFn<T> | undefined, initial: T): [T, OnChangeFn<T>] {
+  const [own, setOwn] = useState<T>(initial);
+  const current = value !== undefined ? value : own;
+  const set: OnChangeFn<T> = useCallback(
+    (updater: Updater<T>) => {
+      const next = typeof updater === 'function' ? (updater as (old: T) => T)(current) : updater;
+      if (value === undefined) setOwn(next);
+      onChange?.(next);
+    },
+    [current, value, onChange],
+  );
+  return [current, set];
+}
+
+const metaOf = (column: Column<unknown, unknown> | Column<never, unknown>) => (column.columnDef.meta ?? {}) as DataGridColumnMeta;
+
+/** "lastActive" → "Last active". */
+function words(id: string) {
+  const s = id.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase().trim();
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const HIDE_BELOW: Record<NonNullable<DataGridColumnMeta['hideBelow']>, string> = {
+  sm: 'max-sm:hidden',
+  md: 'max-md:hidden',
+  lg: 'max-lg:hidden',
+};
+
+/** First, last, the current page and its neighbours; gaps as null (an ellipsis). */
+export function pageList(current: number, count: number): (number | null)[] {
+  const keep = new Set([0, count - 1, current - 1, current, current + 1].filter((p) => p >= 0 && p < count));
+  const sorted = [...keep].sort((a, b) => a - b);
+  const out: (number | null)[] = [];
+  sorted.forEach((p, i) => {
+    if (i > 0 && p - sorted[i - 1] > 1) out.push(null);
+    out.push(p);
+  });
+  return out;
+}
+
+const INTERACTIVE = 'a,button,input,select,textarea,label,[role="checkbox"],[role="switch"],[role="menuitem"],[role="combobox"],[contenteditable="true"]';
+
+// ---------------------------------------------------------------------------
+// Column header
+// ---------------------------------------------------------------------------
+
+/** A pair of chevrons at rest; the one chevron of the active direction when sorted. Decorative. */
+function SortGlyph({ state }: { state: 'asc' | 'desc' | 'none' }) {
+  // At rest: a quiet up/down pair. Sorted: one full arrow in the icon colour,
+  // pointing the way the values run down the column (A→Z reads downwards).
+  if (state === 'asc') return <ArrowDown aria-hidden="true" className="size-4 shrink-0 text-[var(--color-icon-icon)]" />;
+  if (state === 'desc') return <ArrowUp aria-hidden="true" className="size-4 shrink-0 text-[var(--color-icon-icon)]" />;
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="size-4 shrink-0 text-[var(--color-icon-icon-subtle)] group-hover/sort:text-[var(--color-icon-icon)]"
+    >
+      <path d="M7 8l5-5 5 5" />
+      <path d="M7 16l5 5 5-5" />
+    </svg>
+  );
+}
+
+/** A column header: muted text, or a sort button when the column sorts. */
+export function DataGridColumnHeader<TData, TValue>({ column, title, className }: { column: Column<TData, TValue>; title: ReactNode; className?: string }) {
+  const numeric = metaOf(column as Column<unknown, unknown>).align === 'right';
+  if (!column.getCanSort()) return <span className={cn('text-[var(--color-text-text-subtle)]', className)}>{title}</span>;
+  const sorted = column.getIsSorted();
+  const icon = <SortGlyph state={sorted || 'none'} />;
+  return (
+    <button
+      type="button"
+      onClick={column.getToggleSortingHandler()}
+      className={cn(
+        // min-h, not h: on a narrow column the title wraps rather than overflowing.
+        'group/sort -mx-2 inline-flex min-h-7 max-w-full items-center gap-1 text-start rounded-[var(--size-border-radius-border-radius-sm)] px-2 font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)] transition-colors duration-standard ease-enter motion-reduce:transition-none hover:text-[var(--color-text-text)] focus-visible:outline-none focus-visible:focus-ring',
+        numeric && 'flex-row-reverse',
+        className,
+      )}
+    >
+      <span className="min-w-0 break-words">{title}</span>
+      {icon}
+    </button>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Row menu
+// ---------------------------------------------------------------------------
+
+function isDisabled<TData>(d: boolean | ((row: TData) => boolean) | undefined, row: TData) {
+  return typeof d === 'function' ? d(row) : Boolean(d);
+}
+
+function MenuItems<TData>({ items, row, ctx }: { items: DataGridRowMenuItem<TData>[]; row: TData; ctx: boolean }) {
+  const Item = ctx ? ContextMenuItem : DropdownMenuItem;
+  const Sep = ctx ? ContextMenuSeparator : DropdownMenuSeparator;
+  const Group = ctx ? ContextMenuGroup : DropdownMenuGroup;
+  const Label = ctx ? ContextMenuLabel : DropdownMenuLabel;
+  const Sub = ctx ? ContextMenuSub : DropdownMenuSub;
+  const SubTrigger = ctx ? ContextMenuSubTrigger : DropdownMenuSubTrigger;
+  const SubContent = ctx ? ContextMenuSubContent : DropdownMenuSubContent;
+  const Trailing = ctx ? ContextMenuTrailing : DropdownMenuTrailing;
+  return (
+    <>
+      {items.map((item, i) => {
+        if (item.type === 'separator') return <Sep key={`sep-${i}`} />;
+        if (item.type === 'content') return <Fragment key={item.id}>{item.content}</Fragment>;
+        if (item.type === 'group')
+          return (
+            <Group key={item.id}>
+              <Label>{item.label}</Label>
+              <MenuItems items={item.items} row={row} ctx={ctx} />
+            </Group>
+          );
+        if (item.type === 'submenu')
+          return (
+            <Sub key={item.id}>
+              <SubTrigger disabled={isDisabled(item.disabled, row)}>{item.label}</SubTrigger>
+              <SubContent>
+                <MenuItems items={item.items} row={row} ctx={ctx} />
+              </SubContent>
+            </Sub>
+          );
+        return (
+          <Item key={item.id} tone={item.tone} disabled={isDisabled(item.disabled, row)} onSelect={() => item.onSelect(row)}>
+            {item.icon}
+            {item.label}
+            {item.trailing && <Trailing>{item.trailing}</Trailing>}
+          </Item>
+        );
+      })}
+    </>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// DataGrid
+// ---------------------------------------------------------------------------
+
+/**
+ * Records people scan, sort, filter, select and act on. Built on the Table
+ * primitives; the data model (sorting, filters, pages, selection) comes from
+ * TanStack Table. A row can link to its record or carry its own actions.
+ */
+export function DataGrid<TData>(props: DataGridProps<TData>) {
+  const {
+    columns,
+    data,
+    rowMenu,
+    getRowId,
+    loading = false,
+    skeletonRows,
+    enableSelection = false,
+    pinSelection = false,
+    selectAll = 'header',
+    selectAllTooltip,
+    lines = 1,
+    hideHeader = false,
+    hideFooter = false,
+    pageSize = 10,
+    stickyHeader = true,
+    maxHeight,
+    fillViewport = false,
+    getRowHref,
+    onRowClick,
+    linkComponent,
+    getRowLabel,
+    emptyMessage,
+    emptyState,
+    ariaLabel,
+    toolbar,
+    manualSorting,
+    manualFiltering,
+    manualPagination,
+    pageCount,
+    rowCount,
+    onLoadMore,
+    hasMore = false,
+    loadingMore = false,
+    virtualized = false,
+    estimateRowHeight,
+    overscan = 8,
+    mobileLayout = 'stack',
+    columnsPerPage = 2,
+    embedded = false,
+    embeddedBottomRounded = false,
+    className,
+  } = props;
+  const { t } = useTheyaI18n();
+
+  const [sorting, setSorting] = useMaybeControlled(props.sorting, props.onSortingChange, []);
+  const [columnFilters, setColumnFilters] = useMaybeControlled(props.columnFilters, props.onColumnFiltersChange, []);
+  const [pagination, setPagination] = useMaybeControlled(props.pagination, props.onPaginationChange, { pageIndex: 0, pageSize });
+  const [rowSelection, setRowSelection] = useMaybeControlled(props.rowSelection, props.onRowSelectionChange, {});
+
+  const labelOf = useCallback((row: TData) => getRowLabel?.(row), [getRowLabel]);
+
+  // Development warning: controls would all get the same generic name.
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'production') return;
+    if ((enableSelection || onRowClick || rowMenu) && !getRowLabel) {
+      console.warn('[Theya] DataGrid: pass getRowLabel so row checkboxes, links and menus are named after their row (2.4.6).');
+    }
+  }, [enableSelection, onRowClick, rowMenu, getRowLabel]);
+
+  const fullColumns = useMemo<ColumnDef<TData, unknown>[]>(() => {
+    const out: ColumnDef<TData, unknown>[] = [];
+    if (enableSelection) {
+      out.push({
+        id: SELECT_COLUMN_ID,
+        enableSorting: false,
+        meta: { control: true, kind: 'selector', pin: pinSelection ? 'left' : undefined } satisfies DataGridColumnMeta,
+        header: ({ table }) =>
+          selectAll === 'header' ? (
+            <HeaderSelectAll table={table} tooltip={selectAllTooltip} label={t.dataGridText.selectAllPage} />
+          ) : (
+            <span className="sr-only">{t.dataGridText.selectColumn}</span>
+          ),
+        cell: ({ row }) => {
+          const name = labelOf(row.original);
+          return (
+            <DataGridCell
+              kind="selector"
+              checked={row.getIsSelected()}
+              onCheckedChange={(c) => row.toggleSelected(c)}
+              disabled={!row.getCanSelect()}
+              label={name ? t.dataGridText.selectRow(name) : t.dataGridText.selectRowGeneric}
+            />
+          );
+        },
+      });
+    }
+    out.push(...columns);
+    if (rowMenu) {
+      out.push({
+        id: MENU_COLUMN_ID,
+        enableSorting: false,
+        meta: { control: true, kind: 'menu', pin: 'right' } satisfies DataGridColumnMeta,
+        header: () => <span className="sr-only">{t.dataGridText.actionsColumn}</span>,
+        cell: () => null, // rendered by the row, which owns the menu state
+      });
+    }
+    return out;
+  }, [columns, enableSelection, pinSelection, selectAll, selectAllTooltip, rowMenu, labelOf, t]);
+
+  const table = useReactTable<TData>({
+    // Every column starts ascending, numbers too: one rule to learn.
+    sortDescFirst: false,
+    data,
+    columns: fullColumns,
+    state: { sorting, columnFilters, pagination, rowSelection },
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onPaginationChange: setPagination,
+    onRowSelectionChange: setRowSelection,
+    getRowId: getRowId ? (r) => getRowId(r) : undefined,
+    enableRowSelection: enableSelection,
+    manualSorting,
+    manualFiltering,
+    manualPagination,
+    pageCount,
+    rowCount,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: manualSorting ? undefined : getSortedRowModel(),
+    getFilteredRowModel: manualFiltering ? undefined : getFilteredRowModel(),
+    getPaginationRowModel: manualPagination ? undefined : getPaginationRowModel(),
+  });
+
+  const infinite = Boolean(onLoadMore);
+  const paged = !hideFooter && !infinite && !virtualized;
+  const rows = paged ? table.getRowModel().rows : table.getPrePaginationRowModel().rows;
+  const layout = virtualized || infinite ? 'scroll' : mobileLayout;
+  // Below 640px the stack layout is a real list, not a restyled table.
+  const phone = useMediaQuery('(max-width: 639.98px)');
+  const asList = phone && layout === 'stack';
+  // Paged on a phone: the page's columns share the width equally.
+  const pagedPhone = phone && layout === 'paged';
+
+  // ----- scrolling container and heights
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const footerRef = useRef<HTMLDivElement>(null);
+  const [viewportMax, setViewportMax] = useState<number | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (!fillViewport || maxHeight !== undefined) return;
+    const compute = () => {
+      const el = scrollRef.current;
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      const footer = footerRef.current?.offsetHeight ?? 0;
+      let pad = 0;
+      for (let p = el.parentElement; p && !pad; p = p.parentElement) pad = parseFloat(getComputedStyle(p).paddingBottom) || 0;
+      setViewportMax(Math.max(160, window.innerHeight - top - footer - (footer ? 8 : 0) - pad));
+    };
+    compute();
+    window.addEventListener('resize', compute);
+    return () => window.removeEventListener('resize', compute);
+  }, [fillViewport, maxHeight]);
+  const bodyMax = maxHeight ?? viewportMax;
+  const bounded = bodyMax !== undefined;
+
+  // ----- virtualization (only with a bounded height)
+  const virtual = virtualized && bounded;
+  const rowEstimate = estimateRowHeight ?? (lines === 2 ? 56 : 44);
+  const virtualizer = useVirtualizer({
+    count: virtual ? rows.length : 0,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: () => rowEstimate,
+    overscan,
+  });
+  const vItems = virtual ? virtualizer.getVirtualItems() : [];
+  const padTop = vItems.length ? vItems[0].start : 0;
+  const padBottom = vItems.length ? virtualizer.getTotalSize() - vItems[vItems.length - 1].end : 0;
+  const visibleRows = virtual ? vItems.map((v) => rows[v.index]) : rows;
+
+  // ----- infinite scroll
+  const sentinel = useRef<HTMLTableRowElement>(null);
+  useEffect(() => {
+    if (!infinite || !hasMore || loadingMore) return;
+    const el = sentinel.current;
+    if (!el) return;
+    const io = new IntersectionObserver((entries) => entries[0].isIntersecting && onLoadMore?.(), {
+      root: bounded ? scrollRef.current : null,
+      rootMargin: '200px',
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [infinite, hasMore, loadingMore, onLoadMore, bounded, rows.length]);
+
+  // ----- focus: keep a focused cell clear of the sticky header and pinned columns (2.4.11)
+  const onFocusCapture = (e: FocusEvent<HTMLDivElement>) => {
+    const target = e.target as HTMLElement;
+    const cell = target.closest('td,th') as HTMLElement | null;
+    const box = scrollRef.current;
+    if (!cell || !box || cell.dataset.pinned) return;
+    const ring = 4;
+    const head = stickyHeader ? (box.querySelector('thead') as HTMLElement | null)?.offsetHeight ?? 0 : 0;
+    const pinnedStart = Array.from(cell.parentElement?.querySelectorAll<HTMLElement>('[data-pinned="left"]') ?? []).reduce((w, el) => w + el.offsetWidth, 0);
+    const pinnedEnd = Array.from(cell.parentElement?.querySelectorAll<HTMLElement>('[data-pinned="right"]') ?? []).reduce((w, el) => w + el.offsetWidth, 0);
+    const b = box.getBoundingClientRect();
+    const c = cell.getBoundingClientRect();
+    if (c.top - ring < b.top + head) box.scrollTop -= b.top + head - (c.top - ring);
+    else if (c.bottom + ring > b.bottom) box.scrollTop += c.bottom + ring - b.bottom;
+    if (c.left - ring < b.left + pinnedStart) box.scrollLeft -= b.left + pinnedStart - (c.left - ring);
+    else if (c.right + ring > b.right - pinnedEnd) box.scrollLeft += c.right + ring - (b.right - pinnedEnd);
+  };
+
+  // ----- editable columns: Enter / Down to the same field below, Shift+Enter / Up above
+  const onBodyKeyDown = (e: KeyboardEvent<HTMLTableSectionElement>) => {
+    if (e.defaultPrevented || e.altKey || e.metaKey || e.ctrlKey) return;
+    const el = e.target as HTMLElement;
+    if (!(el instanceof HTMLInputElement) || !['text', 'email', 'url', 'tel', 'search', ''].includes(el.type)) return;
+    if (el.getAttribute('role') === 'combobox' || el.hasAttribute('aria-expanded')) return;
+    const down = (e.key === 'Enter' && !e.shiftKey) || e.key === 'ArrowDown';
+    const up = (e.key === 'Enter' && e.shiftKey) || e.key === 'ArrowUp';
+    if (!down && !up) return;
+    const cell = el.closest('td');
+    const tr = cell?.parentElement as HTMLTableRowElement | null;
+    if (!cell || !tr) return;
+    const col = cell.dataset.columnId;
+    for (let r = (up ? tr.previousElementSibling : tr.nextElementSibling) as HTMLElement | null; r; r = (up ? r.previousElementSibling : r.nextElementSibling) as HTMLElement | null) {
+      const next = r.querySelector<HTMLInputElement>(`td[data-column-id="${col}"] input:not([role="combobox"])`);
+      if (next && next.type === el.type) {
+        e.preventDefault();
+        next.focus();
+        next.select?.();
+        return;
+      }
+    }
+  };
+
+  // ----- render pieces
+  const headerGroups = table.getHeaderGroups();
+  const leafColumns = table.getVisibleLeafColumns();
+  // Fixed layout: below this width the grid scrolls instead of squeezing the primary column.
+  const minTableWidth = leafColumns.reduce((sum, c) => {
+    const m = metaOf(c as Column<unknown, unknown>);
+    return sum + (columnWidth(c.id, m, c.getSize()) ?? PRIMARY_MIN_WIDTH);
+  }, 0);
+  const colCount = leafColumns.length;
+  const skeletonCount = skeletonRows ?? pagination.pageSize;
+  const firstLoad = loading && data.length === 0;
+  const empty = !loading && rows.length === 0;
+
+  const cellClasses = (meta: DataGridColumnMeta, head = false) =>
+    cn(
+      // Body cells have no padding of their own: DataGridCell sets padding and
+      // height, otherwise it doubles. Header cells keep the Table padding.
+      !head && 'p-0',
+      meta.align === 'right' && 'text-end [&_[data-kind]]:justify-end',
+      meta.hideBelow && HIDE_BELOW[meta.hideBelow],
+      meta.pin === 'left' && 'md:sticky md:start-0 md:z-[2]',
+      meta.pin === 'right' && 'md:sticky md:end-0 md:z-[2]',
+      // A pinned cell is opaque, so it draws the row's divider itself.
+      meta.primary && !pagedPhone && 'min-w-48',
+      head ? meta.headClassName : meta.cellClassName,
+    );
+
+  const tableStyle = {
+    '--dt-row-h': lines === 2 ? 'var(--size-density-density-row-2, 56px)' : 'var(--size-density-density-row, 44px)',
+    '--dt-row-h-2': 'var(--size-density-density-row-2, 56px)',
+  } as CSSProperties;
+
+  const pagesTotal = table.getPageCount();
+  const showPager = paged && !loading && pagesTotal > 1;
+
+  const emptyContent = emptyState ? (
+    emptyState(table)
+  ) : (
+    <div className={cn('flex h-32 items-center justify-center px-4 text-center text-[var(--color-text-text-subtler)]', !asList && 'text-body-m')}>{emptyMessage ?? t.common.noResults}</div>
+  );
+
+  if (asList) {
+    const listColumns = leafColumns.filter((c) => c.id !== SELECT_COLUMN_ID && c.id !== MENU_COLUMN_ID && !metaOf(c as Column<unknown, unknown>).hideBelow);
+    const primaryColumn = listColumns.find((c) => metaOf(c as Column<unknown, unknown>).primary) ?? listColumns[0];
+    return (
+      <div className={cn('flex flex-col gap-3', className)} style={tableStyle}>
+        {toolbar?.(table)}
+        <div
+          ref={scrollRef}
+          onFocusCapture={onFocusCapture}
+          className={cn(
+            'w-full overflow-hidden',
+            !embedded && 'rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)]',
+            embedded && embeddedBottomRounded && 'rounded-b-[var(--size-border-radius-border-radius-2xl)]',
+            bounded && 'overflow-auto',
+          )}
+          style={bounded ? { maxHeight: bodyMax } : undefined}
+        >
+          <div
+            aria-busy={firstLoad || undefined}
+            className="w-full font-body text-body-m [--dt-row-h:auto] [--dt-row-h-2:auto] [&_[data-kind]]:h-auto [&_[data-kind]]:min-h-0 [&_[data-kind]]:px-0"
+          >
+            {enableSelection && selectAll === 'header' && !firstLoad && !empty && (
+              <div className="flex items-center gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-4 py-3 [&>div]:px-0">
+                <HeaderSelectAll table={table} tooltip={selectAllTooltip} label={t.dataGridText.selectAllPage} />
+                <span aria-hidden="true" className="text-body-m">{t.dataGridText.selectAll}</span>
+              </div>
+            )}
+            {firstLoad ? (
+              <ul aria-hidden="true">
+                {Array.from({ length: skeletonCount }, (_, i) => (
+                  <li key={i} className="flex flex-col gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-4 py-3 last:border-b-0">
+                    <div className="flex items-center gap-2">
+                      <div className="min-w-0 flex-1">
+                        {primaryColumn && <DataGridCell loading kind={metaOf(primaryColumn as Column<unknown, unknown>).kind ?? 'text'} lines={lines} />}
+                      </div>
+                    </div>
+                    {listColumns
+                      .filter((c) => c !== primaryColumn)
+                      .map((c) => (
+                        <DataGridCell key={c.id} loading kind={metaOf(c as Column<unknown, unknown>).kind ?? 'text'} />
+                      ))}
+                  </li>
+                ))}
+              </ul>
+            ) : empty ? (
+              emptyContent
+            ) : (
+              <ul aria-label={ariaLabel}>
+                {rows.map((row) => (
+                  <GridRow
+                    key={row.id}
+                    item
+                    row={row}
+                    rowMenu={rowMenu}
+                    label={labelOf(row.original)}
+                    href={getRowHref?.(row.original)}
+                    onRowClick={onRowClick}
+                    linkComponent={linkComponent}
+                    cellClasses={cellClasses}
+                  />
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+        {showPager && (
+          <div ref={footerRef} className="flex justify-center">
+            <Pager page={pagination.pageIndex} count={pagesTotal} onPage={(p) => table.setPageIndex(p)} />
+          </div>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div className={cn('flex flex-col gap-3', className)} style={tableStyle}>
+      {toolbar?.(table)}
+      <div
+        ref={scrollRef}
+        onFocusCapture={onFocusCapture}
+        // The Table's own container is the frame; embedded drops it so the
+        // host surface gives the edges.
+        className={cn(
+          'relative w-full',
+          embedded && '[&_.isolate]:rounded-none [&_.isolate]:border-0 [&_.isolate]:bg-transparent',
+          embedded && embeddedBottomRounded && '[&_.isolate]:rounded-b-[var(--size-border-radius-border-radius-2xl)]',
+          bounded && 'overflow-auto',
+        )}
+        style={bounded ? { maxHeight: bodyMax } : undefined}
+      >
+        <Table mobileLayout={layout} columnsPerPage={columnsPerPage} className={cn('w-full md:table-fixed md:min-w-[var(--data-grid-min-width)]', pagedPhone && 'table-fixed')} style={{ ['--data-grid-min-width' as string]: `${minTableWidth}px` }}>
+          {ariaLabel && <TableCaption className="sr-only">{ariaLabel}</TableCaption>}
+          {!hideHeader && (
+            <TableHeader className={cn(stickyHeader && bounded && 'sticky top-0 z-[3]')}>
+              {headerGroups.map((hg) => (
+                <TableRow key={hg.id} className="hover:bg-transparent">
+                  {hg.headers.map((h) => {
+                    const meta = metaOf(h.column as Column<unknown, unknown>);
+                    const sorted = h.column.getIsSorted();
+                    const content = h.isPlaceholder ? null : flexRender(h.column.columnDef.header, h.getContext());
+                    return (
+                      <TableHead
+                        key={h.id}
+                        data-pinned={meta.pin}
+                        style={pagedPhone ? undefined : { width: columnWidth(h.column.id, meta, h.column.getSize()) }}
+                        aria-sort={h.column.getCanSort() ? (sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none') : undefined}
+                        className={cn(
+                          cellClasses(meta, true),
+                          'font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]',
+                          meta.pin && 'md:bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
+                        )}
+                      >
+                        {typeof h.column.columnDef.header === 'string' && h.column.getCanSort() ? (
+                          <DataGridColumnHeader column={h.column} title={h.column.columnDef.header} />
+                        ) : (
+                          content
+                        )}
+                      </TableHead>
+                    );
+                  })}
+                </TableRow>
+              ))}
+            </TableHeader>
+          )}
+          <TableBody onKeyDown={onBodyKeyDown}>
+            {firstLoad &&
+              Array.from({ length: skeletonCount }, (_, i) => (
+                <TableRow key={`sk-${i}`} aria-hidden="true">
+                  {leafColumns.map((c) => {
+                    const meta = metaOf(c as Column<unknown, unknown>);
+                    return (
+                      <TableCell key={c.id} className={cellClasses(meta)}>
+                        {meta.primary ? (
+                          <div className="w-40">
+                            <DataGridCell loading kind={meta.kind ?? 'text'} lines={lines} />
+                          </div>
+                        ) : (
+                          <DataGridCell loading kind={meta.kind ?? 'text'} lines={lines} />
+                        )}
+                      </TableCell>
+                    );
+                  })}
+                </TableRow>
+              ))}
+
+            {empty && (
+              <TableRow className="hover:bg-transparent">
+                <TableCell colSpan={colCount} label={false} className="p-0">
+                  {emptyContent}
+                </TableCell>
+              </TableRow>
+            )}
+
+            {!firstLoad && padTop > 0 && (
+              <tr aria-hidden="true">
+                <td colSpan={colCount} style={{ height: padTop, padding: 0 }} />
+              </tr>
+            )}
+
+            {!firstLoad &&
+              visibleRows.map((row) => (
+                <GridRow
+                  key={row.id}
+                  row={row}
+                  rowMenu={rowMenu}
+                  label={labelOf(row.original)}
+                  href={getRowHref?.(row.original)}
+                  onRowClick={onRowClick}
+                  linkComponent={linkComponent}
+                  cellClasses={cellClasses}
+                  measure={virtual ? virtualizer.measureElement : undefined}
+                  index={virtual ? rows.indexOf(row) : undefined}
+                />
+              ))}
+
+            {!firstLoad && padBottom > 0 && (
+              <tr aria-hidden="true">
+                <td colSpan={colCount} style={{ height: padBottom, padding: 0 }} />
+              </tr>
+            )}
+
+            {infinite && (hasMore || loadingMore) && (
+              <tr ref={sentinel} aria-hidden="true">
+                <td colSpan={colCount} className="py-3 text-center">
+                  {loadingMore && <Spinner />}
+                </td>
+              </tr>
+            )}
+          </TableBody>
+        </Table>
+      </div>
+      {showPager && (
+        <div ref={footerRef} className="flex justify-center">
+          <Pager page={pagination.pageIndex} count={pagesTotal} onPage={(p) => table.setPageIndex(p)} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+function HeaderSelectAll<TData>({ table, tooltip, label }: { table: TanstackTable<TData>; tooltip?: ReactNode; label: string }) {
+  const all = table.getIsAllPageRowsSelected();
+  const some = table.getIsSomePageRowsSelected();
+  const box = (
+    <Checkbox checked={all ? true : some ? 'indeterminate' : false} onCheckedChange={(c) => table.toggleAllPageRowsSelected(c === true)} aria-label={label} />
+  );
+  const cell = <div className="flex h-full items-center px-4">{box}</div>;
+  if (!tooltip) return cell;
+  // Stays open while hovered; Escape closes it without moving the pointer (1.4.13).
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>{cell}</TooltipTrigger>
+      <TooltipContent>{tooltip}</TooltipContent>
+    </Tooltip>
+  );
+}
+
+function GridRow<TData>({
+  row,
+  rowMenu,
+  label,
+  href,
+  onRowClick,
+  linkComponent,
+  cellClasses,
+  measure,
+  index,
+  item = false,
+}: {
+  row: Row<TData>;
+  rowMenu?: DataGridRowMenu<TData>;
+  label?: string;
+  href?: string;
+  onRowClick?: (row: TData) => void;
+  linkComponent?: ElementType;
+  cellClasses: (meta: DataGridColumnMeta, head?: boolean) => string;
+  measure?: (el: Element | null) => void;
+  index?: number;
+  /** Render as a phone-stack list item instead of a table row. */
+  item?: boolean;
+}) {
+  const { t } = useTheyaI18n();
+  const [menuOpen, setMenuOpen] = useState<'none' | 'button' | 'context'>('none');
+  const closedByKeyboard = useRef(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const rowRef = useRef<HTMLElement | null>(null);
+  const clickable = !href && Boolean(onRowClick);
+  const Link = linkComponent ?? 'a';
+  const selected = row.getIsSelected();
+
+  const items = rowMenu ? (typeof rowMenu.items === 'function' ? rowMenu.items(row.original) : rowMenu.items) : [];
+  const menuLabel = rowMenu
+    ? typeof rowMenu.label === 'function'
+      ? rowMenu.label(row.original)
+      : (rowMenu.label ?? (label ? t.dataGridText.rowActions(label) : t.dataGridText.rowActionsGeneric))
+    : '';
+
+  const activate = (e: MouseEvent | KeyboardEvent) => {
+    if ((e.target as HTMLElement).closest(INTERACTIVE)) return;
+    onRowClick?.(row.original);
+  };
+
+  // Focus returns to the button or row only when the menu closed by keyboard;
+  // after a mouse close a hover-only button would otherwise stay visible.
+  const onMenuOpenChange = (kind: 'button' | 'context') => (open: boolean) => {
+    if (open) {
+      closedByKeyboard.current = false;
+      setMenuOpen(kind);
+      return;
+    }
+    setMenuOpen('none');
+    if (closedByKeyboard.current) {
+      requestAnimationFrame(() => (kind === 'button' ? menuButton.current : rowRef.current)?.focus());
+    }
+  };
+  const trackKeys = (e: KeyboardEvent) => {
+    if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') closedByKeyboard.current = true;
+  };
+  const trackPointer = () => {
+    closedByKeyboard.current = false;
+  };
+
+  const menuNode = rowMenu ? (
+    <DataGridCell kind="menu" revealOnHover>
+      <DropdownMenu open={menuOpen === 'button'} onOpenChange={onMenuOpenChange('button')}>
+        <DropdownMenuTrigger asChild>
+          <DataGridCellMenuTrigger ref={menuButton} aria-label={menuLabel} />
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" onKeyDown={trackKeys} onPointerDown={trackPointer}>
+          <MenuItems items={items} row={row.original} ctx={false} />
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </DataGridCell>
+  ) : null;
+
+  const bodyOf = (cell: Cell<TData, unknown>, meta: DataGridColumnMeta) => {
+    const content = flexRender(cell.column.columnDef.cell, cell.getContext());
+    if (!(meta.primary && href)) return content;
+    // A real link; its hit area is stretched over the row, controls sit above it.
+    return (
+      <Link
+        href={href}
+        aria-label={label}
+        className="block min-w-0 font-medium outline-none after:absolute after:inset-0 after:content-[''] hover:text-[var(--color-text-text-link)] focus-visible:after:ring-2 focus-visible:after:ring-inset focus-visible:after:ring-[var(--color-focus-focus-ring)] [&_*]:hover:text-[var(--color-text-text-link)]"
+      >
+        {content}
+      </Link>
+    );
+  };
+
+  const cells = row.getVisibleCells().map((cell) => {
+    const meta = metaOf(cell.column as Column<unknown, unknown>);
+    const headerDef = cell.column.columnDef.header;
+    const stackLabel = meta.label ?? (typeof headerDef === 'string' ? headerDef : words(cell.column.id));
+
+    if (cell.column.id === MENU_COLUMN_ID) {
+      return (
+        <TableCell key={cell.id} data-column-id={cell.column.id} data-pinned="right" stackAction label={false} className={cn(cellClasses(meta), 'relative z-[1] w-12')}>
+          {menuNode}
+        </TableCell>
+      );
+    }
+
+    const body = bodyOf(cell, meta);
+
+    return (
+      <TableCell
+        key={cell.id}
+        data-column-id={cell.column.id}
+        data-pinned={meta.pin}
+        label={cell.column.id === SELECT_COLUMN_ID ? false : stackLabel}
+        className={cn(cellClasses(meta), meta.control && 'relative z-[1]', meta.pin && selected && 'md:bg-[color-mix(in_srgb,var(--color-bg-primary-bg-primary-subtle)_100%,var(--color-bg-surface-bg-surface))]')}
+      >
+        {body}
+      </TableCell>
+    );
+  });
+
+  const onActivateKey = clickable
+    ? (e: KeyboardEvent<HTMLElement>) => {
+        if ((e.key === 'Enter' || e.key === ' ') && e.target === e.currentTarget) {
+          e.preventDefault();
+          onRowClick?.(row.original);
+        }
+      }
+    : undefined;
+
+  if (item) {
+    // Phone stack: the row becomes a list item — title (primary column) with the
+    // checkbox before it and the menu after it, then label/value pairs.
+    const visible = row.getVisibleCells();
+    const metaFor = (c: Cell<TData, unknown>) => metaOf(c.column as Column<unknown, unknown>);
+    const isSystem = (c: Cell<TData, unknown>) => c.column.id === SELECT_COLUMN_ID || c.column.id === MENU_COLUMN_ID;
+    const selectCell = visible.find((c) => c.column.id === SELECT_COLUMN_ID);
+    const primaryCell = visible.find((c) => metaFor(c).primary) ?? visible.find((c) => !isSystem(c));
+    // A column of row menus (kind "menu") sits at the title's end, like the built-in menu.
+    const menuCells = visible.filter((c) => !isSystem(c) && metaFor(c).kind === 'menu');
+    const rest = visible.filter((c) => !isSystem(c) && c !== primaryCell && !menuCells.includes(c) && !metaFor(c).hideBelow);
+    const li = (
+      <li
+        ref={(el: HTMLLIElement | null) => {
+          rowRef.current = el;
+        }}
+        data-state={selected ? 'selected' : undefined}
+        data-context-menu-open={menuOpen !== 'none' || undefined}
+        tabIndex={clickable ? 0 : undefined}
+        aria-label={clickable && label ? t.dataGridText.openRow(label) : undefined}
+        onClick={clickable ? activate : undefined}
+        onKeyDown={onActivateKey}
+        className={cn(
+          'group/row relative flex flex-col gap-2 px-4 py-3 outline-none focus-visible:focus-ring border-b border-solid border-[var(--color-border-border-subtler)] last:border-b-0 data-[context-menu-open]:bg-[var(--color-bg-neutral-bg-neutral-subtler)] data-[state=selected]:bg-[var(--color-bg-primary-bg-primary-subtle)]',
+          (clickable || href) && 'cursor-pointer',
+        )}
+      >
+        <div className="flex min-w-0 items-center gap-2">
+          {selectCell && <div className="-my-2.5 -ms-2 shrink-0">{flexRender(selectCell.column.columnDef.cell, selectCell.getContext())}</div>}
+          {primaryCell && <div className="min-w-0 flex-1 font-medium">{bodyOf(primaryCell, metaFor(primaryCell))}</div>}
+          {menuCells.map((c) => (
+            <div key={c.id} className="-my-2.5 -me-2 shrink-0">
+              {flexRender(c.column.columnDef.cell, c.getContext())}
+            </div>
+          ))}
+          {menuNode && <div className="-my-2.5 -me-2 shrink-0">{menuNode}</div>}
+        </div>
+        {rest.length > 0 && (
+          <dl className="grid grid-cols-[minmax(0,auto)_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 text-body-s">
+            {rest.map((c) => {
+              const m = metaFor(c);
+              const headerDef = c.column.columnDef.header;
+              return (
+                <Fragment key={c.id}>
+                  <dt className="max-w-32 text-[var(--color-text-text-subtler)]">{m.label ?? (typeof headerDef === 'string' ? headerDef : words(c.column.id))}</dt>
+                  <dd className={cn('flex min-w-0', m.control && 'relative z-[1]')}>{flexRender(c.column.columnDef.cell, c.getContext())}</dd>
+                </Fragment>
+              );
+            })}
+          </dl>
+        )}
+      </li>
+    );
+    if (!rowMenu?.contextual) return li;
+    return (
+      <ContextMenu onOpenChange={onMenuOpenChange('context')} modal={false}>
+        <ContextMenuTrigger
+          asChild
+          onContextMenu={(e) => {
+            const target = e.target as HTMLElement;
+            if (target.closest('input,textarea,[contenteditable="true"]')) e.preventDefault();
+            if (menuOpen === 'button') setMenuOpen('none');
+          }}
+        >
+          {li}
+        </ContextMenuTrigger>
+        <ContextMenuContent onKeyDown={trackKeys} onPointerDown={trackPointer}>
+          <MenuItems items={items} row={row.original} ctx />
+        </ContextMenuContent>
+      </ContextMenu>
+    );
+  }
+
+  const tr = (
+    <TableRow
+      ref={(el: HTMLTableRowElement | null) => {
+        rowRef.current = el;
+        measure?.(el);
+      }}
+      data-index={index}
+      data-state={selected ? 'selected' : undefined}
+      data-menu-open={menuOpen !== 'none' || undefined}
+      aria-selected={row.getCanSelect() ? selected : undefined}
+      tabIndex={clickable ? 0 : undefined}
+      aria-label={clickable && label ? t.dataGridText.openRow(label) : undefined}
+      onClick={clickable ? activate : undefined}
+      onKeyDown={onActivateKey}
+      className={cn(
+        'group/row relative',
+        (clickable || href) && 'cursor-pointer',
+        'hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)] data-[menu-open]:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]',
+        selected && 'bg-[var(--color-bg-primary-bg-primary-subtle)] hover:bg-[var(--color-bg-primary-bg-primary-subtle-hover)]',
+        clickable && 'outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--color-focus-focus-ring)]',
+      )}
+    >
+      {cells}
+    </TableRow>
+  );
+
+  if (!rowMenu?.contextual) return tr;
+  return (
+    <ContextMenu onOpenChange={onMenuOpenChange('context')} modal={false}>
+      <ContextMenuTrigger
+        asChild
+        onContextMenu={(e) => {
+          // The field being edited keeps its own menu (copy, paste).
+          const target = e.target as HTMLElement;
+          if (target.closest('input,textarea,[contenteditable="true"]')) e.preventDefault();
+          // Only one of the row's menus at a time.
+          if (menuOpen === 'button') setMenuOpen('none');
+        }}
+      >
+        {tr}
+      </ContextMenuTrigger>
+      <ContextMenuContent onKeyDown={trackKeys} onPointerDown={trackPointer}>
+        <MenuItems items={items} row={row.original} ctx />
+      </ContextMenuContent>
+    </ContextMenu>
+  );
+}
+
+function Pager({ page, count, onPage }: { page: number; count: number; onPage: (p: number) => void }) {
+  const { t } = useTheyaI18n();
+  const item = 'inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-[var(--size-border-radius-md,8px)] px-2 text-body-m outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-focus-ring)] disabled:opacity-50 hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]';
+  return (
+    <nav aria-label={t.dataGridText.pagination}>
+      <ul className="flex items-center gap-1">
+        <li>
+          <button type="button" className={item} disabled={page === 0} onClick={() => onPage(page - 1)}>
+            <NavArrowLeft aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+            <span className="max-sm:sr-only">{t.dataGridText.previous}</span>
+          </button>
+        </li>
+        {pageList(page, count).map((p, i) =>
+          p === null ? (
+            <li key={`gap-${i}`} aria-hidden="true" className="px-1 text-[var(--color-text-text-subtle)]">
+              …
+            </li>
+          ) : (
+            <li key={p}>
+              <button
+                type="button"
+                className={cn(item, p === page && 'bg-[var(--color-bg-primary-bg-primary-subtle)] font-medium text-[var(--color-text-text-link-on-tonal)]')}
+                aria-label={t.dataGridText.goToPage(p + 1)}
+                aria-current={p === page ? 'page' : undefined}
+                onClick={() => onPage(p)}
+              >
+                {p + 1}
+              </button>
+            </li>
+          ),
+        )}
+        <li>
+          <button type="button" className={item} disabled={page >= count - 1} onClick={() => onPage(page + 1)}>
+            <span className="max-sm:sr-only">{t.dataGridText.next}</span>
+            <NavArrowRight aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+          </button>
+        </li>
+      </ul>
+    </nav>
+  );
+}

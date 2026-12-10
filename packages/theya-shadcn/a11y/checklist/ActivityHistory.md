@@ -1,0 +1,1304 @@
+# ActivityHistory: screen-reader checklist
+
+Generated from the Chromium accessibility tree by scripts/a11y-states.mjs. Do not edit.
+
+Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome if you have it). For each step confirm:
+
+1. Every control is announced with the listed name, role and state (wording differs between screen readers; the meaning must match).
+2. The name is what a person needs — not the value, not an icon caption.
+3. Changes are announced: opening, closing, selection, errors, loading.
+4. Nothing extra is announced: hidden content, repeated names, decorative text.
+
+Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
+
+## Default (`patterns-app-activityhistory--default`)
+
+### As rendered
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, collapsed
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+
+### Focus combobox "Category", press ArrowDown
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, expanded
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+- **Options**, dialog
+- **Options**, list box
+- **Authentication**, option
+- **Exports**, option
+- **Billing**, option
+- **Security**, option
+- **Members**, option
+- **Data**, option
+- **Settings**, option
+
+### Type "zqxjv"
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, expanded
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+- **Options**, dialog
+- **No results.**, polite announcement
+- **Options**, list box
+
+### Focus button "Date", press Enter
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, collapsed
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button, expanded
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+- **Date**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## Empty (`patterns-app-activityhistory--empty`)
+
+### As rendered
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **No activity yet Actions taken on this account will appear here.**, row
+- **No activity yet Actions taken on this account will appear here.**, cell
+- **No activity yet**, heading, level 3
+- "Actions taken on this account will appear here." — plain text (no role)
+- "0 events" — plain text (no role)
+
+### Focus button "Date", press Enter
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Date" — plain text (no role)
+- **Date**, button, expanded
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **No activity yet Actions taken on this account will appear here.**, row
+- **No activity yet Actions taken on this account will appear here.**, cell
+- **No activity yet**, heading, level 3
+- "Actions taken on this account will appear here." — plain text (no role)
+- "0 events" — plain text (no role)
+- **Date**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## Loading (`patterns-app-activityhistory--loading`)
+
+### As rendered
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, collapsed
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- "Loading events…" — plain text (no role)
+
+### Focus combobox "Category", press ArrowDown
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, expanded
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- "Loading events…" — plain text (no role)
+- **Options**, dialog
+- **Options**, list box
+- **Authentication**, option
+- **Exports**, option
+- **Billing**, option
+- **Security**, option
+- **Members**, option
+- **Data**, option
+- **Settings**, option
+
+### Type "zqxjv"
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, expanded
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- "Loading events…" — plain text (no role)
+- **Options**, dialog
+- **No results.**, polite announcement
+- **Options**, list box
+
+### Focus button "Date", press Enter
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, collapsed
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button, expanded
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- "Loading events…" — plain text (no role)
+- **Date**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button
+
+## Test Interactions (`patterns-app-activityhistory--test-interactions`)
+
+### As rendered
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, collapsed
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+
+### Focus combobox "Category", press ArrowDown
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, expanded
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+- **Options**, dialog
+- **Options**, list box
+- **Authentication**, option
+- **Exports**, option
+- **Billing**, option
+- **Security**, option
+- **Members**, option
+- **Data**, option
+- **Settings**, option
+
+### Type "zqxjv"
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, expanded
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+- **Options**, dialog
+- **No results.**, polite announcement
+- **Options**, list box
+
+### Focus button "Date", press Enter
+
+- **Audit log**, region
+- **Audit log**, heading, level 2
+- "Every action taken on this account. Filter by category or date, or search by actor, action or target." — plain text (no role)
+- "Search events by actor, action or target" — plain text (no role)
+- **Search events by actor, action or target**, search text field
+- "Category" — plain text (no role)
+- **Category**, combo box, collapsed
+- **Open options**, button
+- "Date" — plain text (no role)
+- **Date**, button, expanded
+- **Audit log**, table
+- (no name), rowgroup
+- **When Event Actor Source IP**, row
+- **When**, column header
+- **Event**, column header
+- **Actor**, column header
+- **Source IP**, column header
+- **Jul 14, 2026, 14:32 Signed in Authentication Thea Marlow 203.0.113.9**, row
+- **Jul 14, 2026, 14:32**, cell
+- "Jul 14, 2026, 14:32" — plain text (no role)
+- **Signed in Authentication**, cell
+- **Thea Marlow**, cell
+- **203.0.113.9**, cell
+- **Jul 14, 2026, 13:58 Exported gallery Exports Golden hour Automation 198.51.100.7**, row
+- **Jul 14, 2026, 13:58**, cell
+- "Jul 14, 2026, 13:58" — plain text (no role)
+- **Exported gallery Exports Golden hour**, cell
+- **Automation**, cell
+- **198.51.100.7**, cell
+- **Jul 14, 2026, 11:10 Changed member role Members elio@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 14, 2026, 11:10**, cell
+- "Jul 14, 2026, 11:10" — plain text (no role)
+- **Changed member role Members elio@aether.photo**, cell
+- **Ian Hyde**, cell
+- **203.0.113.24**, cell
+- **Jul 13, 2026, 18:04 Updated payment method Billing Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 18:04**, cell
+- "Jul 13, 2026, 18:04" — plain text (no role)
+- **Updated payment method Billing**, cell
+- **Jul 13, 2026, 09:41 Revoked API key Security legacy-script Thea Marlow 203.0.113.24**, row
+- **Jul 13, 2026, 09:41**, cell
+- "Jul 13, 2026, 09:41" — plain text (no role)
+- **Revoked API key Security legacy-script**, cell
+- **Jul 12, 2026, 22:15 Archived album Data Blue hour Mina Ostrova 198.51.100.20**, row
+- **Jul 12, 2026, 22:15**, cell
+- "Jul 12, 2026, 22:15" — plain text (no role)
+- **Archived album Data Blue hour**, cell
+- **Mina Ostrova**, cell
+- **198.51.100.20**, cell
+- **Jul 12, 2026, 16:47 Invited teammate Members dawn@aether.photo Ian Hyde 203.0.113.24**, row
+- **Jul 12, 2026, 16:47**, cell
+- "Jul 12, 2026, 16:47" — plain text (no role)
+- **Invited teammate Members dawn@aether.photo**, cell
+- **Jul 11, 2026, 08:03 Updated account settings Settings Thea Marlow 203.0.113.9**, row
+- **Jul 11, 2026, 08:03**, cell
+- "Jul 11, 2026, 08:03" — plain text (no role)
+- **Updated account settings Settings**, cell
+- "8 events" — plain text (no role)
+- **Date**, dialog
+- **Navigation bar**, navigation
+- **Go to the Previous Month**, button
+- **Go to the Next Month**, button
+- **December 2026**, polite announcement
+- **December 2026**, grid
+- **Sunday, November 29th, 2026 Monday, November 30th, 2026 Tuesday, December 1st, 2026 Wednesday, December 2nd, 2026 Thursday, December 3rd, 2026 Friday, December 4th, 2026 Saturday, December 5th, 2026**, row
+- **Sunday, November 29th, 2026**, gridcell
+- **Sunday, November 29th, 2026**, button
+- **Monday, November 30th, 2026**, gridcell
+- **Monday, November 30th, 2026**, button
+- **Tuesday, December 1st, 2026**, gridcell
+- **Tuesday, December 1st, 2026**, button
+- **Wednesday, December 2nd, 2026**, gridcell
+- **Wednesday, December 2nd, 2026**, button
+- **Thursday, December 3rd, 2026**, gridcell
+- **Thursday, December 3rd, 2026**, button
+- **Friday, December 4th, 2026**, gridcell
+- **Friday, December 4th, 2026**, button
+- **Saturday, December 5th, 2026**, gridcell
+- **Saturday, December 5th, 2026**, button
+- **Sunday, December 6th, 2026 Monday, December 7th, 2026 Tuesday, December 8th, 2026 Wednesday, December 9th, 2026 Today, Thursday, December 10th, 2026 Friday, December 11th, 2026 Saturday, December 12th, 2026**, row
+- **Sunday, December 6th, 2026**, gridcell
+- **Sunday, December 6th, 2026**, button
+- **Monday, December 7th, 2026**, gridcell
+- **Monday, December 7th, 2026**, button
+- **Tuesday, December 8th, 2026**, gridcell
+- **Tuesday, December 8th, 2026**, button
+- **Wednesday, December 9th, 2026**, gridcell
+- **Wednesday, December 9th, 2026**, button
+- **Today, Thursday, December 10th, 2026**, gridcell
+- **Today, Thursday, December 10th, 2026**, button
+- **Friday, December 11th, 2026**, gridcell
+- **Friday, December 11th, 2026**, button
+- **Saturday, December 12th, 2026**, gridcell
+- **Saturday, December 12th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
+- **Monday, December 14th, 2026**, gridcell
+- **Monday, December 14th, 2026**, button
+- **Tuesday, December 15th, 2026**, gridcell
+- **Tuesday, December 15th, 2026**, button
+- **Wednesday, December 16th, 2026**, gridcell
+- **Wednesday, December 16th, 2026**, button
+- **Thursday, December 17th, 2026**, gridcell
+- **Thursday, December 17th, 2026**, button
+- **Friday, December 18th, 2026**, gridcell
+- **Friday, December 18th, 2026**, button
+- **Saturday, December 19th, 2026**, gridcell
+- **Saturday, December 19th, 2026**, button
+- **Sunday, December 20th, 2026 Monday, December 21st, 2026 Tuesday, December 22nd, 2026 Wednesday, December 23rd, 2026 Thursday, December 24th, 2026 Friday, December 25th, 2026 Saturday, December 26th, 2026**, row
+- **Sunday, December 20th, 2026**, gridcell
+- **Sunday, December 20th, 2026**, button
+- **Monday, December 21st, 2026**, gridcell
+- **Monday, December 21st, 2026**, button
+- **Tuesday, December 22nd, 2026**, gridcell
+- **Tuesday, December 22nd, 2026**, button
+- **Wednesday, December 23rd, 2026**, gridcell
+- **Wednesday, December 23rd, 2026**, button
+- **Thursday, December 24th, 2026**, gridcell
+- **Thursday, December 24th, 2026**, button
+- **Friday, December 25th, 2026**, gridcell
+- **Friday, December 25th, 2026**, button
+- **Saturday, December 26th, 2026**, gridcell
+- **Saturday, December 26th, 2026**, button
+- **Sunday, December 27th, 2026 Monday, December 28th, 2026 Tuesday, December 29th, 2026 Wednesday, December 30th, 2026 Thursday, December 31st, 2026 Friday, January 1st, 2027 Saturday, January 2nd, 2027**, row
+- **Sunday, December 27th, 2026**, gridcell
+- **Sunday, December 27th, 2026**, button
+- **Monday, December 28th, 2026**, gridcell
+- **Monday, December 28th, 2026**, button
+- **Tuesday, December 29th, 2026**, gridcell
+- **Tuesday, December 29th, 2026**, button
+- **Wednesday, December 30th, 2026**, gridcell
+- **Wednesday, December 30th, 2026**, button
+- **Thursday, December 31st, 2026**, gridcell
+- **Thursday, December 31st, 2026**, button
+- **Friday, January 1st, 2027**, gridcell
+- **Friday, January 1st, 2027**, button
+- **Saturday, January 2nd, 2027**, gridcell
+- **Saturday, January 2nd, 2027**, button
+- **January 2027**, polite announcement
+- **January 2027**, grid
+- **Sunday, January 3rd, 2027 Monday, January 4th, 2027 Tuesday, January 5th, 2027 Wednesday, January 6th, 2027 Thursday, January 7th, 2027 Friday, January 8th, 2027 Saturday, January 9th, 2027**, row
+- **Sunday, January 3rd, 2027**, gridcell
+- **Sunday, January 3rd, 2027**, button
+- **Monday, January 4th, 2027**, gridcell
+- **Monday, January 4th, 2027**, button
+- **Tuesday, January 5th, 2027**, gridcell
+- **Tuesday, January 5th, 2027**, button
+- **Wednesday, January 6th, 2027**, gridcell
+- **Wednesday, January 6th, 2027**, button
+- **Thursday, January 7th, 2027**, gridcell
+- **Thursday, January 7th, 2027**, button
+- **Friday, January 8th, 2027**, gridcell
+- **Friday, January 8th, 2027**, button
+- **Saturday, January 9th, 2027**, gridcell
+- **Saturday, January 9th, 2027**, button
+- **Sunday, January 10th, 2027 Monday, January 11th, 2027 Tuesday, January 12th, 2027 Wednesday, January 13th, 2027 Thursday, January 14th, 2027 Friday, January 15th, 2027 Saturday, January 16th, 2027**, row
+- **Sunday, January 10th, 2027**, gridcell
+- **Sunday, January 10th, 2027**, button
+- **Monday, January 11th, 2027**, gridcell
+- **Monday, January 11th, 2027**, button
+- **Tuesday, January 12th, 2027**, gridcell
+- **Tuesday, January 12th, 2027**, button
+- **Wednesday, January 13th, 2027**, gridcell
+- **Wednesday, January 13th, 2027**, button
+- **Thursday, January 14th, 2027**, gridcell
+- **Thursday, January 14th, 2027**, button
+- **Friday, January 15th, 2027**, gridcell
+- **Friday, January 15th, 2027**, button
+- **Saturday, January 16th, 2027**, gridcell
+- **Saturday, January 16th, 2027**, button
+- **Sunday, January 17th, 2027 Monday, January 18th, 2027 Tuesday, January 19th, 2027 Wednesday, January 20th, 2027 Thursday, January 21st, 2027 Friday, January 22nd, 2027 Saturday, January 23rd, 2027**, row
+- **Sunday, January 17th, 2027**, gridcell
+- **Sunday, January 17th, 2027**, button
+- **Monday, January 18th, 2027**, gridcell
+- **Monday, January 18th, 2027**, button
+- **Tuesday, January 19th, 2027**, gridcell
+- **Tuesday, January 19th, 2027**, button
+- **Wednesday, January 20th, 2027**, gridcell
+- **Wednesday, January 20th, 2027**, button
+- **Thursday, January 21st, 2027**, gridcell
+- **Thursday, January 21st, 2027**, button
+- **Friday, January 22nd, 2027**, gridcell
+- **Friday, January 22nd, 2027**, button
+- **Saturday, January 23rd, 2027**, gridcell
+- **Saturday, January 23rd, 2027**, button
+- **Sunday, January 24th, 2027 Monday, January 25th, 2027 Tuesday, January 26th, 2027 Wednesday, January 27th, 2027 Thursday, January 28th, 2027 Friday, January 29th, 2027 Saturday, January 30th, 2027**, row
+- **Sunday, January 24th, 2027**, gridcell
+- **Sunday, January 24th, 2027**, button
+- **Monday, January 25th, 2027**, gridcell
+- **Monday, January 25th, 2027**, button
+- **Tuesday, January 26th, 2027**, gridcell
+- **Tuesday, January 26th, 2027**, button
+- **Wednesday, January 27th, 2027**, gridcell
+- **Wednesday, January 27th, 2027**, button
+- **Thursday, January 28th, 2027**, gridcell
+- **Thursday, January 28th, 2027**, button
+- **Friday, January 29th, 2027**, gridcell
+- **Friday, January 29th, 2027**, button
+- **Saturday, January 30th, 2027**, gridcell
+- **Saturday, January 30th, 2027**, button
+- **Sunday, January 31st, 2027 Monday, February 1st, 2027 Tuesday, February 2nd, 2027 Wednesday, February 3rd, 2027 Thursday, February 4th, 2027 Friday, February 5th, 2027 Saturday, February 6th, 2027**, row
+- **Sunday, January 31st, 2027**, gridcell
+- **Sunday, January 31st, 2027**, button
+- **Monday, February 1st, 2027**, gridcell
+- **Monday, February 1st, 2027**, button
+- **Tuesday, February 2nd, 2027**, gridcell
+- **Tuesday, February 2nd, 2027**, button
+- **Wednesday, February 3rd, 2027**, gridcell
+- **Wednesday, February 3rd, 2027**, button
+- **Thursday, February 4th, 2027**, gridcell
+- **Thursday, February 4th, 2027**, button
+- **Friday, February 5th, 2027**, gridcell
+- **Friday, February 5th, 2027**, button
+- **Saturday, February 6th, 2027**, gridcell
+- **Saturday, February 6th, 2027**, button

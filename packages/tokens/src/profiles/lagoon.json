@@ -1,0 +1,113 @@
+{
+  "description": "Lagoon (gr-01): mesh gradient in deep teal and sea green with a vivid grass-green spot left of center (darkened in OKLCH to hold white text 4.5:1) and a bright lime bloom in the bottom right corner on landing heroes only; flat teal primary inside white cards; greenish neutrals, round radii, teal-tinted shadows",
+  "primary": "#1f6b63",
+  "font": "Schibsted Grotesk",
+  "neutral": {
+    "hue": 180,
+    "chroma": 0.3
+  },
+  "shadow": {
+    "hue": 190,
+    "chroma": 0.8
+  },
+  "radius": {
+    "steps": {
+      "sm": 4,
+      "md": 6,
+      "lg": 8,
+      "xl": 12,
+      "2xl": 16,
+      "3xl": 20,
+      "4xl": 24,
+      "5xl": 32
+    },
+    "button": "max"
+  },
+  "gradient": {
+    "base": "#2a5559",
+    "spots": [
+      {
+        "color": "#438004",
+        "at": "26% 50%",
+        "size": "34% 48%"
+      },
+      {
+        "color": "#183338",
+        "at": "80% 46%",
+        "size": "42% 55%"
+      },
+      {
+        "color": "#3a6f7a",
+        "at": "55% 0%",
+        "size": "85% 45%"
+      },
+      {
+        "color": "#3f6f6a",
+        "at": "0% 0%",
+        "size": "45% 55%"
+      },
+      {
+        "color": "#3d7a4a",
+        "at": "18% 80%",
+        "size": "30% 35%"
+      },
+      {
+        "color": "#2f6b5c",
+        "at": "50% 64%",
+        "size": "32% 42%"
+      },
+      {
+        "color": "#2e6266",
+        "at": "88% 100%",
+        "size": "45% 42%"
+      },
+      {
+        "color": "#36705a",
+        "at": "45% 100%",
+        "size": "38% 38%"
+      },
+      {
+        "color": "#b9ec5c",
+        "at": "100% 100%",
+        "size": "30% 48%",
+        "bloom": true
+      },
+      {
+        "color": "#9fd8a0",
+        "at": "86% 100%",
+        "size": "16% 22%",
+        "bloom": true
+      }
+    ]
+  },
+  "typography": {
+    "display-display-s-weight": "500",
+    "display-display-s-size": "44px",
+    "display-display-s-line-height": "48px",
+    "display-display-s-letter-spacing": "-1.2px",
+    "heading-heading-2xl-weight": "500",
+    "heading-heading-xl-weight": "600",
+    "heading-heading-l-weight": "600",
+    "heading-heading-m-weight": "600",
+    "heading-heading-s-weight": "500",
+    "heading-heading-xs-weight": "600"
+  },
+  "light": {
+    "tokens": {
+      "border-border": "#869894",
+      "bg-primary-bg-primary-subtle": "#cededd",
+      "bg-primary-bg-primary-subtle-hover": "#c0d6d3",
+      "bg-primary-bg-primary-subtle-pressed": "#b3cdca",
+      "text-text-link-on-tonal": "#1a4c47",
+      "text-text-subtler": "#52625f",
+      "text-text-subtler-on-tonal": "#52625f"
+    }
+  },
+  "dark": {
+    "tokens": {
+      "text-text-subtler": "#b3c3bf",
+      "text-text-danger": "#f9a3bd"
+    }
+  },
+  "displayHeavyFont": "Fredoka Heavy"
+}

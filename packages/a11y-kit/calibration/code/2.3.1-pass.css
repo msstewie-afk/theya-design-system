@@ -1,0 +1,8 @@
+/* Calibration (2.3.1, should pass): a slow, soft pulse — about once a second. */
+@keyframes calibration-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+.calibration-alarm {
+  animation: calibration-pulse 1200ms ease-in-out infinite;
+}

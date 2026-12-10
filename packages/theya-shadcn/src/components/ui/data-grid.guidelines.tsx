@@ -1,0 +1,29 @@
+import type { ComponentGuidelines } from '../../docs/guidelines';
+
+export const dataGridGuidelines: ComponentGuidelines = {
+  status: 'stable',
+  whenToUse: [
+    'Records people scan, sort, filter, select and act on: client portals, invoices, users, a file gallery.',
+    'A row can link to its record (the whole row is the link) or carry its own actions.',
+  ],
+  whenNotToUse: [
+    { text: 'A few static rows', instead: 'Table' },
+    { text: 'The details of one object', instead: 'DetailsGrid or DescriptionList' },
+    { text: 'Cards with pictures', instead: 'a card grid' },
+    { text: 'Hierarchical data', instead: 'Tree' },
+  ],
+  anatomy: [
+    { part: 'Toolbar', description: 'DataGridToolbar through the toolbar render prop: select all, count, bulk actions, a filter.', optional: true },
+    { part: 'Header', description: 'smallest heading size, uppercase, muted; sortable columns are buttons with a state icon.', optional: true },
+    { part: 'Rows', description: 'heights from the density tokens (44 / 56 px by default); cells drawn with DataGridCell.' },
+    { part: 'Footer', description: 'the pager on the right: Previous, page numbers, Next.', optional: true },
+  ],
+  doDont: [],
+  a11y: [
+    'Name the table with ariaLabel; the phone stack is a list with the same name.',
+    'Pass getRowLabel: checkboxes, links and menus are then named after their row ("Select Golden hour"). Development builds warn without it.',
+    'A row with a page is a real link on the primary cell; a clickable row without one is a tab stop that opens on Enter or Space (2.1.1).',
+    'Sort state is announced on the header cell; icons are hidden.',
+    'Focus never hides under the sticky header or pinned columns (2.4.11), and returns to the menu button after a keyboard close.',
+  ],
+};
