@@ -1,0 +1,52 @@
+name: Need a token, component or rule
+description: Theya is missing something your product needs.
+title: "[Request] "
+labels: [request]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask for what your product needs, not for a fix in your own code. Check first that it is not in Storybook (https://msstewie-afk.github.io/theya-design-system/) and that your own theme cannot do it (PROFILES.md, "A theme outside Theya").
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is missing
+      options:
+        - A token (colour, size, spacing, type)
+        - A component or a variant of one
+        - A rule (how to use something, accessibility, layout)
+        - Something in theya-theme (the theme file or the command)
+    validations:
+      required: true
+  - type: textarea
+    id: need
+    attributes:
+      label: What you need and where
+      description: The screen or flow it is for, and what it should do. One request per issue.
+      placeholder: "Taxi app, ride screen: a bottom sheet that snaps to two heights…"
+    validations:
+      required: true
+  - type: textarea
+    id: picture
+    attributes:
+      label: Screenshot, mock-up or link
+      description: Drag an image here, or paste a link.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: What you do now
+      description: How you handle it today, if at all.
+  - type: input
+    id: version
+    attributes:
+      label: Theya version
+      placeholder: "@theya-ds/tokens 0.8.0, @theya-ds/shadcn 0.8.0"
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When you need it
+      placeholder: "Before our beta on 15 January"

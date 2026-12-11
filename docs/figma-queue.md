@@ -15,6 +15,11 @@ Russian version: [figma-queue.ru.md](./figma-queue.ru.md).
 
 | Since | Area | What | Needs |
 |---|---|---|---|
+| 0.8.0 | Column grid (agent 1; added by agent 4 at release) | Tokens `--layout-grid-columns/-gap/-margin/-max` (4/8/12 columns; ash 18 from 1024 px), `LayoutGrid`, `gap="none"`. | Agent 2: `figma-run sync`; page frames' layout grids from the tokens. |
+| 0.8.0 | Light islands (agent 1; added by agent 4 at release) | `[data-theme="light"]` inside a dark page resolves tokens to light; SectionPanel `contentTheme="light"`; ImageGround in dark is now light. | Agent 2: a light mode inside a dark frame — switch the variable mode on that frame. |
+| 0.8.0 | BadgeIndicator, Button (agent 1; added by agent 4 at release) | A square counter takes its corners from the radius tokens (0 in ash); Button `badge` with `shape: 'square'`. | Agent 2: square counter radius — the radius variable. |
+| 0.8.0 | MediaStage, TeamGrid (agent 1; added by agent 4 at release) | New landing blocks: first-screen media with Pause; a 4:5 team grid. | Agent 2: draw if the file needs them. |
+| 0.8.0 | FaqSection chat (agent 1; added by agent 4 at release) | The chosen question is semibold (WCAG 1.4.11). | Agent 2: chosen-question state — semibold. |
 | 0.7.2 | RichTextEditor (agent 3; added by agent 4 at release) | Editor text is body-m (15px) instead of body-s (13px); headings unchanged (Мария 04.12, option A). | Agent 2: body text style in RichTextEditor — body-m. |
 | 0.7.0 | Toggle, ToggleGroup (agent 3; added by agent 4 at release) | The selected item is semibold (WCAG 1.4.1, Мария 01.12); item width doesn't change. | Agent 2: On state — semibold weight. |
 | 0.7.0 | MapView (agent 3; added by agent 4 at release) | Marker dot uses icon-primary instead of bg-primary (WCAG 1.4.11, Мария 30.11). | Agent 2: if MapView is drawn, change the dot colour. |

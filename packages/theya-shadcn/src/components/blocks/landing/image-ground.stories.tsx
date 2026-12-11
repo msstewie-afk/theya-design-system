@@ -36,10 +36,10 @@ function Copy() {
   );
 }
 
-/** Playground: every control on one picture, on the default panel. */
+/** Playground: every control on one picture. The picture is light, so the panel's content is light-theme (`contentTheme="light"`) in either site theme. */
 export const Playground: Story = {
   render: (args) => (
-    <SectionPanel shape="bleed" image={args.src} imageGround={args}>
+    <SectionPanel contentTheme="light" shape="bleed" image={args.src} imageGround={args}>
       <Copy />
     </SectionPanel>
   ),
@@ -59,14 +59,32 @@ export const DeepTintForWhiteText: Story = {
   },
 };
 
-/** A light veil: the picture at 35% over the page surface, for the regular text color. */
+/** A light veil: the picture at 45% over the light surface, for dark text — in either site theme (`contentTheme="light"`). */
 export const VeilForDarkText: Story = {
   args: { src: `${BG}/glass-blocks-right.webp`, opacity: 45 },
   render: (args) => (
-    <SectionPanel shape="bleed" image={args.src} imageGround={args}>
+    <SectionPanel contentTheme="light" shape="bleed" image={args.src} imageGround={args}>
       <Copy />
     </SectionPanel>
   ),
+};
+
+/** A light island in a dark page: the text keeps its light-theme (dark) color. */
+export const LightContentInDarkPage: Story = {
+  args: { src: `${BG}/silver-mist.webp` },
+  render: (args) => (
+    <div data-theme="dark" className="bg-[var(--color-bg-surface-bg-surface)] py-8">
+      <SectionPanel contentTheme="light" shape="bleed" image={args.src} imageGround={args}>
+        <Copy />
+      </SectionPanel>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const heading = canvasElement.querySelector('h2') as HTMLElement;
+    const [r, g, b] = getComputedStyle(heading).color.match(/[\d.]+/g)!.map(Number);
+    // Dark text: every channel well under the middle.
+    await expect(Math.max(r, g, b)).toBeLessThan(100);
+  },
 };
 
 /** One file, four compositions: none, x, y, both. */
@@ -90,7 +108,8 @@ export const Flips: Story = {
 export const ObjectOnEdgeField: Story = {
   args: { src: `${BG}/glass-rings-object.webp`, size: 'contain', fill: 'edge', position: 'right -15cqw center' },
   render: (args) => (
-    <SectionPanel shape="bleed" image={args.src} imageGround={args}>
+    // A white studio field: light in the dark site theme too, so dark text.
+    <SectionPanel contentTheme="light" shape="bleed" image={args.src} imageGround={args}>
       <div className="container-display flex flex-col gap-6">
         <h2 className="m-0 max-w-[12ch] text-heading-3xl">
           {/* Keep "in" with its phrase: no preposition left hanging at a line end. */}

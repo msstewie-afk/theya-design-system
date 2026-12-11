@@ -1,0 +1,23 @@
+{
+  "description": "Native apps (React Native, iOS, Android): touch targets, screen margins, how far text follows the system font size, Android elevation. 1px here = 1 pt on iOS = 1 dp on Android. Not used by the web CSS.",
+  "mobile": {
+    "touch-target": {
+      "ios": { "value": "44px", "description": "Apple HIG minimum hit area" },
+      "android": { "value": "48px", "description": "Material minimum hit area" },
+      "min": { "value": "48px", "description": "One value for both platforms (React Native): the larger. A smaller visible control (icon 32) gets hitSlop up to this size" }
+    },
+    "screen-margin": { "value": "16px", "description": "Content padding: max(device safe-area inset, this). Same as the web's phone margin" },
+    "bottom-bar-extra": { "value": "8px", "description": "Bottom bar padding: device bottom inset + this" },
+    "font-scale-max": {
+      "body": { "value": 2, "description": "Body, labels, buttons follow the system font size up to 200% (WCAG 1.4.4). Controls have no fixed height: they grow with the text" },
+      "heading": { "value": 1.5, "description": "Headings and display sizes stop at 150%, so a 40px heading does not reach 80px on a phone" }
+    },
+    "elevation-android": {
+      "xs": { "value": 1, "description": "Android elevation in dp for --elevation-xs" },
+      "sm": { "value": 2, "description": "Android elevation in dp for --elevation-sm" },
+      "md": { "value": 4, "description": "Android elevation in dp for --elevation-md" },
+      "lg": { "value": 8, "description": "Android elevation in dp for --elevation-lg" },
+      "xl": { "value": 12, "description": "Android elevation in dp for --elevation-xl" }
+    }
+  }
+}

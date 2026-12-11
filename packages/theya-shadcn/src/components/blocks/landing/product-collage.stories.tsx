@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
+import { expect, userEvent, within } from '@storybook/test';
 import { ArrowRight } from 'iconoir-react';
 import { Avatar } from '../../ui/avatar';
 import { AvatarGroup } from '../../ui/avatar-group';
@@ -100,13 +101,24 @@ export const OnGradient: Story = {
       <ProductCollage {...args}>{items}</ProductCollage>
     </div>
   ),
+  // One image for a screen reader; Tab never stops on the cards' buttons.
+  play: async ({ canvasElement }) => {
+    const shot = within(canvasElement).getByRole('img', { name: 'Product screenshot' });
+    await expect(within(shot).queryAllByRole('button')).toHaveLength(0);
+    await userEvent.tab();
+    await expect(shot.contains(document.activeElement)).toBe(false);
+  },
 };
 
 /** A photo as the ground (alt "" when it is mood only): the cards turn frosted, as on the gradient. */
 export const OnPhoto: Story = {
   render: (args) => (
     <div className="mx-auto max-w-5xl">
-      <ProductCollage {...args} image={{ src: 'asset-examples/photos/hero-woman-laptop.webp', alt: '' }}>
+      <ProductCollage
+        {...args}
+        image={{ src: 'asset-examples/photos/hero-woman-laptop.webp', alt: '' }}
+        label="Reading app: today's article, the saved list and the weekly digest"
+      >
         {/* Placed off the faces: the shelves top left, the wall top right, the desk bottom left. */}
         <CollageItem x={4} y={4} width={38} depth={0.3}>
           <ReadingCard />
@@ -120,6 +132,45 @@ export const OnPhoto: Story = {
       </ProductCollage>
     </div>
   ),
+};
+
+/**
+ * Overlap through a corner: one anchor card on the empty part of the frame
+ * and a smaller satellite over its lower corner (about a third of its width),
+ * sticking out towards the subject — a group, not cards scattered over the
+ * photo. Positions are chosen for this picture; never over a face.
+ */
+export const OverlapThroughCorner: Story = {
+  render: (args) => (
+    <div className="mx-auto max-w-5xl">
+      <ProductCollage {...args} image={{ src: 'asset-examples/photos/hands-dough.webp', alt: '' }} label="Recipe app: today's recipe and the shopping list">
+        <CollageItem x={5} y={8} width={42} depth={0.3}>
+          <ReadingCard />
+        </CollageItem>
+        <CollageItem x={27} y={36} width={30} depth={0.9}>
+          <SavedCard />
+        </CollageItem>
+      </ProductCollage>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const [anchor, satellite] = Array.from(canvasElement.querySelectorAll('[data-slot=collage-item]')).map((el) => el.getBoundingClientRect());
+    const ground = (canvasElement.querySelector('[data-slot=product-collage] > div') as HTMLElement).getBoundingClientRect();
+    if (ground.width < 512) {
+      // Narrow: the photo leads and the cards stack under it, apart.
+      const photo = canvasElement.querySelector('[data-slot=product-collage] img') as HTMLElement;
+      await expect(photo.getBoundingClientRect().bottom).toBeLessThanOrEqual(anchor.top + 1);
+      await expect(anchor.bottom).toBeLessThanOrEqual(satellite.top + 1);
+      return;
+    }
+    // Wide: the satellite overlaps the anchor through a corner and sticks out past its edge.
+    const overlapX = Math.min(anchor.right, satellite.right) - Math.max(anchor.left, satellite.left);
+    const overlapY = Math.min(anchor.bottom, satellite.bottom) - Math.max(anchor.top, satellite.top);
+    await expect(overlapX).toBeGreaterThan(0);
+    await expect(overlapY).toBeGreaterThan(0);
+    await expect(satellite.right).toBeGreaterThan(anchor.right);
+    await expect(satellite.top).toBeGreaterThan(anchor.top);
+  },
 };
 
 /** In the Hero's media slot. */

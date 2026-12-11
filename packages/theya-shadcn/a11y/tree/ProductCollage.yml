@@ -6,36 +6,42 @@
 - paragraph: Save from any app, share a folder in a click, and find any page by a word you remember.
 - button "Start for free"
 - button "See pricing"
-- paragraph: Reading list
-- text: 3 new E The case for slow software essays.example R How we read on screens research.example J A year without notifications journal.example
-- paragraph: Saved this week
-- text: "128"
-- img "Links saved per day, rising from 4 to 24"
-- paragraph: Design reading
-- paragraph: Shared with 6 people
-- group "People in Design reading":
-  - text: AM JK LS
-  - img "3 more": "+3"
+- img "Product screenshot":
+  - paragraph: Reading list
+  - text: 3 new E The case for slow software essays.example R How we read on screens research.example J A year without notifications journal.example
+  - paragraph: Saved this week
+  - text: "128"
+  - img "Links saved per day, rising from 4 to 24":
+    - img
+  - paragraph: Design reading
+  - paragraph: Shared with 6 people
+  - group "People in Design reading":
+    - text: AM JK LS
+    - img "3 more": "+3"
 
 # On Gradient (patterns-landing-productcollage--on-gradient)
-- paragraph: Reading list
-- text: 3 new E The case for slow software essays.example R How we read on screens research.example J A year without notifications journal.example
-- paragraph: Saved this week
-- text: "128"
-- img "Links saved per day, rising from 4 to 24"
-- paragraph: Design reading
-- paragraph: Shared with 6 people
-- group "People in Design reading":
-  - text: AM JK LS
-  - img "3 more": "+3"
-- switch "Morning digest" [checked]
-- text: Morning digest Five unread links at 8:00
+- img "Product screenshot":
+  - paragraph: Reading list
+  - text: 3 new E The case for slow software essays.example R How we read on screens research.example J A year without notifications journal.example
+  - paragraph: Saved this week
+  - text: "128"
+  - img "Links saved per day, rising from 4 to 24":
+    - img
+  - paragraph: Design reading
+  - paragraph: Shared with 6 people
+  - group "People in Design reading":
+    - text: AM JK LS
+    - img "3 more": "+3"
+  - switch "Morning digest" [checked]
+  - text: Morning digest Five unread links at 8:00
 
 # On Photo (patterns-landing-productcollage--on-photo)
-- paragraph: Reading list
-- text: 3 new E The case for slow software essays.example R How we read on screens research.example J A year without notifications journal.example
-- paragraph: Saved this week
-- text: "128"
-- img "Links saved per day, rising from 4 to 24"
-- switch "Morning digest" [checked]
-- text: Morning digest Five unread links at 8:00
+- 'img "Reading app: today''s article, the saved list and the weekly digest"':
+  - paragraph: Reading list
+  - text: 3 new E The case for slow software essays.example R How we read on screens research.example J A year without notifications journal.example
+  - paragraph: Saved this week
+  - text: "128"
+  - img "Links saved per day, rising from 4 to 24":
+    - img
+  - switch "Morning digest" [checked]
+  - text: Morning digest Five unread links at 8:00

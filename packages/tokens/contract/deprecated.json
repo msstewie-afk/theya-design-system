@@ -1,0 +1,4 @@
+{
+  "$description": "Tokens on their way out. Each entry keeps working under its old name and points at the token to use instead (`use`); theya-theme warns when a theme file still uses one and builds it with the new name. check-contract.mjs lets a token leave the snapshot only from its `removeIn` version on \u2014 at least one minor after `since` (RELEASING.md, Deprecation).",
+  "tokens": {}
+}

@@ -64,8 +64,10 @@ Profiles live in `packages/tokens/src/profiles/<name>.json` and come in two kind
 | `shadow` | `{ "hue"?: 60, "chroma"?: 0.6 }`: re-hues the light shadow tint (Theya's indigo slate, `rgba(61, 72, 143, a)`) for a warm or tinted theme. Lightness and every alpha stay, so shadows are as strong; `hue` defaults to `neutral.hue`, `chroma` multiplies the tint's chroma. Dark shadows are black and stay so. Ember: `{ "chroma": 0.6 }` |
 | `typography` | the theme's own values for typography tokens, keyed by the name after `--typography-`: `{ "display-display-s-letter-spacing": "0.4px" }`. Applied after `font` / `headingFont`. For a face that needs other spacing than Geologica: Ember's Playfair Display touched its letters at display-s's −1px |
 | `vars` | the theme's own variables, for roles one product needs and Theya's shared semantics does not carry (Maria, 02.12.2026): values in `light.vars` / `dark.vars`, emitted as `--<theme>-<name>` (`--ash-bar`); `vars.contrast` lists their text pairs `[fg, bg, floor]` — each a var name or a Theya color token — and the build fails under the floor. A role every product would need goes into the shared semantics instead (like `text-on-media`) |
+| `grid` | the theme's own column grid, per breakpoint (`sm` from 0, `md` from 768 px, `lg` from 1024 px): `{ "lg": { "columns": 18 }, "md": { "columns": 6, "gap": 24 } }`. What it leaves out keeps Theya's 4 / 8 / 12 and 16 / 24 / 24 px. For a product whose layout needs another count (ash: 18, FUME 06.12); such a grid does not nest with 12, so it stays in the theme. Read by `LayoutGrid` / `.layout-grid` (LANDING.md §5a) |
 | `light.status`, `dark.status` | re-hue one status family in one theme: `{ "warning": { "hue": 84 } }` changes every warning token (fills, text, icons, borders, tonal and transparent backgrounds) to that hue and keeps each token's lightness. For a primary that falls between two statuses (orange, between danger and the dark warning), where no hue passes the 20° check. The build then checks the re-hued status's own text, icon and border contrast |
 | `font` | the theme typeface instead of Geologica (for headings and body text). The typeface must be loaded in `packages/tokens/fonts/fonts.css` — Manrope and Onest are already there; the browser downloads it only when the theme is active. Font weights go back to nominal (400/500/600/700): in Theya they are shifted by −125 because Geologica looks bolder |
+| `fontCyrillic` | a face for Cyrillic when `font` has none, set between `font` and Geologica in the stack: `"Manrope"` (dusk, lagoon, ochre under Schibsted Grotesk; Maria 06.12). Without it Cyrillic falls back to Geologica |
 | `radius.scale` | multiplier for the sm…5xl radius scale, rounded to whole px (`max` stays a pill) |
 | `radius.anchor` | instead of `scale`: one step gets the given value, and the rest scale by the same factor. `{ "lg": 2 }` — fields 2px, the whole scale ×⅓ (this is how `iris` does it) |
 | `radius.steps` | steps set to px outright, after any scale: `{ "sm": 3, "md": 5, "lg": 6, "xl": 8, "2xl": 12, "3xl": 12, "4xl": 12, "5xl": 24 }` (how `ember` does it). Keep the order: a nested element is at least a step less round than its container |
@@ -151,3 +153,51 @@ CI runs step 2 for `iris` and `lime` in both themes on every pull request and on
 - A profile does not change chart colors (`--color-bg-chart-*`). Status colors change only through `status`, one family at a time, by hue.
 - A theme does not set density — that is a separate layer (`data-density`, see DENSITY.md), and you can combine it with any theme.
 - The typeface and radii, like the shadcn variables, work when `data-brand` is on `<html>`.
+
+## A theme outside Theya (`theya-theme`)
+
+A product can build its own theme in its own repository, from the same JSON, with the same checks, without adding it to Theya (Maria, 06.12.2026). The command ships with `@theya/tokens`:
+
+```
+npx theya-theme ./theme/brand.json --out ./src/theme/brand.css
+```
+
+- The theme name (`data-brand`) is the file name, or `--name brand`; lowercase letters, digits and dashes. Pick a name Theya does not ship, so the two never clash.
+- The format is this file's: `primary`, `neutral`, `light` / `dark` (`tokens`, `vars`), `font`, `headingFont`, `radius`, `typography`, `accept`, `vars.contrast`.
+- The command fails, and writes nothing, when the theme breaks a check (text 4.5:1, controls and borders 3:1, the primary's distance from status colours) — read the list it prints, fix the colours or `accept` a deviation with a reason.
+- A `font` or `headingFont` Theya does not ship is allowed: the app loads its `@font-face` itself.
+- Load the CSS after Theya's styles and set `<html data-brand="brand">` (plus `data-theme="dark"` for dark).
+- `--json theme.vars.json` writes the same values as data (CSS var → value, light and dark), for a non-web client.
+- `--dtcg ./tokens` writes the theme as design tokens on top of Theya's: `tokens/dtcg/` (W3C Design Tokens 2025.10) and `tokens/tokens-studio/` (string values, for Tokens Studio, Figma and Style Dictionary 4), sets `brand-<theme>`, `-light`, `-dark` and `-own-light` / `-own-dark` (the theme's own `vars` as `<theme>.<name>` colors); `manifest.json` says which sets to load from `@theya/tokens/build/…` underneath. Checked: the taxi sample through Style Dictionary 4 gives a Compose `Theme.kt` with the theme's primary and its own colors.
+- Rebuild the theme after you update `@theya/tokens`: it is built against the tokens you have installed.
+
+### Fonts in a native app
+
+Native apps (React Native, iOS, Android) need static `.ttf` files, one per weight and style; the web's variable `.woff2` files do not work there. They ship in `@theya/tokens/fonts/native/`:
+
+| Family | Faces |
+| --- | --- |
+| Geologica (Theya's default) | ExtraLight, Light, Regular, Medium, SemiBold, Bold, ExtraBold, Black |
+| Commissioner, Manrope, Onest | Regular, Medium, SemiBold, Bold |
+| Schibsted Grotesk | Regular, Medium, SemiBold, Bold, Italic, Bold Italic — no Cyrillic: use Geologica for Cyrillic text, as the web does |
+| Playfair Display | Regular, Medium, SemiBold, Bold, Italic |
+| Bona Nova | Regular, Italic, Bold |
+
+- Latin and Cyrillic, with every OpenType feature (Bulgarian letter forms included).
+- **The file name is the PostScript name** (`Geologica-Medium.ttf` → `Geologica-Medium`), so one value works as `fontFamily` on both platforms. In React Native, pick the face by `fontFamily` (`'Geologica-Medium'`), not by `fontWeight`.
+- `fonts/native/manifest.json` maps each family to its faces: `weight` is the role (400 Regular … 700 Bold), `axisWeight` the weight the web draws it at. Geologica's Regular is drawn at 275, the value in `--typography-weight-regular`; the file is still "Regular". So a weight token from `theme.vars.json` finds its file through `axisWeight`.
+- Each family folder has its `OFL.txt`; keep it with the fonts in the app.
+- Landing display faces (Archivo, Bodoni Moda, Bowlby One and others) are web only.
+- Theya maintainers: `python3 scripts/native-fonts.py` in `packages/tokens` rebuilds the folder from google/fonts.
+
+### Values for a native app
+
+`theya-theme --json` adds a `mobile` block to the theme file; Theya's default theme has the same in `@theya/tokens/build/mobile/mobile.json`, and the static values are the DTCG set `mobile`. 1 here = 1 pt on iOS = 1 dp on Android.
+
+| Value | What to do with it |
+| --- | --- |
+| `touchTarget` — `ios` 44, `android` 48, `min` 48 | Every tappable thing is at least this big. One codebase for both platforms: `min`. A smaller visible control (an icon button of 32) keeps its size and gets `hitSlop` up to 48 (8 on each side). |
+| `screenMargin` 16 | Content padding = max(the device's safe-area inset, 16) — the notch, rounded corners and the home indicator come from the device. |
+| `bottomBarExtra` 8 | Bottom bar padding = the device's bottom inset + 8. |
+| `fontScaleMax` — `body` 2, `heading` 1.5 | Text follows the system font size: body, labels and buttons up to 200% (WCAG 1.4.4), headings and display sizes up to 150% (React Native: `maxFontSizeMultiplier`). Controls have no fixed height, so they grow with their text. |
+| `elevation.light` / `.dark` — `xs` … `xl` | Each shadow level three ways: `ios` (one shadow: color, opacity, radius, offset — iOS draws one per view, so the web's layers are folded into one), `android` (`elevation` 1, 2, 4, 8, 12 dp and the theme's shadow color, Android 9+), and `boxShadow` (the web value; React Native 0.76+ on the New Architecture takes it as is). |

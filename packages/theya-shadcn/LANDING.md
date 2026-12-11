@@ -31,6 +31,7 @@ Open these first, pick the closest one, then change its content. Don't lay out a
 
 | Task | Block |
 |---|---|
+| A wide picture, film or slides under the first screen's heading | `MediaStage` (Pause built in) |
 | Logos of customers or press | `LogoStrip` (static or marquee) |
 | Three to six features | `FeatureCard` in a grid, `BentoGrid` for unequal weight |
 | One feature with its visual | `FeatureSplit` |
@@ -72,6 +73,23 @@ Open these first, pick the closest one, then change its content. Don't lay out a
 - On a coloured ground the buttons switch themselves: on `data-surface="primary"`, and in the gradient canvas the filled button turns into a white pill.
 - On a coloured ground, use coloured shadows (the ground's darkest colour), never grey.
 - Pastel accents for stickers, stamps and playful cards: `--color-bg-accent-{pink,cream,orange,yellow}` with text in `--color-text-on-accent-*` (at least 4.5:1, the same in light and dark). Landing only — never in product screens; don't take raw primitives for this.
+
+## 5a. The column grid
+
+`LayoutGrid` (or the class `.layout-grid`) puts a page or section on shared columns: 4 on a phone, 8 from 768 px, 12 from 1024 px; gaps 16 / 24 / 24 px; the outer margin is the page gutter. It is opt-in: nothing else changes.
+
+- Take the columns from the grid, never your own `--grid-*` values on one screen. If the content needs another grid, ask for it (a request to Theya).
+- An item names its first and last column per breakpoint: `<LayoutGridItem lg={{ from: 1, to: 7 }}>`. Stay within the breakpoint's count: a phone has 4 columns.
+- One element may leave the grid on purpose: `bleed="start" | "end" | "both"` runs it through the margin to the screen edge (a photo beside text). If several do, there is no grid.
+- Few sizes: blocks take 3, 4, 6, 8 or 12 of the 12 columns (a quarter, a third, a half…), not whatever is left over.
+- Keep the source order the reading order; do not move blocks around with columns.
+- A theme may bring its own grid (`grid` in its profile; ash has 18 columns from 1024 px). `gap="none"` on the grid lets blocks meet edge to edge (a photo against its cards); the outer margin stays.
+
+### Cards over a photo (ProductCollage)
+
+- Group, don't scatter: an anchor card and one or two smaller satellites (15–30% smaller), each overlapping a corner of the anchor by 20–40% on one axis and sticking out past its edge.
+- Positions are chosen for the picture by the designer: cards on its empty parts, flowing towards the subject; a desk or a shoulder may be covered, a face never.
+- On a narrow screen the photo comes first and the cards stack under it.
 
 ## 6. Motion
 

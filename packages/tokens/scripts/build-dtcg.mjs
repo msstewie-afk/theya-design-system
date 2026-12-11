@@ -66,6 +66,26 @@ import { spaced, SPACING_PATH } from './lib/density-spacing.mjs';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 
+/*
+ * Outside use (theya-theme --dtcg <dir>): `--profile <theme.vars.json>` is a
+ * product's own theme as theya-theme exports it, `--out <dir>` where to
+ * write. Only that theme's sets are written (brand-<name>, -light, -dark, and
+ * -own-light / -own-dark for its own vars as <name>.<var> colors), with the
+ * same checks against the installed tokens; Theya's own sets stay in
+ * @theya/tokens/build/dtcg and build/tokens-studio, which the manifest names.
+ */
+const ARGS = process.argv.slice(2);
+const argValue = (flag) => {
+  const i = ARGS.indexOf(flag);
+  return i >= 0 ? ARGS[i + 1] : undefined;
+};
+const EXT_PROFILE = argValue('--profile');
+const EXT_OUT = argValue('--out');
+if (EXT_PROFILE && !EXT_OUT) {
+  console.error('build-dtcg: --profile needs --out <dir>');
+  process.exit(1);
+}
+
 // --- sets -------------------------------------------------------------------
 
 /** Pick top-level keys of a source file. */
@@ -96,6 +116,11 @@ const SETS = [
     const json = read(`src/density/${mode}.json`);
     return { name: `density-${mode}`, description: json.description, sources: [omit(json, ['description'])], override: mode !== 'default' };
   }),
+  // Native apps only; in no theme group, so web themes and Figma sync are unchanged.
+  (() => {
+    const json = read('src/mobile/mobile.json');
+    return { name: 'mobile', description: json.description, sources: [omit(json, ['description'])] };
+  })(),
 ];
 
 /** Theme combinations: one set from each group, in this order. */
@@ -140,6 +165,7 @@ function typeOf(p) {
   if (a === 'motion' && b === 'duration') return 'duration';
   if (a === 'motion' && b === 'easing') return 'cubicBezier';
   if (a === 'layer') return 'number';
+  if (a === 'mobile') return b === 'font-scale-max' || b === 'elevation-android' ? 'number' : 'dimension';
   throw new Error(`No DTCG type rule for ${p.join('.')} — add one to typeOf()`);
 }
 
@@ -339,12 +365,13 @@ const scopeOf = (...names) => new Map(names.flatMap((n) => [...byName[n].tokens]
 // Themes: brand-<name>, brand-<name>-light, brand-<name>-dark from build-profiles.
 const brandSkipped = new Set();
 {
-  const file = path.join(ROOT, 'build/css/profiles.json');
+  const file = EXT_PROFILE ? path.resolve(EXT_PROFILE) : path.join(ROOT, 'build/css/profiles.json');
   if (!fs.existsSync(file)) {
     console.error('DTCG export: build/css/profiles.json is missing — run `npm run build:profiles` first.');
     process.exit(1);
   }
-  const { profiles } = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const loaded = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const profiles = EXT_PROFILE ? [loaded] : loaded.profiles;
   // css var → token id, from every set the CSS is built from.
   const byVar = new Map();
   for (const n of ['primitive', 'base', 'color-shared', 'color-light', 'color-dark']) for (const [id, t] of byName[n].tokens) byVar.set(`--${id.replaceAll('.', '-')}`, { id, type: t.type });
@@ -390,9 +417,22 @@ const brandSkipped = new Set();
       sets.push({ name: `brand-${p.name}-${mode}`, description: `${label}, ${mode}: semantic colors that differ from the aliases.`, tokens: toTokens(p[mode], scope) });
     }
     for (const s of sets) Object.assign(s, { override: true, brand: true, skipped: [] });
-    added.push(...sets);
-    themeGroup[`${p.name}-light`] = ['color-light', `brand-${p.name}`, `brand-${p.name}-light`];
-    themeGroup[`${p.name}-dark`] = ['color-dark', `brand-${p.name}`, `brand-${p.name}-dark`];
+    // A theme's own vars (--<name>-<var>, profile `vars`): new color tokens
+    // <name>.<var>, not overrides, one set per mode.
+    const own = [];
+    for (const mode of ['light', 'dark']) {
+      const tokens = new Map();
+      for (const [cssVar, value] of Object.entries(p[mode] ?? {})) {
+        if (!cssVar.startsWith(`--${p.name}-`) || !/^#[0-9a-f]{3,8}$/i.test(String(value))) continue;
+        brandSkipped.delete(cssVar);
+        tokens.set(`${p.name}.${cssVar.slice(p.name.length + 3)}`, { type: 'color', value: String(value) });
+      }
+      if (tokens.size) own.push({ name: `brand-${p.name}-own-${mode}`, description: `${label}, ${mode}: the theme's own colors (profile vars).`, tokens, brand: true, own: true, skipped: [] });
+    }
+    added.push(...sets, ...own);
+    const ownOf = (mode) => (own.some((s) => s.name.endsWith(`-own-${mode}`)) ? [`brand-${p.name}-own-${mode}`] : []);
+    themeGroup[`${p.name}-light`] = ['color-light', `brand-${p.name}`, `brand-${p.name}-light`, ...ownOf('light')];
+    themeGroup[`${p.name}-dark`] = ['color-dark', `brand-${p.name}`, `brand-${p.name}-dark`, ...ownOf('dark')];
   }
   collected.splice(at, 0, ...added);
   for (const s of added) byName[s.name] = s;
@@ -409,13 +449,16 @@ const owner = new Map();
 for (const s of collected) {
   for (const id of s.tokens.keys()) {
     const prev = owner.get(id);
-    if (prev && !s.override && !(prev.startsWith('color-') && s.name.startsWith('color-') && prev !== 'color-shared' && s.name !== 'color-shared')) {
+    // Light and dark sets of one kind define the same tokens: you load one of them.
+    const pairOf = (n) => n.replace(/-(light|dark)$/, '');
+    const modePair = /-(light|dark)$/.test(prev ?? '') && /-(light|dark)$/.test(s.name) && pairOf(prev) === pairOf(s.name);
+    if (prev && !s.override && !modePair && !(prev.startsWith('color-') && s.name.startsWith('color-') && prev !== 'color-shared' && s.name !== 'color-shared')) {
       errors.push(`${id} is defined in both ${prev} and ${s.name}`);
     }
     if (!prev) owner.set(id, s.name);
   }
 }
-for (const s of collected.filter((x) => x.override)) {
+for (const s of collected.filter((x) => x.override && !x.own)) {
   const targets = s.brand ? ['primitive', 'base', 'color-shared', 'color-light', 'color-dark'] : ['base', 'density-default'];
   for (const id of s.tokens.keys()) if (!targets.some((n) => byName[n].tokens.has(id))) errors.push(`${s.name}: ${id} overrides a token that does not exist`);
 }
@@ -466,6 +509,28 @@ const write = (dir, file, data) => {
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, file), `${JSON.stringify(data, null, 2)}\n`);
 };
+
+if (EXT_PROFILE) {
+  // Only the product theme's sets; Theya's own come from the installed package.
+  const mine = collected.filter((s) => s.brand);
+  const outDtcg = path.join(path.resolve(EXT_OUT), 'dtcg');
+  const outStudio = path.join(path.resolve(EXT_OUT), 'tokens-studio');
+  for (const s of mine) {
+    write(outDtcg, `${s.name}.tokens.json`, nest(s.tokens, 'dtcg', s.description));
+    write(outStudio, `${s.name}.json`, nest(s.tokens, 'studio', s.description));
+  }
+  const themeOpts = Object.fromEntries(Object.entries(GROUPS.find((g) => g.group === 'theme').options).filter(([k]) => k !== 'light' && k !== 'dark'));
+  write(outDtcg, 'manifest.json', {
+    $description:
+      'A product theme built by theya-theme. Load, in order: the foundation sets from @theya/tokens/build/dtcg (primitive, base, color-shared), then for a theme option its sets — color-light / color-dark from @theya/tokens/build/dtcg, the brand-* sets from this folder — then a density option from @theya/tokens/build/dtcg.',
+    sets: mine.map((s) => ({ name: s.name, file: `${s.name}.tokens.json`, tokens: s.tokens.size })),
+    theme: themeOpts,
+    fromTheya: ['primitive', 'base', 'color-shared', 'color-light', 'color-dark', 'density-default', 'density-compact', 'density-comfortable'],
+  });
+  console.error(`theya-theme: DTCG ${mine.map((s) => s.name).join(', ')} → ${EXT_OUT}/dtcg, ${EXT_OUT}/tokens-studio`);
+  if (brandSkipped.size) console.error(`  not tokens, CSS only: ${[...brandSkipped].join(', ')}`);
+  process.exit(0);
+}
 
 const dtcgDir = path.join(ROOT, 'build/dtcg');
 const studioDir = path.join(ROOT, 'build/tokens-studio');

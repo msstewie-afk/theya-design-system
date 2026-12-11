@@ -101,3 +101,18 @@ export const WithNewsletter: Story = {
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent('Thanks — check your inbox to confirm.'));
   },
 };
+
+/** The address is refused: the error shows under the field, is read out (status) and focus returns to the field. */
+export const NewsletterError: Story = {
+  args: WithNewsletter.args,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const field = canvas.getByRole('textbox', { name: 'Email' });
+    await userEvent.type(field, 'fail@example.com');
+    await userEvent.click(canvas.getByRole('button', { name: 'Subscribe' }));
+    const message = 'This address bounced before. Check it and try again.';
+    await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent(message));
+    await waitFor(() => expect(field).toHaveFocus());
+    await expect(field).toHaveAccessibleDescription(expect.stringContaining(message));
+  },
+};

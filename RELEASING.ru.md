@@ -11,7 +11,7 @@
 
 `@theya/sandbox` (песочница) не версионируется.
 
-Приложения в `apps/*` берут пакеты из исходников через `workspace:*`. Приложения вне монорепо ставят `@theya/shadcn` из GitHub Packages (ниже). Версия показывает, что и когда изменилось.
+Приложения в `apps/*` берут пакеты из исходников через `workspace:*`. Приложения вне монорепо ставят пакеты из публичного npm: `@theya-ds/shadcn` и `@theya-ds/tokens` (ниже). Наши продукты, которые пока на GitHub Packages, работают, пока не переедут. Версия показывает, что и когда изменилось.
 
 ## Что считать major, minor, patch
 
@@ -88,6 +88,16 @@ Changesets соберёт все записи, поднимет версии в 
 
 ```
 git add -A && git commit -m "release: version packages" && pnpm tag-release && git push --follow-tags
+```
+
+## Публикация в npm
+
+`.github/workflows/release.yml` (джоб `publish-npm`) публикует оба пакета в публичный npm в организации `theya-ds`: **`@theya-ds/shadcn`** и **`@theya-ds/tokens`** (scope `@theya` в npm занят другим аккаунтом). `scripts/npm-package.mjs` переписывает два манифеста только в релизной копии; в монорепо имена остаются `@theya/*`. Перед публикацией `scripts/check-outside-app.mjs` упаковывает оба пакета, ставит их в пустое приложение, запускает `theya-theme` и собирает стили на `globals.css`; если проверка не прошла, релиз не выходит. Токена npm нет: npm Trusted Publishing доверяет `release.yml` этого репозитория в окружении GitHub `npm`, а окружение ждёт подтверждения владельца, прежде чем что-то опубликовать (Actions → прогон релиза → Review deployments → Approve). Первую версию каждого пакета опубликовали руками: npm настраивает Trusted Publishing только для уже существующего пакета. Версия, которая уже есть в npm, пропускается. Потом джоб `tag` ставит теги и на каждый тег создаёт релиз на GitHub с записью из CHANGELOG. Правила выпуска — в [VERSIONING.ru.md](VERSIONING.ru.md), раздел про выпуск (агент 4).
+
+Приложение ставит пакет через алиас, тогда импорты остаются `@theya/shadcn/...`:
+
+```bash
+pnpm add @theya/shadcn@npm:@theya-ds/shadcn
 ```
 
 ## Публикация в GitHub Packages

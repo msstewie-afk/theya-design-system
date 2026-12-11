@@ -6,6 +6,7 @@ export const imageGroundGuidelines: ComponentGuidelines = {
   whenToUse: [
     'A picture as the ground of a section: SectionPanel `image` + `imageGround`, or Hero `backdrop={<ImageGround … />}`.',
     'The text on the picture does not pass contrast: tint it in the theme — `deep` (primary with black, tone in tone) with SectionPanel `contentTheme="dark"` for white text, `surface` under the regular text — before reaching for another picture.',
+    'A light picture stays light when the site turns dark: give its panel `contentTheme="light"`, so the text on it stays dark in both site themes.',
     "`opacity` below 100 lets the panel's fill show through: a light veil on the default tone, a darker one on inverse.",
     '`flip` mirrors the picture: one abstract background gives four compositions. Set `mirrorInRtl` when the calm side of the picture should follow the text side.',
   ],

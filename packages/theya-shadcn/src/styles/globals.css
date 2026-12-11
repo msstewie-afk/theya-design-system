@@ -69,6 +69,9 @@
 /* MapView: MapLibre's stylesheet plus token overrides, see the file header. */
 @import './map.css';
 
+/* Layout grid (FUME T4): .layout-grid and its items, opt-in. See the file header. */
+@import './layout-grid.css';
+
 /* Gradient canvas (gr-01): data-canvas="gradient", glass, buttons on it.
    Unlayered, see the file header. */
 @import './gradient-canvas.css';

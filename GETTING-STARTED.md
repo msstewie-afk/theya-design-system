@@ -11,7 +11,15 @@ How to use Theya in a React app. The smallest working example is [`apps/sandbox`
 - A bundler that understands package `exports`: Vite, Next.js, or anything modern. Components carry `'use client'`, so they work in the Next.js App Router as client components.
 - Node 22 and pnpm for the repository itself.
 
-The packages are not on npm yet.
+**From npm** (public, no token): the packages are published as `@theya-ds/shadcn` and `@theya-ds/tokens` (the `@theya` scope on npm belongs to someone else). Install under the `@theya` name with an alias, so imports stay `@theya/shadcn/...` as in this guide:
+
+```bash
+pnpm add @theya/shadcn@npm:@theya-ds/shadcn
+```
+
+`@theya-ds/tokens` is only needed for your own theme outside Theya (`npx theya-theme`, see [PROFILES.md](PROFILES.md)); the components' stylesheet already inlines the tokens.
+
+**Or a packed tarball**, for a build that isn't released yet.
 
 **An app outside the repository** installs a packed tarball. Don't point it at the package folder (`link:` or `file:` to `packages/theya-shadcn`): the app then compiles Theya's sources as they are on disk, breaks while the working copy is mid-change or its tokens aren't built, and has no version to pin. From the Theya repository:
 

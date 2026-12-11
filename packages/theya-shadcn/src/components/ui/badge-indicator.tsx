@@ -24,7 +24,13 @@ const SIZE_PX: Record<BadgeIndicatorSize, number> = { sm: 16, md: 20 };
 // Square-shape corner radius. EXTRAPOLATED from Theya's radius scale
 // (sm=4 / md=6) — the Figma MCP rate limit was hit before the Squared-border
 // variant of this component could be fetched directly. Worth a Figma re-check.
-const SQUARE_RADIUS_PX: Record<BadgeIndicatorSize, number> = { sm: 4, md: 6 };
+// Read from the radius tokens (md = 4px, lg = 6px in Theya, the same
+// numbers), so a theme's radii reach the square badge too: ash has radius 0
+// and gets a square-cornered counter (FUME T3, 06.12).
+const SQUARE_RADIUS: Record<BadgeIndicatorSize, string> = {
+  sm: 'var(--size-border-radius-border-radius-md)',
+  md: 'var(--size-border-radius-border-radius-lg)',
+};
 
 // Dot-value diameter and icon-value box. Not present in the fetched Qty specs
 // (those only covered the text/number treatment) — EXTRAPOLATED as roughly
@@ -192,7 +198,7 @@ export function BadgeIndicator({
 
   if (dot) {
     const dotPx = DOT_PX[size];
-    const dotRadius = shape === 'circle' ? 9999 : SQUARE_RADIUS_PX[size];
+    const dotRadius = shape === 'circle' ? 9999 : SQUARE_RADIUS[size];
     return (
       <span
         data-slot="badge-indicator"
@@ -221,7 +227,7 @@ export function BadgeIndicator({
   const geometry: CSSProperties = {
     minWidth: box,
     height: box,
-    borderRadius: shape === 'circle' ? 9999 : SQUARE_RADIUS_PX[size],
+    borderRadius: shape === 'circle' ? 9999 : SQUARE_RADIUS[size],
     paddingLeft: hasIcon ? 0 : PADDING_X_PX[size],
     paddingRight: hasIcon ? 0 : PADDING_X_PX[size],
     boxSizing: 'border-box',

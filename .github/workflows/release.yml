@@ -1,4 +1,6 @@
-# Publishes @theya/shadcn to GitHub Packages as @msstewie-afk/theya-shadcn.
+# Publishes @theya/shadcn to GitHub Packages as @msstewie-afk/theya-shadcn,
+# and both packages to the public npm registry as @theya-ds/shadcn and
+# @theya-ds/tokens (job publish-npm).
 #
 # Starts on a release tag (`pnpm tag-release && git push --follow-tags` after
 # `pnpm version-packages`, see RELEASING.md), or by hand from the Actions tab
@@ -7,8 +9,10 @@
 #
 # The package is private on GitHub Packages (the default for a first publish):
 # an app installs it with a personal access token (classic) that has
-# read:packages. Nothing here can reach the public npm registry: the registry
-# is fixed in the published manifest and the monorepo package stays "private".
+# read:packages. The publish job can't reach the public npm registry: the
+# registry is fixed in the published manifest and the monorepo package stays
+# "private"; only publish-npm (Trusted Publishing, approved in the `npm`
+# environment) publishes there.
 name: Release
 
 on:
@@ -81,6 +85,66 @@ jobs:
           pnpm publish --no-git-checks
           echo "Published **${{ steps.manifest.outputs.name }}@${{ steps.manifest.outputs.version }}** to GitHub Packages" >> "$GITHUB_STEP_SUMMARY"
 
+  # The public npm registry, under the theya-ds organization: @theya-ds/shadcn
+  # and @theya-ds/tokens (scripts/npm-package.mjs rewrites the manifests on
+  # this checkout only). Teams outside this account install without a GitHub
+  # token. No npm token anywhere: npm Trusted Publishing (OIDC) trusts this
+  # repository, release.yml and the environment `npm`, which waits for the
+  # owner's approval before the job runs. A version already on npm is skipped.
+  publish-npm:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write # the OIDC token npm exchanges for a one-off publish token
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      # Trusted Publishing needs npm 11.5.1 or later; Node 22 ships npm 10.
+      - run: npm install -g npm@^11.15.0 && npm --version
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:tokens
+
+      - name: Manifests for npm
+        run: node scripts/npm-package.mjs
+
+      - name: Check the build
+        working-directory: packages/theya-shadcn
+        run: node scripts/check-package.mjs
+
+      # VERSIONING.md, "Releasing": pack both packages, install them into an
+      # empty app, run theya-theme with --out/--json/--dtcg, build a stylesheet
+      # on globals.css, import a component. A failure blocks the publish.
+      - name: Outside-team check
+        run: node scripts/check-outside-app.mjs
+
+      # pnpm pack (it applies publishConfig.exports, as the smoke test did),
+      # then npm publish the tarball: npm's CLI does the OIDC exchange and
+      # attaches provenance (which repository and commit built it).
+      - name: Publish
+        run: |
+          set -euo pipefail
+          packs="$RUNNER_TEMP/packs"; mkdir -p "$packs"
+          for dir in packages/tokens packages/theya-shadcn; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            if npm view "$name@$version" version >/dev/null 2>&1; then
+              echo "$name@$version is already on npm" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            rm -f "$packs"/*.tgz
+            (cd "$dir" && pnpm pack --pack-destination "$packs")
+            npm publish "$packs"/*.tgz --access public --provenance
+            echo "Published **$name@$version** to npm" >> "$GITHUB_STEP_SUMMARY"
+          done
+
   # Release tags (@theya/shadcn@<version>, @theya/tokens@<version>), so nobody
   # has to create them by hand. Each tag goes on the commit that set that
   # version in the package's package.json (the "release: version packages"
@@ -88,7 +152,7 @@ jobs:
   # alone, so re-running is safe. Tags pushed with the workflow's own token do
   # not start other workflows, so this does not re-trigger the release.
   tag:
-    needs: publish
+    needs: [publish, publish-npm]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -117,4 +181,35 @@ jobs:
             git tag "$tag" "$sha"
             git push origin "refs/tags/$tag"
             echo "Tagged **$tag** at \`$sha\`" >> "$GITHUB_STEP_SUMMARY"
+          done
+
+      # A GitHub release per tag, with that version's CHANGELOG entry, so teams
+      # outside the repo see what changed (VERSIONING.md, "Releasing").
+      - name: GitHub releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for dir in packages/theya-shadcn packages/tokens; do
+            name=$(node -p "require('./$dir/package.json').name")
+            version=$(node -p "require('./$dir/package.json').version")
+            tag="$name@$version"
+            if gh release view "$tag" >/dev/null 2>&1; then
+              echo "Release $tag already exists" >> "$GITHUB_STEP_SUMMARY"
+              continue
+            fi
+            # The "## <version>" section of the package's CHANGELOG.
+            node -e '
+              const [file, v] = process.argv.slice(1);
+              const text = require("fs").readFileSync(file, "utf8");
+              const start = text.indexOf("\n## " + v + "\n");
+              if (start < 0) { console.log("See CHANGELOG.md."); process.exit(0); }
+              const rest = text.slice(start + 1);
+              const end = rest.indexOf("\n## ", 3);
+              console.log((end < 0 ? rest : rest.slice(0, end)).replace(/^## .*\n/, "").trim());
+            ' "$dir/CHANGELOG.md" "$version" > notes.md
+            npm_name=$(echo "$name" | sed 's#^@theya/#@theya-ds/#')
+            printf '\n\nnpm: [`%s@%s`](https://www.npmjs.com/package/%s/v/%s)\n' "$npm_name" "$version" "$npm_name" "$version" >> notes.md
+            gh release create "$tag" --title "$tag" --notes-file notes.md --verify-tag
+            echo "Released **$tag** on GitHub" >> "$GITHUB_STEP_SUMMARY"
           done

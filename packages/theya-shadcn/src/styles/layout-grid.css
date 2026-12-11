@@ -1,0 +1,102 @@
+/*
+  Layout grid (FUME T4, 2026-12-06). Opt-in: nothing changes until an
+  element carries .layout-grid, and every variable is namespaced
+  (--layout-grid-*, --col-*), so a product's own grid variables don't clash.
+
+  Columns and gap per breakpoint come from @theya/tokens display.css
+  (4 / 8 / 12 columns, 16 / 24 / 24 px); the outer margin is
+  --display-gutter. Past --layout-grid-max the extra width goes to the
+  margins, so text columns stop growing on wide screens.
+
+  A theme may bring its own grid (`grid` in its profile, e.g. ash: 18
+  columns from 1024 px); it overrides --layout-grid-columns / -gap.
+
+  Tracks: [full-start] margin [content-start] N x ([col-start] 1fr [col-end])
+  [content-end] margin [full-end]. The column gap also runs between the
+  margin and the first column, so the margin track is the margin minus one
+  gap (never below 0).
+
+  Children (React: LayoutGridItem):
+    default                      all content columns
+    --col-from / --col-to        first / last column (1-based, inclusive;
+                                 -1 = the last), phone and up
+    --col-from-md / --col-to-md  from 768 px, falling back to the phone values
+    --col-from-lg / --col-to-lg  from 1024 px, falling back to md
+    data-bleed="start|end|both"  run through the margin to the screen edge;
+    data-bleed-md, data-bleed-lg the same from 768 / 1024 px ("none" resets)
+  Keep phone values within 4 columns and md within 8: a line past the last
+  column would add columns of its own. Items placed side by side out of
+  source order (a mirrored row) need the same row (row-start-1): auto
+  placement only moves forward.
+*/
+@layer components {
+  .layout-grid {
+    --_margin: max(0px, max(var(--layout-grid-margin), (100% - var(--layout-grid-max)) / 2) - var(--layout-grid-gap));
+    display: grid;
+    column-gap: var(--layout-grid-gap);
+    grid-template-columns:
+      [full-start] var(--_margin)
+      [content-start] repeat(var(--layout-grid-columns), [col-start] minmax(0, 1fr) [col-end])
+      [content-end] var(--_margin) [full-end];
+  }
+
+  /* No gap between columns: blocks that meet edge to edge (a photo against
+     its cards). Set on the grid, so the margin stays the page gutter. */
+  .layout-grid[data-gap='none'] {
+    --layout-grid-gap: 0px;
+  }
+
+  .layout-grid > * {
+    --_from: var(--col-from, 1);
+    --_to: var(--col-to, -1);
+    grid-column: col-start var(--_from) / col-end var(--_to);
+    min-width: 0;
+  }
+
+  @media (min-width: 768px) {
+    .layout-grid > * {
+      --_from: var(--col-from-md, var(--col-from, 1));
+      --_to: var(--col-to-md, var(--col-to, -1));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .layout-grid > * {
+      --_from: var(--col-from-lg, var(--col-from-md, var(--col-from, 1)));
+      --_to: var(--col-to-lg, var(--col-to-md, var(--col-to, -1)));
+    }
+  }
+
+  /* Bleed: the start and/or end line moves to the screen edge. Later
+     breakpoints override earlier ones; "none" goes back to the columns. */
+  .layout-grid > :is([data-bleed='start'], [data-bleed='both']) {
+    grid-column-start: full-start;
+  }
+  .layout-grid > :is([data-bleed='end'], [data-bleed='both']) {
+    grid-column-end: full-end;
+  }
+
+  @media (min-width: 768px) {
+    .layout-grid > [data-bleed-md] {
+      grid-column: col-start var(--_from) / col-end var(--_to);
+    }
+    .layout-grid > :is([data-bleed-md='start'], [data-bleed-md='both']) {
+      grid-column-start: full-start;
+    }
+    .layout-grid > :is([data-bleed-md='end'], [data-bleed-md='both']) {
+      grid-column-end: full-end;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .layout-grid > [data-bleed-lg] {
+      grid-column: col-start var(--_from) / col-end var(--_to);
+    }
+    .layout-grid > :is([data-bleed-lg='start'], [data-bleed-lg='both']) {
+      grid-column-start: full-start;
+    }
+    .layout-grid > :is([data-bleed-lg='end'], [data-bleed-lg='both']) {
+      grid-column-end: full-end;
+    }
+  }
+}

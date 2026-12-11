@@ -761,10 +761,12 @@ export interface ButtonBadge {
   value?: ReactNode;
   dot?: boolean;
   tone?: BadgeIndicatorTone;
+  /** `square` takes its corners from the theme's radius (0 in a square theme). Default circle. */
+  shape?: 'circle' | 'square';
 }
 
 function isButtonBadge(badge: unknown): badge is ButtonBadge {
-  return typeof badge === 'object' && badge !== null && !isValidElement(badge) && ('value' in badge || 'dot' in badge || 'tone' in badge);
+  return typeof badge === 'object' && badge !== null && !isValidElement(badge) && ('value' in badge || 'dot' in badge || 'tone' in badge || 'shape' in badge);
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
@@ -966,6 +968,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             value={badgeProps.value}
             dot={badgeProps.dot}
             tone={badgeProps.tone ?? 'danger'}
+            shape={badgeProps.shape}
             size="sm"
             className="pointer-events-none absolute end-0 top-0 z-[1] translate-x-1/2 rtl:-translate-x-1/2 -translate-y-1/2"
             // Surface-colored ring separates the badge from the button's own

@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { ArrowRight, ArrowUpRight } from 'iconoir-react';
 import { Button } from '../../ui/button';
+import { Hero } from './hero';
 import { HeroTexture } from './hero-texture';
 import { Wordmark } from './wordmark';
 
@@ -12,7 +13,7 @@ import { Wordmark } from './wordmark';
  * from Theya tokens and blocks. Brands are invented. Each screen fills the
  * viewport; text never waits for motion.
  *
- * Brand names are invented (Nordhall, Maré, Sift, Daybook, Ferro, Verdeal, Larkfield);
+ * Brand names are invented (Nordhall, Halden, Maré, Sift, Daybook, Ferro, Verdeal, Larkfield);
  * the sites they follow are listed only in the project docs. Webflow references for each: claude/landing-references-webflow.md.
  */
 const meta: Meta = {
@@ -384,6 +385,40 @@ const LF2_NAV = [
   { label: 'Specs', href: '#lf2-specs' },
   { label: 'Contact', href: 'mailto:hello@larkfield.example' },
 ];
+
+/**
+ * 02 · Statement over a scene. The picture fills the screen edge to edge;
+ * one plain-case sentence in the display face sits low on the left, over a
+ * scrim that rises from the bottom, with the description and one action on
+ * the same baseline at the right. The scene is dark in both themes. A still
+ * picture: a film here would need its own Pause (use MediaStage under the
+ * heading instead).
+ */
+export const Statement02: Story = {
+  name: '02 · Statement over a scene',
+  render: () => (
+    <Hero
+      layout="statement"
+      eyebrow="Halden · Field notes, winter"
+      title="Light that stays when the days get short"
+      description="Lamps made in one workshop, from the shade to the switch, and repaired there for as long as you keep them."
+      media={<img src="asset-examples/backgrounds/orange-paper-waves.webp" alt="" />}
+      actions={
+        <Button asChild size="xl" rightIcon={<ArrowRight />}>
+          <a href="#halden-lamps">See the lamps</a>
+        </Button>
+      }
+    />
+  ),
+  play: async (ctx) => {
+    await hasOneH1!(ctx);
+    const hero = ctx.canvasElement.querySelector('[data-slot=hero]') as HTMLElement;
+    await expect(hero).toHaveAttribute('data-theme', 'dark');
+    // The statement is set low: it ends in the lower half of the scene.
+    const title = within(ctx.canvasElement).getByRole('heading', { level: 1 }).getBoundingClientRect();
+    await expect(title.bottom).toBeGreaterThan(hero.getBoundingClientRect().top + hero.getBoundingClientRect().height / 2);
+  },
+};
 
 /**
  * 08 · Technical drawing. A 12-column grid pairs a five-column Inter Tight

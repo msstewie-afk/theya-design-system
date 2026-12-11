@@ -81,11 +81,40 @@
  * Output: build/css/profiles.css (generated). Run as part of `pnpm build`.
  */
 import fs from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { mobileValues } from './lib/mobile.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
+
+/*
+ * Outside use (`npx theya-theme`): a product builds its own theme from a
+ * JSON file in its repo, against the Theya tokens it has installed, with the
+ * same checks, without adding the theme to Theya.
+ *
+ *   theya-theme <theme.json> [--out theme.css] [--json theme.json] [--dtcg dir] [--name brand]
+ *
+ * --name defaults to the file name; the CSS goes to --out (stdout without
+ * it); --json writes the same overrides as data (CSS var → value, light and
+ * dark), e.g. for a React Native bridge; --dtcg writes the theme's sets as
+ * W3C Design Tokens (dir/dtcg) and for Tokens Studio (dir/tokens-studio), for
+ * Figma and Style Dictionary, on top of Theya's own. A font or heading font that
+ * Theya does not ship is allowed here: the app loads its @font-face itself.
+ */
+const ARGS = process.argv.slice(2);
+const argValue = (flag) => {
+  const i = ARGS.indexOf(flag);
+  return i >= 0 ? ARGS[i + 1] : undefined;
+};
+const EXTERNAL_IN = ARGS.find((a, i) => !a.startsWith('--') && !['--out', '--json', '--dtcg', '--name'].includes(ARGS[i - 1]));
+const EXTERNAL = Boolean(EXTERNAL_IN);
+if (ARGS.includes('--help') || ARGS.includes('-h')) {
+  console.log('theya-theme <theme.json> [--out theme.css] [--json theme.json] [--dtcg dir] [--name brand]\nTheme format: PROFILES.md in the Theya repository (same as src/profiles/*.json).');
+  process.exit(0);
+}
 
 /* ---------------------------- color math ---------------------------- */
 
@@ -231,12 +260,60 @@ const LIGHT_SURFACE = '#ffffff';
 const DARK_SURFACE = '#151529';
 
 const profilesDir = path.join(ROOT, 'src/profiles');
-const profiles = fs.existsSync(profilesDir)
-  ? fs.readdirSync(profilesDir).filter((f) => f.endsWith('.json')).sort().map((f) => ({ name: f.replace(/\.json$/, ''), ...read(`src/profiles/${f}`) }))
-  : [];
+const profiles = EXTERNAL
+  ? [{ name: argValue('--name') ?? path.basename(EXTERNAL_IN).replace(/\.json$/, ''), ...JSON.parse(fs.readFileSync(path.resolve(EXTERNAL_IN), 'utf8')) }]
+  : fs.existsSync(profilesDir)
+    ? fs.readdirSync(profilesDir).filter((f) => f.endsWith('.json')).sort().map((f) => ({ name: f.replace(/\.json$/, ''), ...read(`src/profiles/${f}`) }))
+    : [];
+if (EXTERNAL && !/^[a-z][a-z0-9-]*$/.test(profiles[0].name)) {
+  console.error(`theya-theme: theme name "${profiles[0].name}" must be lowercase letters, digits and dashes (it becomes data-brand="…").`);
+  process.exit(1);
+}
 
 const problems = [];
 const accepted = [];
+
+// A theme's column grid (`grid` in the profile): { sm|md|lg: { columns, gap } }.
+// Theya's own grid keeps 4 / 8 / 12 (multiples of the phone's 4); a theme may
+// pick counts that don't nest, such as 18, for its own pages only.
+const DISPLAY_GRID = read('src/display/display.json').grid;
+function profileGrid(profile) {
+  if (!profile.grid) return '';
+  const blocks = [];
+  for (const [name, value] of Object.entries(profile.grid)) {
+    const bp = DISPLAY_GRID?.breakpoints.find((b) => b.name === name);
+    if (!bp) {
+      problems.push(`${profile.name}: grid breakpoint "${name}" is not one of ${DISPLAY_GRID?.breakpoints.map((b) => b.name).join(', ')}`);
+      continue;
+    }
+    const lines = [];
+    if (value.columns !== undefined) {
+      if (!Number.isInteger(value.columns) || value.columns < 1 || value.columns > 24) problems.push(`${profile.name}: grid ${name} columns must be a whole number from 1 to 24`);
+      else lines.push(`    --layout-grid-columns: ${value.columns};`);
+    }
+    if (value.gap !== undefined) {
+      if (typeof value.gap !== 'number' || value.gap < 0 || value.gap > 64) problems.push(`${profile.name}: grid ${name} gap must be 0–64 (px)`);
+      else lines.push(`    --layout-grid-gap: ${value.gap}px;`);
+    }
+    if (!lines.length) continue;
+    const rule = `  :root[data-brand='${profile.name}'],\n  [data-brand='${profile.name}'] {\n${lines.join('\n')}\n  }`;
+    blocks.push(bp.min === 0 ? rule.replace(/^  /gm, '') : `@media (min-width: ${bp.min}px) {\n${rule}\n}`);
+  }
+  return blocks.length ? `/* ${profile.name}: column grid */\n${blocks.join('\n')}` : '';
+}
+
+// Deprecated token names (contract/deprecated.json, VERSIONING.md): a theme
+// that still uses one gets a warning and the new name, so it keeps building
+// until the major version that removes the old one.
+const DEPRECATED = fs.existsSync(path.join(ROOT, 'contract/deprecated.json')) ? read('contract/deprecated.json').tokens ?? {} : {};
+const deprecations = [];
+/** A profile key (name after --<prefix>-) → the name to use, with a warning when it is deprecated. */
+function renamed(prefix, key, where) {
+  const d = DEPRECATED[`--${prefix}-${key}`];
+  if (!d) return key;
+  deprecations.push(`${where}: ${prefix} token ${key} is deprecated — use ${d.use.replace(`--${prefix}-`, '')}; it goes away in ${d.removeIn}`);
+  return d.use.replace(`--${prefix}-`, '');
+}
 
 // The primary hue must stay this far from every status fill, in each mode,
 // as the theme finally sets them (a theme may re-hue a status: `status`).
@@ -362,7 +439,8 @@ for (const profile of profiles) {
         for (const [token] of tinted) out.set(token, builtDark.get(token));
       }
     }
-    for (const [key, value] of Object.entries(profile[mode]?.tokens ?? {})) {
+    for (const [rawKey, value] of Object.entries(profile[mode]?.tokens ?? {})) {
+      const key = renamed('color', rawKey, `${profile.name} (${mode})`);
       const token = `--color-${key}`;
       if (!built.has(token)) problems.push(`${profile.name} (${mode}): unknown token ${key}`);
       out.set(token, String(value).toLowerCase());
@@ -438,9 +516,11 @@ for (const profile of profiles) {
   const shared = new Map();
   if (profile.font) {
     for (const [token, value] of builtValues('build/css/variables.css', { raw: true })) {
-      // Geologica stays next in the stack: a face without Cyrillic (Schibsted
-      // Grotesk) falls back to it, not to the system font.
-      if (/^geologica,/i.test(value)) shared.set(token, value.replace(/^geologica/i, `'${profile.font}', Geologica`));
+      // Geologica stays next in the stack: a face without Cyrillic falls back
+      // to it, not to the system font. `fontCyrillic` puts a closer face in
+      // between (Schibsted Grotesk → Manrope, Maria 06.12).
+      const cyr = profile.fontCyrillic ? `'${profile.fontCyrillic}', ` : '';
+      if (/^geologica,/i.test(value)) shared.set(token, value.replace(/^geologica/i, `'${profile.font}', ${cyr}Geologica`));
     }
     // Theya's extralight and thin are both 100, so tokens built from
     // {typography.weight.extralight} are found by their source alias.
@@ -465,7 +545,8 @@ for (const profile of profiles) {
   // UI text keep `font` or Geologica). Heading weights go back to nominal,
   // as with `font`: the −125 shift is for Geologica.
   if (profile.headingFont) {
-    const stack = HEADING_STACKS[profile.headingFont];
+    // Outside Theya a heading face may be the app's own: a generic serif stack behind it.
+    const stack = HEADING_STACKS[profile.headingFont] ?? (EXTERNAL ? `'${profile.headingFont}', ui-serif, Georgia, 'Times New Roman', serif` : undefined);
     if (!stack) problems.push(`${profile.name}: headingFont "${profile.headingFont}" has no stack; add it to HEADING_STACKS (and its @font-face to fonts/fonts.css)`);
     else {
       shared.set('--typography-font-family-heading', stack);
@@ -489,7 +570,8 @@ for (const profile of profiles) {
   // Applied after `font` / `headingFont`, so it wins. For a face that needs
   // other spacing than Geologica: Playfair Display at 40px extrabold touched
   // its letters at Theya's -1px (T8).
-  for (const [key, value] of Object.entries(profile.typography ?? {})) {
+  for (const [rawKey, value] of Object.entries(profile.typography ?? {})) {
+    const key = renamed('typography', rawKey, profile.name);
     const token = `--typography-${key}`;
     if (!builtLight.has(token)) problems.push(`${profile.name}: unknown typography token ${key}`);
     shared.set(token, String(value));
@@ -651,7 +733,56 @@ for (const profile of profiles) {
     // included, so the island repeats the theme's own primitives, shared
     // values and dark colors.
     `[data-brand='${profile.name}'] [data-theme='dark'] {\n${primitives.join('\n')}${shared.size ? `\n${decl(shared)}` : ''}\n${decl(dark)}\n}`,
+    // And a light island inside a dark branded page (SectionPanel
+    // contentTheme="light": dark text on a light picture): variables.css
+    // re-declares every token on [data-theme='light'] too, so the island
+    // repeats the theme's primitives, shared values and light colors.
+    `[data-brand='${profile.name}'] [data-theme='light'] {\n${primitives.join('\n')}${shared.size ? `\n${decl(shared)}` : ''}\n${decl(light)}\n}`,
   );
+  // `grid`: the theme's own column grid (FUME's 18 columns, 06.12), per
+  // breakpoint of display.json; what it leaves out keeps Theya's grid.
+  // :root[data-brand] outranks display.css's :root, which loads later.
+  const gridCss = profileGrid(profile);
+  if (gridCss) {
+    css.push(gridCss);
+    exported.at(-1).grid = profile.grid;
+  }
+}
+
+if (deprecations.length) console.error(`${EXTERNAL ? 'theya-theme' : 'profiles'}: deprecated tokens in use:\n  ${[...new Set(deprecations)].join('\n  ')}`);
+if (EXTERNAL) {
+  const name = profiles[0].name;
+  const header = `/**\n * Theme "${name}" — generated by theya-theme from ${path.basename(EXTERNAL_IN)} against @theya/tokens. Do not edit.\n * Load after Theya's styles; use <html data-brand="${name}"> (with data-theme="dark" for dark).\n */`;
+  const out = [header, ...css.slice(1)].join('\n\n') + '\n';
+  if (accepted.length) console.error(`theya-theme: accepted deviations:\n  ${accepted.join('\n  ')}`);
+  if (problems.length) {
+    console.error(`theya-theme: the theme fails Theya's checks, nothing written:\n  ${problems.join('\n  ')}`);
+    process.exit(1);
+  }
+  const outFile = argValue('--out');
+  if (outFile) {
+    fs.mkdirSync(path.dirname(path.resolve(outFile)), { recursive: true });
+    fs.writeFileSync(path.resolve(outFile), out);
+    console.error(`theya-theme: ${name} → ${outFile}`);
+  } else process.stdout.write(out);
+  const jsonFile = argValue('--json');
+  const data = JSON.stringify({ $comment: `Generated by theya-theme. CSS var → value for theme "${name}".`, ...exported[0] }, null, 2) + '\n';
+  // Native apps: touch targets, margins, font scale and this theme's
+  // elevation as iOS / Android shadows (PROFILES.md, "Values for a native app").
+  // Only in --json; --dtcg reads `data`, which stays CSS vars only.
+  const t = exported[0];
+  const themeVars = (mode) => ({ ...Object.fromEntries(mode === 'dark' ? builtDark : builtLight), ...t.primitives, ...t.shared, ...t[mode] });
+  const withMobile = JSON.stringify({ $comment: `Generated by theya-theme. CSS var → value for theme "${name}"; \`mobile\` holds values for native apps.`, ...t, mobile: mobileValues(read('src/mobile/mobile.json'), { light: themeVars('light'), dark: themeVars('dark') }) }, null, 2) + '\n';
+  if (jsonFile) fs.writeFileSync(path.resolve(jsonFile), withMobile);
+  const dtcgDir = argValue('--dtcg');
+  if (dtcgDir) {
+    // The same DTCG export Theya runs for its own themes, for this one only.
+    const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'theya-theme-')), `${name}.json`);
+    fs.writeFileSync(tmp, data);
+    const run = spawnSync(process.execPath, [path.join(ROOT, 'scripts/build-dtcg.mjs'), '--profile', tmp, '--out', path.resolve(dtcgDir)], { stdio: 'inherit' });
+    if (run.status !== 0) process.exit(run.status ?? 1);
+  }
+  process.exit(0);
 }
 
 fs.mkdirSync(path.join(ROOT, 'build/css'), { recursive: true });

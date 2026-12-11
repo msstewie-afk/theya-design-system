@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Github, Linkedin, X as XIcon, Youtube } from 'iconoir-react';
 import { cn } from '../../../lib/utils';
@@ -36,11 +36,26 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
   const uid = useId();
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
   const [error, setError] = useState<string>();
+  // Bumped on every failed attempt, so the same message is announced and
+  // focused again on a retry that fails the same way.
+  const [attempt, setAttempt] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  // WCAG 4.1.3 / 3.3.1: after a failure the field is enabled again; put focus
+  // back in it so the person can fix the address right away.
+  useEffect(() => {
+    if (!error || state !== 'idle') return;
+    const field = formRef.current?.elements.namedItem('email');
+    if (field instanceof HTMLInputElement) field.focus();
+  }, [error, state, attempt]);
+  const fail = (message: string) => {
+    setError(message);
+    setAttempt((n) => n + 1);
+  };
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const email = String(new FormData(e.currentTarget).get('email') ?? '').trim();
     // The browser's own check (type="email", required) runs first; this is for a blank paste.
-    if (!email) return setError('Enter your email address.');
+    if (!email) return fail('Enter your email address.');
     setError(undefined);
     setState('sending');
     try {
@@ -48,7 +63,7 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
       setState('done');
     } catch (err) {
       setState('idle');
-      setError(err instanceof Error && err.message ? err.message : "That didn't go through. Try again in a moment.");
+      fail(err instanceof Error && err.message ? err.message : "That didn't go through. Try again in a moment.");
     }
   };
   return (
@@ -66,12 +81,14 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
         {description && <p className="m-0 max-w-[36rem] font-body text-body-m text-[var(--color-text-text-subtle)]">{description}</p>}
       </div>
       <div className="min-w-0">
-        {/* Always in the page, so the thank-you is read out when it fills in. */}
+        {/* Always in the page, so the thank-you — and an error (WCAG 4.1.3),
+            which also shows under the field — is read out when it fills in.
+            The key re-mounts the text, so a repeated error is read again. */}
         <p role="status" className={cn('m-0 font-body text-body-m font-medium text-[var(--color-text-text)]', state !== 'done' && 'sr-only')}>
-          {state === 'done' ? success : ''}
+          <span key={attempt}>{state === 'done' ? success : (error ?? '')}</span>
         </p>
         {state !== 'done' && (
-          <form onSubmit={submit} className="flex flex-col gap-2">
+          <form ref={formRef} onSubmit={submit} className="flex flex-col gap-2">
             <div className="flex flex-col gap-2 @md:flex-row @md:items-end">
               <div className="min-w-0 flex-1">
                 <TextField

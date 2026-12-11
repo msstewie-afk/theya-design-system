@@ -1572,6 +1572,24 @@
       "spec": "spec/components/label.json"
     },
     {
+      "name": "LayoutGrid",
+      "file": "ui/layout-grid",
+      "category": "Layout",
+      "status": "beta",
+      "summary": "Laying out a page or a landing section on shared columns, so blocks in different sections line up.",
+      "instead": [
+        {
+          "when": "A row of equal cards",
+          "use": "a plain CSS grid or Bento"
+        },
+        {
+          "when": "Layout inside a component (a form, a card)",
+          "use": "flex / gap from the spacing tokens"
+        }
+      ],
+      "spec": "spec/components/layout-grid.json"
+    },
+    {
       "name": "Lightbox",
       "file": "ui/lightbox",
       "category": "Overlays",

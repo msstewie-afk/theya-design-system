@@ -28,6 +28,7 @@ export interface ButtonBadge {
     value?: ReactNode;
     dot?: boolean;
     tone?: BadgeIndicatorTone;
+    shape?: 'circle' | 'square';
 }
 export declare const Button: import("react").ForwardRefExoticComponent<ButtonProps & import("react").RefAttributes<HTMLButtonElement>>;
 
