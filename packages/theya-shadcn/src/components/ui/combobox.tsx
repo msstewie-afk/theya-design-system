@@ -380,7 +380,10 @@ export function Combobox(props: ComboboxProps) {
           {collapse && selectedMultipleOptions.length > 0 && (
             // Measuring row: every chip and the "+N" chip at natural width,
             // invisible and out of the flow (so nothing here is focusable).
-            <div ref={measureRef} aria-hidden="true" className="pointer-events-none invisible absolute start-0 top-0 flex gap-1 whitespace-nowrap">
+            // The clipping box keeps the wide row from widening the page
+            // (it overflowed the 360px phone pass); it holds nothing visible.
+            <div aria-hidden="true" className="pointer-events-none invisible absolute inset-0 overflow-hidden">
+            <div ref={measureRef} className="absolute start-0 top-0 flex w-max gap-1 whitespace-nowrap">
               {selectedMultipleOptions.map((option) => (
                 <Chip key={option.value} size="sm" interactive={false} className="shrink-0">
                   <span className="max-w-[10rem] truncate">{renderChip?.(option) ?? option.label}</span>
@@ -390,6 +393,7 @@ export function Combobox(props: ComboboxProps) {
               <Chip size="sm" tone="primary" appearance="filled" interactive={false} className="shrink-0">
                 +{selectedMultipleOptions.length}
               </Chip>
+            </div>
             </div>
           )}
           {multiple &&
