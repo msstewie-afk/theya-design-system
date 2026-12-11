@@ -10,8 +10,8 @@ import { Label } from './label';
 // Notes moved from the Docs description (the page now shows a reader-facing
 // summary):
 //   A searchable picker on the Theya Popover: type to filter, pick one value,
-//   or collect several as chips with `multiple`. Not included yet: animated
-//   chip changes, and a single-line scrolling chip row (chips always wrap).
+//   or collect several as chips with `multiple` — one line high, the rest
+//   folded into a "+N" chip. Not included yet: animated chip changes.
 const meta: Meta<typeof Combobox> = {
   title: 'Selection/Combobox',
   tags: ['autodocs'],
@@ -254,6 +254,75 @@ export const Multiple: Story = {
     await userEvent.keyboard('{Backspace}');
     await waitFor(() => expect(canvas.queryByRole('button', { name: 'Remove Astro' })).toBeNull());
     await expect(canvas.getByRole('button', { name: 'Remove Next.js' })).toBeInTheDocument();
+  }),
+};
+
+const REGIONS = [
+  { value: 'eu-ie', label: 'EU (Ireland)' },
+  { value: 'eu-de', label: 'EU (Frankfurt)' },
+  { value: 'us-east', label: 'US East (Virginia)' },
+  { value: 'us-west', label: 'US West (Oregon)' },
+  { value: 'ap-tokyo', label: 'Asia Pacific (Tokyo)' },
+  { value: 'ap-sydney', label: 'Asia Pacific (Sydney)' },
+  { value: 'sa-sp', label: 'South America (São Paulo)' },
+  { value: 'ca', label: 'Canada (Central)' },
+];
+
+function OneLineDemo({ width, heightSize }: { width: number; heightSize?: 'md' | 'sm' }) {
+  const [value, setValue] = useState<string[]>(['eu-ie', 'eu-de', 'us-east', 'us-west', 'ap-tokyo']);
+  const id = `one-line-${width}-${heightSize ?? 'md'}`;
+  return (
+    <div style={{ width }}>
+      <Field>
+        <Label htmlFor={id}>Regions</Label>
+        <Combobox options={REGIONS} multiple value={value} onValueChange={setValue} heightSize={heightSize} showClear id={id} />
+      </Field>
+    </div>
+  );
+}
+
+/**
+ * The field stays one line high: the chips that fit, then "+N" for the rest
+ * (hover it for the list; screen readers hear "3 more: …"). A narrow field
+ * still shows one chip, truncated. In the open list the selected options
+ * stay in place, tinted, and a click on the row deselects.
+ */
+export const MultipleOneLine: Story = {
+  name: 'Multiple — one line, +N',
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <OneLineDemo width={320} />
+      <OneLineDemo width={320} heightSize="sm" />
+      <OneLineDemo width={180} />
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const [input, , narrow] = canvas.getAllByRole('combobox', { name: 'Regions' });
+    const field = input.parentElement as HTMLElement;
+    // One line: the field keeps its control height.
+    await waitFor(() => expect(field.getBoundingClientRect().height).toBe(40));
+    const more = await within(field).findByText(/^\d+ more: /);
+    await expect(more.textContent).toMatch(/US West \(Oregon\)/);
+    await expect(within(field).queryByRole('button', { name: 'Remove Asia Pacific (Tokyo)' })).toBeNull();
+
+    // The narrow field still shows one (truncated) chip.
+    const narrowField = narrow.parentElement as HTMLElement;
+    await waitFor(() => expect(within(narrowField).getAllByRole('button', { name: /^Remove / })).toHaveLength(1));
+    await expect(narrowField.getBoundingClientRect().height).toBe(40);
+
+    // The list keeps selected options, marked; a click deselects.
+    await userEvent.click(input);
+    const tokyo = await within(document.body).findByRole('option', { name: 'Asia Pacific (Tokyo)' });
+    await expect(tokyo).toHaveAttribute('aria-selected', 'true');
+    await expect(within(document.body).getByRole('listbox')).toHaveAttribute('aria-multiselectable', 'true');
+    await userEvent.click(tokyo);
+    await waitFor(() => expect(tokyo).toHaveAttribute('aria-selected', 'false'));
+
+    // Backspace in an empty query removes the last value, hidden or not.
+    await userEvent.keyboard('{Backspace}');
+    await waitFor(() => expect(within(field).getByText(/^\d+ more: /).textContent).not.toMatch(/US West/));
+    await userEvent.keyboard('{Escape}');
   }),
 };
 

@@ -3885,7 +3885,7 @@
       "name": "Combobox",
       "title": "Selection/Combobox",
       "axe": {
-        "stories": 11,
+        "stories": 12,
         "themes": [
           "light",
           "dark"
@@ -3893,8 +3893,8 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 3,
-        "playTests": 3
+        "tested": 4,
+        "playTests": 4
       },
       "reducedMotion": "none",
       "forcedColors": "global",

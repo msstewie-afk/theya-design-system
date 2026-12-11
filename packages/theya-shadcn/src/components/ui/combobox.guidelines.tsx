@@ -19,7 +19,7 @@ export const comboboxGuidelines: ComponentGuidelines = {
   ],
   anatomy: [
     { part: 'Input', description: 'typing filters the list (label and keywords).' },
-    { part: 'Chips', optional: true, description: <>in <C>multiple</C> mode; Backspace removes the last.</> },
+    { part: 'Chips', optional: true, description: <>in <C>multiple</C> mode, on one line: the chips that fit, then “+N” for the rest; Backspace removes the last.</> },
     { part: 'Clear / chevron buttons', optional: true, description: <><C>showClear</C>, <C>showChevron</C>.</> },
     { part: 'List', description: <>options, an empty message, a loading state, and the “Create …” row with <C>allowCreate</C>.</> },
   ],
@@ -48,6 +48,7 @@ export const comboboxGuidelines: ComponentGuidelines = {
   a11y: [
     <>Input is a <C>combobox</C>; arrows move through options, Enter picks, Escape closes.</>,
     <>Label it with <C>Label</C> + <C>id</C> or <C>aria-label</C> — the placeholder isn’t a label.</>,
-    'Chips are announced with their remove buttons (“Remove EU (Ireland)”).',
+    'Chips are announced with their remove buttons (“Remove EU (Ireland)”); “+N” reads as “3 more: …” with the hidden values.',
+    <>In <C>multiple</C> mode the list is <C>aria-multiselectable</C>; selected options stay in place with <C>aria-selected</C>, and the whole row toggles — there is no button inside an option.</>,
   ],
 };

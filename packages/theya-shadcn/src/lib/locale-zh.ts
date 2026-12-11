@@ -46,7 +46,7 @@ export const zh: TheyaMessages = {
   speedDial: { open: '打开操作', close: '关闭操作' },
   codeBlock: { copy: '复制代码' },
   codeEditor: { label: '代码编辑器' },
-  combobox: { placeholder: '请选择…', create: (query) => `创建“${query}”`, clear: '清除选择', open: '打开选项', options: '选项' },
+  combobox: { placeholder: '请选择…', create: (query) => `创建“${query}”`, clear: '清除选择', open: '打开选项', options: '选项', more: (n, labels) => `另外 ${n} 项：${labels}` },
   command: { title: '命令面板', description: '搜索页面和操作，或运行命令。', navigate: '导航', select: '选择' },
   confirmDialog: {
     confirmNeutral: '确认',

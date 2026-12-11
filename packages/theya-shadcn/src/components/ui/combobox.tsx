@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useRef, useId, useMemo, useEffect } from 'react';
+import { useState, useRef, useId, useMemo, useEffect, useLayoutEffect } from 'react';
 import type { ReactNode, KeyboardEvent } from 'react';
 import { NavArrowDown, Check, Xmark, Plus } from 'iconoir-react';
 import { cn } from '../../lib/utils';
@@ -8,6 +8,7 @@ import { Spinner } from './spinner';
 import { Popover, PopoverAnchor, PopoverContent } from './popover';
 import { Chip, ChipRemove } from './chip';
 import { ScrollArea } from './scroll-area';
+import { Tooltip, TooltipTrigger, TooltipContent } from './tooltip';
 import { useTheyaI18n } from '../../lib/i18n';
 
 /**
@@ -16,10 +17,16 @@ import { useTheyaI18n } from '../../lib/i18n';
  * avoided on purpose). Single mode commits one value; `multiple` mode
  * collects values as inside-input chips.
  *
- * Not included yet:
- *  - Animated chip add/remove/reorder.
- *  - A single-line, horizontally scrolling chip row. Chips always wrap
- *    onto new lines; a scrolling row would need its own keyboard model.
+ * Multiple mode keeps the field one line high (Figma, approved 11.12.2026):
+ * the chips that fit, then a filled "+N" chip for the rest. At least one
+ * chip is always shown, truncated in a narrow field; while a query is
+ * typed the chips collapse further so the query keeps ~80px. Backspace in
+ * an empty query removes the last value, hidden ones included. The open
+ * list keeps every option in place; selected ones are tinted, with a check
+ * on the left and a × hint on the right, and the whole row toggles.
+ * Read-only fields still wrap and show every chip.
+ *
+ * Not included yet: animated chip add/remove/reorder.
  */
 export interface ComboboxOption {
   value: string;
@@ -154,6 +161,11 @@ export function Combobox(props: ComboboxProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listId = useId();
+  const fieldRef = useRef<HTMLDivElement>(null);
+  const measureRef = useRef<HTMLDivElement>(null);
+  // How many chips fit on the single line; the rest fold into "+N".
+  const [visibleCount, setVisibleCount] = useState(Number.POSITIVE_INFINITY);
+  const [fieldWidth, setFieldWidth] = useState(0);
   const showClearControl = showClear && !readOnly;
   const showChevronControl = showChevron && !readOnly;
 
@@ -174,6 +186,56 @@ export function Combobox(props: ComboboxProps) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentSingle, open, multiple]);
 
+  const collapse = multiple && !readOnly;
+  const clearVisible = showClearControl && (currentSingle !== '' || currentMultiple.length > 0);
+  const controlCount = (clearVisible ? 1 : 0) + (showChevronControl ? 1 : 0);
+  const chipKey = selectedMultipleOptions.map((o) => o.value).join('\u0000');
+  const typing = query.length > 0;
+
+  useEffect(() => {
+    if (!collapse || !fieldRef.current || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver((entries) => setFieldWidth(entries[0].contentRect.width));
+    ro.observe(fieldRef.current);
+    return () => ro.disconnect();
+  }, [collapse]);
+
+  // Fit the chips into one line. The hidden measuring row renders every
+  // chip plus a "+N" chip at their natural widths; take the longest prefix
+  // that leaves room for "+N" (when something is hidden) and the input.
+  useLayoutEffect(() => {
+    if (!collapse) return;
+    const row = measureRef.current;
+    const field = fieldRef.current;
+    if (!row || !field) return;
+    const n = selectedMultipleOptions.length;
+    const kids = Array.from(row.children) as HTMLElement[];
+    if (n === 0 || kids.length !== n + 1) {
+      setVisibleCount(n);
+      return;
+    }
+    const cs = getComputedStyle(field);
+    const available = field.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const gap = parseFloat(getComputedStyle(row).columnGap) || 4;
+    const widths = kids.slice(0, n).map((k) => k.getBoundingClientRect().width);
+    const countWidth = kids[n].getBoundingClientRect().width;
+    // The input keeps room for the caret at rest and ~80px for a query.
+    const inputMin = typing ? 80 : 24;
+    let next = 1;
+    let sum = 0;
+    for (let k = 1; k <= n; k++) {
+      sum += widths[k - 1] + (k > 1 ? gap : 0);
+      const used = sum + (k < n ? gap + countWidth : 0) + gap + inputMin;
+      if (used <= available) next = k;
+      else break;
+    }
+    setVisibleCount(next);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [collapse, chipKey, typing, fieldWidth, heightSize, controlCount]);
+
+  const shownChips = collapse ? selectedMultipleOptions.slice(0, Math.max(1, visibleCount)) : selectedMultipleOptions;
+  const hiddenChips = collapse ? selectedMultipleOptions.slice(shownChips.length) : [];
+  const hiddenLabels = hiddenChips.map((o) => String(o.label)).join(', ');
+
   const notifySingle = (next: string) => {
     if (!isControlled) setInternalSingle(next);
     (props as ComboboxSingleProps).onValueChange?.(next);
@@ -184,10 +246,11 @@ export function Combobox(props: ComboboxProps) {
   };
 
   const filtered = useMemo(() => {
-    const unselected = multiple ? options.filter((o) => !currentMultiple.includes(o.value)) : options;
-    if (!query) return unselected;
-    return unselected.filter((o) => filter(o, query));
-  }, [options, query, multiple, currentMultiple, filter]);
+    // Multiple mode keeps selected options in the list, in place, so they
+    // can be toggled off there too.
+    if (!query) return options;
+    return options.filter((o) => filter(o, query));
+  }, [options, query, filter]);
 
   const trimmedQuery = query.trim();
   const hasExactMatch = trimmedQuery.length > 0 && filtered.some((o) => o.label.toLowerCase() === trimmedQuery.toLowerCase());
@@ -212,6 +275,12 @@ export function Combobox(props: ComboboxProps) {
     notifyMultiple(currentMultiple.filter((_, i) => i !== index));
   };
 
+  // A row click / Enter in multiple mode toggles the value.
+  const toggleChip = (option: ComboboxOption) => {
+    if (currentMultiple.includes(option.value)) notifyMultiple(currentMultiple.filter((v) => v !== option.value));
+    else addChip(option);
+  };
+
   const handleKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
@@ -226,7 +295,7 @@ export function Combobox(props: ComboboxProps) {
       // Disabled options are skipped by pointer (pointer-events-none) but
       // Enter used to commit them anyway when the highlight landed on one.
       if (item && !item.disabled) {
-        if (multiple) addChip(item);
+        if (multiple) toggleChip(item);
         else commitSingle(item);
       } else if (allowCreate && !multiple) {
         notifySingle(query);
@@ -254,8 +323,10 @@ export function Combobox(props: ComboboxProps) {
     <Popover open={open && !readOnly && !disabled} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
         <div
+          ref={fieldRef}
           className={cn(
-            'relative flex w-full flex-wrap items-center gap-1',
+            'relative flex w-full items-center gap-1',
+            collapse ? 'flex-nowrap' : 'flex-wrap',
             // 32px / 40px, matches TextField. sm: 2px vertical padding so a row of
             // 24px chips (+ border) stays 32px instead of growing to 34px.
             heightSize === 'sm' ? 'py-0.5 min-h-[var(--size-size-control-size-control-lg)]' : 'py-1 min-h-[var(--size-size-control-size-control-2xl)]',
@@ -298,21 +369,68 @@ export function Combobox(props: ComboboxProps) {
             'has-[input[aria-invalid=true]]:focus-within:focus-ring-error',
             'transition-[border-color,background-color,box-shadow] duration-standard ease-enter motion-reduce:transition-none',
             disabled && 'border-[var(--color-border-border)] bg-[var(--color-bg-input-bg-input-disabled)] text-[var(--color-text-text-subtler)] italic',
-            (showClearControl || showChevronControl) && 'pe-9',
+            // Room for the absolute controls: their end inset + 24px each + a
+            // 4px gap. Two controls need more than one, or chips (and the
+            // "+N" chip) would run under the clear button.
+            controlCount === 1 && 'pe-9',
+            controlCount === 2 && (heightSize === 'sm' ? 'pe-14' : 'pe-[3.75rem]'),
             className,
           )}
         >
+          {collapse && selectedMultipleOptions.length > 0 && (
+            // Measuring row: every chip and the "+N" chip at natural width,
+            // invisible and out of the flow (so nothing here is focusable).
+            <div ref={measureRef} aria-hidden="true" className="pointer-events-none invisible absolute start-0 top-0 flex gap-1 whitespace-nowrap">
+              {selectedMultipleOptions.map((option) => (
+                <Chip key={option.value} size="sm" interactive={false} className="shrink-0">
+                  <span className="max-w-[10rem] truncate">{renderChip?.(option) ?? option.label}</span>
+                  <ChipRemove tabIndex={-1} aria-label="" />
+                </Chip>
+              ))}
+              <Chip size="sm" tone="primary" appearance="filled" interactive={false} className="shrink-0">
+                +{selectedMultipleOptions.length}
+              </Chip>
+            </div>
+          )}
           {multiple &&
-            selectedMultipleOptions.map((option, index) => (
+            shownChips.map((option, index) => (
               // Inside-input chip — always `size="sm"` regardless of the
               // field's own heightSize (Combobox's compact/default control
               // height is a separate axis from chip size: chips *inside* an
               // input are always S, chips standalone elsewhere default M).
-              <Chip key={option.value} size="sm" interactive={false} className="max-w-full">
-                <span className="max-w-[10rem] truncate">{renderChip?.(option) ?? option.label}</span>
+              // In the single-line field the chips keep their width; only a
+              // lone chip shrinks and truncates when even it does not fit.
+              <Chip key={option.value} size="sm" interactive={false} className={cn('max-w-full', collapse && shownChips.length === 1 && 'min-w-0 shrink')}>
+                <span className="min-w-0 max-w-[10rem] truncate">{renderChip?.(option) ?? option.label}</span>
                 {!readOnly && <ChipRemove aria-label={t.common.remove(String(option.label))} onClick={() => removeChipAt(index)} />}
               </Chip>
             ))}
+          {hiddenChips.length > 0 && (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                {/* Not a tab stop: the hidden values are reachable in the
+                    list (and by Backspace); the name lists them for screen
+                    readers. A click opens the list. */}
+                <Chip
+                  size="sm"
+                  tone="primary"
+                  appearance="filled"
+                  interactive={false}
+                  className={cn('shrink-0', disabled && 'opacity-50')}
+                  onMouseDown={(e) => e.preventDefault()}
+                  onClick={() => {
+                    if (disabled) return;
+                    setOpen(true);
+                    inputRef.current?.focus();
+                  }}
+                >
+                  <span aria-hidden="true">+{hiddenChips.length}</span>
+                  <span className="sr-only">{t.combobox.more(hiddenChips.length, hiddenLabels)}</span>
+                </Chip>
+              </TooltipTrigger>
+              <TooltipContent>{hiddenLabels}</TooltipContent>
+            </Tooltip>
+          )}
           <input
             ref={inputRef}
             id={id}
@@ -352,7 +470,8 @@ export function Combobox(props: ComboboxProps) {
             }}
             onKeyDown={handleKeyDown}
             className={cn(
-              'min-w-[4rem] flex-1 bg-transparent outline-none',
+              collapse && selectedMultipleOptions.length > 0 ? (typing ? 'min-w-20' : 'min-w-6') : 'min-w-[4rem]',
+              'flex-1 bg-transparent outline-none',
               'font-body text-[var(--color-text-text)] placeholder:text-[var(--color-text-text-placeholder)]',
               // Value AND placeholder both go danger when invalid, matching
               // the wrapper's own border/bg.
@@ -374,7 +493,7 @@ export function Combobox(props: ComboboxProps) {
                 heightSize === 'sm' ? 'end-1' : 'end-2',
               )}
             >
-              {showClearControl && (currentSingle || currentMultiple.length > 0) && (
+              {clearVisible && (
                 <button
                   type="button"
                   aria-label={clearLabel}
@@ -469,7 +588,7 @@ export function Combobox(props: ComboboxProps) {
           <ul id={listId} role="listbox" aria-labelledby={ariaLabelledby} aria-label={ariaLabelledby ? undefined : (ariaLabel ?? t.combobox.options)} className="m-0 h-0 p-0" />
         ) : (
           <ScrollArea focusable={false} className="max-h-60">
-          <ul id={listId} role="listbox" aria-labelledby={ariaLabelledby} aria-label={ariaLabelledby ? undefined : (ariaLabel ?? t.combobox.options)}>
+          <ul id={listId} role="listbox" aria-multiselectable={multiple || undefined} aria-labelledby={ariaLabelledby} aria-label={ariaLabelledby ? undefined : (ariaLabel ?? t.combobox.options)}>
             {items.map((option, index) => {
               const isCreateRow = showCreateRow && index === 0;
               const isSelected = multiple
@@ -485,7 +604,7 @@ export function Combobox(props: ComboboxProps) {
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => {
                     if (option.disabled) return;
-                    if (multiple) addChip(option);
+                    if (multiple) toggleChip(option);
                     else commitSingle(option);
                   }}
                   onMouseEnter={() => setActiveIndex(index)}
@@ -494,7 +613,11 @@ export function Combobox(props: ComboboxProps) {
                     'rounded-[var(--size-border-radius-border-radius-md)]',
                     'px-3 py-[var(--size-margin-margin-xs)]',
                     heightSize === 'sm' ? 'text-body-s' : 'text-body-m', 'text-[var(--color-text-text)]',
-                    index === activeIndex && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
+                    multiple && isSelected && !isCreateRow
+                      ? index === activeIndex
+                        ? 'bg-[var(--color-bg-primary-bg-primary-subtle-hover)]'
+                        : 'bg-[var(--color-bg-primary-bg-primary-subtle)]'
+                      : index === activeIndex && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
                     option.disabled && 'pointer-events-none opacity-50',
                   )}
                 >
@@ -503,11 +626,25 @@ export function Combobox(props: ComboboxProps) {
                       {createOptionIcon}
                     </span>
                   )}
+                  {/* Multiple mode: a check column on the left (empty when
+                      not selected, so labels line up). */}
+                  {multiple && !isCreateRow && (
+                    <span className="flex items-center justify-center size-4 shrink-0" aria-hidden="true">
+                      {isSelected && <Check width={16} height={16} className="text-[var(--color-icon-icon-primary)]" />}
+                    </span>
+                  )}
                   <span className="min-w-0 flex-1 truncate">
                     {isCreateRow ? createOptionLabel(trimmedQuery) : (renderOption?.(option) ?? option.label)}
                   </span>
-                  {!isCreateRow && isSelected && (
+                  {!multiple && isSelected && (
                     <Check width={14} height={14} className="text-[var(--color-icon-icon-primary)] shrink-0" aria-hidden="true" />
+                  )}
+                  {/* × is only a hint that a click deselects — the row is
+                      the control, there is no button inside an option. */}
+                  {multiple && !isCreateRow && (
+                    <span className="flex items-center justify-center size-4 shrink-0" aria-hidden="true">
+                      {isSelected && <Xmark width={16} height={16} className="text-[var(--color-icon-icon-subtle)]" />}
+                    </span>
                   )}
                 </li>
               );

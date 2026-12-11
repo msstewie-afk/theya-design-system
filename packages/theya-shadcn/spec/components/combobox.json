@@ -31,7 +31,7 @@
     },
     {
       "part": "Chips",
-      "description": "in `multiple` mode; Backspace removes the last.",
+      "description": "in `multiple` mode, on one line: the chips that fit, then “+N” for the rest; Backspace removes the last.",
       "optional": true
     },
     {
@@ -59,7 +59,8 @@
   "a11y": [
     "Input is a `combobox`; arrows move through options, Enter picks, Escape closes.",
     "Label it with `Label` + `id` or `aria-label` — the placeholder isn’t a label.",
-    "Chips are announced with their remove buttons (“Remove EU (Ireland)”)."
+    "Chips are announced with their remove buttons (“Remove EU (Ireland)”); “+N” reads as “3 more: …” with the hidden values.",
+    "In `multiple` mode the list is `aria-multiselectable`; selected options stay in place with `aria-selected`, and the whole row toggles — there is no button inside an option."
   ],
   "components": [
     {
@@ -265,6 +266,10 @@
       {
         "name": "Multiple",
         "id": "selection-combobox--multiple"
+      },
+      {
+        "name": "MultipleOneLine",
+        "id": "selection-combobox--multiple-one-line"
       },
       {
         "name": "MultipleAllowCreate",

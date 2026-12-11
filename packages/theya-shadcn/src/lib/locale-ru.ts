@@ -81,6 +81,7 @@ export const ru: TheyaMessages = {
     clear: 'Очистить выбор',
     open: 'Открыть список',
     options: 'Варианты',
+    more: (n, labels) => `Ещё ${n}: ${labels}`,
   },
   command: {
     title: 'Командная палитра',

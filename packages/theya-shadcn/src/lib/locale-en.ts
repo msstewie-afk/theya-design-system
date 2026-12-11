@@ -64,6 +64,7 @@ export const en = {
     clear: 'Clear selection',
     open: 'Open options',
     options: 'Options',
+    more: (n: number, labels: string) => `${n} more: ${labels}`,
   },
   command: {
     title: 'Command palette',

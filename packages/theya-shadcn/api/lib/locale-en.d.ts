@@ -79,6 +79,7 @@ export declare const en: {
         clear: string;
         open: string;
         options: string;
+        more: (n: number, labels: string) => string;
     };
     command: {
         title: string;
@@ -960,6 +961,7 @@ export declare const enLocale: {
             clear: string;
             open: string;
             options: string;
+            more: (n: number, labels: string) => string;
         };
         command: {
             title: string;

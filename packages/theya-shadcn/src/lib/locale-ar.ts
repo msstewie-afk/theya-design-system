@@ -60,7 +60,7 @@ export const ar: TheyaMessages = {
   speedDial: { open: 'فتح الإجراءات', close: 'إغلاق الإجراءات' },
   codeBlock: { copy: 'نسخ الشيفرة' },
   codeEditor: { label: 'محرر الشيفرة' },
-  combobox: { placeholder: 'اختر…', create: (query) => `إنشاء "${query}"`, clear: 'مسح الاختيار', open: 'فتح الخيارات', options: 'الخيارات' },
+  combobox: { placeholder: 'اختر…', create: (query) => `إنشاء "${query}"`, clear: 'مسح الاختيار', open: 'فتح الخيارات', options: 'الخيارات', more: (n, labels) => `${n} أخرى: ${labels}` },
   command: { title: 'لوحة الأوامر', description: 'ابحث عن الصفحات والإجراءات أو نفّذ أمرًا.', navigate: 'تنقّل', select: 'اختيار' },
   confirmDialog: {
     confirmNeutral: 'تأكيد',
