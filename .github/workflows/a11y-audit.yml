@@ -7,12 +7,28 @@
 # `a11y-kit audit-apply` and pushes with the rebuilt matrix.
 #
 # Runs on the owner's Claude subscription, one Opus run per batch of ~25
-# items, in waves: each run takes the first `batches` batches of the current
-# queue; once applied they are no longer stale, so the next run moves on.
+# items, four at a time. No more hand-started waves (decided 2026-12-12):
+# - every push to main that touches components, styles or tokens runs the
+#   audit on what is stale now (at most 4 batches): the components that push
+#   changed, so the queue doesn't build up;
+# - the nightly run (03:17 UTC) takes whatever is left;
+# - by hand: any number of batches, or only some components.
+# The answers come back as a pull request (label a11y-audit-records) with the
+# records applied and the matrix rebuilt; agent 4 lands it with the rest.
+# Items waiting in an open records pull request or an open a11y-audit issue
+# are not asked again.
 
 name: a11y audit
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - 'packages/theya-shadcn/src/components/**'
+      - 'packages/theya-shadcn/src/styles/**'
+      - 'packages/tokens/src/**'
+  schedule:
+    - cron: '17 3 * * *'
   workflow_dispatch:
     inputs:
       batches:
@@ -38,6 +54,7 @@ jobs:
     permissions:
       contents: read
       issues: read
+      pull-requests: read
     outputs:
       batches: ${{ steps.queue.outputs.batches }}
     steps:
@@ -49,11 +66,15 @@ jobs:
         working-directory: packages/theya-shadcn
         env:
           ONLY: ${{ inputs.only }}
-          TAKE: ${{ inputs.batches }}
+          # Push: 4 batches; nightly: everything left; by hand: as asked.
+          TAKE: ${{ inputs.batches || (github.event_name == 'schedule' && '100') || '4' }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Items already waiting on a person (open a11y-audit issues) are not asked again.
-          gh api "repos/${{ github.repository }}/issues?labels=a11y-audit&state=open&per_page=100" --paginate --jq '.[].body' | grep -o 'a11y-audit:[0-9a-f]\{12\}' | cut -d: -f2 > "$RUNNER_TEMP/skip.txt" || true
+          # Items already waiting on a person (open a11y-audit issues) or in an open
+          # records pull request are not asked again.
+          { gh api "repos/${{ github.repository }}/issues?labels=a11y-audit&state=open&per_page=100" --paginate --jq '.[].body' || true
+            gh pr list --repo "${{ github.repository }}" --label a11y-audit-records --state open --json body --jq '.[].body' || true
+          } | grep -o 'a11y-audit:[0-9a-f]\{12\}' | cut -d: -f2 > "$RUNNER_TEMP/skip.txt" || true
           node ../a11y-kit/bin/a11y-kit.mjs audit-queue --out "$RUNNER_TEMP/queue.json" --batch 25 --batch-dir "$RUNNER_TEMP/batches" --skip "$RUNNER_TEMP/skip.txt" ${ONLY:+--only "$ONLY"}
           ALL=$(ls "$RUNNER_TEMP/batches" | sed 's/batch-//; s/.json//' | head -n "${TAKE:-4}")
           echo "batches=$(printf '%s\n' $ALL | node -e "console.log(JSON.stringify(require('fs').readFileSync(0,'utf8').split('\n').filter(Boolean)))")" >> "$GITHUB_OUTPUT"
@@ -71,7 +92,7 @@ jobs:
       contents: read
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 4
       matrix:
         batch: ${{ fromJSON(needs.queue.outputs.batches) }}
     steps:
@@ -133,10 +154,11 @@ jobs:
     needs: audit
     if: always() && needs.audit.result != 'skipped'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     permissions:
-      contents: read
+      contents: write
       issues: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -160,7 +182,7 @@ jobs:
             fs.writeFileSync(process.env.RUNNER_TEMP + '/queue.json', JSON.stringify(queue));
             fs.writeFileSync(process.env.RUNNER_TEMP + '/audit.json', JSON.stringify({ items }));
           "
-          node ../a11y-kit/bin/a11y-kit.mjs audit-post ${{ !inputs.issues && '--no-issues' || '' }} \
+          node ../a11y-kit/bin/a11y-kit.mjs audit-post ${{ inputs.issues == false && '--no-issues' || '' }} \
             --queue "$RUNNER_TEMP/queue.json" --answers "$RUNNER_TEMP/audit.json" --out "$RUNNER_TEMP/records.json" \
             --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           # In the log too, between markers, for `a11y-kit audit-apply` (artifacts can't always be fetched).
@@ -171,3 +193,42 @@ jobs:
           path: |
             ${{ runner.temp }}/records.json
             ${{ runner.temp }}/audit.json
+
+      # The records go back as a pull request: applied to a11y/manual.json, matrix
+      # and spec rebuilt (so its checks pass), fingerprints in the body for the
+      # queue's skip list. Needs "Allow GitHub Actions to create and approve pull
+      # requests" (Settings → Actions → General). A pull request opened with the
+      # workflow token starts no CI of its own: CI runs when it lands on main.
+      - uses: pnpm/action-setup@v5
+        with:
+          version: 11.8.0
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Records pull request
+        working-directory: packages/theya-shadcn
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(node -e "const r=require(process.env.RUNNER_TEMP+'/records.json'); let n=0; for (const c of Object.values(r.records ?? r)) n+=Object.keys(c).length; console.log(n)" 2>/dev/null || echo 0)
+          if [ "$n" = "0" ]; then echo "No records to apply"; exit 0; fi
+          pnpm install --frozen-lockfile
+          pnpm build:tokens
+          node ../a11y-kit/bin/a11y-kit.mjs audit-apply "$RUNNER_TEMP/records.json"
+          pnpm api
+          branch="a11y-audit/run-${{ github.run_id }}"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -b "$branch"
+          git add -A
+          git commit -m "a11y: audit records ($n) from run ${{ github.run_id }}" -m "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          git push origin "$branch"
+          gh label create a11y-audit-records --color 0e8a16 --description "Auditor records to land" 2>/dev/null || true
+          {
+            echo "Audit records from ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} ($n), applied to \`a11y/manual.json\`, matrix rebuilt."
+            echo "Broken / fail / unsure answers are issues (label a11y-audit), not here."
+            echo
+            node -e "const c=require('crypto'); const q=require(process.env.RUNNER_TEMP+'/queue.json'); for (const i of q) console.log('<!-- a11y-audit:' + c.createHash('sha1').update(i.id).digest('hex').slice(0,12) + ' -->')"
+          } > "$RUNNER_TEMP/pr.md"
+          gh pr create --base main --head "$branch" --label a11y-audit-records --title "a11y: audit records ($n)" --body-file "$RUNNER_TEMP/pr.md"
