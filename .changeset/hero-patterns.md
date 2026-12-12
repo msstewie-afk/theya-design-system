@@ -1,0 +1,7 @@
+---
+'@theya/shadcn': minor
+---
+
+Hero patterns: eight first-screen schemes in Storybook (Patterns: Landing/Hero patterns), built from Theya blocks only. For them, Hero gets a `proof` slot under the actions (faces and a rating, a StatsRow, logos; `note` stays a one-line paragraph), and FeatureCard and MediaCard get `titleAs` (h2 when the cards sit right under the page's h1).
+
+Fix: `cn()` kept a heading's color class and dropped `text-display-xl` / `text-display-2xl` (or the reverse) when both were on one element. A display-size Hero title on a dark ground lost its color and showed the page's dark text; the statement layout's title lost its display size.

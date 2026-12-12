@@ -1,0 +1,499 @@
+import type { Meta, StoryObj } from '@storybook/react';
+import { expect, within } from '@storybook/test';
+import { ArrowRight, ArrowUpRight, Calendar, MapPin, Search } from 'iconoir-react';
+import type { ReactNode } from 'react';
+import { Avatar } from '../../ui/avatar';
+import { AvatarGroup } from '../../ui/avatar-group';
+import { Badge } from '../../ui/badge';
+import { Button } from '../../ui/button';
+import { LayoutGrid, LayoutGridItem } from '../../ui/layout-grid';
+import { Rating } from '../../ui/rating';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
+import { TextField } from '../../ui/text-field';
+import { MegaMenu } from '../navigation/mega-menu';
+import { AmbientBlobs } from './ambient-blobs';
+import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoMiniLink, DemoProductLogo } from './demo-data';
+import { DeviceFrame } from './device-frame';
+import { Hero, HeroAccent } from './hero';
+import { ImageGround } from './image-ground';
+import { FeatureCard, LandingCard, MediaCard, StatCard } from './landing-cards';
+import { StatsRow } from './landing-stats';
+import { LogoStrip } from './logo-strip';
+import { MediaStage } from './media-stage';
+import { CollageItem, ProductCollage } from './product-collage';
+import { SiteHeader } from './site-header';
+import { StoreButtons } from './store-buttons';
+
+/**
+ * Eight hero patterns, from a review of 60 hero sections on muz.li
+ * (Maria, 11.12): the schemes that keep coming back once the custom art is
+ * taken away. Each story builds one scheme from Theya blocks only, so the
+ * gaps show: where a pattern needed markup of its own, the story says so.
+ * Brands and copy are invented. Switch the theme in the toolbar: every
+ * pattern should hold in each one.
+ */
+const meta: Meta = {
+  title: 'Patterns: Landing/Hero patterns',
+  parameters: { layout: 'fullscreen', docs: { source: { type: 'code' } } },
+};
+export default meta;
+type Story = StoryObj;
+
+const hasOneH1: Story['play'] = async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  await expect(canvas.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+  await expect(canvas.getByRole('banner')).toBeInTheDocument();
+  // No sideways scroll at any width (WCAG 1.4.10).
+  await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
+};
+
+/* Shared pieces ----------------------------------------------------------- */
+
+/** The bar every pattern shares: logo, menu, "Log in" and the main action. */
+function Header({ sticky = true }: { sticky?: boolean }) {
+  return (
+    <SiteHeader
+      sticky={sticky}
+      skipToId="main"
+      logo={<DemoProductLogo />}
+      nav={<MegaMenu items={DEMO_LANDING_MENU} layout="bar" />}
+      mobileNav={<MegaMenu items={DEMO_LANDING_MENU} layout="drawer" drawerTrigger="icon" />}
+      actions={
+        <>
+          <Button appearance="ghost" tone="neutral" className="max-sm:hidden">
+            Log in
+          </Button>
+          <Button>Get started</Button>
+        </>
+      }
+    />
+  );
+}
+
+/** "New" pill above a title: a link to the news it announces. */
+function NewsPill({ children, href = '#news' }: { children: ReactNode; href?: string }) {
+  return (
+    <a
+      href={href}
+      className="inline-flex items-center gap-2 rounded-full border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] py-1 pe-3 ps-1 font-body text-body-s font-medium text-[var(--color-text-text)] no-underline hover:border-[var(--color-border-border)]"
+    >
+      <Badge tone="primary" appearance="filled">
+        New
+      </Badge>
+      {children}
+      <ArrowRight aria-hidden className="size-4 rtl:-scale-x-100" />
+    </a>
+  );
+}
+
+const PORTRAITS = ['01', '04', '06', '09'].map((n) => `asset-examples/photos/portrait-${n}.webp`);
+
+/** Social proof under the actions: faces, stars, one line. */
+function Proof({ align = 'center' }: { align?: 'center' | 'start' }) {
+  return (
+    <div data-slot="hero-proof" className={align === 'center' ? 'flex flex-wrap items-center justify-center gap-3' : 'flex flex-wrap items-center gap-3'}>
+      <AvatarGroup size="sm">
+        {PORTRAITS.map((src) => (
+          <Avatar key={src} src={src} alt="" />
+        ))}
+      </AvatarGroup>
+      <Rating readOnly value={4.8} size="sm" formatLabel={(v, m) => `Rated ${v} out of ${m}`} />
+      <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">4.8 from 2,000 teams</span>
+    </div>
+  );
+}
+
+const primaryActions = (
+  <>
+    <Button size="2xl" rightIcon={<ArrowRight />}>
+      Get started free
+    </Button>
+    <Button size="2xl" appearance="outlined">
+      See how it works
+    </Button>
+  </>
+);
+
+function Page({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={className ?? 'bg-[var(--color-bg-surface-bg-surface)]'}>{children}</div>;
+}
+
+/* 1 · Centered, product below ------------------------------------------- */
+
+/**
+ * The most common scheme (11 of 60): a pill with news, a two-line title, one
+ * sentence, two actions, proof, and the product right under it in a browser
+ * frame, then the logo band. Here the product is live Theya components, and
+ * AmbientBlobs gives the field some light.
+ *
+ * Hero's `proof` slot (added for these patterns) holds the faces and stars:
+ * `note` is a paragraph and cannot hold a group.
+ */
+export const CenteredProduct: Story = {
+  name: '1 · Centered, product below',
+  render: () => (
+    <Page>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero
+          className="pt-12 lg:pt-16"
+          backdrop={<AmbientBlobs tone="primary" />}
+          eyebrow={<NewsPill>Import from any browser</NewsPill>}
+          title={
+            <>
+              Save what you read,
+              <HeroAccent variant="serif" line>
+                find it again
+              </HeroAccent>
+            </>
+          }
+          description="Sort pages into folders as you save them, and find any of them again by a word you remember."
+          actions={primaryActions}
+          proof={<Proof />}
+          media={
+            <DeviceFrame type="browser" url="daybook.app/reading" className="mx-auto max-w-[60rem]">
+              <BookmarksPreview floating={false} />
+            </DeviceFrame>
+          }
+        />
+        <LogoStrip label="Readers at more than 2,000 teams keep their links here">
+          <DemoLogos />
+        </LogoStrip>
+      </main>
+    </Page>
+  ),
+  play: hasOneH1,
+};
+
+/* 2 · Centered over a ground --------------------------------------------- */
+
+/**
+ * The title alone in the middle of a full-width image, darkened by the
+ * theme's own deep tint so the type always clears 4.5:1. No product: the
+ * picture is the mood. ImageGround is the backdrop; the section switches to
+ * the dark theme so text and buttons stay legible in either mode.
+ */
+export const CenteredOnGround: Story = {
+  name: '2 · Centered over a ground',
+  render: () => (
+    <Page>
+      <div data-theme="dark" className="relative isolate bg-[var(--color-bg-surface-bg-surface-sunken)] text-[var(--color-text-text)] [color-scheme:dark]">
+        <ImageGround src="asset-examples/backgrounds/violet-silk-waves.webp" tint="deep" tintOpacity={50} className="-z-10" />
+        <Header sticky={false} />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Hero
+            className="flex min-h-[min(88svh,56rem)] items-center"
+            eyebrow="Studio · Since 2014"
+            titleSize="display"
+            title="Quiet software for loud weeks"
+            description="We design and build the tools a team opens every morning, and we stay on to look after them."
+            actions={
+              <>
+                <Button size="2xl" rightIcon={<ArrowRight />}>
+                  Start a project
+                </Button>
+                <Button size="2xl" appearance="outlined" tone="neutral">
+                  See our work
+                </Button>
+              </>
+            }
+          />
+        </main>
+      </div>
+    </Page>
+  ),
+  play: hasOneH1,
+};
+
+/* 3 · Split: text | visual ------------------------------------------------ */
+
+/**
+ * Text on the start side, a picture on the other with product cards laid
+ * over its corners (ProductCollage), numbers under the actions in Hero's
+ * `proof` slot. On a phone the text comes first, then the picture with the
+ * cards stacked under it.
+ */
+export const Split: Story = {
+  name: '3 · Split, text and visual',
+  render: () => (
+    <Page>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero
+          layout="split"
+          className="pt-12 lg:pt-16"
+          eyebrow="For research teams"
+          title={
+            <>
+              Every source your team <HeroAccent>already read</HeroAccent>
+            </>
+          }
+          description="One shared shelf for papers, links and notes. Tag once, and the whole team finds it."
+          actions={primaryActions}
+          proof={
+            <StatsRow
+              items={[
+                { value: '350+', label: 'teams' },
+                { value: '98%', label: 'stay after a year' },
+                { value: '6 s', label: 'to find a page' },
+              ]}
+            />
+          }
+          media={
+            <ProductCollage image={{ src: 'asset-examples/photos/team-desk.webp', alt: 'Two people reading at a shared desk' }} ratio="4 / 5">
+              <CollageItem x={-6} y={8} width={52} depth={0.4}>
+                <LandingCard className="p-3">
+                  <DemoMiniLink index={0} />
+                </LandingCard>
+              </CollageItem>
+              <CollageItem x={52} y={70} width={52} depth={0.8} hideNarrow>
+                <StatCard value="12k" label="sources saved this week" />
+              </CollageItem>
+            </ProductCollage>
+          }
+        />
+      </main>
+    </Page>
+  ),
+  play: hasOneH1,
+};
+
+/* 4 · Full-bleed photo, text at the foot ---------------------------------- */
+
+/**
+ * A photo edge to edge, the header transparent over it, the phrase at the
+ * bottom start corner, the action at the bottom end. Hero's `statement`
+ * layout does the scene and its scrim.
+ *
+ * Gap: the transparent header over the scene is composed by hand (an
+ * absolute wrapper in the dark theme); Hero has no header slot.
+ */
+export const FullBleedPhoto: Story = {
+  name: '4 · Full-bleed photo, text at the foot',
+  render: () => (
+    <Page>
+      <div className="relative">
+        <div data-theme="dark" className="absolute inset-x-0 top-0 z-30 [color-scheme:dark]">
+          <Header sticky={false} />
+        </div>
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Hero
+            layout="statement"
+            eyebrow="Field kitchen · Lisbon"
+            title="Cook with what the market has today"
+            description="Six seats, one table, a menu that changes with the morning's stalls."
+            actions={
+              <Button size="2xl" rightIcon={<ArrowRight />}>
+                Book a seat
+              </Button>
+            }
+            media={<img src="asset-examples/photos/hands-dough.webp" alt="" />}
+          />
+        </main>
+      </div>
+    </Page>
+  ),
+  play: hasOneH1,
+};
+
+/* 5 · Search first -------------------------------------------------------- */
+
+/**
+ * When the main action is a query (travel, rentals, marketplaces): a short
+ * title over a picture, and a search card that sits across the picture's
+ * bottom edge. The card is a LandingCard with real fields and a role of
+ * search.
+ *
+ * Gap: no block for "a form card over the edge of a scene"; the overlap is
+ * a negative margin here.
+ */
+export const SearchFirst: Story = {
+  name: '5 · Search first',
+  render: () => (
+    <Page>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero
+          layout="inset"
+          title="Find a cabin within two hours of the city"
+          description="Four hundred places to stay, each one checked by someone who slept there."
+          media={<img src="asset-examples/backgrounds/olive-blur.webp" alt="" />}
+        />
+        <div className="relative z-10 mx-auto -mt-16 max-w-[var(--display-container)] px-[var(--display-gutter)] sm:-mt-12">
+          <LandingCard className="p-4 sm:p-6">
+            <form role="search" aria-label="Find a cabin" className="grid grid-cols-1 items-end gap-4 md:grid-cols-[1.4fr_1fr_1fr_auto]" onSubmit={(e) => e.preventDefault()}>
+              <TextField label="Where" placeholder="Region or town" leftIcon={<MapPin />} widthSize="full" heightSize="lg" />
+              <TextField label="When" placeholder="Any weekend" leftIcon={<Calendar />} widthSize="full" heightSize="lg" />
+              <div className="flex flex-col gap-2">
+                <label htmlFor="hp-guests" className="font-body text-body-m font-medium text-[var(--color-text-text)]">
+                  Guests
+                </label>
+                <Select defaultValue="2" heightSize="lg">
+                  <SelectTrigger id="hp-guests" widthSize="full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {['1', '2', '3', '4', '6'].map((n) => (
+                      <SelectItem key={n} value={n}>
+                        {n} {n === '1' ? 'guest' : 'guests'}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <Button type="submit" size="2xl" leftIcon={<Search />}>
+                Search
+              </Button>
+            </form>
+          </LandingCard>
+        </div>
+        <div className="h-24" />
+      </main>
+    </Page>
+  ),
+  play: hasOneH1,
+};
+
+/* 6 · Big type ------------------------------------------------------------ */
+
+/**
+ * The name across the full width carries the screen; under a hairline, the
+ * sections in numbered columns, one sentence and the action, then a moving
+ * picture with a Pause button. Hero's `wordmark` layout and MediaStage.
+ */
+export const BigType: Story = {
+  name: '6 · Big type',
+  render: () => (
+    <Page>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none">
+        <Hero
+          layout="wordmark"
+          title="Verdeal"
+          links={[
+            { label: 'Collections', href: '#collections' },
+            { label: 'Atelier', href: '#atelier' },
+            { label: 'Journal', href: '#journal' },
+            { label: 'Stores', href: '#stores' },
+          ]}
+          description="Linen and wool, cut in one room in Porto and worn for a decade."
+          actions={
+            <Button size="2xl" appearance="outlined" rightIcon={<ArrowUpRight />}>
+              Shop the winter line
+            </Button>
+          }
+          media={
+            <MediaStage
+              video={{ src: 'asset-examples/video/silk-slow-zoom.mp4', poster: 'asset-examples/video/silk-slow-zoom-poster.jpg' }}
+              caption="Winter line, woven in the Minho"
+              label="Winter line film"
+              storageKey={false}
+            />
+          }
+        />
+      </main>
+    </Page>
+  ),
+  play: hasOneH1,
+};
+
+/* 7 · Bento --------------------------------------------------------------- */
+
+/**
+ * The first screen as a set of panels on the column grid: the title in a
+ * panel of the brand color, a tall picture, a number and a feature. Each
+ * panel is a Theya card; LayoutGrid sets the columns.
+ *
+ * Gap: no Hero layout for this, so the h1 lives in a card written by hand.
+ * The cards' titles are h2 here (`titleAs`, added for this pattern).
+ */
+export const Bento: Story = {
+  name: '7 · Bento',
+  render: () => (
+    <Page>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
+        <section className="layout-grid py-8 lg:py-12" aria-labelledby="hp-bento-title">
+          <LayoutGrid>
+            <LayoutGridItem md={{ from: 1, to: 4 }} lg={{ from: 1, to: 6 }} className="md:row-start-1">
+              <LandingCard surface="primary" className="flex h-full min-h-[22rem] flex-col justify-between gap-10 p-8 sm:p-10">
+                <h1 id="hp-bento-title" className="m-0 font-heading text-heading-2xl text-balance">
+                  Team chat that stays on topic
+                </h1>
+                <div className="flex flex-col items-start gap-6">
+                  <p className="m-0 max-w-[30rem] font-body text-body-l">Threads by default, a summary of the day at five, and nothing pinging after it.</p>
+                  <Button size="2xl" appearance="tonal" tone="neutral" rightIcon={<ArrowRight />}>
+                    Try it with your team
+                  </Button>
+                </div>
+              </LandingCard>
+            </LayoutGridItem>
+            <LayoutGridItem md={{ from: 5, to: -1 }} lg={{ from: 7, to: -1 }} className="md:row-span-2 md:row-start-1">
+              <MediaCard
+                className="h-full"
+                media={<img src="asset-examples/photos/team-meeting.webp" alt="" className="aspect-[4/5] size-full object-cover lg:aspect-auto" />}
+                eyebrow="Field notes"
+                titleAs="h2"
+                title="How a 40-person studio dropped its 9 a.m. stand-up"
+              />
+            </LayoutGridItem>
+            <LayoutGridItem md={{ from: 1, to: 2 }} lg={{ from: 1, to: 3 }} className="md:row-start-2">
+              <StatCard className="h-full" value="−38%" label="messages after 6 p.m." source="Across 1,200 teams, 2026" />
+            </LayoutGridItem>
+            <LayoutGridItem md={{ from: 3, to: 4 }} lg={{ from: 4, to: 6 }} className="md:row-start-2">
+              <FeatureCard className="h-full" titleAs="h2" title="Daily digest" description="One message at five with what changed in every thread you follow." />
+            </LayoutGridItem>
+          </LayoutGrid>
+        </section>
+      </main>
+    </Page>
+  ),
+  play: hasOneH1,
+};
+
+/* 8 · Object in the middle ------------------------------------------------ */
+
+/**
+ * One object in the middle (here a phone with the live product on it), a
+ * claim on each side, store buttons under the second. On a phone the
+ * columns stack: claim, phone, claim.
+ *
+ * Gap: no Hero layout for "object between two texts"; LayoutGrid places it.
+ * Its spans are column numbers, so in an 18-column theme (ash) the three
+ * columns take two thirds of the row.
+ */
+export const ObjectCentre: Story = {
+  name: '8 · Object in the middle',
+  render: () => (
+    <Page>
+      <Header />
+      <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
+        <section className="layout-grid section-display relative isolate overflow-hidden" aria-labelledby="hp-object-title">
+          <AmbientBlobs tone="primary" className="-z-10" />
+          <LayoutGrid className="items-center gap-y-12">
+            <LayoutGridItem md={{ from: 1, to: -1 }} lg={{ from: 1, to: 4 }} className="lg:row-start-1">
+              <h1 id="hp-object-title" className="m-0 font-heading text-heading-2xl text-balance">
+                A feed you finish
+              </h1>
+              <p className="m-0 mt-4 max-w-[26rem] font-body text-body-l text-[var(--color-text-text-subtle)]">Thirty posts a day from people you chose, then it says you are done.</p>
+            </LayoutGridItem>
+            <LayoutGridItem md={{ from: 3, to: 6 }} lg={{ from: 5, to: 8 }} className="flex justify-center lg:row-start-1">
+              <DeviceFrame className="w-[280px]">
+                <div className="flex h-full flex-col gap-2 px-4 pb-5 pt-14 [&>*]:w-full">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <DemoMiniLink key={i} index={i} />
+                  ))}
+                </div>
+              </DeviceFrame>
+            </LayoutGridItem>
+            <LayoutGridItem md={{ from: 1, to: -1 }} lg={{ from: 9, to: -1 }} className="lg:row-start-1">
+              <p className="m-0 font-heading text-heading-l text-balance">No ads, no counts, no infinite scroll.</p>
+              <StoreButtons className="mt-6" show="both" appStore="#app-store" googlePlay="#google-play" size="md" />
+            </LayoutGridItem>
+          </LayoutGrid>
+        </section>
+      </main>
+    </Page>
+  ),
+  play: hasOneH1,
+};

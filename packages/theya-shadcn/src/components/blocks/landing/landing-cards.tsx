@@ -182,10 +182,12 @@ export interface FeatureCardProps extends Omit<LandingCardProps, 'title'> {
    * devices that can hover; on touch it is always shown.
    */
   expand?: boolean;
+  /** Heading level of the title: h3 under a section's h2 (default), h2 when the cards sit right under the page's h1 (a bento first screen). */
+  titleAs?: 'h2' | 'h3';
 }
 
 /** Icon, title, one or two sentences, a link (GitHub, monday “Full control”). */
-export function FeatureCard({ icon, title, description, href, linkLabel: label, expand = false, className, ...props }: FeatureCardProps) {
+export function FeatureCard({ icon, title, description, href, linkLabel: label, expand = false, titleAs, className, ...props }: FeatureCardProps) {
   return (
     <LandingCard className={cn('group/fc gap-4 p-6 lg:p-8', className)} {...props}>
       {icon && (
@@ -196,7 +198,7 @@ export function FeatureCard({ icon, title, description, href, linkLabel: label, 
           {icon}
         </span>
       )}
-      <CardTitleLink href={href} className="text-heading-xs font-semibold">
+      <CardTitleLink as={titleAs} href={href} className="text-heading-xs font-semibold">
         {title}
       </CardTitleLink>
       {description && (
@@ -233,10 +235,12 @@ export interface MediaCardProps extends Omit<LandingCardProps, 'title'> {
   title: ReactNode;
   description?: ReactNode;
   href?: string;
+  /** Heading level of the title: h3 under a section's h2 (default), h2 when the cards sit right under the page's h1 (a bento first screen). */
+  titleAs?: 'h2' | 'h3';
 }
 
 /** A slice of the product, then a caption (Clerk, Atlassian, Linear). */
-export function MediaCard({ media, mediaPosition = 'top', eyebrow, title, description, href, className, ...props }: MediaCardProps) {
+export function MediaCard({ media, mediaPosition = 'top', eyebrow, title, description, href, titleAs, className, ...props }: MediaCardProps) {
   const mediaBox = (
     <div
       data-slot="media-card-media"
@@ -255,7 +259,7 @@ export function MediaCard({ media, mediaPosition = 'top', eyebrow, title, descri
       {mediaPosition === 'top' && mediaBox}
       <div className="flex flex-col gap-2 p-6">
         {eyebrow && <p className="m-0 font-body text-body-s font-semibold uppercase tracking-[0.08em] text-[var(--color-text-text-subtle)]">{eyebrow}</p>}
-        <CardTitleLink href={href} className="text-heading-xs font-semibold">
+        <CardTitleLink as={titleAs} href={href} className="text-heading-xs font-semibold">
           {title}
         </CardTitleLink>
         {description && <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{description}</p>}
