@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { ArrowRight, ArrowUpRight, Calendar, MapPin, Search } from 'iconoir-react';
-import type { ReactNode } from 'react';
+import type { CSSProperties, ReactNode } from 'react';
 import { Avatar } from '../../ui/avatar';
 import { AvatarGroup } from '../../ui/avatar-group';
 import { Badge } from '../../ui/badge';
@@ -197,17 +197,21 @@ export const CenteredProduct: Story = {
  * the base theme: versions Maria made in ChatGPT, bright, so under a neutral
  * scrim at 60%. Ash, dusk, lagoon and ochre: recolored from the violet
  * original by scripts/recolor-silk.py, under the theme's deep tint.
+ * `pool`: how dark the pool behind the text is (the sunken surface's share at
+ * its centre). Set per theme at the lowest value where, over the brightest 2%
+ * of the ground behind them, the title keeps 3:1 and the lead 4.5:1
+ * (measured 12.12; raise it if a ground changes).
  */
-type Ground = { file: string; tint: 'deep' | 'scrim'; opacity: ImageGroundStep };
+type Ground = { file: string; tint: 'deep' | 'scrim'; opacity: ImageGroundStep; pool: number };
 const SILK: Record<string, Ground> = {
-  '': { file: 'silk-waves-sapphire', tint: 'scrim', opacity: 60 },
-  lime: { file: 'silk-waves-green', tint: 'scrim', opacity: 60 },
-  ember: { file: 'silk-waves-ember', tint: 'scrim', opacity: 60 },
-  iris: { file: 'silk-waves-violet', tint: 'scrim', opacity: 60 },
-  ash: { file: 'silk-waves-chocolate', tint: 'deep', opacity: 50 },
-  dusk: { file: 'silk-waves-graphite', tint: 'deep', opacity: 50 },
-  lagoon: { file: 'silk-waves-blue', tint: 'deep', opacity: 50 },
-  ochre: { file: 'silk-waves-ochre', tint: 'deep', opacity: 50 },
+  '': { file: 'silk-waves-sapphire', tint: 'scrim', opacity: 60, pool: 32 },
+  lime: { file: 'silk-waves-green', tint: 'scrim', opacity: 60, pool: 68 },
+  ember: { file: 'silk-waves-ember', tint: 'scrim', opacity: 60, pool: 24 },
+  iris: { file: 'silk-waves-violet', tint: 'scrim', opacity: 60, pool: 40 },
+  ash: { file: 'silk-waves-chocolate', tint: 'deep', opacity: 50, pool: 68 },
+  dusk: { file: 'silk-waves-graphite', tint: 'deep', opacity: 50, pool: 12 },
+  lagoon: { file: 'silk-waves-blue', tint: 'deep', opacity: 50, pool: 16 },
+  ochre: { file: 'silk-waves-ochre', tint: 'deep', opacity: 50, pool: 16 },
 };
 const groundFor = (brand: string) => SILK[brand] ?? SILK[''];
 
@@ -229,7 +233,9 @@ export const CenteredOnGround: Story = {
             the brightest streak behind them. */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_48%_42%_at_50%_54%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_82%,transparent)_0%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_55%,transparent)_55%,transparent_100%)]"
+          data-slot="text-pool"
+          style={{ '--pool': `${groundFor(String(globals.brand ?? '')).pool}%` } as CSSProperties}
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_48%_42%_at_50%_54%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_var(--pool),transparent)_0%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_calc(var(--pool)*0.67),transparent)_55%,transparent_100%)]"
         />
         <Header sticky={false} />
         <main id="main" tabIndex={-1} className="flex flex-1 outline-none">
