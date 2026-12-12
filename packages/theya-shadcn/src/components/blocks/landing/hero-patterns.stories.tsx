@@ -15,7 +15,7 @@ import { AmbientBlobs } from './ambient-blobs';
 import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoMiniLink, DemoProductLogo } from './demo-data';
 import { DeviceFrame } from './device-frame';
 import { Hero, HeroAccent } from './hero';
-import { ImageGround } from './image-ground';
+import { ImageGround, type ImageGroundStep } from './image-ground';
 import { FeatureCard, LandingCard, MediaCard, StatCard } from './landing-cards';
 import { StatsRow } from './landing-stats';
 import { LogoStrip } from './logo-strip';
@@ -193,19 +193,23 @@ export const CenteredProduct: Story = {
 /* 2 · Centered over a ground --------------------------------------------- */
 
 /**
- * The same silk in each theme's colors (Maria 12.12): recolored from the
- * violet original by scripts/recolor-silk.py. Ember and iris keep the violet,
- * which already sits with their palettes; so does the base theme. Lime takes
- * the neutral scrim: its deep tint is green and turned the asphalt green.
+ * The same silk in each theme's colors (Maria 12.12). Lime, ember, iris and
+ * the base theme: versions Maria made in ChatGPT, bright, so under a neutral
+ * scrim at 60%. Ash, dusk, lagoon and ochre: recolored from the violet
+ * original by scripts/recolor-silk.py, under the theme's deep tint.
  */
-const SILK: Record<string, string> = {
-  lime: 'silk-waves-asphalt',
-  ash: 'silk-waves-chocolate',
-  dusk: 'silk-waves-graphite',
-  lagoon: 'silk-waves-blue',
-  ochre: 'silk-waves-ochre',
+type Ground = { file: string; tint: 'deep' | 'scrim'; opacity: ImageGroundStep };
+const SILK: Record<string, Ground> = {
+  '': { file: 'silk-waves-sapphire', tint: 'scrim', opacity: 60 },
+  lime: { file: 'silk-waves-green', tint: 'scrim', opacity: 60 },
+  ember: { file: 'silk-waves-ember', tint: 'scrim', opacity: 60 },
+  iris: { file: 'silk-waves-violet', tint: 'scrim', opacity: 60 },
+  ash: { file: 'silk-waves-chocolate', tint: 'deep', opacity: 50 },
+  dusk: { file: 'silk-waves-graphite', tint: 'deep', opacity: 50 },
+  lagoon: { file: 'silk-waves-blue', tint: 'deep', opacity: 50 },
+  ochre: { file: 'silk-waves-ochre', tint: 'deep', opacity: 50 },
 };
-const silkFor = (brand: string) => `asset-examples/backgrounds/${SILK[brand] ?? 'violet-silk-waves'}.webp`;
+const groundFor = (brand: string) => SILK[brand] ?? SILK[''];
 
 /**
  * The title alone in the middle of a full-width image in the theme's colors
@@ -219,7 +223,14 @@ export const CenteredOnGround: Story = {
   render: (_args, { globals }) => (
     <Page>
       <div data-theme="dark" className="relative isolate flex min-h-svh flex-col bg-[var(--color-bg-surface-bg-surface-sunken)] text-[var(--color-text-text)] [color-scheme:dark]">
-        <ImageGround src={silkFor(String(globals.brand ?? ''))} tint={String(globals.brand) === 'lime' ? 'scrim' : 'deep'} tintOpacity={50} className="-z-10" />
+        <ImageGround src={`asset-examples/backgrounds/${groundFor(String(globals.brand ?? '')).file}.webp`} tint={groundFor(String(globals.brand ?? '')).tint} tintOpacity={groundFor(String(globals.brand ?? '')).opacity} className="-z-10" />
+        {/* A soft dark pool behind the text only, so the silk stays bright at
+            the edges while the title and the lead clear 3:1 and 4.5:1 over
+            the brightest streak behind them. */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_48%_42%_at_50%_54%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_82%,transparent)_0%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_55%,transparent)_55%,transparent_100%)]"
+        />
         <Header sticky={false} />
         <main id="main" tabIndex={-1} className="flex flex-1 outline-none">
           <Hero

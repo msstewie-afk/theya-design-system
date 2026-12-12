@@ -52,3 +52,9 @@ silk-waves-chocolate.webp	dark	little — busy	chocolate, coffee with milk, oran
 silk-waves-graphite.webp	dark	little — busy	graphite gray, orange glow (dusk)	under a deep tint only
 silk-waves-blue.webp	dark	little — busy	navy, blue, cyan glow (lagoon)	under a deep tint only
 silk-waves-ochre.webp	dark	little — busy	brown, ochre, orange glow (ochre)	under a deep tint only
+
+Made by Maria in ChatGPT from violet-silk-waves.webp for hero pattern 2 (12.12.2026). Bright: under a 60% scrim and a dark pool behind the text.
+silk-waves-sapphire.webp	dark	little — busy	navy, blue, cyan, gold (base theme)	scrim + text pool
+silk-waves-ember.webp	dark	little — busy	maroon, orange, violet (ember)	scrim + text pool
+silk-waves-violet.webp	dark	little — busy	violet, indigo, gold (iris)	scrim + text pool
+silk-waves-green.webp	dark	little — busy	green, lime, teal (lime)	scrim + text pool
