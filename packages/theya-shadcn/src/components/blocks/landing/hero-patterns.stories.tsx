@@ -673,8 +673,11 @@ export const Bento: Story = {
     <Page>
       <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
-        <section className="layout-grid py-8 lg:py-12" aria-labelledby="hp-bento-title">
-          <LayoutGrid>
+        {/* One grid only: LayoutGrid brings the page margin, so the section is a
+            plain wrapper (a second .layout-grid doubled the margin and broke the
+            line with the header). Rows part by the column gap. */}
+        <section className="py-8 lg:py-12" aria-labelledby="hp-bento-title">
+          <LayoutGrid className="gap-y-[var(--layout-grid-gap)]">
             <LayoutGridItem md={{ from: 1, to: 4 }} lg={{ from: 1, to: 6 }} className="md:row-start-1">
               <LandingCard surface="primary" className="flex h-full min-h-[22rem] flex-col justify-between gap-10 p-8 sm:p-10">
                 <h1 id="hp-bento-title" className="m-0 font-heading text-heading-2xl text-balance">
@@ -728,7 +731,7 @@ export const ObjectCentre: Story = {
     <Page>
       <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
-        <section className="layout-grid section-display relative isolate overflow-hidden" aria-labelledby="hp-object-title">
+        <section className="section-display relative isolate overflow-hidden" aria-labelledby="hp-object-title">
           <AmbientBlobs tone="primary" className="-z-10" />
           <LayoutGrid className="items-center gap-y-12">
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={{ from: 1, to: 4 }} className="lg:row-start-1">
