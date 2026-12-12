@@ -193,10 +193,9 @@ export const CenteredProduct: Story = {
 /* 2 · Centered over a ground --------------------------------------------- */
 
 /**
- * The same silk in each theme's colors (Maria 12.12). Lime, ember, iris and
- * the base theme: versions Maria made in ChatGPT, bright, so under a neutral
- * scrim at 60%. Ash, dusk, lagoon and ochre: recolored from the violet
- * original by scripts/recolor-silk.py, under the theme's deep tint.
+ * The same silk in each theme's colors (Maria 12.12), for
+ * every theme: versions Maria made in ChatGPT, under a neutral scrim at 60%.
+ * (The recolors from scripts/recolor-silk.py stay in the folder.)
  * `pool`: how dark the pool behind the text is (the sunken surface's share at
  * its centre). Set per theme at the lowest value where, over the brightest 2%
  * of the ground behind them, the title keeps 3:1 and the lead 4.5:1
@@ -208,10 +207,10 @@ const SILK: Record<string, Ground> = {
   lime: { file: 'silk-waves-green', tint: 'scrim', opacity: 60, pool: 68 },
   ember: { file: 'silk-waves-ember', tint: 'scrim', opacity: 60, pool: 24 },
   iris: { file: 'silk-waves-violet', tint: 'scrim', opacity: 60, pool: 40 },
-  ash: { file: 'silk-waves-chocolate', tint: 'deep', opacity: 50, pool: 68 },
-  dusk: { file: 'silk-waves-graphite', tint: 'deep', opacity: 50, pool: 12 },
-  lagoon: { file: 'silk-waves-blue', tint: 'deep', opacity: 50, pool: 16 },
-  ochre: { file: 'silk-waves-ochre', tint: 'deep', opacity: 50, pool: 16 },
+  ash: { file: 'silk-waves-cocoa', tint: 'scrim', opacity: 60, pool: 48 },
+  dusk: { file: 'silk-waves-slate', tint: 'scrim', opacity: 60, pool: 8 },
+  lagoon: { file: 'silk-waves-teal', tint: 'scrim', opacity: 60, pool: 48 },
+  ochre: { file: 'silk-waves-amber', tint: 'scrim', opacity: 60, pool: 40 },
 };
 const groundFor = (brand: string) => SILK[brand] ?? SILK[''];
 
