@@ -54,6 +54,12 @@ export interface HeroProps extends Omit<ComponentProps<'section'>, 'title'> {
   actions?: ReactNode;
   /** A quiet line under the actions: platforms, "No credit card needed". */
   note?: ReactNode;
+  /**
+   * Proof under the actions: faces and a rating, a row of numbers (StatsRow),
+   * a line of logos. A block, unlike `note`, so it can hold lists and groups.
+   * Centered, split and inset.
+   */
+  proof?: ReactNode;
   /** The product visual: compose it from Theya components rather than a screenshot. */
   media?: ReactNode;
   /** Heading level of the title. A page has one h1: the hero's. */
@@ -83,7 +89,10 @@ export interface HeroAccentProps extends ComponentProps<'em'> {
 
 const ACCENT: Record<NonNullable<HeroAccentProps['variant']>, string> = {
   weight: 'not-italic font-bold',
-  serif: 'font-display-serif text-[1.12em] italic leading-[0.82]',
+  // Regular weight: the line keeps the italic's own color when a theme sets
+  // its titles heavier (displayTitleWeight). The face is the theme's
+  // serifFont, EB Garamond by default and for Cyrillic.
+  serif: 'font-display-serif text-[1.12em] font-[400] italic leading-[0.82]',
   italic: 'italic',
 };
 
@@ -114,6 +123,7 @@ export function Hero({
   filters,
   actions,
   note,
+  proof,
   media,
   titleAs: Title = 'h1',
   links,
@@ -188,6 +198,11 @@ export function Hero({
         <div className={cn('flex gap-3 max-sm:flex-col max-sm:self-stretch sm:flex-wrap', filters ? 'mt-6' : 'mt-8', centered && 'sm:justify-center')}>{actions}</div>
       )}
       {note && <p className="m-0 mt-4 font-body text-body-s text-[var(--color-text-text-subtle)]">{note}</p>}
+      {proof && (
+        <div data-slot="hero-proof" className={cn('mt-8 max-w-full', centered && 'self-center')}>
+          {proof}
+        </div>
+      )}
     </div>
   );
 

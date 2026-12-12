@@ -94,5 +94,7 @@
       }
     ]
   },
-  "displayHeavyFont": "Paytone One"
+  "displayHeavyFont": "Paytone One",
+  "serifFont": "DM Serif Display",
+  "displayTitleWeight": 800
 }

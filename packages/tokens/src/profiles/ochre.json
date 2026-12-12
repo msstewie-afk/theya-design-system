@@ -114,5 +114,6 @@
       "text-text-subtler-on-tonal": "#665c55"
     }
   },
-  "displayHeavyFont": "Paytone One"
+  "displayHeavyFont": "Paytone One",
+  "serifFont": "Fraunces"
 }

@@ -45,3 +45,20 @@ gray-mist-mid.webp	mid	top left	gray, slate	soft blur, desaturated (ChatGPT)
 gray-mist-dark.webp	mid-dark	top left (dark text), right (white text)	graphite gray	soft blur, darker (ChatGPT)
 cool-blue-mist.webp	light-mid	left half	muted sky blue	soft blur (ChatGPT)
 glass-rings-object.webp	light	none (object to its left edge)	red, violet, blue on white	glass-rings cropped to the object, for ImageGround fill="edge"
+
+Recolored from violet-silk-waves.webp for hero pattern 2 (12.12.2026, Maria: each theme's own colors). scripts/recolor-silk.py maps luminance onto a palette ramp and the warm highlights onto the theme's glow.
+silk-waves-asphalt.webp	dark	little — busy	asphalt gray, lime glow (lime)	under a deep tint only
+silk-waves-chocolate.webp	dark	little — busy	chocolate, coffee with milk, orange glow (ash)	under a deep tint only
+silk-waves-graphite.webp	dark	little — busy	graphite gray, orange glow (dusk)	under a deep tint only
+silk-waves-blue.webp	dark	little — busy	navy, blue, cyan glow (lagoon)	under a deep tint only
+silk-waves-ochre.webp	dark	little — busy	brown, ochre, orange glow (ochre)	under a deep tint only
+
+Made by Maria in ChatGPT from violet-silk-waves.webp for hero pattern 2 (12.12.2026). Bright: under a 60% scrim and a dark pool behind the text.
+silk-waves-sapphire.webp	dark	little — busy	navy, blue, cyan, gold (base theme)	scrim + text pool
+silk-waves-ember.webp	dark	little — busy	maroon, orange, violet (ember)	scrim + text pool
+silk-waves-violet.webp	dark	little — busy	violet, indigo, gold (iris)	scrim + text pool
+silk-waves-green.webp	dark	little — busy	green, lime, teal (lime)	scrim + text pool
+silk-waves-cocoa.webp	dark	little — busy	chocolate, copper, orange (ash)	scrim + text pool; Maria, ChatGPT, 12.12
+silk-waves-slate.webp	dark	little — busy	slate blue-gray, bright orange (dusk)	scrim + text pool; Maria, ChatGPT, 12.12
+silk-waves-teal.webp	dark	little — busy	navy, teal, green (lagoon)	scrim + text pool; Maria, ChatGPT, 12.12
+silk-waves-amber.webp	dark	little — busy	black, amber, orange (ochre)	scrim + text pool; Maria, ChatGPT, 12.12 (second version, saturation 60%)

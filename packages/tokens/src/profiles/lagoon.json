@@ -110,5 +110,6 @@
       "text-text-danger": "#f9a3bd"
     }
   },
-  "displayHeavyFont": "Fredoka Heavy"
+  "displayHeavyFont": "Fredoka Heavy",
+  "serifFont": "Newsreader"
 }
