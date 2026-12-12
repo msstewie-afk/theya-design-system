@@ -199,17 +199,22 @@ export const CenteredProduct: Story = {
  * `pool`: how dark the pool behind the text is (the sunken surface's share at
  * its centre). Set per theme at the lowest value where, over the brightest 2%
  * of the ground behind them, the title keeps 3:1 and the lead 4.5:1
- * (measured 12.12; raise it if a ground changes).
+ * (measured 12.12; raise it if a ground changes). `spread`: the pool's
+ * width and height, centred a little lower (60%) to take in the buttons;
+ * wider in the base theme, dusk and lagoon, where a bright
+ * wave ran past the buttons (Maria 12.12) — there the pool is also strong
+ * enough that the brightest wave around the filled button is at most half
+ * the button's luminance, so the button reads first.
  */
-type Ground = { file: string; tint: 'deep' | 'scrim'; opacity: ImageGroundStep; pool: number };
+type Ground = { file: string; tint: 'deep' | 'scrim'; opacity: ImageGroundStep; pool: number; spread?: [string, string] };
 const SILK: Record<string, Ground> = {
-  '': { file: 'silk-waves-sapphire', tint: 'scrim', opacity: 60, pool: 32 },
+  '': { file: 'silk-waves-sapphire', tint: 'scrim', opacity: 60, pool: 48, spread: ['70%', '64%'] },
   lime: { file: 'silk-waves-green', tint: 'scrim', opacity: 60, pool: 68 },
   ember: { file: 'silk-waves-ember', tint: 'scrim', opacity: 60, pool: 24 },
   iris: { file: 'silk-waves-violet', tint: 'scrim', opacity: 60, pool: 40 },
   ash: { file: 'silk-waves-cocoa', tint: 'scrim', opacity: 60, pool: 48 },
-  dusk: { file: 'silk-waves-slate', tint: 'scrim', opacity: 60, pool: 8 },
-  lagoon: { file: 'silk-waves-teal', tint: 'scrim', opacity: 60, pool: 48 },
+  dusk: { file: 'silk-waves-slate', tint: 'scrim', opacity: 60, pool: 48, spread: ['70%', '64%'] },
+  lagoon: { file: 'silk-waves-teal', tint: 'scrim', opacity: 60, pool: 68, spread: ['70%', '64%'] },
   ochre: { file: 'silk-waves-amber', tint: 'scrim', opacity: 60, pool: 4 },
 };
 const groundFor = (brand: string) => SILK[brand] ?? SILK[''];
@@ -233,8 +238,8 @@ export const CenteredOnGround: Story = {
         <div
           aria-hidden
           data-slot="text-pool"
-          style={{ '--pool': `${groundFor(String(globals.brand ?? '')).pool}%` } as CSSProperties}
-          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_48%_42%_at_50%_54%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_var(--pool),transparent)_0%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_calc(var(--pool)*0.67),transparent)_55%,transparent_100%)]"
+          style={{ '--pool': `${groundFor(String(globals.brand ?? '')).pool}%`, '--pool-w': groundFor(String(globals.brand ?? '')).spread?.[0] ?? '48%', '--pool-h': groundFor(String(globals.brand ?? '')).spread?.[1] ?? '42%', '--pool-y': groundFor(String(globals.brand ?? '')).spread ? '60%' : '54%' } as CSSProperties}
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_var(--pool-w)_var(--pool-h)_at_50%_var(--pool-y),color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_var(--pool),transparent)_0%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_calc(var(--pool)*0.67),transparent)_55%,transparent_100%)]"
         />
         <Header sticky={false} />
         <main id="main" tabIndex={-1} className="flex flex-1 outline-none">
