@@ -210,7 +210,7 @@ const SILK: Record<string, Ground> = {
   ash: { file: 'silk-waves-cocoa', tint: 'scrim', opacity: 60, pool: 48 },
   dusk: { file: 'silk-waves-slate', tint: 'scrim', opacity: 60, pool: 8 },
   lagoon: { file: 'silk-waves-teal', tint: 'scrim', opacity: 60, pool: 48 },
-  ochre: { file: 'silk-waves-amber', tint: 'scrim', opacity: 60, pool: 12 },
+  ochre: { file: 'silk-waves-amber', tint: 'scrim', opacity: 60, pool: 4 },
 };
 const groundFor = (brand: string) => SILK[brand] ?? SILK[''];
 
