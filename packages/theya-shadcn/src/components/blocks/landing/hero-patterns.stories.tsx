@@ -192,6 +192,22 @@ export const CenteredProduct: Story = {
   play: hasOneH1,
 };
 
+/**
+ * An eyebrow in two light colors from the ground under it (Maria 12.12):
+ * the theme's gradient, kept light enough that both ends hold 4.5:1 there.
+ * Forced colors: plain system text (a clipped background would vanish).
+ */
+function GradientEyebrow({ from, to, children }: { from: string; to: string; children: ReactNode }) {
+  return (
+    <p
+      className="m-0 inline-block bg-clip-text font-body text-body-s font-semibold uppercase tracking-[0.08em] text-transparent forced-colors:bg-none forced-colors:text-[CanvasText]"
+      style={{ backgroundImage: `linear-gradient(90deg, ${from}, ${to})` }}
+    >
+      {children}
+    </p>
+  );
+}
+
 /* 2 · Centered over a ground --------------------------------------------- */
 
 /**
@@ -208,16 +224,16 @@ export const CenteredProduct: Story = {
  * enough that the brightest wave around the filled button is at most half
  * the button's luminance, so the button reads first.
  */
-type Ground = { file: string; tint: 'deep' | 'scrim'; opacity: ImageGroundStep; pool: number; spread?: [string, string] };
+type Ground = { file: string; tint: 'deep' | 'scrim'; opacity: ImageGroundStep; pool: number; spread?: [string, string]; eyebrow: [string, string] };
 const SILK: Record<string, Ground> = {
-  '': { file: 'silk-waves-sapphire', tint: 'scrim', opacity: 60, pool: 48, spread: ['70%', '64%'] },
-  lime: { file: 'silk-waves-green', tint: 'scrim', opacity: 60, pool: 68 },
-  ember: { file: 'silk-waves-ember', tint: 'scrim', opacity: 60, pool: 24 },
-  iris: { file: 'silk-waves-violet', tint: 'scrim', opacity: 60, pool: 40 },
-  ash: { file: 'silk-waves-cocoa', tint: 'scrim', opacity: 60, pool: 48 },
-  dusk: { file: 'silk-waves-slate', tint: 'scrim', opacity: 60, pool: 48, spread: ['70%', '64%'] },
-  lagoon: { file: 'silk-waves-teal', tint: 'scrim', opacity: 60, pool: 68, spread: ['70%', '64%'] },
-  ochre: { file: 'silk-waves-amber', tint: 'scrim', opacity: 60, pool: 4 },
+  '': { file: 'silk-waves-sapphire', tint: 'scrim', opacity: 60, pool: 48, spread: ['70%', '64%'], eyebrow: ['#1db0f9', '#f98927'] },
+  lime: { file: 'silk-waves-green', tint: 'scrim', opacity: 60, pool: 68, eyebrow: ['#66c705', '#05c796'] },
+  ember: { file: 'silk-waves-ember', tint: 'scrim', opacity: 60, pool: 24, eyebrow: ['#fa8c2c', '#e77efc'] },
+  iris: { file: 'silk-waves-violet', tint: 'scrim', opacity: 60, pool: 40, eyebrow: ['#be92fc', '#fb8653'] },
+  ash: { file: 'silk-waves-cocoa', tint: 'scrim', opacity: 60, pool: 48, eyebrow: ['#d79a5e', '#fb8756'] },
+  dusk: { file: 'silk-waves-slate', tint: 'scrim', opacity: 60, pool: 48, spread: ['70%', '64%'], eyebrow: ['#f8937f', '#9bb1cf'] },
+  lagoon: { file: 'silk-waves-teal', tint: 'scrim', opacity: 60, pool: 68, spread: ['70%', '64%'], eyebrow: ['#05c786', '#4cb2fa'] },
+  ochre: { file: 'silk-waves-amber', tint: 'scrim', opacity: 60, pool: 4, eyebrow: ['#d39605', '#fa7f42'] },
 };
 const groundFor = (brand: string) => SILK[brand] ?? SILK[''];
 
@@ -247,7 +263,11 @@ export const CenteredOnGround: Story = {
         <main id="main" tabIndex={-1} className="flex flex-1 outline-none">
           <Hero
             className="flex flex-1 items-center"
-            eyebrow="Studio · Since 2014"
+            eyebrow={
+              <GradientEyebrow from={groundFor(String(globals.brand ?? '')).eyebrow[0]} to={groundFor(String(globals.brand ?? '')).eyebrow[1]}>
+                Studio · Since 2014
+              </GradientEyebrow>
+            }
             titleSize="display"
             title="Quiet software for loud weeks"
             description="We design and build the tools a team opens every morning, and we stay on to look after them."
