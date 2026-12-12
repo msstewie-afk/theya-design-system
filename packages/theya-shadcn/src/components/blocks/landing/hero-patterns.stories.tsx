@@ -669,9 +669,14 @@ export const BigType: Story = {
  */
 export const Bento: Story = {
   name: '7 · Bento',
-  render: () => (
+  render: (_args, { globals }) => {
+    // Gradient themes: the panels sit on the theme's own canvas, as in Split;
+    // data-surface="card" gives the white cards back the theme's own ink.
+    const gradient = GRADIENT_THEMES.has(String(globals.brand ?? ''));
+    return (
     <Page>
-      <Header width="wide" />
+      <div className="min-h-svh" data-canvas={gradient ? 'gradient' : undefined} data-canvas-blooms={gradient ? '' : undefined}>
+      <Header width="wide" sticky={!gradient} />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
         {/* One grid only: LayoutGrid brings the page margin, so the section is a
             plain wrapper (a second .layout-grid doubled the margin and broke the
@@ -693,24 +698,27 @@ export const Bento: Story = {
             </LayoutGridItem>
             <LayoutGridItem md={{ from: 5, to: -1 }} lg={{ from: 7, to: -1 }} className="md:row-span-2 md:row-start-1">
               <MediaCard
+                data-surface="card"
                 className="h-full"
-                media={<img src="asset-examples/photos/team-meeting.webp" alt="" className="aspect-[4/5] size-full object-cover lg:aspect-auto" />}
+                media={<img src="asset-examples/photos/office-man.webp" alt="" className="aspect-[4/5] size-full object-cover lg:aspect-auto" />}
                 eyebrow="Field notes"
                 titleAs="h2"
                 title="How a 40-person studio dropped its 9 a.m. stand-up"
               />
             </LayoutGridItem>
             <LayoutGridItem md={{ from: 1, to: 2 }} lg={{ from: 1, to: 3 }} className="md:row-start-2">
-              <StatCard className="h-full" value="−38%" label="messages after 6 p.m." source="Across 1,200 teams, 2026" />
+              <StatCard data-surface="card" className="h-full" value="−38%" label="messages after 6 p.m." source="Across 1,200 teams, 2026" />
             </LayoutGridItem>
             <LayoutGridItem md={{ from: 3, to: 4 }} lg={{ from: 4, to: 6 }} className="md:row-start-2">
-              <FeatureCard className="h-full" titleAs="h2" title="Daily digest" description="One message at five with what changed in every thread you follow." />
+              <FeatureCard data-surface="card" className="h-full" titleAs="h2" title="Daily digest" description="One message at five with what changed in every thread you follow." />
             </LayoutGridItem>
           </LayoutGrid>
         </section>
       </main>
+      </div>
     </Page>
-  ),
+    );
+  },
   play: hasOneH1,
 };
 
