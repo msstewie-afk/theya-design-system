@@ -15,7 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { MegaMenu } from '../navigation/mega-menu';
 import { AmbientBlobs } from './ambient-blobs';
-import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoMiniLink, DemoProductLogo } from './demo-data';
+import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoProductLogo } from './demo-data';
 import { DeviceFrame } from './device-frame';
 import { Hero, HeroAccent } from './hero';
 import { ImageGround, type ImageGroundStep } from './image-ground';
@@ -723,9 +723,9 @@ export const Bento: Story = {
 /* 8 · Object in the middle ------------------------------------------------ */
 
 /**
- * One object in the middle (here a phone with the live product on it), a
+ * One object in the middle (here a cut-out figure on the page's ground), a
  * claim on each side, store buttons under the second. On a phone the
- * columns stack: claim, phone, claim.
+ * columns stack: claim, object, claim.
  *
  * Gap: no Hero layout for "object between two texts"; LayoutGrid places it.
  * Its spans are column numbers, so in an 18-column theme (ash) the three
@@ -733,29 +733,35 @@ export const Bento: Story = {
  */
 export const ObjectCentre: Story = {
   name: '8 · Object in the middle',
-  render: () => (
+  render: (_args, { globals }) => {
+    // Ash's grid has 6 columns from 768 px and 18 from 1024 px: the thirds
+    // are restated in its columns.
+    const ash = String(globals.brand) === 'ash';
+    return (
     <Page>
       <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
         <section className="section-display relative isolate overflow-hidden" aria-labelledby="hp-object-title">
           <AmbientBlobs tone="primary" className="-z-10" />
           <LayoutGrid className="items-center gap-y-12">
-            <LayoutGridItem md={{ from: 1, to: -1 }} lg={{ from: 1, to: 4 }} className="lg:row-start-1">
+            <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 1, to: 6 } : { from: 1, to: 4 }} className="lg:row-start-1">
               <h1 id="hp-object-title" className="m-0 font-heading text-heading-2xl text-balance">
                 A feed you finish
               </h1>
               <p className="m-0 mt-4 max-w-[26rem] font-body text-body-l text-[var(--color-text-text-subtle)]">Thirty posts a day from people you chose, then it says you are done.</p>
             </LayoutGridItem>
-            <LayoutGridItem md={{ from: 3, to: 6 }} lg={{ from: 5, to: 8 }} className="flex justify-center lg:row-start-1">
-              <DeviceFrame className="w-[280px]">
-                <div className="flex h-full flex-col gap-2 px-4 pb-5 pt-14 [&>*]:w-full">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <DemoMiniLink key={i} index={i} />
-                  ))}
-                </div>
-              </DeviceFrame>
+            <LayoutGridItem md={ash ? { from: 2, to: 5 } : { from: 3, to: 6 }} lg={ash ? { from: 7, to: 12 } : { from: 5, to: 8 }} className="flex justify-center lg:row-start-1">
+              {/* The object: a cut-out figure (transparent PNG), its cut edge
+                  faded into the page so it stands on any theme's ground. */}
+              <img
+                src="asset-examples/photos/object-robot.webp"
+                alt="A white and gold humanoid robot, seen from the waist up"
+                width={906}
+                height={1208}
+                className="h-auto w-[min(100%,26rem)] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+              />
             </LayoutGridItem>
-            <LayoutGridItem md={{ from: 1, to: -1 }} lg={{ from: 9, to: -1 }} className="lg:row-start-1">
+            <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 13, to: -1 } : { from: 9, to: -1 }} className="lg:row-start-1">
               <p className="m-0 font-heading text-heading-l text-balance">No ads, no counts, no infinite scroll.</p>
               <StoreButtons className="mt-6" show="both" appStore="#app-store" googlePlay="#google-play" size="md" />
             </LayoutGridItem>
@@ -763,6 +769,7 @@ export const ObjectCentre: Story = {
         </section>
       </main>
     </Page>
-  ),
+    );
+  },
   play: hasOneH1,
 };
