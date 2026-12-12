@@ -378,21 +378,22 @@ export const Split: Story = {
 /* 4 · Full-bleed photo, text at the foot ---------------------------------- */
 
 /**
- * A photo per theme (Maria 12.12, Pexels): dark at the top, so the header
+ * A still life per theme (Maria 12.12, generated in ChatGPT after Pinterest
+ * references; the first Pexels set stays in the folder): dark at the top, so the header
  * reads over it, and in the theme's colors. Kept to 2400 px wide.
  * `pool`: a dark pool at the bottom start corner, under the layout's own
  * scrim, set per theme at the lowest value where the title keeps 3:1 and the
  * lead 4.5:1 over the brightest 2% of the photo behind them.
  */
 const PHOTO: Record<string, { file: string; pool: number }> = {
-  '': { file: 'plate-chicken-dark', pool: 0 },
-  iris: { file: 'plate-chicken-dark', pool: 0 },
-  lime: { file: 'vegetables-tray-dark', pool: 0 },
-  lagoon: { file: 'plate-teal-sesame', pool: 8 },
-  dusk: { file: 'plate-chili-stone', pool: 0 },
-  ash: { file: 'chef-pouring-amber', pool: 0 },
-  ochre: { file: 'plates-seafood-dark', pool: 0 },
-  ember: { file: 'plate-smoke-orange', pool: 0 },
+  '': { file: 'still-blue-plates', pool: 0 },
+  iris: { file: 'still-plums-dark', pool: 0 },
+  lime: { file: 'still-limes-slate', pool: 0 },
+  lagoon: { file: 'still-teal-berries', pool: 0 },
+  dusk: { file: 'still-cinnamon-smoke', pool: 0 },
+  ash: { file: 'still-coffee-rust', pool: 56 },
+  ochre: { file: 'still-oranges-spice', pool: 8 },
+  ember: { file: 'still-pomegranates', pool: 0 },
 };
 const photoFor = (brand: string) => PHOTO[brand] ?? PHOTO[''];
 
