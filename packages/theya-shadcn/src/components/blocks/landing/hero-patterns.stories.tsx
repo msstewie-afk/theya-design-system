@@ -51,10 +51,11 @@ const hasOneH1: Story['play'] = async ({ canvasElement }) => {
 /* Shared pieces ----------------------------------------------------------- */
 
 /** The bar every pattern shares: logo, menu, "Log in" and the main action. */
-function Header({ sticky = true }: { sticky?: boolean }) {
+function Header({ sticky = true, width }: { sticky?: boolean; width?: 'default' | 'wide' }) {
   return (
     <SiteHeader
       sticky={sticky}
+      width={width}
       skipToId="main"
       logo={<DemoProductLogo />}
       nav={<MegaMenu items={DEMO_LANDING_MENU} layout="bar" />}
@@ -370,7 +371,7 @@ export const FullBleedPhoto: Story = {
     <Page>
       <div className="relative">
         <div data-theme="dark" className="absolute inset-x-0 top-0 z-30 [color-scheme:dark]">
-          <Header sticky={false} />
+          <Header sticky={false} width="wide" />
         </div>
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero
@@ -407,7 +408,7 @@ export const SearchFirst: Story = {
   name: '5 · Search first',
   render: () => (
     <Page>
-      <Header />
+      <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero
           layout="inset"
@@ -461,7 +462,7 @@ export const BigType: Story = {
   name: '6 · Big type',
   render: () => (
     <Page>
-      <Header />
+      <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none">
         <Hero
           layout="wordmark"
@@ -507,7 +508,7 @@ export const Bento: Story = {
   name: '7 · Bento',
   render: () => (
     <Page>
-      <Header />
+      <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
         <section className="layout-grid py-8 lg:py-12" aria-labelledby="hp-bento-title">
           <LayoutGrid>
@@ -562,7 +563,7 @@ export const ObjectCentre: Story = {
   name: '8 · Object in the middle',
   render: () => (
     <Page>
-      <Header />
+      <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
         <section className="layout-grid section-display relative isolate overflow-hidden" aria-labelledby="hp-object-title">
           <AmbientBlobs tone="primary" className="-z-10" />

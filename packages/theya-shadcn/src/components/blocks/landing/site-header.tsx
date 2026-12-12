@@ -32,6 +32,12 @@ export interface SiteHeaderProps extends ComponentProps<'header'> {
    * first stop in the Tab order, visible only when focused.
    */
   skipToId?: string;
+  /**
+   * The bar's column: `default` lines up with the centred and split heroes
+   * (container-display, 1200 px); `wide` with full-width ones — statement,
+   * wordmark, inset — and LayoutGrid's edges (container-display-wide, 1440 px).
+   */
+  width?: 'default' | 'wide';
 }
 
 /**
@@ -41,7 +47,7 @@ export interface SiteHeaderProps extends ComponentProps<'header'> {
  * On phones the navigation collapses to the MegaMenu's drawer button, moved
  * to the end of the bar.
  */
-export function SiteHeader({ logo, nav, mobileNav, actions, sticky = true, skipToId, className, ...props }: SiteHeaderProps) {
+export function SiteHeader({ logo, nav, mobileNav, actions, sticky = true, skipToId, width = 'default', className, ...props }: SiteHeaderProps) {
   const { t } = useTheyaI18n();
   const sentinel = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -87,7 +93,7 @@ export function SiteHeader({ logo, nav, mobileNav, actions, sticky = true, skipT
             {t.siteHeader.skipToContent}
           </a>
         )}
-        <div className="container-display flex h-16 items-center gap-3 md:gap-6">
+        <div className={cn(width === 'wide' ? 'container-display-wide' : 'container-display', 'flex h-16 items-center gap-3 md:gap-6')}>
           <div data-slot="site-header-logo" className="flex shrink-0 items-center">
             {logo}
           </div>
