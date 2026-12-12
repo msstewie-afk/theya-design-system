@@ -83,6 +83,19 @@ const config = {
   // The audit (packages/a11y-kit/review/auditor.md): stale reviews in a11y/manual.json and
   // the matrix's untested / partial cells; answers go back into a11y/manual.json.
   audit: {
+    // The history was squashed into one commit on 2026-12-10 (before publishing to
+    // npm): reviews older than that are not stale because of the squash. The 21
+    // components rewritten in the clean room that week are re-checked in full.
+    baseline: {
+      date: '2026-12-10',
+      why: 'rewritten in the clean room (2026-12)',
+      restale: [
+        'DataGrid', 'DataGridCell', 'DataGridToolbar', 'AreaChart', 'RangeBrush', 'Tree', 'CodeEditor',
+        'Carousel', 'TeamMemberList', 'StatsOverview', 'ListView', 'Sparkline', 'LineChart', 'BarChart',
+        'NotificationCenter', 'ActivityHistory', 'RouteTabs', 'ActionToast', 'KeyboardShortcuts',
+        'DotSeparator', 'ConfirmDialog',
+      ],
+    },
     async files(root) {
       return new Map((await this.targets(root)).map((t) => [t.name, [t.file]]));
     },

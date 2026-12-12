@@ -332,12 +332,24 @@ async function audit(cmd, { config, cwd, at, opt, positional, DRY, NO_ISSUES }) 
   if (cmd === 'audit-queue') {
     const files = await ac.files(cwd);
     const MAX_DIFF = 12000;
+    // config audit.baseline: { date, restale, why } — a point the code history restarts
+    // from (a squashed or rewritten history). Reviews older than it count as made on
+    // that day, so the squash itself doesn't make every review stale; the components
+    // in `restale` (rewritten there) are stale whatever their reviews' dates.
+    const baseline = ac.baseline ?? null;
+    const restaleFiles = new Set((baseline?.restale ?? []).flatMap((c) => files.get(c) ?? []).map((f) => path.relative(cwd, f)));
     const lastChange = (src, date) => {
+      if (baseline && src.some((f) => restaleFiles.has(f)) && date <= baseline.date) {
+        return { date: baseline.date, diff: `(${baseline.why ?? 'rewritten'} — no diff to the reviewed version: read the files)` };
+      }
+      const since = baseline && date < baseline.date ? baseline.date : date;
       // Strictly after the review's day: a change made that day is what the review looked at.
-      const log = git('log', '--format=%H %cs', `--after=${date}T23:59:59`, '--', ...src).trim().split('\n').filter(Boolean);
+      const log = git('log', '--format=%H %cs', `--after=${since}T23:59:59`, '--', ...src).trim().split('\n').filter(Boolean);
       if (!log.length) return null;
       const oldest = log[log.length - 1].split(' ')[0];
-      let diff = git('diff', `${oldest}~1`, 'HEAD', '--', ...src);
+      // The first commit of the history has no parent: diff against the empty tree.
+      const hasParent = git('rev-list', '--parents', '-n', '1', oldest).trim().split(' ').length > 1;
+      let diff = git('diff', hasParent ? `${oldest}~1` : '4b825dc642cb6eb9a060e54bf8d69288fbee4904', 'HEAD', '--', ...src);
       if (diff.length > MAX_DIFF) diff = diff.slice(0, MAX_DIFF) + `\n… (truncated: ${diff.length} characters; read the files)`;
       return { date: log[0].split(' ')[1], diff };
     };
