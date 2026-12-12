@@ -80,7 +80,9 @@ function NewsPill({ children, href = '#news' }: { children: ReactNode; href?: st
       data-surface="card"
       className="inline-flex items-center gap-2 rounded-[var(--size-border-radius-border-radius-4xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] py-1 pe-3 ps-1 font-body text-body-s font-medium text-[var(--color-text-text)] no-underline hover:border-[var(--color-border-border)]"
     >
-      <Badge tone="primary" appearance="filled">
+      {/* Concentric: the pill's radius less its 4 px inset, so the inner
+          corner is always the smaller one (square in ash, 1 px in iris). */}
+      <Badge tone="primary" appearance="filled" className="rounded-[max(0px,calc(var(--size-border-radius-border-radius-4xl)-4px))]">
         New
       </Badge>
       {children}
