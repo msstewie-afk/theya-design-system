@@ -383,15 +383,17 @@ export const Split: Story = {
  * reads over it, and in the theme's colors. Kept to 2400 px wide.
  * `pool`: a dark pool at the bottom start corner, under the layout's own
  * scrim, set per theme at the lowest value where the title keeps 3:1 and the
- * lead 4.5:1 over the brightest 2% of the photo behind them.
+ * lead 4.5:1 over the brightest 2% of the photo behind them. `bar`: the
+ * dark band behind the header, 70% by default; dusk takes 88, a bright cup
+ * sits under its logo.
  */
-const PHOTO: Record<string, { file: string; pool: number }> = {
+const PHOTO: Record<string, { file: string; pool: number; bar?: number }> = {
   '': { file: 'still-blue-plates', pool: 0 },
   iris: { file: 'still-plums-dark', pool: 0 },
   lime: { file: 'still-limes-slate', pool: 0 },
-  lagoon: { file: 'still-teal-berries', pool: 0 },
-  dusk: { file: 'still-cinnamon-smoke', pool: 0 },
-  ash: { file: 'still-coffee-rust', pool: 56 },
+  lagoon: { file: 'still-grapes-gray', pool: 0 },
+  dusk: { file: 'still-coffee-plums', pool: 0, bar: 88 },
+  ash: { file: 'still-coffee-rust', pool: 16 },
   ochre: { file: 'still-oranges-spice', pool: 8 },
   ember: { file: 'still-pomegranates', pool: 0 },
 };
@@ -410,7 +412,7 @@ export const FullBleedPhoto: Story = {
   render: (_args, { globals }) => (
     <Page>
       <div className="relative">
-        <div data-theme="dark" className="absolute inset-x-0 top-0 z-30 [color-scheme:dark]">
+        <div data-theme="dark" className="absolute inset-x-0 top-0 z-30 [color-scheme:dark]" style={{ '--bar-shade': `${photoFor(String(globals.brand ?? '')).bar ?? 70}%` } as CSSProperties}>
           {/* A soft dark band behind the bar, so logo and links read over any
               photo's top edge (a pepper, a lime, a pan handle). */}
           <div
@@ -422,6 +424,8 @@ export const FullBleedPhoto: Story = {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero
             layout="statement"
+            // Bona Nova Bold runs wide: in ash the title steps down a little so it keeps to two lines.
+            className={String(globals.brand) === 'ash' ? '[&_[data-slot=hero-title]]:max-w-[18ch] [&_[data-slot=hero-title]]:text-[calc(var(--display-display-xl-size)*0.86)]' : undefined}
             eyebrow="Field kitchen · Lisbon"
             title="Cook with what the market has today"
             description="Six seats, one table, a menu that changes with the morning's stalls."

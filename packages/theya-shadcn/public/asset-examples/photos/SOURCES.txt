@@ -49,3 +49,5 @@ still-cinnamon-smoke.webp	ChatGPT Image 12 Dec 2026, 19_26_34.png
 still-coffee-rust.webp	ChatGPT Image 12 Dec 2026, 19_36_38.png
 still-oranges-spice.webp	ChatGPT Image 12 Dec 2026, 19_27_28.png
 still-pomegranates.webp	ChatGPT Image 12 Dec 2026, 19_29_32.png
+still-grapes-gray.webp	ChatGPT Image 12 Dec 2026, 19_37_50.png
+still-coffee-plums.webp	ChatGPT Image 12 Dec 2026, 19_35_37.png
