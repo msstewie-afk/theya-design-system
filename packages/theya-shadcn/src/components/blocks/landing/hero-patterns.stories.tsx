@@ -605,6 +605,7 @@ export const SearchFirst: Story = {
  */
 const FILM_TONE: Record<string, string> = {
   '': 'blue',
+  theya: 'blue', // the toolbar's Theya item sends 'theya', a bare URL sends nothing
   iris: 'violet',
   lime: 'lime',
   dusk: 'slate',
