@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
-import { ArrowRight, ArrowUpRight, Calendar, MapPin, Search } from 'iconoir-react';
-import type { CSSProperties, ReactNode } from 'react';
+import { ArrowRight, ArrowUpRight, MapPin, Search } from 'iconoir-react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Avatar } from '../../ui/avatar';
 import { AvatarGroup } from '../../ui/avatar-group';
@@ -9,8 +9,10 @@ import { Badge } from '../../ui/badge';
 import { Button } from '../../ui/button';
 import { LayoutGrid, LayoutGridItem } from '../../ui/layout-grid';
 import { Rating } from '../../ui/rating';
+import { DatePicker, dateFieldTriggerClassName } from '../../ui/date-picker';
+import { MapView } from '../../ui/map-view';
+import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
-import { TextField } from '../../ui/text-field';
 import { MegaMenu } from '../navigation/mega-menu';
 import { AmbientBlobs } from './ambient-blobs';
 import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoMiniLink, DemoProductLogo } from './demo-data';
@@ -51,9 +53,10 @@ const hasOneH1: Story['play'] = async ({ canvasElement }) => {
 /* Shared pieces ----------------------------------------------------------- */
 
 /** The bar every pattern shares: logo, menu, "Log in" and the main action. */
-function Header({ sticky = true, width }: { sticky?: boolean; width?: 'default' | 'wide' }) {
+function Header({ sticky = true, width, className }: { sticky?: boolean; width?: 'default' | 'wide'; className?: string }) {
   return (
     <SiteHeader
+      className={className}
       sticky={sticky}
       width={width}
       skipToId="main"
@@ -456,58 +459,140 @@ export const FullBleedPhoto: Story = {
 /* 5 · Search first -------------------------------------------------------- */
 
 /**
+ * Grounds for pattern 5 (Maria 12.12): the gradient themes use their own
+ * canvas gradient; the others get one built the same way — a dark base with
+ * soft radial spots in the theme's colors — so white text holds on it.
+ */
+const SEARCH_GROUND: Record<string, { base: string; spots: [string, string][] }> = {
+  '': { base: '#0f1d4a', spots: [['#1f4fd1', '18% 30%'], ['#5b46c9', '78% 18%'], ['#0d77c2', '66% 88%'], ['#b8603e', '94% 62%']] },
+  iris: { base: '#1f0f3f', spots: [['#5a2cc0', '16% 28%'], ['#9a35b0', '82% 24%'], ['#33208a', '52% 92%'], ['#c2583e', '92% 70%']] },
+  lime: { base: '#171c18', spots: [['#33403a', '20% 30%'], ['#5b8a22', '82% 20%'], ['#294038', '60% 90%'], ['#7fa83a', '94% 64%']] },
+  ash: { base: '#1f130b', spots: [['#4e2d1b', '18% 30%'], ['#a85a22', '82% 22%'], ['#3a2416', '58% 90%'], ['#c4752e', '94% 66%']] },
+};
+function SearchGround({ brand }: { brand: string }) {
+  if (GRADIENT_THEMES.has(brand)) {
+    // The theme's own canvas: its base color under its spots.
+    return <div className="size-full bg-[var(--gradient-canvas-base)] [background-image:var(--gradient-canvas)]" />;
+  }
+  const g = SEARCH_GROUND[brand] ?? SEARCH_GROUND[''];
+  return (
+    <div
+      className="size-full"
+      style={{ backgroundColor: g.base, backgroundImage: g.spots.map(([color, at]) => `radial-gradient(48% 62% at ${at}, ${color}, transparent)`).join(', ') }}
+    />
+  );
+}
+
+const CABINS = [
+  { id: 'gerês', name: 'Gerês', address: 'Peneda-Gerês, 1 h 50', lng: -8.16, lat: 41.73 },
+  { id: 'douro', name: 'Douro valley', address: 'Pinhão, 1 h 30', lng: -7.55, lat: 41.19 },
+  { id: 'serra-estrela', name: 'Serra da Estrela', address: 'Manteigas, 2 h', lng: -7.54, lat: 40.4 },
+  { id: 'arrabida', name: 'Arrábida', address: 'Setúbal, 50 min', lng: -8.98, lat: 38.48 },
+  { id: 'alentejo', name: 'Alentejo coast', address: 'Vila Nova de Milfontes, 1 h 45', lng: -8.78, lat: 37.72 },
+];
+
+/** "Where": a field that opens a map; picking a place fills it. */
+function WhereField() {
+  const [open, setOpen] = useState(false);
+  const [place, setPlace] = useState<string | null>(null);
+  const picked = CABINS.find((c) => c.id === place);
+  return (
+    <div className="flex flex-col gap-2">
+      <label htmlFor="hp-where" className="font-body text-body-m font-medium text-[var(--color-text-text)]">
+        Where
+      </label>
+      <Popover open={open} onOpenChange={setOpen}>
+        <PopoverTrigger asChild>
+          <button id="hp-where" type="button" className={cn(dateFieldTriggerClassName, 'w-full justify-start gap-2')}>
+            <MapPin aria-hidden className="size-5 shrink-0 text-[var(--color-icon-icon-subtle)]" />
+            <span className={cn('truncate', !picked && 'text-[var(--color-text-text-subtler)]')}>{picked ? picked.name : 'Region or town'}</span>
+          </button>
+        </PopoverTrigger>
+        <PopoverContent align="start" className="w-[min(28rem,calc(100vw-2rem))] p-2">
+          <MapView
+            points={CABINS}
+            list="none"
+            height={280}
+            selectedId={place}
+            onSelectedChange={(id) => {
+              setPlace(id);
+              if (id) setOpen(false);
+            }}
+          />
+        </PopoverContent>
+      </Popover>
+    </div>
+  );
+}
+
+/**
  * When the main action is a query (travel, rentals, marketplaces): a short
- * title over a picture, and a search card that sits across the picture's
- * bottom edge. The card is a LandingCard with real fields and a role of
- * search.
+ * title over a ground in the theme's colors, and a search card across its
+ * bottom edge. The card is the theme's sunken surface, so it parts from the
+ * page and the white fields part from it. Where opens a map, When a calendar.
  *
  * Gap: no block for "a form card over the edge of a scene"; the overlap is
  * a negative margin here.
  */
 export const SearchFirst: Story = {
   name: '5 · Search first',
-  render: () => (
-    <Page>
-      <Header width="wide" />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero
-          layout="inset"
-          title="Find a cabin within two hours of the city"
-          description="Four hundred places to stay, each one checked by someone who slept there."
-          media={<img src="asset-examples/backgrounds/olive-blur.webp" alt="" />}
-        />
-        <div className="relative z-10 mx-auto -mt-16 max-w-[var(--display-container)] px-[var(--display-gutter)] sm:-mt-12">
-          <LandingCard className="p-4 sm:p-6">
-            <form role="search" aria-label="Find a cabin" className="grid grid-cols-1 items-end gap-4 md:grid-cols-[1.4fr_1fr_1fr_auto]" onSubmit={(e) => e.preventDefault()}>
-              <TextField label="Where" placeholder="Region or town" leftIcon={<MapPin />} widthSize="full" heightSize="lg" />
-              <TextField label="When" placeholder="Any weekend" leftIcon={<Calendar />} widthSize="full" heightSize="lg" />
-              <div className="flex flex-col gap-2">
-                <label htmlFor="hp-guests" className="font-body text-body-m font-medium text-[var(--color-text-text)]">
-                  Guests
-                </label>
-                <Select defaultValue="2" heightSize="lg">
-                  <SelectTrigger id="hp-guests" widthSize="full">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {['1', '2', '3', '4', '6'].map((n) => (
-                      <SelectItem key={n} value={n}>
-                        {n} {n === '1' ? 'guest' : 'guests'}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <Button type="submit" size="2xl" leftIcon={<Search />}>
-                Search
-              </Button>
-            </form>
-          </LandingCard>
-        </div>
-        <div className="h-24" />
-      </main>
-    </Page>
-  ),
+  render: (_args, { globals }) => {
+    const brand = String(globals.brand ?? '');
+    return (
+      <Page className="min-h-svh bg-[var(--color-bg-surface-bg-surface)]">
+        {/* The bar sits in the middle of the band above the scene: half the
+            gutter over it, half under it. */}
+        <Header width="wide" sticky={false} className="pt-[calc(var(--display-gutter)/2)]" />
+        <main id="main" tabIndex={-1} className="outline-none">
+          <Hero
+            layout="inset"
+            className="pt-[calc(var(--display-gutter)/2)] [&>div]:min-h-[min(52svh,30rem)] [&_[data-slot=hero-title]]:text-[calc(var(--text-heading-2xl)*1.18)]"
+            title="Find a cabin within two hours of the city"
+            description="Four hundred places to stay, each one checked by someone who slept there."
+            media={<SearchGround brand={brand} />}
+          />
+          <div className="relative z-10 mx-auto -mt-16 max-w-[var(--display-container)] px-[var(--display-gutter)] sm:-mt-12">
+            {/* Light: the sunken surface, so the card parts from the white page and
+                the white fields part from it. Dark: the overlay surface, a step
+                lighter than the page, with the dark fields on it (in lime the
+                page, the card and the fields share one dark value otherwise). */}
+            <LandingCard surface="sunken" className="p-4 shadow-elevation-md sm:p-6 [[data-theme=dark]_&]:bg-[var(--color-bg-surface-bg-surface-overlay)]">
+              <form role="search" aria-label="Find a cabin" className="grid grid-cols-1 items-end gap-4 md:grid-cols-[1.4fr_1fr_1fr_auto]" onSubmit={(e) => e.preventDefault()}>
+                <WhereField />
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="hp-when" className="font-body text-body-m font-medium text-[var(--color-text-text)]">
+                    When
+                  </label>
+                  <DatePicker id="hp-when" placeholder="Any weekend" className="w-full" />
+                </div>
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="hp-guests" className="font-body text-body-m font-medium text-[var(--color-text-text)]">
+                    Guests
+                  </label>
+                  <Select defaultValue="2">
+                    <SelectTrigger id="hp-guests" widthSize="full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {['1', '2', '3', '4', '6'].map((n) => (
+                        <SelectItem key={n} value={n}>
+                          {n} {n === '1' ? 'guest' : 'guests'}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <Button type="submit" size="xl" leftIcon={<Search />}>
+                  Search
+                </Button>
+              </form>
+            </LandingCard>
+          </div>
+          <div className="h-16" />
+        </main>
+      </Page>
+    );
+  },
   play: hasOneH1,
 };
 
