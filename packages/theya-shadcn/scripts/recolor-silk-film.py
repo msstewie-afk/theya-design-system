@@ -5,8 +5,8 @@
 # colour in the mid-tones than in the brightest highlights.
 import os, subprocess, numpy as np, cv2
 VID=os.path.join(os.path.dirname(__file__),'..','public','asset-examples','video')+'/'
-T = {'blue':(262,30,0.97,0),'violet':(305,30,0.97,0),'lime':(128,40,0.98,0),
-     'slate':(285,16,0.95,0),'teal':(200,22,0.96,0),'orange':(60,66,0.90,-2)}
+# blue, violet, lime and orange now come from stills (silk-film-from-still.py).
+T = {'slate':(285,16,0.95,0),'teal':(200,22,0.96,0)}
 def rec(bgr,h,c,ls,lo):
     lab=cv2.cvtColor(bgr,cv2.COLOR_BGR2LAB).astype(np.float32)
     Ln=np.clip(lab[...,0]/255*100*ls+lo,0,100); w=np.clip((100-Ln)/40,0.35,1.0)
