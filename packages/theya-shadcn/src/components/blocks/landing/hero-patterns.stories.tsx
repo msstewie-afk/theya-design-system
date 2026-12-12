@@ -670,20 +670,20 @@ export const BigType: Story = {
 export const Bento: Story = {
   name: '7 · Bento',
   render: (_args, { globals }) => {
-    // Gradient themes: the panels sit on the theme's own canvas, as in Split;
-    // data-surface="card" gives the white cards back the theme's own ink.
-    const gradient = GRADIENT_THEMES.has(String(globals.brand ?? ''));
+    // Ash has its own grid (6 columns from 768 px, 18 from 1024 px), so the
+    // spans are restated to keep the same proportions: title half, picture
+    // half, the two small cards sharing the title's half.
+    const ash = String(globals.brand) === 'ash';
     return (
     <Page>
-      <div className="min-h-svh" data-canvas={gradient ? 'gradient' : undefined} data-canvas-blooms={gradient ? '' : undefined}>
-      <Header width="wide" sticky={!gradient} />
+      <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
         {/* One grid only: LayoutGrid brings the page margin, so the section is a
             plain wrapper (a second .layout-grid doubled the margin and broke the
             line with the header). Rows part by the column gap. */}
         <section className="py-8 lg:py-12" aria-labelledby="hp-bento-title">
           <LayoutGrid className="gap-y-[var(--layout-grid-gap)]">
-            <LayoutGridItem md={{ from: 1, to: 4 }} lg={{ from: 1, to: 6 }} className="md:row-start-1">
+            <LayoutGridItem md={ash ? { from: 1, to: 3 } : { from: 1, to: 4 }} lg={ash ? { from: 1, to: 9 } : { from: 1, to: 6 }} className="md:row-start-1">
               <LandingCard surface="primary" className="flex h-full min-h-[22rem] flex-col justify-between gap-10 p-8 sm:p-10">
                 <h1 id="hp-bento-title" className="m-0 font-heading text-heading-2xl text-balance">
                   Team chat that stays on topic
@@ -696,9 +696,8 @@ export const Bento: Story = {
                 </div>
               </LandingCard>
             </LayoutGridItem>
-            <LayoutGridItem md={{ from: 5, to: -1 }} lg={{ from: 7, to: -1 }} className="md:row-span-2 md:row-start-1">
+            <LayoutGridItem md={ash ? { from: 4, to: -1 } : { from: 5, to: -1 }} lg={ash ? { from: 10, to: -1 } : { from: 7, to: -1 }} className={ash ? 'md:row-span-3 md:row-start-1 lg:row-span-2' : 'md:row-span-2 md:row-start-1'}>
               <MediaCard
-                data-surface="card"
                 className="h-full"
                 media={<img src="asset-examples/photos/office-man.webp" alt="" className="aspect-[4/5] size-full object-cover lg:aspect-auto" />}
                 eyebrow="Field notes"
@@ -706,16 +705,15 @@ export const Bento: Story = {
                 title="How a 40-person studio dropped its 9 a.m. stand-up"
               />
             </LayoutGridItem>
-            <LayoutGridItem md={{ from: 1, to: 2 }} lg={{ from: 1, to: 3 }} className="md:row-start-2">
-              <StatCard data-surface="card" className="h-full" value="−38%" label="messages after 6 p.m." source="Across 1,200 teams, 2026" />
+            <LayoutGridItem md={ash ? { from: 1, to: 3 } : { from: 1, to: 2 }} lg={ash ? { from: 1, to: 4 } : { from: 1, to: 3 }} className="md:row-start-2">
+              <StatCard className="h-full" value="−38%" label="messages after 6 p.m." source="Across 1,200 teams, 2026" />
             </LayoutGridItem>
-            <LayoutGridItem md={{ from: 3, to: 4 }} lg={{ from: 4, to: 6 }} className="md:row-start-2">
-              <FeatureCard data-surface="card" className="h-full" titleAs="h2" title="Daily digest" description="One message at five with what changed in every thread you follow." />
+            <LayoutGridItem md={ash ? { from: 1, to: 3 } : { from: 3, to: 4 }} lg={ash ? { from: 5, to: 9 } : { from: 4, to: 6 }} className={ash ? 'md:row-start-3 lg:row-start-2' : 'md:row-start-2'}>
+              <FeatureCard className="h-full" titleAs="h2" title="Daily digest" description="One message at five with what changed in every thread you follow." />
             </LayoutGridItem>
           </LayoutGrid>
         </section>
       </main>
-      </div>
     </Page>
     );
   },
