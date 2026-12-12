@@ -619,6 +619,7 @@ export const BigType: Story = {
     // recolor in their own tone (scripts/recolor-silk-film.py).
     const tone = FILM_TONE[String(globals.brand ?? '')];
     const film = `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
+    // ?v=2: the tone files were replaced under the same names; skip stale caches.
     return (
     <Page>
       <Header width="wide" />
@@ -641,7 +642,7 @@ export const BigType: Story = {
           media={
             <MediaStage
               key={film}
-              video={{ src: `${film}.mp4`, poster: `${film}-poster.jpg` }}
+              video={{ src: `${film}.mp4?v=2`, poster: `${film}-poster.jpg?v=2` }}
               caption="Winter line, woven in the Minho"
               label="Winter line film"
               storageKey={false}
