@@ -603,9 +603,23 @@ export const SearchFirst: Story = {
  * sections in numbered columns, one sentence and the action, then a moving
  * picture with a Pause button. Hero's `wordmark` layout and MediaStage.
  */
+const FILM_TONE: Record<string, string> = {
+  '': 'blue',
+  iris: 'violet',
+  lime: 'lime',
+  dusk: 'slate',
+  lagoon: 'teal',
+  ember: 'orange',
+};
+
 export const BigType: Story = {
   name: '6 · Big type',
-  render: () => (
+  render: (_args, { globals }) => {
+    // The cream film suits ochre and ash; the other themes get a light
+    // recolor in their own tone (scripts/recolor-silk-film.py).
+    const tone = FILM_TONE[String(globals.brand ?? '')];
+    const film = `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
+    return (
     <Page>
       <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none">
@@ -626,7 +640,8 @@ export const BigType: Story = {
           }
           media={
             <MediaStage
-              video={{ src: 'asset-examples/video/silk-slow-zoom.mp4', poster: 'asset-examples/video/silk-slow-zoom-poster.jpg' }}
+              key={film}
+              video={{ src: `${film}.mp4`, poster: `${film}-poster.jpg` }}
               caption="Winter line, woven in the Minho"
               label="Winter line film"
               storageKey={false}
@@ -635,7 +650,8 @@ export const BigType: Story = {
         />
       </main>
     </Page>
-  ),
+    );
+  },
   play: hasOneH1,
 };
 

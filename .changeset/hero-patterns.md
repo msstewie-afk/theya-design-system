@@ -11,3 +11,5 @@ Hero pattern 1 lies on the theme's gradient in gradient themes (dusk, lagoon, oc
 Landing titles (heading-3xl/2xl in data-scale="display", display-xl/2xl) take the theme's `--display-title-weight`; HeroAccent's serif line is set at regular weight, so it keeps its own color under a heavier title.
 
 SiteHeader `width`: `default` (container-display, 1200 px, for centred and split heroes) or `wide` (container-display-wide, 1440 px), so the bar lines up with full-width heroes — statement, wordmark, inset — and with LayoutGrid's edges.
+
+Wordmark refits when a theme switch swaps its face (it kept the previous face's size). Big type pattern: the silk film recolored per theme.

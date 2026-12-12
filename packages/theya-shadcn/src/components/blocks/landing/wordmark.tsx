@@ -49,10 +49,20 @@ export function Wordmark({ children, as: Tag = 'p', crop = 'none', caps = true, 
       word.style.marginTop = crop === 'top' ? `${-size * 0.24}px` : '';
     };
     fit();
+    // Refit when the container resizes, and when the word itself changes
+    // width at the same size: a theme switch swaps the face (and its weight
+    // or tracking) without resizing the container. fit() lands on a stable
+    // width, so observing the word does not loop.
     const ro = new ResizeObserver(fit);
     ro.observe(el);
-    document.fonts?.ready.then(fit).catch(() => {});
-    return () => ro.disconnect();
+    ro.observe(word);
+    const fonts = document.fonts;
+    fonts?.ready.then(fit).catch(() => {});
+    fonts?.addEventListener?.('loadingdone', fit);
+    return () => {
+      ro.disconnect();
+      fonts?.removeEventListener?.('loadingdone', fit);
+    };
   }, [children, caps, crop, textClassName]);
 
   return (

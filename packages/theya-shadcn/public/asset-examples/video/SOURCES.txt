@@ -1,1 +1,2 @@
 silk-slow-zoom.mp4, silk-slow-zoom-poster.jpg — made in-repo with ffmpeg (a slow zoom) from backgrounds/cream-silk-ribbons.webp; see backgrounds/SOURCES.txt for the picture's source.
+silk-slow-zoom-{blue,violet,lime,slate,teal,orange}.mp4 and -poster.jpg — the same film recolored per theme with scripts/recolor-silk-film.py (LAB: shading kept, hue and chroma set).
