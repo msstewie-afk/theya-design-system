@@ -378,6 +378,25 @@ export const Split: Story = {
 /* 4 · Full-bleed photo, text at the foot ---------------------------------- */
 
 /**
+ * A photo per theme (Maria 12.12, Pexels): dark at the top, so the header
+ * reads over it, and in the theme's colors. Kept to 2400 px wide.
+ * `pool`: a dark pool at the bottom start corner, under the layout's own
+ * scrim, set per theme at the lowest value where the title keeps 3:1 and the
+ * lead 4.5:1 over the brightest 2% of the photo behind them.
+ */
+const PHOTO: Record<string, { file: string; pool: number }> = {
+  '': { file: 'plate-chicken-dark', pool: 0 },
+  iris: { file: 'plate-chicken-dark', pool: 0 },
+  lime: { file: 'vegetables-tray-dark', pool: 0 },
+  lagoon: { file: 'plate-teal-sesame', pool: 8 },
+  dusk: { file: 'plate-chili-stone', pool: 0 },
+  ash: { file: 'chef-pouring-amber', pool: 0 },
+  ochre: { file: 'plates-seafood-dark', pool: 0 },
+  ember: { file: 'plate-smoke-orange', pool: 0 },
+};
+const photoFor = (brand: string) => PHOTO[brand] ?? PHOTO[''];
+
+/**
  * A photo edge to edge, the header transparent over it, the phrase at the
  * bottom start corner, the action at the bottom end. Hero's `statement`
  * layout does the scene and its scrim.
@@ -387,10 +406,16 @@ export const Split: Story = {
  */
 export const FullBleedPhoto: Story = {
   name: '4 · Full-bleed photo, text at the foot',
-  render: () => (
+  render: (_args, { globals }) => (
     <Page>
       <div className="relative">
         <div data-theme="dark" className="absolute inset-x-0 top-0 z-30 [color-scheme:dark]">
+          {/* A soft dark band behind the bar, so logo and links read over any
+              photo's top edge (a pepper, a lime, a pan handle). */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_var(--bar-shade,70%),transparent),transparent)]"
+          />
           <Header sticky={false} width="wide" />
         </div>
         <main id="main" tabIndex={-1} className="outline-none">
@@ -404,7 +429,17 @@ export const FullBleedPhoto: Story = {
                 Book a seat
               </Button>
             }
-            media={<img src="asset-examples/photos/hands-dough.webp" alt="" />}
+            media={
+              <>
+                <img src={`asset-examples/photos/${photoFor(String(globals.brand ?? '')).file}.webp`} alt="" />
+                <div
+                  aria-hidden
+                  data-slot="text-pool"
+                  style={{ '--pool': `${photoFor(String(globals.brand ?? '')).pool}%` } as CSSProperties}
+                  className="absolute inset-0 bg-[radial-gradient(ellipse_75%_65%_at_22%_82%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_var(--pool),transparent)_0%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_calc(var(--pool)*0.67),transparent)_55%,transparent_100%)]"
+                />
+              </>
+            }
           />
         </main>
       </div>

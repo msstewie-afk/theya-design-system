@@ -30,3 +30,12 @@ portrait-07.webp	pexels-sandro-tavares-260503371-17381481.jpg
 portrait-08.webp	pexels-shootsaga-31695306.jpg
 portrait-09.webp	pexels-timur-weber-8560313.jpg
 portrait-10.webp	pexels-vincent-santamaria-194760512-37148282.jpg
+
+# Hero pattern 4 grounds (Maria, 12.12.2026)
+plate-chicken-dark.webp	pexels-kamrujjamanjewel-24866509.jpg
+plates-seafood-dark.webp	pexels-4louette-5185693.jpg
+plate-chili-stone.webp	pexels-huzaifabukhari-16845755.jpg
+plate-teal-sesame.webp	pexels-dbaler-39022491.jpg	landscape crop from the top of the portrait
+chef-pouring-amber.webp	pexels-yente-van-eynde-1263034-2403392.jpg
+plate-smoke-orange.webp	pexels-iabdulrehmanbaig-37911535.jpg
+vegetables-tray-dark.webp	pexels-jahratreza-41076507.jpg
