@@ -98,7 +98,7 @@ export function NavigationMenuTrigger({ className, children, ...props }: React.C
     <NavigationMenuPrimitive.Trigger
       className={cn(
         'group inline-flex h-9 w-max items-center justify-center gap-1',
-        'rounded-[var(--size-border-radius-border-radius-md)] bg-[var(--color-bg-surface-bg-surface)]',
+        'rounded-[var(--size-border-radius-border-radius-md)] bg-transparent',
         'px-3 py-2 font-body text-body-m font-medium text-[var(--color-text-text)] outline-none cursor-pointer',
         'transition-colors duration-standard ease-enter motion-reduce:transition-none',
         'hover:bg-[var(--color-bg-neutral-bg-neutral-subtle)]',

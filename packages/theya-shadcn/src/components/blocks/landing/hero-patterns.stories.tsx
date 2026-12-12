@@ -73,8 +73,10 @@ function Header({ sticky = true }: { sticky?: boolean }) {
 /** "New" pill above a title: a link to the news it announces. */
 function NewsPill({ children, href = '#news' }: { children: ReactNode; href?: string }) {
   return (
+    // data-surface="card": a white pill with the theme's ink, also on a gradient canvas.
     <a
       href={href}
+      data-surface="card"
       className="inline-flex items-center gap-2 rounded-full border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] py-1 pe-3 ps-1 font-body text-body-s font-medium text-[var(--color-text-text)] no-underline hover:border-[var(--color-border-border)]"
     >
       <Badge tone="primary" appearance="filled">
@@ -121,47 +123,67 @@ function Page({ children, className }: { children: ReactNode; className?: string
 /* 1 · Centered, product below ------------------------------------------- */
 
 /**
+ * Themes with a gradient (profile field `gradient`, PROFILES.md "Gradient
+ * canvas"). A product knows its theme and sets data-canvas itself; the story
+ * reads the toolbar's theme so one story shows both grounds.
+ */
+const GRADIENT_THEMES = new Set(['dusk', 'lagoon', 'ochre', 'ember']);
+
+/**
  * The most common scheme (11 of 60): a pill with news, a two-line title, one
  * sentence, two actions, proof, and the product right under it in a browser
- * frame, then the logo band. Here the product is live Theya components, and
- * AmbientBlobs gives the field some light.
+ * frame, then the logo band. The product is live Theya components.
+ *
+ * Ground: in a gradient theme (dusk, lagoon, ochre, ember) the header and
+ * the hero lie on the theme's gradient with its light patches
+ * (data-canvas="gradient" + data-canvas-blooms); text and buttons on it turn
+ * to the gradient's ink, the browser frame keeps the theme's own colors. In
+ * other themes, the page surface with AmbientBlobs.
  *
  * Hero's `proof` slot (added for these patterns) holds the faces and stars:
  * `note` is a paragraph and cannot hold a group.
  */
 export const CenteredProduct: Story = {
   name: '1 · Centered, product below',
-  render: () => (
-    <Page>
-      <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero
-          className="pt-12 lg:pt-16"
-          backdrop={<AmbientBlobs tone="primary" />}
-          eyebrow={<NewsPill>Import from any browser</NewsPill>}
-          title={
-            <>
-              Save what you read,
-              <HeroAccent variant="serif" line>
-                find it again
-              </HeroAccent>
-            </>
-          }
-          description="Sort pages into folders as you save them, and find any of them again by a word you remember."
-          actions={primaryActions}
-          proof={<Proof />}
-          media={
-            <DeviceFrame type="browser" url="daybook.app/reading" className="mx-auto max-w-[60rem]">
-              <BookmarksPreview floating={false} />
-            </DeviceFrame>
-          }
-        />
+  render: (_args, { globals }) => {
+    const gradient = GRADIENT_THEMES.has(String(globals.brand ?? ''));
+    return (
+      <Page>
+        <div data-canvas={gradient ? 'gradient' : undefined} data-canvas-blooms={gradient ? '' : undefined}>
+          {/* On the gradient the header stays put: once scrolled, a sticky
+              bar takes the page surface, and the canvas's white ink would
+              sit on it. */}
+          <Header sticky={!gradient} />
+          <main id="main" tabIndex={-1} className="outline-none">
+            <Hero
+              className="pt-12 lg:pt-16"
+              backdrop={gradient ? undefined : <AmbientBlobs tone="primary" />}
+              eyebrow={<NewsPill>Import from any browser</NewsPill>}
+              title={
+                <>
+                  Save what you read,
+                  <HeroAccent variant="serif" line>
+                    find it again
+                  </HeroAccent>
+                </>
+              }
+              description="Sort pages into folders as you save them, and find any of them again by a word you remember."
+              actions={primaryActions}
+              proof={<Proof />}
+              media={
+                <DeviceFrame type="browser" url="daybook.app/reading" className="mx-auto max-w-[60rem]">
+                  <BookmarksPreview floating={false} />
+                </DeviceFrame>
+              }
+            />
+          </main>
+        </div>
         <LogoStrip label="Readers at more than 2,000 teams keep their links here">
           <DemoLogos />
         </LogoStrip>
-      </main>
-    </Page>
-  ),
+      </Page>
+    );
+  },
   play: hasOneH1,
 };
 
