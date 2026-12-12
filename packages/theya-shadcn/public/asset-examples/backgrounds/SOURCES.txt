@@ -61,4 +61,4 @@ silk-waves-green.webp	dark	little — busy	green, lime, teal (lime)	scrim + text
 silk-waves-cocoa.webp	dark	little — busy	chocolate, copper, orange (ash)	scrim + text pool; Maria, ChatGPT, 12.12
 silk-waves-slate.webp	dark	little — busy	slate blue-gray, bright orange (dusk)	scrim + text pool; Maria, ChatGPT, 12.12
 silk-waves-teal.webp	dark	little — busy	navy, teal, green (lagoon)	scrim + text pool; Maria, ChatGPT, 12.12
-silk-waves-amber.webp	mid	little — busy	amber, orange, yellow (ochre)	scrim + text pool; Maria, ChatGPT, 12.12
+silk-waves-amber.webp	dark	little — busy	black, amber, orange (ochre)	scrim + text pool; Maria, ChatGPT, 12.12 (second version)
