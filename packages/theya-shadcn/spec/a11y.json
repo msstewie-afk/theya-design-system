@@ -190,9 +190,8 @@
         "verified": 103
       },
       "patternCounts": {
-        "verified": 48,
-        "n/a": 14,
-        "untested": 5
+        "verified": 53,
+        "n/a": 14
       }
     },
     {
@@ -295,10 +294,10 @@
         "partial": 2
       },
       "patternCounts": {
-        "verified": 52,
+        "verified": 53,
         "n/a": 9,
-        "untested": 3,
-        "partial": 3
+        "partial": 3,
+        "untested": 2
       }
     },
     {
@@ -314,8 +313,8 @@
         "a11y-auto"
       ],
       "counts": {
-        "verified": 155,
-        "partial": 9
+        "verified": 156,
+        "partial": 8
       },
       "patternCounts": {
         "verified": 63,
@@ -343,7 +342,7 @@
       "patternCounts": {
         "n/a": 54,
         "verified": 12,
-        "untested": 1
+        "partial": 1
       }
     },
     {
@@ -430,8 +429,8 @@
       },
       "patternCounts": {
         "n/a": 60,
-        "verified": 5,
-        "untested": 2
+        "verified": 6,
+        "untested": 1
       }
     },
     {
@@ -453,8 +452,8 @@
       },
       "patternCounts": {
         "n/a": 63,
-        "partial": 3,
-        "verified": 1
+        "partial": 2,
+        "verified": 2
       }
     },
     {
@@ -534,8 +533,7 @@
       },
       "patternCounts": {
         "n/a": 33,
-        "verified": 31,
-        "partial": 3
+        "verified": 34
       }
     },
     {
@@ -561,13 +559,11 @@
       ],
       "counts": {
         "n/a": 69,
-        "verified": 94,
-        "untested": 1
+        "verified": 95
       },
       "patternCounts": {
-        "verified": 50,
-        "n/a": 15,
-        "untested": 2
+        "verified": 52,
+        "n/a": 15
       }
     },
     {
@@ -3088,7 +3084,7 @@
         "2.4.3": "verified",
         "2.4.4": "n/a",
         "2.4.5": "product",
-        "2.4.6": "untested",
+        "2.4.6": "verified",
         "2.4.7": "verified",
         "2.4.11": "n/a",
         "2.5.1": "n/a",
@@ -13453,7 +13449,7 @@
         "1.4.5": "product",
         "1.4.10": "verified",
         "1.4.11": "n/a",
-        "1.4.12": "partial",
+        "1.4.12": "verified",
         "1.4.13": "n/a",
         "2.1.1": "n/a",
         "2.1.2": "n/a",
@@ -18972,13 +18968,13 @@
         "1.3.3": "product",
         "1.3.4": "library",
         "1.3.5": "n/a",
-        "1.4.1": "untested",
+        "1.4.1": "verified",
         "1.4.2": "product",
         "1.4.3": "verified",
         "1.4.4": "untested",
         "1.4.5": "product",
         "1.4.10": "untested",
-        "1.4.11": "untested",
+        "1.4.11": "partial",
         "1.4.12": "partial",
         "1.4.13": "n/a",
         "2.1.1": "partial",
@@ -18990,9 +18986,9 @@
         "2.4.1": "product",
         "2.4.2": "product",
         "2.4.3": "untested",
-        "2.4.4": "partial",
+        "2.4.4": "verified",
         "2.4.5": "product",
-        "2.4.6": "untested",
+        "2.4.6": "verified",
         "2.4.7": "untested",
         "2.4.11": "n/a",
         "2.5.1": "n/a",
@@ -19846,7 +19842,7 @@
         "1.4.4": "verified",
         "1.4.5": "product",
         "1.4.10": "verified",
-        "1.4.11": "partial",
+        "1.4.11": "verified",
         "1.4.12": "verified",
         "1.4.13": "n/a",
         "2.1.1": "partial",
@@ -20101,7 +20097,7 @@
         "1.3.3": "product",
         "1.3.4": "library",
         "1.3.5": "n/a",
-        "1.4.1": "untested",
+        "1.4.1": "verified",
         "1.4.2": "product",
         "1.4.3": "verified",
         "1.4.4": "untested",
@@ -20109,12 +20105,12 @@
         "1.4.10": "untested",
         "1.4.11": "untested",
         "1.4.12": "partial",
-        "1.4.13": "untested",
+        "1.4.13": "partial",
         "2.1.1": "partial",
         "2.1.2": "untested",
         "2.1.4": "n/a",
-        "2.2.1": "untested",
-        "2.2.2": "partial",
+        "2.2.1": "verified",
+        "2.2.2": "verified",
         "2.3.1": "library",
         "2.4.1": "product",
         "2.4.2": "product",
@@ -20715,7 +20711,7 @@
         "1.3.3": "product",
         "1.3.4": "library",
         "1.3.5": "n/a",
-        "1.4.1": "untested",
+        "1.4.1": "verified",
         "1.4.2": "product",
         "1.4.3": "verified",
         "1.4.4": "verified",
@@ -20801,7 +20797,7 @@
         "1.3.3": "product",
         "1.3.4": "library",
         "1.3.5": "n/a",
-        "1.4.1": "untested",
+        "1.4.1": "verified",
         "1.4.2": "product",
         "1.4.3": "verified",
         "1.4.4": "verified",
@@ -20819,7 +20815,7 @@
         "2.4.1": "product",
         "2.4.2": "product",
         "2.4.3": "verified",
-        "2.4.4": "partial",
+        "2.4.4": "verified",
         "2.4.5": "product",
         "2.4.6": "n/a",
         "2.4.7": "verified",
@@ -20888,7 +20884,7 @@
         "1.3.3": "product",
         "1.3.4": "library",
         "1.3.5": "n/a",
-        "1.4.1": "untested",
+        "1.4.1": "verified",
         "1.4.2": "product",
         "1.4.3": "verified",
         "1.4.4": "untested",
@@ -20906,9 +20902,9 @@
         "2.4.1": "product",
         "2.4.2": "product",
         "2.4.3": "untested",
-        "2.4.4": "partial",
+        "2.4.4": "verified",
         "2.4.5": "product",
-        "2.4.6": "untested",
+        "2.4.6": "verified",
         "2.4.7": "untested",
         "2.4.11": "n/a",
         "2.5.1": "n/a",
