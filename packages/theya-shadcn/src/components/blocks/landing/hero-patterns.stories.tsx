@@ -546,7 +546,7 @@ export const SearchFirst: Story = {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero
             layout="inset"
-            className="pt-[calc(var(--display-gutter)/2)] [&>div]:min-h-[min(52svh,30rem)] [&_[data-slot=hero-title]]:text-[calc(var(--text-heading-2xl)*1.18)]"
+            className="pt-[calc(var(--display-gutter)/2)] [&>div]:min-h-[min(60svh,35rem)] [&>div>div:has([data-slot=hero-title])]:max-w-[56rem] [&_[data-slot=hero-title]]:text-[calc(var(--text-heading-2xl)*1.18)]"
             title="Find a cabin within two hours of the city"
             description="Four hundred places to stay, each one checked by someone who slept there."
             media={<SearchGround brand={brand} />}
