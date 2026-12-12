@@ -74,10 +74,11 @@ function Header({ sticky = true }: { sticky?: boolean }) {
 function NewsPill({ children, href = '#news' }: { children: ReactNode; href?: string }) {
   return (
     // data-surface="card": a white pill with the theme's ink, also on a gradient canvas.
+    // radius-4xl: a pill where the theme is round, 5 px in iris, square in ash.
     <a
       href={href}
       data-surface="card"
-      className="inline-flex items-center gap-2 rounded-full border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] py-1 pe-3 ps-1 font-body text-body-s font-medium text-[var(--color-text-text)] no-underline hover:border-[var(--color-border-border)]"
+      className="inline-flex items-center gap-2 rounded-[var(--size-border-radius-border-radius-4xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] py-1 pe-3 ps-1 font-body text-body-s font-medium text-[var(--color-text-text)] no-underline hover:border-[var(--color-border-border)]"
     >
       <Badge tone="primary" appearance="filled">
         New

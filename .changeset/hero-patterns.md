@@ -7,3 +7,5 @@ Hero patterns: eight first-screen schemes in Storybook (Patterns: Landing/Hero p
 Fix: `cn()` kept a heading's color class and dropped `text-display-xl` / `text-display-2xl` (or the reverse) when both were on one element. A display-size Hero title on a dark ground lost its color and showed the page's dark text; the statement layout's title lost its display size.
 
 Hero pattern 1 lies on the theme's gradient in gradient themes (dusk, lagoon, ochre, ember). For that: DeviceFrame `browser` keeps the theme's own colors on a gradient canvas (data-surface="card", as the phone's page screen already did), and NavigationMenuTrigger has a transparent fill instead of the page surface, so the menu bar sits on any ground.
+
+Landing titles (heading-3xl/2xl in data-scale="display", display-xl/2xl) take the theme's `--display-title-weight`; HeroAccent's serif line is set at regular weight, so it keeps its own color under a heavier title.

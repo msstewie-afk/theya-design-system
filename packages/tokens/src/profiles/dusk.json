@@ -109,5 +109,6 @@
       "text-text-danger": "#f9a3bd"
     }
   },
-  "displayHeavyFont": "Bowlby One"
+  "displayHeavyFont": "Bowlby One",
+  "serifFont": "Instrument Serif"
 }

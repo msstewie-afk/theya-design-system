@@ -89,7 +89,10 @@ export interface HeroAccentProps extends ComponentProps<'em'> {
 
 const ACCENT: Record<NonNullable<HeroAccentProps['variant']>, string> = {
   weight: 'not-italic font-bold',
-  serif: 'font-display-serif text-[1.12em] italic leading-[0.82]',
+  // Regular weight: the line keeps the italic's own color when a theme sets
+  // its titles heavier (displayTitleWeight). The face is the theme's
+  // serifFont, EB Garamond by default and for Cyrillic.
+  serif: 'font-display-serif text-[1.12em] font-[400] italic leading-[0.82]',
   italic: 'italic',
 };
 
