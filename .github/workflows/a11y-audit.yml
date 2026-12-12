@@ -214,7 +214,7 @@ jobs:
           n=$(node -e "const r=require(process.env.RUNNER_TEMP+'/records.json'); let n=0; for (const c of Object.values(r.records ?? r)) n+=Object.keys(c).length; console.log(n)" 2>/dev/null || echo 0)
           if [ "$n" = "0" ]; then echo "No records to apply"; exit 0; fi
           pnpm install --frozen-lockfile
-          pnpm build:tokens
+          pnpm -w build:tokens
           node ../a11y-kit/bin/a11y-kit.mjs audit-apply "$RUNNER_TEMP/records.json"
           pnpm api
           branch="a11y-audit/run-${{ github.run_id }}"
