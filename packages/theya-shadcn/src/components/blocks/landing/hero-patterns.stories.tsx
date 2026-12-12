@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { ArrowRight, ArrowUpRight, Calendar, MapPin, Search } from 'iconoir-react';
 import type { CSSProperties, ReactNode } from 'react';
+import { cn } from '../../../lib/utils';
 import { Avatar } from '../../ui/avatar';
 import { AvatarGroup } from '../../ui/avatar-group';
 import { Badge } from '../../ui/badge';
@@ -267,56 +268,89 @@ export const CenteredOnGround: Story = {
   play: hasOneH1,
 };
 
+/**
+ * A card laid on a photo: one surface, no border (the photo is its edge),
+ * a soft shadow, text that wraps rather than truncates. data-surface="card"
+ * keeps the theme's own colors on a gradient canvas.
+ */
+function PhotoCard({ className, children }: { className?: string; children: ReactNode }) {
+  return (
+    <div
+      data-surface="card"
+      className={cn(
+        'flex items-center gap-3 rounded-[var(--size-border-radius-border-radius-3xl)] bg-[var(--color-bg-surface-bg-surface)] p-4 text-[var(--color-text-text)] shadow-elevation-md',
+        className,
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
 /* 3 · Split: text | visual ------------------------------------------------ */
 
 /**
- * Text on the start side, a picture on the other with product cards laid
- * over its corners (ProductCollage), numbers under the actions in Hero's
+ * Text on the start side, a picture on the other with two cards laid on it
+ * (ProductCollage; one surface each, no border, fully inside the photo), numbers under the actions in Hero's
  * `proof` slot. On a phone the text comes first, then the picture with the
  * cards stacked under it.
  */
 export const Split: Story = {
   name: '3 · Split, text and visual',
-  render: () => (
-    <Page>
-      <Header />
-      <main id="main" tabIndex={-1} className="outline-none">
-        <Hero
-          layout="split"
-          className="pt-12 lg:pt-16"
-          eyebrow="For research teams"
-          title={
-            <>
-              Every source your team <HeroAccent>already read</HeroAccent>
-            </>
-          }
-          description="One shared shelf for papers, links and notes. Tag once, and the whole team finds it."
-          actions={primaryActions}
-          proof={
-            <StatsRow
-              items={[
-                { value: '350+', label: 'teams' },
-                { value: '98%', label: 'stay after a year' },
-                { value: '6 s', label: 'to find a page' },
-              ]}
+  render: (_args, { globals }) => {
+    const gradient = GRADIENT_THEMES.has(String(globals.brand ?? ''));
+    return (
+      <Page>
+        <div data-canvas={gradient ? 'gradient' : undefined} data-canvas-blooms={gradient ? '' : undefined}>
+          <Header sticky={!gradient} />
+          <main id="main" tabIndex={-1} className="outline-none">
+            <Hero
+              layout="split"
+              className="pt-12 lg:pt-16"
+              eyebrow="For research teams"
+              title={
+                <>
+                  Every source your team <HeroAccent>already read</HeroAccent>
+                </>
+              }
+              description="One shared shelf for papers, links and notes. Tag once, and the whole team finds it."
+              actions={primaryActions}
+              proof={
+                <StatsRow
+                  items={[
+                    { value: '350+', label: 'teams' },
+                    { value: '98%', label: 'stay after a year' },
+                    { value: '6 s', label: 'to find a page' },
+                  ]}
+                />
+              }
+              media={
+                <ProductCollage image={{ src: 'asset-examples/photos/team-desk.webp', alt: 'Two people reading at a shared desk' }} ratio="4 / 5">
+                  <CollageItem x={6} y={7} width={52} depth={0.4}>
+                    <PhotoCard>
+                      <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-primary-bg-primary-subtle)] font-body text-body-m font-semibold text-[var(--color-text-text-link-on-tonal)]">
+                        E
+                      </span>
+                      <span className="flex min-w-0 flex-col">
+                        <span className="font-body text-body-s font-semibold text-[var(--color-text-text)]">The case for slow software</span>
+                        <span className="font-body text-body-xs text-[var(--color-text-text-subtle)]">essays.example · saved by Ana</span>
+                      </span>
+                    </PhotoCard>
+                  </CollageItem>
+                  <CollageItem x={52} y={74} width={42} depth={0.8} hideNarrow>
+                    <PhotoCard className="flex-col items-start gap-1">
+                      <span className="font-heading text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">12k</span>
+                      <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">sources saved this week</span>
+                    </PhotoCard>
+                  </CollageItem>
+                </ProductCollage>
+              }
             />
-          }
-          media={
-            <ProductCollage image={{ src: 'asset-examples/photos/team-desk.webp', alt: 'Two people reading at a shared desk' }} ratio="4 / 5">
-              <CollageItem x={-6} y={8} width={52} depth={0.4}>
-                <LandingCard className="p-3">
-                  <DemoMiniLink index={0} />
-                </LandingCard>
-              </CollageItem>
-              <CollageItem x={52} y={70} width={52} depth={0.8} hideNarrow>
-                <StatCard value="12k" label="sources saved this week" />
-              </CollageItem>
-            </ProductCollage>
-          }
-        />
-      </main>
-    </Page>
-  ),
+          </main>
+        </div>
+      </Page>
+    );
+  },
   play: hasOneH1,
 };
 
