@@ -193,21 +193,37 @@ export const CenteredProduct: Story = {
 /* 2 · Centered over a ground --------------------------------------------- */
 
 /**
- * The title alone in the middle of a full-width image, darkened by the
+ * The same silk in each theme's colors (Maria 12.12): recolored from the
+ * violet original by scripts/recolor-silk.py. Ember and iris keep the violet,
+ * which already sits with their palettes; so does the base theme. Lime takes
+ * the neutral scrim: its deep tint is green and turned the asphalt green.
+ */
+const SILK: Record<string, string> = {
+  lime: 'silk-waves-asphalt',
+  ash: 'silk-waves-chocolate',
+  dusk: 'silk-waves-graphite',
+  lagoon: 'silk-waves-blue',
+  ochre: 'silk-waves-ochre',
+};
+const silkFor = (brand: string) => `asset-examples/backgrounds/${SILK[brand] ?? 'violet-silk-waves'}.webp`;
+
+/**
+ * The title alone in the middle of a full-width image in the theme's colors
+ * (see SILK), darkened by the
  * theme's own deep tint so the type always clears 4.5:1. No product: the
  * picture is the mood. ImageGround is the backdrop; the section switches to
  * the dark theme so text and buttons stay legible in either mode.
  */
 export const CenteredOnGround: Story = {
   name: '2 · Centered over a ground',
-  render: () => (
+  render: (_args, { globals }) => (
     <Page>
-      <div data-theme="dark" className="relative isolate bg-[var(--color-bg-surface-bg-surface-sunken)] text-[var(--color-text-text)] [color-scheme:dark]">
-        <ImageGround src="asset-examples/backgrounds/violet-silk-waves.webp" tint="deep" tintOpacity={50} className="-z-10" />
+      <div data-theme="dark" className="relative isolate flex min-h-svh flex-col bg-[var(--color-bg-surface-bg-surface-sunken)] text-[var(--color-text-text)] [color-scheme:dark]">
+        <ImageGround src={silkFor(String(globals.brand ?? ''))} tint={String(globals.brand) === 'lime' ? 'scrim' : 'deep'} tintOpacity={50} className="-z-10" />
         <Header sticky={false} />
-        <main id="main" tabIndex={-1} className="outline-none">
+        <main id="main" tabIndex={-1} className="flex flex-1 outline-none">
           <Hero
-            className="flex min-h-[min(88svh,56rem)] items-center"
+            className="flex flex-1 items-center"
             eyebrow="Studio · Since 2014"
             titleSize="display"
             title="Quiet software for loud weeks"
