@@ -449,6 +449,8 @@ export function FilterField({
             <button
               type="button"
               aria-label={addLabel}
+              // Opens step one, a listbox (see PopoverContent below), not a dialog.
+              aria-haspopup={active === undefined ? 'listbox' : 'dialog'}
               disabled={disabled}
               className={cn(
                 'grid size-6 shrink-0 place-items-center rounded-[var(--size-border-radius-border-radius-md)] text-[var(--color-icon-icon-subtle)]',
@@ -570,6 +572,12 @@ export function FilterField({
 
       <PopoverContent
         align={align}
+        // Step one is the combobox's listbox, driven from the input: no dialog
+        // around it. As role="dialog" ("Add filter, web dialog") VoiceOver in
+        // Safari moved into it as it appeared, taking keyboard focus with it, so
+        // only the first typed letter reached the field (hand check, 2026-12-13).
+        // Step two, the value editor that takes focus, stays a dialog.
+        {...(active === undefined ? { role: undefined, 'aria-labelledby': undefined } : {})}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           if (activeKey == null) {

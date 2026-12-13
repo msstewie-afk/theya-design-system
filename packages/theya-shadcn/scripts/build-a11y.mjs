@@ -385,7 +385,9 @@ function buildRow({ name, base, title, traitKey = name, reviews: ownReviews = {}
       ? !!autoRow && autoRow.stories > autoRow.errors && Array.isArray(autoRow[id]) && !autoRow[id].length &&
         (!autoRow.truncated?.some((t) => t.includes(`: ${id}: `)) || reviews[id]?.result === 'pass')
     : kind === 'code' ? !!codeRow && codeRow.files > 0 && Array.isArray(codeRow[id]) && !codeRow[id].length
-    : kind === 'screenReader' ? sr.some((p) => p.result === 'pass')
+    // The latest pass decides: a newer failed pass (a hand check after a rewrite)
+    // takes back the older ones.
+    : kind === 'screenReader' ? [...sr].sort((a, b) => String(a.date).localeCompare(String(b.date))).at(-1)?.result === 'pass'
     : kind === 'tree'
       ? !!treeRow && treeRow.stories > treeRow.errors &&
         (id === '1.3.2'
