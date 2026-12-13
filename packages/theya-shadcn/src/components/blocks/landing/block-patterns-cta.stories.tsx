@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
-import { ArrowRight, Bookmark, BookmarkSolid, ChatBubble, Flash, Folder, HomeSimple, NavArrowLeft, Search, ShareIos, User } from 'iconoir-react';
+import { ArrowRight, ChatBubble, Flash } from 'iconoir-react';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
@@ -223,132 +223,64 @@ export const WithInputSent: Story = {
 
 /* 5 · App download ------------------------------------------------------------ */
 
-const LIST = [
-  { letter: 'E', title: 'The case for slow software', site: 'essays.example', tag: 'longread', hue: 'bg-[var(--color-blue-blue-100)] text-[var(--color-blue-blue-700)]' },
-  { letter: 'R', title: 'How we read on screens', site: 'research.example', tag: 'study', hue: 'bg-[var(--color-teal-teal-100)] text-[var(--color-teal-teal-700)]' },
-  { letter: 'J', title: 'A year without notifications', site: 'journal.example', tag: 'habits', hue: 'bg-[var(--color-purple-purple-100)] text-[var(--color-purple-purple-700)]' },
-  { letter: 'L', title: 'Notes on attention', site: 'letters.example', tag: 'longread', hue: 'bg-[var(--color-orange-orange-100)] text-[var(--color-orange-orange-700)]' },
-  { letter: 'S', title: 'Spacing in design systems', site: 'designnotes.dev', tag: 'design', hue: 'bg-[var(--color-blue-blue-100)] text-[var(--color-blue-blue-700)]' },
-  { letter: 'W', title: 'Winter wheat, a field guide', site: 'farm.example', tag: 'study', hue: 'bg-[var(--color-teal-teal-100)] text-[var(--color-teal-teal-700)]' },
-];
-
 /**
- * A made-up app screen, drawn with Theya type and tokens: room for the
- * island on top, a heading, search, filter chips, the list and a tab bar.
- * Decorative (the phone is aria-hidden): sizes are small on purpose.
+ * The picture beside the store buttons, one per theme (Maria, 13.12): the
+ * open foldable on its own, or a person holding a phone. People are cut at
+ * the panel's bottom edge; the phone stands whole in the middle.
  */
-function ListScreen() {
-  return (
-    <div className="flex h-full flex-col text-[var(--color-text-text)]">
-      <div className="flex flex-col gap-3 px-4 pt-11">
-        <div className="flex items-center justify-between">
-          <span className="font-heading text-[1.125rem] font-semibold leading-tight">Reading list</span>
-          <span className="flex size-7 items-center justify-center rounded-full bg-[var(--color-bg-surface-bg-surface-sunken)]">
-            <User className="size-3.5" />
-          </span>
-        </div>
-        <div className="flex items-center gap-2 rounded-full bg-[var(--color-bg-surface-bg-surface-sunken)] px-3 py-2 text-[0.6875rem] text-[var(--color-text-text-subtle)]">
-          <Search className="size-3.5" />
-          Search 250 links
-        </div>
-        <div className="flex gap-1.5 text-[0.625rem] font-semibold">
-          {['All', 'Longreads', 'Study', 'Habits'].map((t, i) => (
-            <span key={t} className={cn('rounded-full px-2.5 py-1', i === 0 ? 'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]' : 'bg-[var(--color-bg-surface-bg-surface-sunken)]')}>
-              {t}
-            </span>
-          ))}
-        </div>
-      </div>
-      <ul className="m-0 mt-2 flex-1 list-none overflow-hidden p-0">
-        {LIST.map((l) => (
-          <li key={l.title} className="flex items-center gap-2.5 border-0 border-b border-solid border-[var(--color-border-border-subtler)] px-4 py-2.5">
-            <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-[0.5rem] text-[0.75rem] font-semibold', l.hue)}>{l.letter}</span>
-            <span className="flex min-w-0 flex-1 flex-col">
-              <span className="truncate text-[0.6875rem] font-semibold">{l.title}</span>
-              <span className="truncate text-[0.625rem] text-[var(--color-text-text-subtle)]">{l.site}</span>
-            </span>
-            <Bookmark className="size-3.5 shrink-0 text-[var(--color-icon-icon-subtle)]" />
-          </li>
-        ))}
-      </ul>
-      <div className="flex justify-around border-0 border-t border-solid border-[var(--color-border-border-subtler)] bg-[var(--color-bg-surface-bg-surface)] px-2 pt-2 pb-5 text-[0.5625rem]">
-        {[
-          { icon: HomeSimple, label: 'Home', on: true },
-          { icon: Folder, label: 'Folders' },
-          { icon: Search, label: 'Search' },
-          { icon: User, label: 'You' },
-        ].map(({ icon: Icon, label, on }) => (
-          <span key={label} className={cn('flex flex-col items-center gap-0.5', on ? 'text-[var(--color-text-text-link)]' : 'text-[var(--color-text-text-subtle)]')}>
-            <Icon className="size-4" />
-            {label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-/** The second screen: an article open for reading, a passage highlighted. */
-function ArticleScreen() {
-  return (
-    <div className="flex h-full flex-col text-[var(--color-text-text)]">
-      <div className="flex items-center justify-between px-4 pt-11 pb-2">
-        <NavArrowLeft className="size-4" />
-        <span className="flex gap-3">
-          <ShareIos className="size-4" />
-          <BookmarkSolid className="size-4 text-[var(--color-icon-icon-primary)]" />
-        </span>
-      </div>
-      <img src="asset-examples/photos/still-coffee-plums.webp" alt="" className="mx-4 aspect-[4/3] w-[calc(100%-2rem)] rounded-[0.75rem] object-cover" />
-      <div className="flex flex-col gap-2 px-4 pt-3">
-        <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-text-subtle)]">essays.example · 12 min</span>
-        <span className="font-heading text-[1rem] font-semibold leading-snug">The case for slow software</span>
-        <p className="m-0 text-[0.625rem] leading-relaxed text-[var(--color-text-text-subtle)]">
-          Some tools ask for nothing. They open fast, keep quiet and wait.{' '}
-          <mark className="rounded-[0.125rem] bg-[var(--color-bg-accent-yellow)] px-0.5 text-[var(--color-text-on-accent-yellow)]">The best ones disappear while you work</mark>, and come back
-          the moment you need them again.
-        </p>
-      </div>
-    </div>
-  );
-}
+const APP_PHOTO = {
+  phone: { file: 'object-foldable', w: 936, h: 1077, person: false },
+  foldable: { file: 'person-foldable', w: 907, h: 1190, person: true },
+  orange: { file: 'person-phone', w: 712, h: 1290, person: true },
+} as const;
+const APP_PHOTO_BY_BRAND: Record<string, keyof typeof APP_PHOTO> = {
+  theya: 'phone',
+  lime: 'phone',
+  ember: 'orange',
+  ochre: 'orange',
+  iris: 'foldable',
+  ash: 'foldable',
+  dusk: 'foldable',
+  lagoon: 'foldable',
+};
 
 /**
- * Get the app (5 of 56): two phones with real-looking screens, a list and
- * an open article, one in front of the other and turned a little; the store
- * buttons, and a QR code for people reading on a computer (hidden on a
- * phone, where it cannot be scanned). The phones are decoration.
+ * Get the app (5 of 56): the store buttons and a QR code for people
+ * reading on a computer (hidden on a phone, where it cannot be scanned);
+ * beside them a product photo, picked per theme. The photo is decoration.
  */
 export const AppDownload: Story = {
   name: '5 · App download',
-  render: () => (
-    <Page>
-      <SectionPanel tone="subtle" className={inset}>
-        <div data-scale="display" className="container-display grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="flex flex-col items-start gap-8">
-            <SectionHead title="Your reading list goes where you go" description="Save on the computer, read on the train. The app keeps every folder in step." />
-            <StoreButtons show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
-            <div className="flex items-center gap-4 max-md:hidden">
-              <QrCode value="https://daybook.example/app" size="sm" aria-label="QR code: download the Daybook app" />
-              <p className="m-0 max-w-[14rem] font-body text-body-s text-[var(--color-text-text-subtle)]">Or point your phone’s camera here.</p>
+  render: (_args, { globals }) => {
+    const photo = APP_PHOTO[APP_PHOTO_BY_BRAND[String(globals.brand ?? '')] ?? 'phone'];
+    return (
+      <Page>
+        <SectionPanel tone="subtle" padding="none" className={inset}>
+          <div data-scale="display" className="container-display grid gap-x-16 lg:grid-cols-2">
+            <div className="section-display flex flex-col items-start justify-center gap-8 max-lg:pb-0">
+              <SectionHead title="Your reading list goes where you go" description="Save on the computer, read on the train. The app keeps every folder in step." />
+              <StoreButtons show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
+              <div className="flex items-center gap-4 max-md:hidden">
+                <QrCode value="https://daybook.example/app" size="sm" aria-label="QR code: download the Daybook app" />
+                <p className="m-0 max-w-[14rem] font-body text-body-s text-[var(--color-text-text-subtle)]">Or point your phone’s camera here.</p>
+              </div>
+            </div>
+            {/* A soft disc of the primary behind the photo. */}
+            <div aria-hidden className={cn('relative flex justify-center', photo.person ? 'items-end pt-12 lg:pt-16' : 'items-center py-12 lg:py-[var(--display-section-padding)]')}>
+              <span className="absolute top-1/2 left-1/2 size-[min(32rem,100%)] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-bg-primary-bg-primary)_28%,transparent),transparent)]" />
+              <img
+                src={`asset-examples/photos/${photo.file}.webp`}
+                alt=""
+                width={photo.w}
+                height={photo.h}
+                className={cn('relative block w-auto max-w-full', photo.person ? 'h-[24rem] sm:h-[30rem] lg:h-[38rem]' : 'h-[20rem] sm:h-[26rem] lg:h-[32rem]')}
+              />
             </div>
           </div>
-          {/* Two phones: the article behind and turned left, the list in front
-              and turned right, overlapping by about a third. A soft disc of
-              the primary sits behind them. */}
-          <div aria-hidden className="relative mx-auto flex h-[38rem] w-full max-w-[32rem] items-center justify-center max-sm:h-[28rem]">
-            <span className="absolute size-[32rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-bg-primary-bg-primary)_28%,transparent),transparent)] max-sm:size-[22rem]" />
-            <DeviceFrame className="absolute top-4 left-[2%] w-[15.5rem] -rotate-[8deg] max-sm:w-[11rem]">
-              <ArticleScreen />
-            </DeviceFrame>
-            <DeviceFrame className="absolute right-[2%] bottom-2 w-[17rem] rotate-[5deg] max-sm:w-[12rem]">
-              <ListScreen />
-            </DeviceFrame>
-          </div>
-        </div>
-      </SectionPanel>
-    </Page>
-  ),
+        </SectionPanel>
+      </Page>
+    );
+  },
   play: oneSection,
 };
 
