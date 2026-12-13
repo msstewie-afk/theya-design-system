@@ -68,7 +68,9 @@ function Header({ sticky = true, width, className }: { sticky?: boolean; width?:
           <Button appearance="ghost" tone="neutral" className="max-sm:hidden">
             Log in
           </Button>
-          <Button>Get started</Button>
+          {/* Under 360 px the logo, this button and the menu button don't fit
+              (345 px with the gutters): the action waits in the menu there. */}
+          <Button className="max-[359px]:hidden">Get started</Button>
         </>
       }
     />
