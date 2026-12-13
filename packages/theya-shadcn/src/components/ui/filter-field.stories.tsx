@@ -428,6 +428,7 @@ function FocusLog() {
       [document, 'focusin', (e) => add(`FOCUS → ${describe(e.target as Element)}`)],
       [document, 'focusout', (e) => add(`blur ← ${describe(e.target as Element)}; next: ${describe((e as FocusEvent).relatedTarget as Element | null)}`)],
       [document, 'keydown', (e) => add(`key "${(e as KeyboardEvent).key}" on ${describe(document.activeElement)}`)],
+      [window, 'keydown', (e) => { if (e.defaultPrevented) add(`  keydown "${(e as KeyboardEvent).key}" PREVENTED by page JS`); }],
       [document, 'beforeinput', (e) => add(`beforeinput ${(e as InputEvent).inputType} data="${(e as InputEvent).data ?? ''}" trusted=${e.isTrusted}`)],
       [document, 'input', (e) => {
         const el = e.target as HTMLInputElement;
@@ -476,35 +477,25 @@ export const DebugFocusLog: Story = {
 // the start once the list opens and later letters aren't inserted. Each field
 // below drops one suspect from the markup (by watching its DOM), so one hand
 // check shows which one VoiceOver reacts to. Remove once fixed.
+// While any Radix popover is open, Radix inserts two focusable, nameless
+// spans (focus guards, tabindex=0, no aria-hidden) at the start and end of
+// <body>. They were present in every variant of the first check — which is
+// why removing ARIA attributes changed nothing — and Мария's log showed Tab
+// landing on an empty span. F disarms them; G additionally hides the list.
+const neutralizeGuards = () => {
+  for (const g of document.querySelectorAll<HTMLElement>('[data-radix-focus-guard]')) {
+    if (g.tabIndex !== -1) g.tabIndex = -1;
+    if (g.getAttribute('aria-hidden') !== 'true') g.setAttribute('aria-hidden', 'true');
+  }
+};
 const VARIANTS: { id: string; label: string; strip: (root: HTMLElement) => void }[] = [
   { id: 'a', label: 'A: as is', strip: () => {} },
+  { id: 'f', label: 'F: focus guards disarmed', strip: neutralizeGuards },
   {
-    id: 'b',
-    label: 'B: no aria-controls',
-    strip: (root) => root.querySelector('input')?.removeAttribute('aria-controls'),
-  },
-  {
-    id: 'c',
-    label: 'C: no aria-expanded, no aria-controls',
+    id: 'g',
+    label: 'G: guards disarmed + list hidden from VoiceOver',
     strip: (root) => {
-      const input = root.querySelector('input');
-      input?.removeAttribute('aria-expanded');
-      input?.removeAttribute('aria-controls');
-    },
-  },
-  {
-    id: 'd',
-    label: 'D: plain text field (no combobox role)',
-    strip: (root) => {
-      const input = root.querySelector('input');
-      for (const a of ['role', 'aria-expanded', 'aria-controls', 'aria-autocomplete', 'aria-activedescendant']) input?.removeAttribute(a);
-    },
-  },
-  {
-    id: 'e',
-    label: 'E: as is, list hidden from VoiceOver',
-    // Only this field's own list: found through the input's aria-controls.
-    strip: (root) => {
+      neutralizeGuards();
       const id = root.querySelector('input')?.getAttribute('aria-controls');
       const wrapper = id ? document.getElementById(id)?.closest('[data-radix-popper-content-wrapper]') : null;
       if (wrapper && wrapper.getAttribute('aria-hidden') !== 'true') wrapper.setAttribute('aria-hidden', 'true');
@@ -520,7 +511,7 @@ function VariantField({ variant }: { variant: (typeof VARIANTS)[number] }) {
     if (!root) return;
     variant.strip(root);
     const mo = new MutationObserver(() => variant.strip(root));
-    mo.observe(variant.id === 'e' ? document.body : root, { subtree: true, attributes: true, childList: true });
+    mo.observe(variant.id === 'a' ? root : document.body, { subtree: true, attributes: true, childList: true });
     return () => mo.disconnect();
   }, [variant]);
   return (
