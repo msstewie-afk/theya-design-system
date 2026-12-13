@@ -244,8 +244,15 @@ export function FilterField({
   // that Enter can't act on.
   const firstActiveRow = normalizedQuery ? 0 : 1;
   const [activeRow, setActiveRow] = useState(firstActiveRow);
+  // The highlighted row is exposed as aria-activedescendant only once the user
+  // moves it with the arrow keys. Pointing at it as soon as the list opened
+  // (on the first typed letter) sent VoiceOver in Safari into the list, and it
+  // took keyboard focus out of the field: the caret vanished after one letter
+  // (hand checks, 2026-12-13). Enter still acts on the highlighted row.
+  const [navigated, setNavigated] = useState(false);
   useEffect(() => {
     setActiveRow(firstActiveRow);
+    setNavigated(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- firstActiveRow derives from normalizedQuery
   }, [normalizedQuery, open, activeKey]);
   const optionId = (index: number) => `${listboxId}-option-${index}`;
@@ -395,9 +402,11 @@ export function FilterField({
     const lastIndex = filteredAttributes.length;
     if (event.key === 'ArrowDown') {
       event.preventDefault();
+      setNavigated(true);
       setActiveRow((h) => Math.min(h + 1, lastIndex));
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
+      setNavigated(true);
       setActiveRow((h) => Math.max(h - 1, firstActiveRow));
     } else if (event.key === 'Enter') {
       event.preventDefault();
@@ -548,7 +557,7 @@ export function FilterField({
             aria-autocomplete="list"
             aria-expanded={stepOneOpen}
             aria-controls={stepOneOpen ? listboxId : undefined}
-            aria-activedescendant={stepOneOpen ? optionId(activeRow) : undefined}
+            aria-activedescendant={stepOneOpen && navigated ? optionId(activeRow) : undefined}
             aria-label={ariaLabel ?? placeholder}
             aria-labelledby={ariaLabelledby}
             aria-describedby={ariaDescribedby}
@@ -566,6 +575,13 @@ export function FilterField({
               : filters.length === 0
                 ? t.filterField.none
                 : t.filterField.applied(filters.length)}
+          </span>
+          {/* "No attributes" lives here, next to the field and always mounted, not
+              in the list: inside the listbox VoiceOver counted it as an item
+              ("list, 2 items" with one row), and a live region that appears
+              together with the popover is often not read. */}
+          <span className="sr-only" role="status">
+            {stepOneOpen && filteredAttributes.length === 0 ? emptyMessage : ''}
           </span>
         </div>
       </PopoverAnchor>
@@ -631,9 +647,6 @@ export function FilterField({
               <span className="min-w-0 flex-1 truncate">{normalizedQuery === '' ? searchLabel : `${searchLabel} "${normalizedQuery}"`}</span>
               <Kbd className="ms-auto shrink-0">Enter</Kbd>
             </div>
-            <span className="sr-only" role="status">
-              {filteredAttributes.length === 0 ? emptyMessage : null}
-            </span>
             {filteredAttributes.map((attribute, index) => {
               const Icon = ATTRIBUTE_ICON[attribute.type];
               const isActiveRow = activeRow === index + 1;
