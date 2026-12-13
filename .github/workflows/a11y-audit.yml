@@ -187,6 +187,30 @@ jobs:
             --run "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           # In the log too, between markers, for `a11y-kit audit-apply` (artifacts can't always be fetched).
           echo "A11Y-AUDIT-RECORDS-BEGIN"; cat "$RUNNER_TEMP/records.json"; echo "A11Y-AUDIT-RECORDS-END"
+      # What the browser scripts' committed records say on each open "unsure" issue
+      # of a criterion they measure, as one comment per issue. Context for the person,
+      # never a verdict: the scripts check a fixed list of things and miss behaviour
+      # (focus lost to body, a tooltip Escape ignores), so nothing is closed here.
+      - name: Script evidence on unsure issues
+        if: inputs.issues != false
+        working-directory: packages/theya-shadcn
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/issues?labels=a11y-audit&state=open&per_page=100" --paginate \
+            --jq '[.[] | {number, title}]' | node -e "console.log(JSON.stringify(require('fs').readFileSync(0,'utf8').trim().split('\n').flatMap((l) => JSON.parse(l))))" > "$RUNNER_TEMP/issues.json"
+          node ../a11y-kit/bin/a11y-kit.mjs audit-evidence --issues "$RUNNER_TEMP/issues.json" > "$RUNNER_TEMP/evidence.jsonl"
+          while IFS= read -r line; do
+            n=$(node -e "console.log(JSON.parse(process.argv[1]).issue)" "$line")
+            gh api "repos/${{ github.repository }}/issues/$n/comments" --jq '.[].body' | grep -q 'a11y-audit-evidence' && continue
+            node -e "
+              const e = JSON.parse(process.argv[1]);
+              const rows = e.records.map((r) => r.findings === null
+                ? '- ' + r.source + ': no record for this component'
+                : '- ' + r.source + ': ' + r.findings + ' findings in ' + r.stories + ' stories' + (r.errors ? ', ' + r.errors + ' story errors' : '') + (r.sample.length ? ' — ' + JSON.stringify(r.sample).slice(0, 300) : ''));
+              console.log(['<!-- a11y-audit-evidence -->', 'What the browser scripts recorded for ' + e.component + ' ' + e.sc + ' (packages/theya-shadcn/a11y/):', '', ...rows, '', '0 findings means the scripts saw nothing on their list, not that the doubt is wrong: check the behaviour the auditor describes.'].join('\n'));
+            " "$line" | gh issue comment "$n" -R "${{ github.repository }}" --body-file -
+          done < "$RUNNER_TEMP/evidence.jsonl"
       - uses: actions/upload-artifact@v4
         with:
           name: audit-records
