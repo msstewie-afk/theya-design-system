@@ -572,12 +572,14 @@ export function FilterField({
 
       <PopoverContent
         align={align}
-        // Step one is the combobox's listbox, driven from the input: no dialog
-        // around it. As role="dialog" ("Add filter, web dialog") VoiceOver in
-        // Safari moved into it as it appeared, taking keyboard focus with it, so
-        // only the first typed letter reached the field (hand check, 2026-12-13).
-        // Step two, the value editor that takes focus, stays a dialog.
-        {...(active === undefined ? { role: undefined, 'aria-labelledby': undefined } : {})}
+        // Step one is the combobox's listbox, driven from the input, so nothing
+        // around it may take focus. VoiceOver in Safari follows aria-activedescendant
+        // into the list, and with "keyboard focus follows the VoiceOver cursor" it
+        // moved keyboard focus to the nearest focusable ancestor: Radix's
+        // content (tabindex=-1, role=dialog). Only the first typed letter reached
+        // the field (hand checks, 2026-12-13). Step two, the value editor that
+        // takes focus, stays a focusable dialog.
+        {...(active === undefined ? { role: undefined, 'aria-labelledby': undefined, tabIndex: undefined } : {})}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
           if (activeKey == null) {
