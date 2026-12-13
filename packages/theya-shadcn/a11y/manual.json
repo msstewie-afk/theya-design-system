@@ -156,7 +156,8 @@
     "ListView": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard search: \"1 user\"." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." },
-      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-listview--with-bulk-and-row-actions by hand (Мария): same as FilterField (its search is FilterField): only the first letter of \"Elio\" reached the field, \"1 user\" never spoken. Fixed with FilterField; needs a new hand check." }
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-listview--with-bulk-and-row-actions by hand (Мария): same as FilterField (its search is FilterField): only the first letter of \"Elio\" reached the field, \"1 user\" never spoken. Fixed with FilterField; needs a new hand check." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "By hand (Мария), after the FilterField roving-focus rewrite: typed Elio in Search users, the result count was spoken. Closes the failed check from earlier the same day." }
     ],
     "Preferences": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Switch toggled with Space: \"Saved\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." },
