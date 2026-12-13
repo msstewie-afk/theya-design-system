@@ -490,9 +490,11 @@
   fill: transparent;
   transition: fill var(--transition-duration-fast) ease-out, stroke var(--transition-duration-fast) ease-out;
 }
+/* The rating yellow fill is under 3:1 on light surfaces (1.89:1): the edge is the
+   darker rating border (4.1:1), as on Rating's filled star (WCAG 1.4.11). */
 .theya-anim-icon[data-motion='star'][data-active] [data-part='star'] {
   fill: var(--color-icon-icon-rating);
-  stroke: var(--color-icon-icon-rating);
+  stroke: var(--color-border-border-rating);
   animation: theya-icon-twinkle var(--transition-duration-slow) var(--ease-spring);
 }
 :where(button, a, [role='button'], label, [data-icon-trigger]):is(:hover, :focus-visible) .theya-anim-icon[data-trigger='hover'][data-motion='star'] [data-part='star'],

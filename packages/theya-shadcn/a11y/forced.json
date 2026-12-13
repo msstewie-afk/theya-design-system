@@ -6,7 +6,7 @@
     "icon-lost",
     "checked-same"
   ],
-  "date": "2026-12-09",
+  "date": "2026-12-13",
   "components": {
     "AccessTokens": {
       "stories": 3,
@@ -109,6 +109,11 @@
       "findings": []
     },
     "BarChart": {
+      "stories": 3,
+      "errors": 0,
+      "findings": []
+    },
+    "BlogTeaser": {
       "stories": 3,
       "errors": 0,
       "findings": []
@@ -523,6 +528,11 @@
       "errors": 0,
       "findings": []
     },
+    "LayoutGrid": {
+      "stories": 3,
+      "errors": 0,
+      "findings": []
+    },
     "Lightbox": {
       "stories": 2,
       "errors": 0,
@@ -569,6 +579,11 @@
       "findings": []
     },
     "MaskedInput": {
+      "stories": 4,
+      "errors": 0,
+      "findings": []
+    },
+    "MediaStage": {
       "stories": 4,
       "errors": 0,
       "findings": []
@@ -770,6 +785,11 @@
     },
     "QueryBuilder": {
       "stories": 4,
+      "errors": 0,
+      "findings": []
+    },
+    "QuotaBar": {
+      "stories": 3,
       "errors": 0,
       "findings": []
     },
@@ -1043,6 +1063,11 @@
       "errors": 0,
       "findings": []
     },
+    "TeamGrid": {
+      "stories": 1,
+      "errors": 0,
+      "findings": []
+    },
     "TeamMemberList": {
       "stories": 3,
       "errors": 0,
@@ -1140,11 +1165,6 @@
     },
     "UploadPanel": {
       "stories": 4,
-      "errors": 0,
-      "findings": []
-    },
-    "UsageBar": {
-      "stories": 3,
       "errors": 0,
       "findings": []
     },
