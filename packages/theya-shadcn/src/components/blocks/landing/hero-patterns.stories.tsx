@@ -746,7 +746,7 @@ export const ObjectCentre: Story = {
             block simply starts below it. On wide screens the section has a
             fixed height that fits a laptop screen with the header. */}
         <section
-          className="relative isolate overflow-hidden pt-[var(--display-section-padding)] lg:h-[min(38rem,calc(100svh-4rem))] lg:pt-0"
+          className="relative isolate overflow-hidden pt-[var(--display-section-padding)] lg:h-[min(44.25rem,calc(100svh-4rem))] lg:pt-0"
           aria-labelledby="hp-object-title"
         >
           <AmbientBlobs tone="primary" className="-z-10" />
@@ -770,12 +770,12 @@ export const ObjectCentre: Story = {
                 alt="An android woman in white plating, looking up from the phone in her hand"
                 width={900}
                 height={1967}
-                className="absolute top-0 left-1/2 h-auto w-[min(82%,16.3rem)] max-w-none -translate-x-1/2 lg:top-10 lg:w-[min(88%,23.1rem)]"
+                className="absolute top-0 left-1/2 h-auto w-[min(82%,16.3rem)] max-w-none -translate-x-1/2 lg:top-[2.9rem] lg:w-[min(103%,26.9rem)]"
               />
             </LayoutGridItem>
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 13, to: -1 } : { from: 9, to: -1 }} className="lg:row-start-1">
               <p className="m-0 font-heading text-heading-l text-balance">No ads, no counts, no infinite scroll.</p>
-              <StoreButtons className="mt-6" show="both" appStore="#app-store" googlePlay="#google-play" size="md" />
+              <StoreButtons className="mt-8" show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
             </LayoutGridItem>
           </LayoutGrid>
         </section>

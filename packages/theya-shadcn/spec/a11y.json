@@ -20770,7 +20770,7 @@
       "name": "StoreButtons",
       "title": "Patterns: Landing/StoreButtons",
       "axe": {
-        "stories": 4,
+        "stories": 5,
         "themes": [
           "light",
           "dark"
@@ -20786,6 +20786,7 @@
       "screenReader": [],
       "deviations": [],
       "traits": [
+        "graphics",
         "interactive",
         "links"
       ],
