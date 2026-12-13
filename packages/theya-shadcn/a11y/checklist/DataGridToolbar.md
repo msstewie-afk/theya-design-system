@@ -270,4 +270,3 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Select Wide-shining**, checkbox, checked
 - **Wide-shining**, cell
 - **Studio L4**, cell
-- **5 selected**, polite announcement

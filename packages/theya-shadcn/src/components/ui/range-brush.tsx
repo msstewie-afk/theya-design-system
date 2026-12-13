@@ -159,8 +159,12 @@ export function RangeBrush({ children, labels, height = 240, selectedRange, onRa
         x1={names[cursor]}
         x2={names[cursor]}
         fill="transparent"
-        stroke="var(--color-focus-focus-ring)"
+        // The focus-ring colour is under 3:1 against the chart; the primary
+        // border colour keeps the keyboard cursor visible (1.4.11), dashed so it
+        // reads apart from the solid selection edge.
+        stroke="var(--color-border-border-primary)"
         strokeWidth={2}
+        strokeDasharray="4 3"
         ifOverflow="visible"
       />
     ) : null,
