@@ -233,6 +233,7 @@ const APP_PHOTO = {
   foldable: { file: 'person-foldable', w: 907, h: 1190, person: true },
   orange: { file: 'person-phone', w: 712, h: 1290, person: true },
 } as const;
+const GRADIENT_THEMES = new Set(['dusk', 'lagoon', 'ochre', 'ember']);
 const APP_PHOTO_BY_BRAND: Record<string, keyof typeof APP_PHOTO> = {
   theya: 'phone',
   lime: 'phone',
@@ -252,10 +253,13 @@ const APP_PHOTO_BY_BRAND: Record<string, keyof typeof APP_PHOTO> = {
 export const AppDownload: Story = {
   name: '5 · App download',
   render: (_args, { globals }) => {
-    const photo = APP_PHOTO[APP_PHOTO_BY_BRAND[String(globals.brand ?? '')] ?? 'phone'];
+    const brand = String(globals.brand ?? '');
+    const photo = APP_PHOTO[APP_PHOTO_BY_BRAND[brand] ?? 'phone'];
+    // Gradient themes paint the panel with their mesh (Maria, 13.12: try it, roll back if too loud).
+    const gradient = GRADIENT_THEMES.has(brand);
     return (
       <Page>
-        <SectionPanel tone="subtle" padding="none" className={inset}>
+        <SectionPanel tone={gradient ? 'gradient' : 'subtle'} padding="none" className={inset}>
           <div data-scale="display" className="container-display grid gap-x-16 lg:grid-cols-2">
             <div className="section-display flex flex-col items-start justify-center gap-8 max-lg:pb-0">
               <SectionHead title="Your reading list goes where you go" description="Save on the computer, read on the train. The app keeps every folder in step." />
