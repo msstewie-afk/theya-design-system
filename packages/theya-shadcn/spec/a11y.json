@@ -953,9 +953,9 @@
         "untested": 2
       },
       "patternCounts": {
-        "verified": 15,
+        "verified": 16,
         "n/a": 49,
-        "untested": 2,
+        "untested": 1,
         "fails": 1
       }
     }
@@ -21280,6 +21280,13 @@
           "date": "2026-12-13",
           "result": "fail",
           "notes": "patterns-app-listview--with-bulk-and-row-actions by hand (Мария): same as FilterField (its search is FilterField): only the first letter of \"Elio\" reached the field, \"1 user\" never spoken. Fixed with FilterField; needs a new hand check."
+        },
+        {
+          "at": "VoiceOver",
+          "browser": "Safari",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "By hand (Мария), after the FilterField roving-focus rewrite: typed Elio in Search users, the result count was spoken. Closes the failed check from earlier the same day."
         }
       ],
       "deviations": [
@@ -21354,7 +21361,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "untested"
+        "4.1.3": "verified"
       },
       "forcedRun": {
         "stories": 4,
