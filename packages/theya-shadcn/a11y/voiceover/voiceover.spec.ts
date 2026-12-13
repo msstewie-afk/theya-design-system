@@ -233,32 +233,10 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
           return focusHeard();
         };
         if (!(await heardSinceMark(1_200))) {
-          // Moving the VoiceOver cursor to focus didn't make it speak either (run
-          // 2026-12-13 17:03). A real Shift+Tab, Tab does: VoiceOver follows focus
-          // that real keys move. Only on controls a blur doesn't change (buttons,
-          // checkboxes, switches, radios, links): leaving a text field can validate it.
-          const plainControl = await p.evaluate(() => {
-            const el = document.activeElement as HTMLElement | null;
-            if (!el || el === document.body) return false;
-            el.setAttribute('data-vo-target', '');
-            const role = el.getAttribute('role') ?? '';
-            return el.tagName === 'BUTTON' || el.tagName === 'A' || ['button', 'checkbox', 'switch', 'radio', 'menuitem', 'tab', 'link'].includes(role) ||
-              (el.tagName === 'INPUT' && ['checkbox', 'radio', 'button', 'submit'].includes((el as HTMLInputElement).type));
-          });
-          if (plainControl) {
-            ensureFront();
-            await voiceOver.press('Shift+Tab');
-            await p.waitForTimeout(300);
-            await voiceOver.press('Tab');
-            // If Tab didn't land back on the control (first or last on the page, a
-            // focus trap), put focus back the way the scenario set it.
-            await p.evaluate(() => {
-              const el = document.querySelector<HTMLElement>('[data-vo-target]');
-              if (el && document.activeElement !== el) el.focus();
-              el?.removeAttribute('data-vo-target');
-            });
-            await heardSinceMark(3_000);
-          }
+          // Not tried again: a real Shift+Tab, Tab (run 17:09) left the page from its
+          // first control and the next key went nowhere.
+          await voiceOver.perform(voiceOver.keyboardCommands.moveCursorToKeyboardFocus).catch(() => {});
+          await heardSinceMark(3_000);
         }
         await waitForQuiet(p, spoken, { quietMs: 400, maxMs: 6_000 });
         pace.mark = spoken.length;
