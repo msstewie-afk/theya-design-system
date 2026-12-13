@@ -207,26 +207,6 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
       );
       await page.waitForTimeout(1000);
       await waitForQuiet(page, spoken, { maxMs: 15_000 });
-      // Before each key: wait until VoiceOver has said something since the last
-      // key (the focus move), then until it is quiet — as a person would.
-      // On macOS 26 (runs of 2026-12-13) VoiceOver often doesn't follow focus that
-      // Playwright moved: it said nothing for 3 s, then spoke the control only when the
-      // key arrived — over the announcement under test, which it dropped. So when it
-      // stays silent, move the VoiceOver cursor to keyboard focus (it then speaks the
-      // control), and press the key only after that.
-      pace.beforeKey = async (p) => {
-        const heardSinceMark = async (ms: number) => {
-          const from = Date.now();
-          while (spoken.length <= pace.mark && Date.now() - from < ms) await p.waitForTimeout(100);
-          return spoken.length > pace.mark;
-        };
-        if (!(await heardSinceMark(1_200))) {
-          await voiceOver.perform(voiceOver.keyboardCommands.moveCursorToKeyboardFocus).catch(() => {});
-          await heardSinceMark(3_000);
-        }
-        await waitForQuiet(p, spoken, { quietMs: 400, maxMs: 6_000 });
-        pace.mark = spoken.length;
-      };
       // Real key presses go to the frontmost app: make sure it is the browser,
       // so a stray window never receives the scenario's keys.
       const names = BROWSER_PROCESSES[browserName] ?? [];
@@ -238,6 +218,48 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
         if (!names.includes(front)) throw new Error(`"${front}" is in front, not the browser; not sending keys.`);
       };
       pace.key = async (_p, key) => { ensureFront(); await voiceOver.press(key); };
+      // Before each key: wait until VoiceOver has spoken the focus move, then until it
+      // is quiet — as a person would. On macOS 26 (runs of 2026-12-13) VoiceOver
+      // doesn't follow focus that Playwright moved: it stayed silent, then spoke the
+      // control only when the key arrived — over the announcement under test, which
+      // it dropped.
+      pace.beforeKey = async (p) => {
+        const heardSinceMark = async (ms: number) => {
+          const from = Date.now();
+          while (spoken.length <= pace.mark && Date.now() - from < ms) await p.waitForTimeout(100);
+          return spoken.length > pace.mark;
+        };
+        if (!(await heardSinceMark(1_200))) {
+          // Moving the VoiceOver cursor to focus didn't make it speak either (run
+          // 2026-12-13 17:03). A real Shift+Tab, Tab does: VoiceOver follows focus
+          // that real keys move. Only on controls a blur doesn't change (buttons,
+          // checkboxes, switches, radios, links): leaving a text field can validate it.
+          const plainControl = await p.evaluate(() => {
+            const el = document.activeElement as HTMLElement | null;
+            if (!el || el === document.body) return false;
+            el.setAttribute('data-vo-target', '');
+            const role = el.getAttribute('role') ?? '';
+            return el.tagName === 'BUTTON' || el.tagName === 'A' || ['button', 'checkbox', 'switch', 'radio', 'menuitem', 'tab', 'link'].includes(role) ||
+              (el.tagName === 'INPUT' && ['checkbox', 'radio', 'button', 'submit'].includes((el as HTMLInputElement).type));
+          });
+          if (plainControl) {
+            ensureFront();
+            await voiceOver.press('Shift+Tab');
+            await p.waitForTimeout(300);
+            await voiceOver.press('Tab');
+            // If Tab didn't land back on the control (first or last on the page, a
+            // focus trap), put focus back the way the scenario set it.
+            await p.evaluate(() => {
+              const el = document.querySelector<HTMLElement>('[data-vo-target]');
+              if (el && document.activeElement !== el) el.focus();
+              el?.removeAttribute('data-vo-target');
+            });
+            await heardSinceMark(3_000);
+          }
+        }
+        await waitForQuiet(p, spoken, { quietMs: 400, maxMs: 6_000 });
+        pace.mark = spoken.length;
+      };
       // Text stays with Playwright: OS keystrokes follow the active keyboard
       // layout (a Russian layout types "ф" for "a"), and typing echo is not
       // what the scenarios test.
