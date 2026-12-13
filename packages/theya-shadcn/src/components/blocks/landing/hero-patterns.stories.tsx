@@ -735,12 +735,17 @@ export const Bento: Story = {
 export const ObjectCentre: Story = {
   name: '8 · Object in the middle',
   render: (_args, { globals }) => {
-    // Ash's grid has 6 columns from 768 px and 18 from 1024 px: the thirds
-    // are restated in its columns.
+    // Columns: title 3 of 12, figure 5, claim 4. The figure reaches left
+    // (hair) and right (phone), so its column starts one column earlier than
+    // a strict third: it centres optically and leaves air before the claim,
+    // which also steps in by one gap. Ash (6 / 18 columns) is restated.
     const ash = String(globals.brand) === 'ash';
+    // Gradient themes: header and hero sit on the theme's own canvas.
+    const gradient = GRADIENT_THEMES.has(String(globals.brand ?? ''));
     return (
     <Page>
-      <Header width="wide" />
+      <div data-canvas={gradient ? 'gradient' : undefined} data-canvas-blooms={gradient ? '' : undefined}>
+      <Header width="wide" sticky={!gradient} />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
         {/* The figure is cut by the section's bottom edge, no fade: the next
             block simply starts below it. On wide screens the section has a
@@ -749,17 +754,17 @@ export const ObjectCentre: Story = {
           className="relative isolate overflow-hidden pt-[var(--display-section-padding)] lg:h-[min(44.25rem,calc(100svh-4rem))] lg:pt-0"
           aria-labelledby="hp-object-title"
         >
-          <AmbientBlobs tone="primary" className="-z-10" />
+          {!gradient && <AmbientBlobs tone="primary" className="-z-10" />}
           <LayoutGrid className="items-center gap-y-12 lg:h-full">
-            <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 1, to: 6 } : { from: 1, to: 4 }} className="lg:row-start-1">
+            <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 1, to: 5 } : { from: 1, to: 3 }} className="lg:row-start-1">
               <h1 id="hp-object-title" className="m-0 font-heading text-heading-2xl text-balance">
                 A feed you finish
               </h1>
-              <p className="m-0 mt-4 max-w-[26rem] font-body text-body-l text-[var(--color-text-text-subtle)]">Thirty posts a day from people you chose, then it says you are done.</p>
+              <p className="m-0 mt-4 max-w-[26rem] font-body text-body-l text-pretty text-[var(--color-text-text-subtle)]">Thirty posts a day from people you chose, then it says you are done.</p>
             </LayoutGridItem>
             <LayoutGridItem
               md={ash ? { from: 2, to: 5 } : { from: 3, to: 6 }}
-              lg={ash ? { from: 7, to: 12 } : { from: 5, to: 8 }}
+              lg={ash ? { from: 6, to: 12 } : { from: 4, to: 8 }}
               className="relative order-last h-[28rem] self-stretch lg:order-none lg:row-start-1 lg:h-auto"
             >
               {/* The object: a transparent cut-out trimmed to the figure, centred
@@ -770,16 +775,17 @@ export const ObjectCentre: Story = {
                 alt="An android woman in white plating, looking up from the phone in her hand"
                 width={900}
                 height={1967}
-                className="absolute top-0 left-1/2 h-auto w-[min(82%,16.3rem)] max-w-none -translate-x-1/2 lg:top-[2.9rem] lg:w-[min(103%,26.9rem)]"
+                className="absolute top-0 left-1/2 h-auto w-[min(82%,16.3rem)] max-w-none -translate-x-1/2 lg:top-[2.9rem] lg:w-[min(84%,26.9rem)]"
               />
             </LayoutGridItem>
-            <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 13, to: -1 } : { from: 9, to: -1 }} className="lg:row-start-1">
+            <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 13, to: -1 } : { from: 9, to: -1 }} className="lg:row-start-1 lg:ps-[var(--layout-grid-gap)]">
               <p className="m-0 font-heading text-heading-l text-balance">No ads, no counts, no infinite scroll.</p>
               <StoreButtons className="mt-8" show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
             </LayoutGridItem>
           </LayoutGrid>
         </section>
       </main>
+      </div>
     </Page>
     );
   },
