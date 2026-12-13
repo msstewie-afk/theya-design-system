@@ -84,10 +84,10 @@ const POLLER = [
   'tell application "VoiceOver" to set p to content of last phrase',
   'end try',
   'if p is missing value then set p to ""',
-  ...(DEBUG ? ['log "§DBG§" & p'] : []),
+  ...(DEBUG ? ['log "§DBG§" & p & "§END§"'] : []),
   'if p is not "" and p is not lastPhrase then',
   'set lastPhrase to p',
-  'log "§VO§" & p',
+  'log "§VO§" & p & "§END§"',
   'end if',
   `delay ${POLL_SECONDS}`,
   'end repeat',
@@ -96,23 +96,28 @@ function startPoller(onPhrase: (text: string) => void, onError: (text: string) =
   const child = spawn('osascript', POLLER.flatMap((line) => ['-e', line]));
   let buffer = '';
   child.stderr.setEncoding('utf8');
+  // Each record is closed by §END§, so a phrase is reported the moment VoiceOver
+  // has it. Splitting on the opening marker alone held every phrase back until the
+  // next one arrived: the run heard each phrase one step late, and the last phrase
+  // of a scenario (the announcement under test) never (found 2026-12-13).
   child.stderr.on('data', (chunk: string) => {
-    if (DEBUG) {
-      for (const d of chunk.split('§DBG§').slice(1)) onDebug?.(d.split('§VO§')[0].replace(/\s+/g, ' ').trim());
-      chunk = chunk.replace(/§DBG§[^§]*/g, '');
-    }
     buffer += chunk;
-    const parts = buffer.split('§VO§');
-    buffer = parts.pop() ?? '';
-    for (const part of parts) {
-      const text = part.replace(/\s+/g, ' ').trim();
-      if (text) onPhrase(text);
+    let end: number;
+    while ((end = buffer.indexOf('§END§')) !== -1) {
+      const record = buffer.slice(0, end);
+      buffer = buffer.slice(end + '§END§'.length);
+      const vo = record.lastIndexOf('§VO§');
+      const dbg = record.lastIndexOf('§DBG§');
+      if (vo !== -1 && vo > dbg) {
+        const text = record.slice(vo + '§VO§'.length).replace(/\s+/g, ' ').trim();
+        if (text) onPhrase(text);
+      } else if (dbg !== -1) {
+        onDebug?.(record.slice(dbg + '§DBG§'.length).replace(/\s+/g, ' ').trim());
+      }
     }
   });
   child.on('error', (error) => onError(String(error)));
   child.on('exit', (code) => {
-    const rest = buffer.replace(/\s+/g, ' ').trim();
-    if (rest) onPhrase(rest);
     if (code && code !== 143 && code !== 0) onError(`poller exited with ${code}`);
   });
   return child;
@@ -219,25 +224,17 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
       };
       pace.key = async (_p, key) => { ensureFront(); await voiceOver.press(key); };
       // Before each key: wait until VoiceOver has spoken the focus move, then until it
-      // is quiet — as a person would. On macOS 26 (runs of 2026-12-13) VoiceOver
-      // doesn't follow focus that Playwright moved: it stayed silent, then spoke the
-      // control only when the key arrived — over the announcement under test, which
-      // it dropped.
+      // is quiet — as a person would.
       pace.beforeKey = async (p) => {
         // "Storybook web content" is VoiceOver catching up on the page load, not the
-        // focus move; counting it skipped the re-entry below (run 2026-12-13 17:06).
+        // focus move, so it does not count as the focus being heard.
         const focusHeard = () => spoken.slice(pace.mark).some((l) => !/web content$/i.test(l.text));
         const heardSinceMark = async (ms: number) => {
           const from = Date.now();
           while (!focusHeard() && Date.now() - from < ms) await p.waitForTimeout(100);
           return focusHeard();
         };
-        if (!(await heardSinceMark(1_200))) {
-          // Not tried again: a real Shift+Tab, Tab (run 17:09) left the page from its
-          // first control and the next key went nowhere.
-          await voiceOver.perform(voiceOver.keyboardCommands.moveCursorToKeyboardFocus).catch(() => {});
-          await heardSinceMark(3_000);
-        }
+        await heardSinceMark(3_000);
         await waitForQuiet(p, spoken, { quietMs: 400, maxMs: 6_000 });
         pace.mark = spoken.length;
       };
