@@ -265,7 +265,7 @@ export const AppDownload: Story = {
               <SectionHead title="Your reading list goes where you go" description="Save on the computer, read on the train. The app keeps every folder in step." />
               <StoreButtons show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
               <div className="flex items-center gap-4 max-md:hidden">
-                <QrCode value="https://daybook.example/app" size="sm" aria-label="QR code: download the Daybook app" />
+                <QrCode value="https://daybook.example/app" size="sm" label="Scan to download the Daybook app" />
                 <p className="m-0 max-w-[14rem] font-body text-body-s text-[var(--color-text-text-subtle)]">Or point your phone’s camera here.</p>
               </div>
             </div>
