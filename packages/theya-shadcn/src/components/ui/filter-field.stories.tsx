@@ -43,15 +43,15 @@ type Story = StoryObj<typeof FilterField>;
 
 const body = () => within(document.body);
 
-/** Text of the row the combobox currently points at. */
-const activeRowText = (input: HTMLElement) => {
-  const id = input.getAttribute('aria-activedescendant');
-  return id ? document.getElementById(id)?.textContent?.trim() : undefined;
-};
+/** Text of the list row that really has keyboard focus. */
+const focusedRowText = () => (document.activeElement as HTMLElement | null)?.closest('[role="option"]')?.textContent?.trim();
 
-// Step one is a bare listbox, not a dialog, so wait for the popover itself to go.
+// Step one is an inline block, step two a popover: both must be gone.
 async function waitClosed() {
-  await waitFor(() => expect(document.querySelector('[data-radix-popper-content-wrapper]')).toBeNull());
+  await waitFor(() => {
+    expect(body().queryByRole('listbox', { name: 'Filter by…' })).toBeNull();
+    expect(document.querySelector('[data-radix-popper-content-wrapper]')).toBeNull();
+  });
 }
 
 const ATTRIBUTES: FilterAttribute[] = [
@@ -113,7 +113,7 @@ export const Empty: Story = {
   ),
   play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByRole('combobox', { name: 'Filter galleries' });
+    const input = canvas.getByRole('textbox', { name: 'Filter galleries' });
     await expect(canvas.getByText('No filters applied')).toBeInTheDocument();
 
     // Non-searchable select: its own listbox takes focus; arrows + Enter apply.
@@ -177,7 +177,7 @@ export const Disabled: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('combobox', { name: 'Filter galleries' })).toBeDisabled();
+    await expect(canvas.getByRole('textbox', { name: 'Filter galleries' })).toBeDisabled();
     await expect(canvas.getByRole('button', { name: 'Add filter' })).toBeDisabled();
     await expect(canvas.getByRole('button', { name: 'Status: Published' })).toBeDisabled();
     await expect(canvas.getByRole('button', { name: 'Remove filter Status: Published' })).toBeDisabled();
@@ -352,25 +352,24 @@ export const TestInteractions: Story = {
   tags: ['!autodocs'],
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const input = canvas.getByRole('combobox', { name: 'Filter galleries' });
-    await expect(input).toHaveAttribute('aria-expanded', 'false');
+    const input = canvas.getByRole('textbox', { name: 'Filter galleries' });
+    await expect(body().queryByRole('listbox', { name: 'Filter by…' })).toBeNull();
 
     // An applied chip opens its editor — it is a button, not a toggle.
     const chip = canvas.getByRole('button', { name: 'Status: Published' });
     await expect(chip).not.toHaveAttribute('aria-pressed');
 
-    // Step one: the input drives the attribute list via activedescendant.
+    // Step one: a plain input (no combobox semantics — VoiceOver in Safari
+    // swallowed typing with them); arrows move real focus into the list.
     await userEvent.click(input);
-    await expect(input).toHaveAttribute('aria-expanded', 'true');
     await expect(body().getByRole('listbox', { name: 'Filter by…' })).toBeInTheDocument();
-    // Nothing is announced as active until the arrow keys move the highlight:
-    // pointing at a row on open sent VoiceOver into the list, taking focus.
-    await expect(input).not.toHaveAttribute('aria-activedescendant');
+    await expect(input).not.toHaveAttribute('role');
+    await expect(input).not.toHaveAttribute('aria-expanded');
     // Empty query: the disabled "Search for" row is skipped.
-    await userEvent.keyboard('{ArrowUp}');
-    await expect(activeRowText(input)).toBe('Name');
     await userEvent.keyboard('{ArrowDown}');
-    await expect(activeRowText(input)).toBe('Status');
+    await expect(focusedRowText()).toBe('Name');
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(focusedRowText()).toBe('Status');
 
     // Step two for a multi-select: picking keeps the editor open.
     await userEvent.keyboard('{Enter}');
@@ -379,10 +378,9 @@ export const TestInteractions: Story = {
     await userEvent.keyboard('{Escape}');
     await waitClosed();
 
-    // Typed text becomes a search chip from the highlighted "Search for" row.
+    // Typed text becomes a search chip on Enter.
     await userEvent.click(input);
     await userEvent.type(input, 'wedding');
-    await expect(input).not.toHaveAttribute('aria-activedescendant');
     await userEvent.keyboard('{Enter}');
     await expect(canvas.getByRole('button', { name: 'Remove search "wedding"' })).toBeInTheDocument();
     await expect(input).toHaveValue('');

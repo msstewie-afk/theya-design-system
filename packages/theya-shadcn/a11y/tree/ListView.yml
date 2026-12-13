@@ -3,8 +3,9 @@
 # Default (patterns-app-listview--default)
 - paragraph: 5 users
 - button "Add filter"
-- combobox "Search users…"
+- textbox "Search users…"
 - status: No filters applied
+- status
 - table "Users":
   - caption: Users
   - rowgroup:
@@ -39,8 +40,9 @@
 
 # Loading (patterns-app-listview--loading)
 - button "Add filter"
-- combobox "Search users…"
+- textbox "Search users…"
 - status: No filters applied
+- status
 - table "Users":
   - caption: Users
   - rowgroup:
@@ -56,8 +58,9 @@
 # Test Interactions (patterns-app-listview--test-interactions)
 - paragraph: 1 user
 - button "Add filter"
-- combobox "Search users…": elio
+- textbox "Search users…": elio
 - status: No filters applied
+- status
 - table "Users":
   - caption: Users
   - rowgroup:
@@ -78,8 +81,9 @@
 - checkbox "Select all"
 - paragraph: 5 users
 - button "Add filter"
-- combobox "Search users…"
+- textbox "Search users…"
 - status: No filters applied
+- status
 - table "Users":
   - caption: Users
   - rowgroup:

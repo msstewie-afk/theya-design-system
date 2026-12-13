@@ -127,7 +127,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'filterfield', component: 'FilterField', story: 'search-filter-filterfield--default', expect: ["No attributes"],
-    act: async (page) => { const f = page.getByRole('combobox', { name: 'Filter galleries' }); await f.click(); await typeText(page, f, 'zzqx'); },
+    act: async (page) => { const f = page.getByRole('textbox', { name: 'Filter galleries' }); await f.click(); await typeText(page, f, 'zzqx'); },
   },
   {
     id: 'datagridtoolbar', component: 'DataGridToolbar', story: 'data-datagridtoolbar--default', expect: ["1 selected"],
@@ -206,7 +206,7 @@ export const SCENARIOS: Scenario[] = [
   },
   {
     id: 'listview', component: 'ListView', story: 'patterns-app-listview--with-bulk-and-row-actions', expect: ["1 user"],
-    act: async (page) => { const f = page.getByRole('combobox', { name: /Search users/ }); await f.focus(); await typeText(page, f, 'Elio'); },
+    act: async (page) => { const f = page.getByRole('textbox', { name: /Search users/ }); await f.focus(); await typeText(page, f, 'Elio'); },
   },
   {
     id: 'notificationcenter', component: 'NotificationCenter', story: 'patterns-app-notificationcenter--default', expect: ["3 notifications"],
