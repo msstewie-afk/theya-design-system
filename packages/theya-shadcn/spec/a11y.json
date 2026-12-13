@@ -18773,7 +18773,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 1
+        "playTests": 2
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
