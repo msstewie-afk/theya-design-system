@@ -11,25 +11,6 @@ Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome
 
 Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
 
-## Debug Focus Log (`search-filter-filterfield--debug-focus-log`)
-
-### As rendered
-
-- "Filter galleries" — plain text (no role)
-- **Add filter**, button
-- **Filter galleries**, edit text
-- **No filters applied**, polite announcement
-
-## Debug Variants (`search-filter-filterfield--debug-variants`)
-
-### As rendered
-
-- "A: as is" — plain text (no role)
-- **Add filter**, button
-- **No filters applied**, polite announcement
-- "F: focus guards disarmed" — plain text (no role)
-- "G: guards disarmed + list hidden from VoiceOver" — plain text (no role)
-
 ## Default (`search-filter-filterfield--default`)
 
 ### As rendered
