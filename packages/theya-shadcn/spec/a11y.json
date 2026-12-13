@@ -1082,6 +1082,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"Site deleted\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): actiontoast. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -1737,6 +1744,13 @@
           "date": "2026-11-01",
           "result": "pass",
           "notes": "files-attachment--upload-flow by hand (Мария): \"Uploading 2024-my-portfolio.pdf\" and \"2024-my-portfolio.pdf uploaded\" spoken. The automated run heard the start and published the end but VoiceOver dropped it while reading the relabelled story button; the hand check confirmed it."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): attachment-upload. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -2554,6 +2568,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): button-loading. Every expected status message was heard."
         }
       ],
       "deviations": [
@@ -4024,6 +4045,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Re-check after the fix: \"No results found\" is spoken once typing pauses."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): command. Every expected status message was heard."
         }
       ],
       "deviations": [
@@ -4129,6 +4157,13 @@
           "date": "2026-11-01",
           "result": "pass",
           "notes": "Automated run: completionburst, Start: \"Preparing your plan. Setting up your reading goals\" then \"Your plan is ready. Twelve weeks, three sessions a week\" spoken (role=status)."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): completionburst. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -4441,6 +4476,13 @@
           "date": "2026-10-27",
           "result": "pass",
           "notes": "Re-check after the fix: \"Copied\" spoken in full, the cursor frame matches the button."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): copybutton, copybutton-icon. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -6450,6 +6492,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"Thanks for your feedback\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): feedbackwidget. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -6555,6 +6604,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): field. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -7214,6 +7270,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"Release to send\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): holdtotalk. Every expected status message was heard."
         }
       ],
       "deviations": [
@@ -7763,6 +7826,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard keyboard drag: \"Picked up\", \"moved to\", \"Dropped\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): kanban. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -8288,6 +8358,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"Image 2 of 5\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): lightbox. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -9767,6 +9844,13 @@
           "date": "2026-11-01",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover, Мария's Mac): orbit-wall and orbit-fan, Next/Previous slide: \"{{i}} of 6: {{heading}}\" spoken, one update per step (fixed by agent1 the same day); the arrow-key hint is read with the carousel."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): orbit-wall, orbit-fan. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -10757,6 +10841,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard over the limit: \"exceeds the 120-character limit\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): promptarea-limit. Every expected status message was heard."
         }
       ],
       "deviations": [
@@ -11611,6 +11702,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Arrow, Shift + arrows, Esc: \"Aug 1\", \"Selected Aug 1 to Aug 3\", \"Selection cleared\" are spoken."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): rangebrush. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -12245,6 +12343,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Re-check after the fix: Next week speaks \"Oct 12 – 18, 2026\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): scheduler. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -12440,6 +12545,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Copy with Enter: \"Copied\" is spoken."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): secretfield. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -13027,6 +13139,13 @@
           "date": "2026-11-03",
           "result": "pass",
           "notes": "After the Aether texts (pass 7), by hand (Мария): Issue license → \"License issued\" spoken. The automated run published it but logged only the button: the run's capture, not the toast."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): toaster-success, toaster-error. Every expected status message was heard."
         }
       ],
       "deviations": [
@@ -13648,6 +13767,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard bulk selection: \"1 selected\", \"2 selected\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): stickyactionbar. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -14008,6 +14134,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"1 card left\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): swipedeck. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -14495,6 +14628,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"Added backups\", \"Removed backups\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): taginput. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -15153,6 +15293,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard out of range: \"Choose a time from 9:00 AM to 5:00 PM\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): timefield. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -16627,6 +16774,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"1 order\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): orderhistory. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -16729,6 +16883,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Resend after 30 s: \"Link sent again to …\" is spoken."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): passwordreset. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -16830,6 +16991,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"Removed “Hardware security key”\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): saveditems. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -17325,6 +17493,13 @@
           "date": "2026-11-03",
           "result": "pass",
           "notes": "By hand (Мария), after the count was moved to 700 ms after the toggle (9dd78d6): ticking a Compare checkbox → \"… of 4 selected for comparison\" spoken. Before the fix Safari dropped it while reading the checkbox."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): comparison. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -17426,6 +17601,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"6 extensions\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): facetedlist. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -17625,6 +17807,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard screenshot carousel: \"… of 4\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): itempage. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -17726,6 +17915,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"3 reviews with 5 stars\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): reviews. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -18005,6 +18201,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard promo code: \"Enter a promo code\", \"isn't a valid code\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): cart. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -19086,6 +19289,13 @@
           "date": "2026-11-01",
           "result": "pass",
           "notes": "Automated run: landing-ring and landing-fan (OrbitCarousel inside), \"{{i}} of {{n}}: {{heading}}\" spoken after Next/Previous."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): landing-ring, landing-fan. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -21411,6 +21621,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"No notifications match\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): notificationcenter. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -21602,6 +21819,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Switch toggled with Space: \"Saved\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): preferences. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -21794,6 +22018,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"1 option. Use up and down arrows to choose.\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): searchbox. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -21984,6 +22215,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"Step 1 of 3: Domain\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): setupflow. Every expected status message was heard."
         }
       ],
       "deviations": [],
@@ -22376,6 +22614,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard \"needs an @\", \"Invite sent\"."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): teammemberlist. Every expected status message was heard."
         }
       ],
       "deviations": [],
