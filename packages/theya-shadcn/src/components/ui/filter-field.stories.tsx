@@ -452,7 +452,7 @@ function FocusLog() {
   }, []);
   return (
     <div className="flex w-full max-w-[1000px] gap-6">
-      <div className="w-[420px] shrink-0">
+      <div className="w-full max-w-[420px] shrink-0">
         <Field>
           <Label id="log-filter-label">Filter galleries</Label>
           <FilterField attributes={ATTRIBUTES} aria-labelledby="log-filter-label" onQueryChange={(q) => buffer.current.push(`  onQueryChange "${q}"`)} />
@@ -515,7 +515,7 @@ function VariantField({ variant }: { variant: (typeof VARIANTS)[number] }) {
     return () => mo.disconnect();
   }, [variant]);
   return (
-    <div ref={ref} className="w-[420px]">
+    <div ref={ref} className="w-full max-w-[420px]">
       <Field>
         <Label id={`variant-${variant.id}-label`}>{variant.label}</Label>
         <FilterField attributes={ATTRIBUTES} aria-labelledby={`variant-${variant.id}-label`} onQueryChange={setValue} />
