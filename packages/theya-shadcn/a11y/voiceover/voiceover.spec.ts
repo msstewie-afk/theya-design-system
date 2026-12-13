@@ -224,10 +224,13 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
       // control only when the key arrived — over the announcement under test, which
       // it dropped.
       pace.beforeKey = async (p) => {
+        // "Storybook web content" is VoiceOver catching up on the page load, not the
+        // focus move; counting it skipped the re-entry below (run 2026-12-13 17:06).
+        const focusHeard = () => spoken.slice(pace.mark).some((l) => !/web content$/i.test(l.text));
         const heardSinceMark = async (ms: number) => {
           const from = Date.now();
-          while (spoken.length <= pace.mark && Date.now() - from < ms) await p.waitForTimeout(100);
-          return spoken.length > pace.mark;
+          while (!focusHeard() && Date.now() - from < ms) await p.waitForTimeout(100);
+          return focusHeard();
         };
         if (!(await heardSinceMark(1_200))) {
           // Moving the VoiceOver cursor to focus didn't make it speak either (run
