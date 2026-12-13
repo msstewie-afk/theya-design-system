@@ -955,8 +955,7 @@
       "patternCounts": {
         "verified": 16,
         "n/a": 49,
-        "untested": 1,
-        "fails": 1
+        "fails": 2
       }
     }
   ],
@@ -17400,7 +17399,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "untested"
+        "4.1.3": "fails"
       },
       "forcedRun": {
         "stories": 4,
