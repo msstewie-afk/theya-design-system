@@ -45,6 +45,11 @@ export interface PricingSectionProps extends Omit<ComponentProps<'section'>, 'ti
   plans: PricingPlan[];
   /** Default 'yearly'. */
   defaultPeriod?: PricingPeriod;
+  /**
+   * Show the monthly / yearly switch (default true). Off for plans with one
+   * billing period: the prices of `defaultPeriod` show, with no switch.
+   */
+  periodSwitch?: boolean;
   currency?: string;
   locale?: string;
   onSelect?: (planId: string, period: PricingPeriod) => void;
@@ -67,6 +72,7 @@ export function PricingSection({
   description,
   plans,
   defaultPeriod = 'yearly',
+  periodSwitch = true,
   currency = 'USD',
   locale = 'en-US',
   onSelect,
@@ -90,26 +96,29 @@ export function PricingSection({
       <div className="container-display flex flex-col items-center gap-10">
         <SectionHead align="center" eyebrow={eyebrow} title={<span id={`${uid}-title`}>{title}</span>} description={description} />
 
-        <ToggleGroup
-          type="single"
-          appearance="outlined"
-          value={period}
-          onValueChange={(v) => v && changePeriod(v as PricingPeriod)}
-          aria-label="Billing period"
-        >
-          <ToggleGroupItem value="monthly">Monthly</ToggleGroupItem>
-          <ToggleGroupItem value="yearly">
-            Yearly
-            {maxSaving > 0 && (
-              <Badge tone="success" appearance="filled" className="ms-2">
-                −{maxSaving}%
-              </Badge>
-            )}
-          </ToggleGroupItem>
-        </ToggleGroup>
+        {periodSwitch && (
+          <ToggleGroup
+            type="single"
+            appearance="outlined"
+            value={period}
+            onValueChange={(v) => v && changePeriod(v as PricingPeriod)}
+            aria-label="Billing period"
+          >
+            <ToggleGroupItem value="monthly">Monthly</ToggleGroupItem>
+            <ToggleGroupItem value="yearly">
+              Yearly
+              {maxSaving > 0 && (
+                <Badge tone="success" appearance="filled" className="ms-2">
+                  −{maxSaving}%
+                </Badge>
+              )}
+            </ToggleGroupItem>
+          </ToggleGroup>
+        )}
 
         {/* Container query: the cards wrap by the space the section gets. */}
-        <div className="@container w-full">
+        {/* Two plans keep a reading width instead of two half-page cards. */}
+        <div className={cn('@container w-full', plans.length === 2 && 'max-w-[56rem]')}>
           <ul
             role="list"
             className={cn(
