@@ -471,3 +471,79 @@ export const DebugFocusLog: Story = {
   tags: ['!autodocs', '!test'],
   render: () => <FocusLog />,
 };
+
+// Temporary diagnostic (2026-12-13): with VoiceOver in Safari the caret jumps to
+// the start once the list opens and later letters aren't inserted. Each field
+// below drops one suspect from the markup (by watching its DOM), so one hand
+// check shows which one VoiceOver reacts to. Remove once fixed.
+const VARIANTS: { id: string; label: string; strip: (root: HTMLElement) => void }[] = [
+  { id: 'a', label: 'A: as is', strip: () => {} },
+  {
+    id: 'b',
+    label: 'B: no aria-controls',
+    strip: (root) => root.querySelector('input')?.removeAttribute('aria-controls'),
+  },
+  {
+    id: 'c',
+    label: 'C: no aria-expanded, no aria-controls',
+    strip: (root) => {
+      const input = root.querySelector('input');
+      input?.removeAttribute('aria-expanded');
+      input?.removeAttribute('aria-controls');
+    },
+  },
+  {
+    id: 'd',
+    label: 'D: plain text field (no combobox role)',
+    strip: (root) => {
+      const input = root.querySelector('input');
+      for (const a of ['role', 'aria-expanded', 'aria-controls', 'aria-autocomplete', 'aria-activedescendant']) input?.removeAttribute(a);
+    },
+  },
+  {
+    id: 'e',
+    label: 'E: as is, list hidden from VoiceOver',
+    // Only this field's own list: found through the input's aria-controls.
+    strip: (root) => {
+      const id = root.querySelector('input')?.getAttribute('aria-controls');
+      const wrapper = id ? document.getElementById(id)?.closest('[data-radix-popper-content-wrapper]') : null;
+      if (wrapper && wrapper.getAttribute('aria-hidden') !== 'true') wrapper.setAttribute('aria-hidden', 'true');
+    },
+  },
+];
+
+function VariantField({ variant }: { variant: (typeof VARIANTS)[number] }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [value, setValue] = useState('');
+  useEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    variant.strip(root);
+    const mo = new MutationObserver(() => variant.strip(root));
+    mo.observe(variant.id === 'e' ? document.body : root, { subtree: true, attributes: true, childList: true });
+    return () => mo.disconnect();
+  }, [variant]);
+  return (
+    <div ref={ref} className="w-[420px]">
+      <Field>
+        <Label id={`variant-${variant.id}-label`}>{variant.label}</Label>
+        <FilterField attributes={ATTRIBUTES} aria-labelledby={`variant-${variant.id}-label`} onQueryChange={setValue} />
+      </Field>
+      <p aria-hidden="true" className="mt-1 font-mono text-body-s text-[var(--color-text-text-subtle)]">
+        typed: "{value}"
+      </p>
+    </div>
+  );
+}
+
+/** Diagnostic, temporary: five fields, each without one suspect attribute (for the VoiceOver check). */
+export const DebugVariants: Story = {
+  tags: ['!autodocs', '!test'],
+  render: () => (
+    <div className="flex flex-col gap-6">
+      {VARIANTS.map((v) => (
+        <VariantField key={v.id} variant={v} />
+      ))}
+    </div>
+  ),
+};
