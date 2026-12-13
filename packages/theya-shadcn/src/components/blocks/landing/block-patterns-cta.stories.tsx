@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
-import { ArrowRight, Bookmark, BookmarkSolid, ChatBubble, CheckCircle, Flash, Folder, HomeSimple, NavArrowLeft, Search, ShareIos, User } from 'iconoir-react';
+import { ArrowRight, Bookmark, BookmarkSolid, ChatBubble, Flash, Folder, HomeSimple, NavArrowLeft, Search, ShareIos, User } from 'iconoir-react';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
+import { EmptyStateIcon } from '../../ui/empty-state';
 import { QrCode } from '../../ui/qr-code';
+import { SuccessCheck } from '../../ui/success-check';
 import { TextField } from '../../ui/text-field';
 import { BookmarksPreview } from './demo-data';
 import { DeviceFrame } from './device-frame';
@@ -153,13 +155,22 @@ function EmailCta({ titleId }: { titleId: string }) {
       {/* The answer replaces the form in the same place and is announced. */}
       <div role="status" className="w-full max-w-[34rem]">
         {sent ? (
-          <LandingCard surface="tonal" hue="success" className="flex flex-col items-center gap-3 p-6">
-            <CheckCircle aria-hidden className="size-8 text-[var(--color-icon-icon-success)]" />
-            <p className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">Check your inbox</p>
-            <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">
-              The link is on its way to <strong className="font-semibold text-[var(--color-text-text)]">{sent}</strong>. It works for 24 hours.
-            </p>
-            <Button appearance="ghost" onClick={() => setSent(undefined)}>
+          <LandingCard surface="tonal" hue="success" className="flex flex-col items-center gap-4 p-6 sm:p-8">
+            {/* The tick draws itself on a disc, like EmptyStateIcon, so the answer reads at a glance. */}
+            <EmptyStateIcon className="size-14 bg-[var(--color-bg-surface-bg-surface)] text-[var(--color-icon-icon-success)] [&_svg]:size-7">
+              <SuccessCheck />
+            </EmptyStateIcon>
+            <div className="flex flex-col gap-1">
+              <p className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">Check your inbox</p>
+              {/* Two short lines: where the link went, and how long it works. */}
+              <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">
+                The link is on its way to <strong className="font-semibold break-all text-[var(--color-text-text)]">{sent}</strong>.
+                <br />
+                It works for 24 hours.
+              </p>
+            </div>
+            {/* A filled button: a ghost one on the tonal card read as plain text. */}
+            <Button tone="success" onClick={() => setSent(undefined)}>
               Use another email
             </Button>
           </LandingCard>
