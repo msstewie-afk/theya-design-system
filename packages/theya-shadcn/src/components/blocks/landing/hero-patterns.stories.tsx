@@ -96,7 +96,8 @@ function NewsPill({ children, href = '#news' }: { children: ReactNode; href?: st
   );
 }
 
-const PORTRAITS = ['01', '04', '06', '09'].map((n) => `asset-examples/photos/portrait-${n}.webp`);
+// Square face crops for Avatar: the whole face in the circle (Maria 13.12).
+const PORTRAITS = ['01', '04', '06', '09'].map((n) => `asset-examples/photos/avatar-${n}.webp`);
 
 /** Social proof under the actions: faces, stars, one line. */
 function Proof({ align = 'center' }: { align?: 'center' | 'start' }) {

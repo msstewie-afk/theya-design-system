@@ -47,7 +47,7 @@ export function TestimonialCase({ quote, name, role, avatar, media, results, ser
         <blockquote
           className={cn(
             'm-0 text-pretty text-[var(--color-text-text)]',
-            serif ? 'font-display-serif text-heading-xl leading-[1.05]' : 'font-heading text-heading-l',
+            serif ? 'font-display-serif text-heading-xl leading-[1.25]' : 'font-heading text-heading-l',
           )}
         >
           <span aria-hidden>“</span>

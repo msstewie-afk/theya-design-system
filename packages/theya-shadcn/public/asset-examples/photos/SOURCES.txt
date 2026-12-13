@@ -53,3 +53,4 @@ still-grapes-gray.webp	ChatGPT Image 12 Dec 2026, 19_37_50.png
 still-coffee-plums.webp	ChatGPT Image 12 Dec 2026, 19_35_37.png
 object-robot.webp	ChatGPT image supplied by Maria (12 Dec 2026), transparent cut-out, resized to 906x1208
 object-android.webp	ChatGPT image supplied by Maria (13 Dec 2026), transparent cut-out (android-with-phone-2000.png), trimmed to the figure (x 225–1132), resized to 900x1967
+avatar-01..10.webp	square face crops (256 px) of portrait-01..10.webp for Avatar: face found with an OpenCV face cascade, crop 2.4x the face width (13 Dec 2026)

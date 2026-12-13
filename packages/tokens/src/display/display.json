@@ -1,5 +1,5 @@
 {
-  "$description": "Fluid display scale for landing pages (ld-01, retuned 2026-10-26; moved to @theya/tokens 2026-12-01 for FUME T2.6). Each value grows linearly from the phone width to the desktop width and stops at both ends; `round` is the step it snaps to (sizes 1 px, line-heights and spacing 4 px). `cap` lets a value keep growing past the desktop width up to that limit. Built into build/css/display.css by scripts/build-display.mjs. Figma carries the same values in the 8. Breakpoint collection (360 / 768 / 1440).",
+  "$description": "Fluid display scale for landing pages (ld-01, retuned 2026-10-26; moved to @theya/tokens 2026-12-01 for FUME T2.6). Each value grows linearly from the phone width to the desktop width and stops at both ends; `round` is the step it snaps to (sizes 1 px, line-heights and spacing 4 px). `cap` lets a value keep growing past the desktop width up to that limit. Built into build/css/display.css by scripts/build-display.mjs. Figma carries the same values in the 8. Breakpoint collection (360 / 768 / 1440). Line-heights of display-xl, heading-3xl and heading-2xl raised 2026-12-13 (Maria): the gap between a descender and the cap of the next line was 0 to -4 px in ash and 0-3 px in lime; now at least 0.1em in every theme.",
   "viewport": {
     "min": 360,
     "max": 1440
@@ -17,8 +17,8 @@
       "round": 1
     },
     "display-xl-line-height": {
-      "min": 60,
-      "max": 128,
+      "min": 64,
+      "max": 148,
       "round": 4
     },
     "heading-3xl-size": {
@@ -27,8 +27,8 @@
       "round": 1
     },
     "heading-3xl-line-height": {
-      "min": 48,
-      "max": 100,
+      "min": 52,
+      "max": 112,
       "round": 4
     },
     "heading-2xl-size": {
@@ -37,8 +37,8 @@
       "round": 1
     },
     "heading-2xl-line-height": {
-      "min": 40,
-      "max": 68,
+      "min": 44,
+      "max": 76,
       "round": 4
     },
     "heading-xl-size": {

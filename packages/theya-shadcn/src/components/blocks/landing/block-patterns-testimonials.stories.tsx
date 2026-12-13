@@ -39,6 +39,12 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 /* Shared pieces ----------------------------------------------------------- */
 
 const portrait = (n: number) => `asset-examples/photos/portrait-${String(n).padStart(2, '0')}.webp`;
+/**
+ * Square face crops of the portraits for Avatar (Maria 13.12: the whole
+ * face in the circle, never a cut-off crown). A portrait in Avatar is
+ * centre-cropped, and these faces sit high and small in the frame.
+ */
+const avatar = (n: number) => `asset-examples/photos/avatar-${String(n).padStart(2, '0')}.webp`;
 
 interface Review {
   quote: string;
@@ -74,7 +80,7 @@ function ReviewCard({ review, className }: { review: Review; className?: string 
       <figure className="m-0 flex flex-1 flex-col justify-between gap-6">
         <blockquote className="m-0 text-pretty font-body text-body-l text-[var(--color-text-text)]">{review.quote}</blockquote>
         <figcaption className="flex items-center gap-3">
-          <Avatar src={portrait(review.photo)} alt="" size="md" />
+          <Avatar src={avatar(review.photo)} alt="" size="md" />
           <span className="flex flex-col">
             <span className="font-body text-body-m font-semibold text-[var(--color-text-text)]">{review.name}</span>
             <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">{review.role}</span>
@@ -150,7 +156,7 @@ export const OneQuote: Story = {
               <span aria-hidden>”</span>
             </blockquote>
             <figcaption className="flex items-center gap-3 text-start">
-              <Avatar src={portrait(6)} alt="" size="lg" />
+              <Avatar src={avatar(6)} alt="" size="lg" />
               <span className="flex flex-col">
                 <span className="font-body text-body-m font-semibold text-[var(--color-text-text)]">Priya Natarajan</span>
                 <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">Head of content, Orbitly</span>
@@ -242,7 +248,7 @@ export const RatingSplit: Story = {
             <div className="flex flex-wrap items-center gap-3">
               <AvatarGroup size="md">
                 {[1, 4, 6, 9, 2].map((n) => (
-                  <Avatar key={n} src={portrait(n)} alt="" />
+                  <Avatar key={n} src={avatar(n)} alt="" />
                 ))}
               </AvatarGroup>
               {stars(4.9)}
@@ -338,7 +344,7 @@ export const Portrait: Story = {
             quote="I stopped losing the article I meant to cite. The folders sort themselves, and search finds what I half remember."
             name="Lena Ortiz"
             role="Research lead, Lumen"
-            avatar={<Avatar src={portrait(1)} alt="" size="md" />}
+            avatar={<Avatar src={avatar(1)} alt="" size="md" />}
             media={<img src={portrait(1)} alt="Lena Ortiz at her desk" className="!object-[50%_15%]" />}
             results={[
               { value: '40%', label: 'less time looking for a source' },

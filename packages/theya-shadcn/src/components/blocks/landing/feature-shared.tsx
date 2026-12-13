@@ -17,7 +17,9 @@ export type TitleFont = 'theme' | 'display-serif' | /** @deprecated use 'theme' 
 export function titleFontClass(font: TitleFont = 'theme') {
   if (font === 'sans') warnDeprecated('titleFont sans', "use titleFont=\"theme\" (the theme's heading face).");
   if (font === 'serif') warnDeprecated('titleFont serif', 'use titleFont="display-serif" (EB Garamond).');
-  return font === 'display-serif' || font === 'serif' ? 'font-display-serif leading-[0.92]' : 'font-heading';
+  // 1.12: the gap from a descender to the next line's capital stays over 0.1em
+  // in every theme's serif (Maria 13.12; at 0.92 they overlapped by ~0.08em).
+  return font === 'display-serif' || font === 'serif' ? 'font-display-serif leading-[1.12]' : 'font-heading';
 }
 
 // The sunken sheet a feature visual sits on. Radius follows the padding:
