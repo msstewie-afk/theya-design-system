@@ -762,14 +762,15 @@ export const ObjectCentre: Story = {
               lg={ash ? { from: 7, to: 12 } : { from: 5, to: 8 }}
               className="relative order-last h-[28rem] self-stretch lg:order-none lg:row-start-1 lg:h-auto"
             >
-              {/* The object: a transparent cut-out, wider than its column and
-                  taller than the section, so the section's edge crops it. */}
+              {/* The object: a transparent cut-out trimmed to the figure, centred
+                  in the column and taller than the section, so the section's
+                  edge crops it. */}
               <img
                 src="asset-examples/photos/object-android.webp"
                 alt="An android woman in white plating, looking up from the phone in her hand"
-                width={1000}
-                height={1500}
-                className="absolute top-0 left-1/2 h-auto w-[min(120%,24rem)] max-w-none -translate-x-1/2 lg:top-10 lg:w-[min(130%,34rem)]"
+                width={900}
+                height={1967}
+                className="absolute top-0 left-1/2 h-auto w-[min(82%,16.3rem)] max-w-none -translate-x-1/2 lg:top-10 lg:w-[min(88%,23.1rem)]"
               />
             </LayoutGridItem>
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 13, to: -1 } : { from: 9, to: -1 }} className="lg:row-start-1">
