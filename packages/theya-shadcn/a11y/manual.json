@@ -11,19 +11,23 @@
       { "at": "VoiceOver", "browser": "Safari", "date": "2026-11-08", "result": "pass", "notes": "overlays-messagepopup--open, phone width, by hand (Мария): one sheet titled \"Assistant\", then the message and the composer; no second, empty sheet." }
     ],
     "Attachment": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-attachment--upload-flow by hand (Мария): \"Uploading 2024-my-portfolio.pdf\" and \"2024-my-portfolio.pdf uploaded\" spoken. The automated run heard the start and published the end but VoiceOver dropped it while reading the relabelled story button; the hand check confirmed it." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-attachment--upload-flow by hand (Мария): \"Uploading 2024-my-portfolio.pdf\" and \"2024-my-portfolio.pdf uploaded\" spoken. The automated run heard the start and published the end but VoiceOver dropped it while reading the relabelled story button; the hand check confirmed it." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): attachment-upload. Every expected status message was heard." }
     ],
     "UploadPanel": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-uploadpanel--live by hand (Мария): \"Uploaded 3 files\" spoken. The start isn't announced (the panel mounts with its text already in the live region), reported to agent1." }
     ],
     "OrbitCarousel": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run (a11y/voiceover, Мария's Mac): orbit-wall and orbit-fan, Next/Previous slide: \"{{i}} of 6: {{heading}}\" spoken, one update per step (fixed by agent1 the same day); the arrow-key hint is read with the carousel." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run (a11y/voiceover, Мария's Mac): orbit-wall and orbit-fan, Next/Previous slide: \"{{i}} of 6: {{heading}}\" spoken, one update per step (fixed by agent1 the same day); the arrow-key hint is read with the carousel." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): orbit-wall, orbit-fan. Every expected status message was heard." }
     ],
     "Card motion": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: landing-ring and landing-fan (OrbitCarousel inside), \"{{i}} of {{n}}: {{heading}}\" spoken after Next/Previous." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: landing-ring and landing-fan (OrbitCarousel inside), \"{{i}} of {{n}}: {{heading}}\" spoken after Next/Previous." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): landing-ring, landing-fan. Every expected status message was heard." }
     ],
     "CompletionBurst": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: completionburst, Start: \"Preparing your plan. Setting up your reading goals\" then \"Your plan is ready. Twelve weeks, three sessions a week\" spoken (role=status)." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: completionburst, Start: \"Preparing your plan. Setting up your reading goals\" then \"Your plan is ready. Twelve weeks, three sessions a week\" spoken (role=status)." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): completionburst. Every expected status message was heard." }
     ],
     "Dialog": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Opened from its trigger; focus lands in the first field (Radix and ARIA APG default). From inside the text field VO + arrows don't move until one Tab (WebKit bug 311125, VoiceOver cursor doesn't follow focus into a modal); after that title, description and controls read in order. Kept as is (decided 2026-10-27)." },
@@ -41,118 +45,148 @@
     ],
     "CopyButton": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "fail", "notes": "\"Copied\" is spoken, but the revert to \"Copy\" was announced too and cut it off; the VoiceOver cursor frame stayed at the old width. Fixed the same day: no announcement on the return to the resting label, and the button keeps the width of the longer label." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Re-check after the fix: \"Copied\" spoken in full, the cursor frame matches the button." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Re-check after the fix: \"Copied\" spoken in full, the cursor frame matches the button." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): copybutton, copybutton-icon. Every expected status message was heard." }
     ],
     "Button": [
       { "at": "VoiceOver", "browser": "Safari", "date": "2026-10-27", "result": "fail", "notes": "Interactive: loading -> success: \"Saved\" was not spoken (the aria-live span sat inside the focused button). Fixed the same day: label changes go through announce()." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Re-check after the fix: \"Saving…\" and then \"Saved\" are spoken, focus stays on the button." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): button-loading. Every expected status message was heard." }
     ],
     "StickyActionBar": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard bulk selection: \"1 selected\", \"2 selected\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard bulk selection: \"1 selected\", \"2 selected\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): stickyactionbar. Every expected status message was heard." }
     ],
     "Toaster": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard success and error-with-retry toasts: \"Certificate issued\", \"Couldn't reissue certificate\"." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "After the Aether texts (pass 7), by hand (Мария): Issue license → \"License issued\" spoken. The automated run published it but logged only the button: the run's capture, not the toast." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "After the Aether texts (pass 7), by hand (Мария): Issue license → \"License issued\" spoken. The automated run published it but logged only the button: the run's capture, not the toast." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): toaster-success, toaster-error. Every expected status message was heard." }
     ],
     "ActionToast": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Site deleted\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Site deleted\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): actiontoast. Every expected status message was heard." }
     ],
     "FeedbackWidget": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Thanks for your feedback\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Thanks for your feedback\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): feedbackwidget. Every expected status message was heard." }
     ],
     "Field": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard error on blur: \"Enter a valid domain\"." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): field. Every expected status message was heard." }
     ],
     "PromptArea": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard over the limit: \"exceeds the 120-character limit\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard over the limit: \"exceeds the 120-character limit\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): promptarea-limit. Every expected status message was heard." }
     ],
     "Kanban": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard keyboard drag: \"Picked up\", \"moved to\", \"Dropped\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard keyboard drag: \"Picked up\", \"moved to\", \"Dropped\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): kanban. Every expected status message was heard." }
     ],
     "Lightbox": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Image 2 of 5\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Image 2 of 5\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): lightbox. Every expected status message was heard." }
     ],
     "SwipeDeck": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 card left\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 card left\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): swipedeck. Every expected status message was heard." }
     ],
     "TimeField": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard out of range: \"Choose a time from 9:00 AM to 5:00 PM\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard out of range: \"Choose a time from 9:00 AM to 5:00 PM\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): timefield. Every expected status message was heard." }
     ],
     "TagInput": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Added backups\", \"Removed backups\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Added backups\", \"Removed backups\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): taginput. Every expected status message was heard." }
     ],
     "HoldToTalk": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Release to send\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Release to send\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): holdtotalk. Every expected status message was heard." }
     ],
     "AccessTokens": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Key revoked\"." }
     ],
     "Cart": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard promo code: \"Enter a promo code\", \"isn't a valid code\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard promo code: \"Enter a promo code\", \"isn't a valid code\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): cart. Every expected status message was heard." }
     ],
     "FacetedList": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"6 extensions\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"6 extensions\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): facetedlist. Every expected status message was heard." }
     ],
     "ItemPage": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard screenshot carousel: \"… of 4\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard screenshot carousel: \"… of 4\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): itempage. Every expected status message was heard." }
     ],
     "Reviews": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"3 reviews with 5 stars\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"3 reviews with 5 stars\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): reviews. Every expected status message was heard." }
     ],
     "NotificationCenter": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"No notifications match\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"No notifications match\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): notificationcenter. Every expected status message was heard." }
     ],
     "SetupFlow": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Step 1 of 3: Domain\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Step 1 of 3: Domain\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): setupflow. Every expected status message was heard." }
     ],
     "OrderHistory": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 order\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 order\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): orderhistory. Every expected status message was heard." }
     ],
     "StatusTracker": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard live progress: \"… of 5\"." }
     ],
     "TeamMemberList": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"needs an @\", \"Invite sent\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"needs an @\", \"Invite sent\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): teammemberlist. Every expected status message was heard." }
     ],
     "SavedItems": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Removed “Hardware security key”\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Removed “Hardware security key”\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): saveditems. Every expected status message was heard." }
     ],
     "SearchBox": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 option. Use up and down arrows to choose.\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 option. Use up and down arrows to choose.\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): searchbox. Every expected status message was heard." }
     ],
     "ListView": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard search: \"1 user\"." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." }
     ],
     "Preferences": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Switch toggled with Space: \"Saved\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Switch toggled with Space: \"Saved\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): preferences. Every expected status message was heard." }
     ],
     "Comparison": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Checkbox toggled with Space: \"… of 4 selected for comparison\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "By hand (Мария), after the count was moved to 700 ms after the toggle (9dd78d6): ticking a Compare checkbox → \"… of 4 selected for comparison\" spoken. Before the fix Safari dropped it while reading the checkbox." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "By hand (Мария), after the count was moved to 700 ms after the toggle (9dd78d6): ticking a Compare checkbox → \"… of 4 selected for comparison\" spoken. Before the fix Safari dropped it while reading the checkbox." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): comparison. Every expected status message was heard." }
     ],
     "Countdown": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend-code story left alone: \"Resend code\" is spoken when the timer ends. The automated run did not hear it; checked by hand instead." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Blocks: the timer sentence (\"2 days, 4 hours, 12 minutes left\") is read first, but VO + arrows then also step through each tile although the tiles are aria-hidden (not reproduced in the Chromium accessibility tree). Redundant, not wrong or out of order; kept as is (decided 2026-10-29)." }
     ],
     "SecretField": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Copy with Enter: \"Copied\" is spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Copy with Enter: \"Copied\" is spoken." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): secretfield. Every expected status message was heard." }
     ],
     "RangeBrush": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Arrow, Shift + arrows, Esc: \"Aug 1\", \"Selected Aug 1 to Aug 3\", \"Selection cleared\" are spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Arrow, Shift + arrows, Esc: \"Aug 1\", \"Selected Aug 1 to Aug 3\", \"Selection cleared\" are spoken." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): rangebrush. Every expected status message was heard." }
     ],
     "ActivityHistory": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matches: \"0 events match your filters\" is spoken." }
     ],
     "PasswordReset": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend after 30 s: \"Link sent again to …\" is spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend after 30 s: \"Link sent again to …\" is spoken." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): passwordreset. Every expected status message was heard." }
     ],
     "Command": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Typing a query with no matches: \"No results found\" is not spoken (typing echo talks over it; set on the first keystroke, it never changes again). Fixed the same day: the status is set once typing pauses. Re-check pending." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: \"No results found\" is spoken once typing pauses." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: \"No results found\" is spoken once typing pauses." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): command. Every expected status message was heard." }
     ],
     "DataGridToolbar": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Row checkbox with Space: only \"ticked/unticked\" is spoken, \"1 selected\" is dropped. Fixed the same day: announced 700 ms later. Re-check pending." },
@@ -162,7 +196,8 @@
     ],
     "Scheduler": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Next week: the new range (\"Oct 12 – 18, 2026\", aria-live on the heading) is not spoken. Fixed the same day: announced through the shared announcer. Re-check pending." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: Next week speaks \"Oct 12 – 18, 2026\"." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: Next week speaks \"Oct 12 – 18, 2026\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): scheduler. Every expected status message was heard." }
     ],
     "SignInFormSplit": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Reading order with VO + arrows: the image side does not break into the form." }
