@@ -134,7 +134,7 @@ export function BookmarksPreview({ className, floating = true, folder = 'reading
  * Made-up customer logos for LogoStrip: a mark and a wordmark, set in a few
  * different styles the way real logo rows are. No real brands (Theya rule).
  */
-const DEMO_LOGOS: { name: string; icon: ComponentType<SVGProps<SVGSVGElement>>; style: string }[] = [
+export const DEMO_LOGOS: { name: string; icon: ComponentType<SVGProps<SVGSVGElement>>; style: string }[] = [
   { name: 'Northwind', icon: Wind, style: 'font-heading font-semibold' },
   { name: 'Fieldnote', icon: Book, style: 'font-display-serif font-semibold italic text-[1.25em]' },
   { name: 'Quartz', icon: Hexagon, style: 'font-heading font-bold uppercase tracking-[0.12em] text-[0.85em]' },
