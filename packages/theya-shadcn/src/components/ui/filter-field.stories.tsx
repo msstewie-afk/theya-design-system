@@ -412,12 +412,23 @@ function FocusLog() {
     return `${el.tagName.toLowerCase()}${role ? `[role=${role}]` : ''} "${name}"${inPopover}`;
   };
   useEffect(() => {
-    const add = (s: string) => setLines((l) => [...l, `${((performance.now() - t0) / 1000).toFixed(2)}s  ${s}`].slice(-40));
+    const add = (s: string) => setLines((l) => [...l, `${((performance.now() - t0) / 1000).toFixed(2)}s  ${s}`].slice(-60));
     const on: [EventTarget, string, (e: Event) => void][] = [
       [document, 'focusin', (e) => add(`FOCUS → ${describe(e.target as Element)}`)],
       [document, 'focusout', (e) => add(`blur ← ${describe(e.target as Element)}; next: ${describe((e as FocusEvent).relatedTarget as Element | null)}`)],
       [document, 'keydown', (e) => add(`key "${(e as KeyboardEvent).key}" on ${describe(document.activeElement)}`)],
-      [document, 'input', (e) => add(`value = "${(e.target as HTMLInputElement).value}"`)],
+      [document, 'beforeinput', (e) => add(`beforeinput ${(e as InputEvent).inputType} data="${(e as InputEvent).data ?? ''}" trusted=${e.isTrusted}`)],
+      [document, 'input', (e) => {
+        const el = e.target as HTMLInputElement;
+        add(`input ${(e as InputEvent).inputType} value = "${el.value}"`);
+        // Read again after React has handled the event: a controlled input whose
+        // onChange didn't run is put back to its old value here.
+        setTimeout(() => add(`  value 50ms later = "${el.value}"`), 50);
+      }],
+      [document, 'selectionchange', () => {
+        const el = document.activeElement as HTMLInputElement | null;
+        if (el?.tagName === 'INPUT') add(`  selection ${el.selectionStart}–${el.selectionEnd} of "${el.value}"`);
+      }],
       [window, 'blur', () => add('WINDOW lost focus')],
       [window, 'focus', () => add('window got focus')],
     ];
@@ -432,7 +443,7 @@ function FocusLog() {
       <div className="w-[420px] shrink-0">
         <Field>
           <Label id="log-filter-label">Filter galleries</Label>
-          <FilterField attributes={ATTRIBUTES} aria-labelledby="log-filter-label" />
+          <FilterField attributes={ATTRIBUTES} aria-labelledby="log-filter-label" onQueryChange={(q) => setLines((l) => [...l, `  onQueryChange "${q}"`].slice(-60))} />
         </Field>
       </div>
       <ol aria-hidden="true" className="font-mono text-body-s leading-snug text-[var(--color-text-text)]">
