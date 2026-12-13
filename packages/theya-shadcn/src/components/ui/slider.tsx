@@ -22,6 +22,8 @@ export interface SliderProps
   /** Marks the slider as invalid — track fill + thumb switch to danger colors. */
   invalid?: boolean;
   'aria-label'?: string;
+  /** Names a single thumb by another element's id (e.g. a grid column header). */
+  'aria-labelledby'?: string;
   'aria-describedby'?: string;
 }
 
@@ -34,6 +36,7 @@ function Slider({
   formatValue,
   invalid = false,
   'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
   'aria-describedby': ariaDescribedby,
   onValueChange,
   onValueCommit,
@@ -118,7 +121,8 @@ function Slider({
       {Array.from({ length: thumbCount }, (_, i) => (
         <SliderPrimitive.Thumb
           key={i}
-          aria-label={thumbLabel(i)}
+          aria-label={ariaLabelledby && thumbCount === 1 ? undefined : thumbLabel(i)}
+          aria-labelledby={thumbCount === 1 ? ariaLabelledby : undefined}
           aria-describedby={ariaDescribedby}
           aria-invalid={invalid || undefined}
           aria-valuetext={formatValue ? formatValue(values[i] ?? min, i) : undefined}

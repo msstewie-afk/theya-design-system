@@ -8689,6 +8689,7 @@ Docs: ./?path=/docs/selection-slider--docs
 
 - `aria-describedby?`: `string` — Identifies the element (or elements) that describes the object.
 - `aria-label?`: `string` — Defines a string value that labels the current element.
+- `aria-labelledby?`: `string` — Names a single thumb by another element's id (e.g. a grid column header).
 - `defaultValue?`: `number[]`
 - `formatValue?`: `((value: number, index: number) => string)` — Map a thumb's numeric value to a human-readable string for aria-valuetext.
 - `invalid?`: `boolean`, default `false` — Marks the slider as invalid — track fill + thumb switch to danger colors.

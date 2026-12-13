@@ -214,6 +214,7 @@ export declare const en: {
     };
     codeEditing: {
         copy: string;
+        label: string;
     };
     chartText: {
         noData: string;
@@ -1096,6 +1097,7 @@ export declare const enLocale: {
         };
         codeEditing: {
             copy: string;
+            label: string;
         };
         chartText: {
             noData: string;

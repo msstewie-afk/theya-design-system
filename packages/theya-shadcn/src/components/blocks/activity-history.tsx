@@ -1,9 +1,10 @@
 'use client';
 
-import { useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { useEffect, useId, useMemo, useRef, useState, type ComponentProps, type ReactNode } from 'react';
 import type { DateRange } from 'react-day-picker';
 import { Activity, CloudUpload, CreditCard, Database, LogIn, Search, Settings, ShieldCheck, UserPlus } from 'iconoir-react';
 import { useTheyaI18n } from '../../lib/i18n';
+import { announce } from '../../lib/announce';
 import { Badge } from '../ui/badge';
 import { Button } from '../ui/button';
 import { Combobox } from '../ui/combobox';
@@ -119,6 +120,21 @@ export function ActivityHistory({
   }, [events, query, picked, range]);
 
   const hasFilters = Boolean(query.trim() || picked.length || range?.from);
+
+  // The result count is spoken once, after a pause in typing (4.1.3). A live
+  // region that changes on every letter is cut off by the typing echo in
+  // VoiceOver, so "0 events match your filters" was never heard.
+  const countMessage = loading ? T.loading : `${filtered.length} ${hasFilters ? T.countFiltered(filtered.length) : T.count(filtered.length)}`;
+  const firstCount = useRef(true);
+  useEffect(() => {
+    if (firstCount.current) {
+      firstCount.current = false;
+      return;
+    }
+    if (!countMessage) return;
+    const id = window.setTimeout(() => announce(countMessage, 'polite'), 900);
+    return () => window.clearTimeout(id);
+  }, [countMessage]);
   // Nothing to filter by category in an empty log.
   const showCategories = categories.length > 0 && events.length > 0;
 
@@ -276,8 +292,8 @@ export function ActivityHistory({
           </TableBody>
         </Table>
 
-        {/* Filter changes are announced (4.1.3). */}
-        <p aria-live="polite" aria-atomic="true" className="font-body text-body-s text-[var(--color-text-text-subtler)]">
+        {/* Visible count; it is announced from the effect above, after typing pauses (4.1.3). */}
+        <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">
           {loading ? (
             T.loading
           ) : (
