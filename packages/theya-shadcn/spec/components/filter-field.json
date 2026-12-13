@@ -215,14 +215,6 @@
       {
         "name": "TestInteractions",
         "id": "search-filter-filterfield--test-interactions"
-      },
-      {
-        "name": "DebugFocusLog",
-        "id": "search-filter-filterfield--debug-focus-log"
-      },
-      {
-        "name": "DebugVariants",
-        "id": "search-filter-filterfield--debug-variants"
       }
     ]
   }
