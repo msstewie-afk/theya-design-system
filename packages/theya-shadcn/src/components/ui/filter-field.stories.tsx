@@ -363,8 +363,10 @@ export const TestInteractions: Story = {
     await userEvent.click(input);
     await expect(input).toHaveAttribute('aria-expanded', 'true');
     await expect(body().getByRole('listbox', { name: 'Filter by…' })).toBeInTheDocument();
+    // Nothing is announced as active until the arrow keys move the highlight:
+    // pointing at a row on open sent VoiceOver into the list, taking focus.
+    await expect(input).not.toHaveAttribute('aria-activedescendant');
     // Empty query: the disabled "Search for" row is skipped.
-    await expect(activeRowText(input)).toBe('Name');
     await userEvent.keyboard('{ArrowUp}');
     await expect(activeRowText(input)).toBe('Name');
     await userEvent.keyboard('{ArrowDown}');
@@ -380,7 +382,7 @@ export const TestInteractions: Story = {
     // Typed text becomes a search chip from the highlighted "Search for" row.
     await userEvent.click(input);
     await userEvent.type(input, 'wedding');
-    await expect(activeRowText(input)).toContain('Search for "wedding"');
+    await expect(input).not.toHaveAttribute('aria-activedescendant');
     await userEvent.keyboard('{Enter}');
     await expect(canvas.getByRole('button', { name: 'Remove search "wedding"' })).toBeInTheDocument();
     await expect(input).toHaveValue('');
