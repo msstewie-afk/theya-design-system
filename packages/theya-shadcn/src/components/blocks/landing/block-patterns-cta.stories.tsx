@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
-import { ArrowRight, ChatBubble, Flash } from 'iconoir-react';
+import { ArrowRight, Bookmark, BookmarkSolid, ChatBubble, CheckCircle, Flash, Folder, HomeSimple, NavArrowLeft, Search, ShareIos, User } from 'iconoir-react';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
 import { QrCode } from '../../ui/qr-code';
 import { TextField } from '../../ui/text-field';
-import { BookmarksPreview, DemoMiniLink } from './demo-data';
+import { BookmarksPreview } from './demo-data';
 import { DeviceFrame } from './device-frame';
 import { SectionHead } from './feature-shared';
 import { LandingCard } from './landing-cards';
@@ -150,19 +150,31 @@ function EmailCta({ titleId }: { titleId: string }) {
   return (
     <div className="flex flex-col items-center gap-8 text-center">
       <SectionHead align="center" title={<span id={titleId}>Start with your email</span>} description="We send one link. No password to remember." />
-      {sent ? (
-        <p role="status" className="m-0 font-body text-body-l text-[var(--color-text-text)]">
-          Check {sent}: the link is on its way.
-        </p>
-      ) : (
-        // The field and the button sit on one line from 640 px, the button under the field on a phone.
-        <form onSubmit={submit} className="flex w-full max-w-[32rem] flex-col gap-3 text-start sm:flex-row sm:items-end">
-          <TextField name="email" type="email" required autoComplete="email" label="Work email" placeholder="you@company.com" className="flex-1" />
-          <Button type="submit" size="lg" rightIcon={<ArrowRight />}>
-            Get the link
-          </Button>
-        </form>
-      )}
+      {/* The answer replaces the form in the same place and is announced. */}
+      <div role="status" className="w-full max-w-[34rem]">
+        {sent ? (
+          <LandingCard surface="tonal" hue="success" className="flex flex-col items-center gap-3 p-6">
+            <CheckCircle aria-hidden className="size-8 text-[var(--color-icon-icon-success)]" />
+            <p className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">Check your inbox</p>
+            <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">
+              The link is on its way to <strong className="font-semibold text-[var(--color-text-text)]">{sent}</strong>. It works for 24 hours.
+            </p>
+            <Button appearance="ghost" onClick={() => setSent(undefined)}>
+              Use another email
+            </Button>
+          </LandingCard>
+        ) : (
+          // The field and the button share one line from 640 px; on a phone the button goes under the field.
+          <form onSubmit={submit} className="flex w-full flex-col gap-3 text-start sm:flex-row sm:items-end">
+            <div className="min-w-0 flex-1">
+              <TextField name="email" type="email" required autoComplete="email" label="Work email" placeholder="you@company.com" widthSize="full" />
+            </div>
+            <Button type="submit" rightIcon={<ArrowRight />}>
+              Get the link
+            </Button>
+          </form>
+        )}
+      </div>
       <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">Free for good. Unsubscribe from anything in one click.</p>
     </div>
   );
@@ -170,36 +182,139 @@ function EmailCta({ titleId }: { titleId: string }) {
 
 /**
  * A field instead of a button (6 of 56): the email, and the action beside
- * it. The answer replaces the form and is announced (role="status").
- * Composed from TextField and Button; SiteFooter's newsletter form has the
- * same parts but lives inside the footer (gap: a standalone email capture).
+ * it. Composed from TextField and Button; SiteFooter's newsletter form has
+ * the same parts but lives inside the footer (gap: a standalone email
+ * capture). The next story shows the answer after sending.
  */
 export const WithInput: Story = {
   name: '4 · With an input',
+  render: () => <Block>{(id) => <EmailCta titleId={id} />}</Block>,
+  play: oneSection,
+};
+
+/**
+ * The same block after sending: the answer replaces the form and is
+ * announced (role="status"). The play test types an address and sends it,
+ * so this story opens on the answer.
+ */
+export const WithInputSent: Story = {
+  name: '4 · With an input, after sending',
   render: () => <Block>{(id) => <EmailCta titleId={id} />}</Block>,
   play: async (ctx) => {
     await oneSection?.(ctx);
     const c = within(ctx.canvasElement);
     await userEvent.type(c.getByRole('textbox', { name: /work email/i }), 'lena@lumen.example');
     await userEvent.click(c.getByRole('button', { name: 'Get the link' }));
+    await expect(c.getByRole('status')).toHaveTextContent('Check your inbox');
     await expect(c.getByRole('status')).toHaveTextContent('lena@lumen.example');
   },
 };
 
 /* 5 · App download ------------------------------------------------------------ */
 
+const LIST = [
+  { letter: 'E', title: 'The case for slow software', site: 'essays.example', tag: 'longread', hue: 'bg-[var(--color-blue-blue-100)] text-[var(--color-blue-blue-700)]' },
+  { letter: 'R', title: 'How we read on screens', site: 'research.example', tag: 'study', hue: 'bg-[var(--color-teal-teal-100)] text-[var(--color-teal-teal-700)]' },
+  { letter: 'J', title: 'A year without notifications', site: 'journal.example', tag: 'habits', hue: 'bg-[var(--color-purple-purple-100)] text-[var(--color-purple-purple-700)]' },
+  { letter: 'L', title: 'Notes on attention', site: 'letters.example', tag: 'longread', hue: 'bg-[var(--color-orange-orange-100)] text-[var(--color-orange-orange-700)]' },
+  { letter: 'S', title: 'Spacing in design systems', site: 'designnotes.dev', tag: 'design', hue: 'bg-[var(--color-blue-blue-100)] text-[var(--color-blue-blue-700)]' },
+  { letter: 'W', title: 'Winter wheat, a field guide', site: 'farm.example', tag: 'study', hue: 'bg-[var(--color-teal-teal-100)] text-[var(--color-teal-teal-700)]' },
+];
+
 /**
- * Get the app (5 of 56): the phone with the product, the store buttons,
- * and a QR code for people reading on a computer. The QR code is hidden on a
- * phone, where it cannot be scanned.
+ * A made-up app screen, drawn with Theya type and tokens: room for the
+ * island on top, a heading, search, filter chips, the list and a tab bar.
+ * Decorative (the phone is aria-hidden): sizes are small on purpose.
+ */
+function ListScreen() {
+  return (
+    <div className="flex h-full flex-col text-[var(--color-text-text)]">
+      <div className="flex flex-col gap-3 px-4 pt-11">
+        <div className="flex items-center justify-between">
+          <span className="font-heading text-[1.125rem] font-semibold leading-tight">Reading list</span>
+          <span className="flex size-7 items-center justify-center rounded-full bg-[var(--color-bg-surface-bg-surface-sunken)]">
+            <User className="size-3.5" />
+          </span>
+        </div>
+        <div className="flex items-center gap-2 rounded-full bg-[var(--color-bg-surface-bg-surface-sunken)] px-3 py-2 text-[0.6875rem] text-[var(--color-text-text-subtle)]">
+          <Search className="size-3.5" />
+          Search 250 links
+        </div>
+        <div className="flex gap-1.5 text-[0.625rem] font-semibold">
+          {['All', 'Longreads', 'Study', 'Habits'].map((t, i) => (
+            <span key={t} className={cn('rounded-full px-2.5 py-1', i === 0 ? 'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]' : 'bg-[var(--color-bg-surface-bg-surface-sunken)]')}>
+              {t}
+            </span>
+          ))}
+        </div>
+      </div>
+      <ul className="m-0 mt-2 flex-1 list-none overflow-hidden p-0">
+        {LIST.map((l) => (
+          <li key={l.title} className="flex items-center gap-2.5 border-0 border-b border-solid border-[var(--color-border-border-subtler)] px-4 py-2.5">
+            <span className={cn('flex size-8 shrink-0 items-center justify-center rounded-[0.5rem] text-[0.75rem] font-semibold', l.hue)}>{l.letter}</span>
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate text-[0.6875rem] font-semibold">{l.title}</span>
+              <span className="truncate text-[0.625rem] text-[var(--color-text-text-subtle)]">{l.site}</span>
+            </span>
+            <Bookmark className="size-3.5 shrink-0 text-[var(--color-icon-icon-subtle)]" />
+          </li>
+        ))}
+      </ul>
+      <div className="flex justify-around border-0 border-t border-solid border-[var(--color-border-border-subtler)] bg-[var(--color-bg-surface-bg-surface)] px-2 pt-2 pb-5 text-[0.5625rem]">
+        {[
+          { icon: HomeSimple, label: 'Home', on: true },
+          { icon: Folder, label: 'Folders' },
+          { icon: Search, label: 'Search' },
+          { icon: User, label: 'You' },
+        ].map(({ icon: Icon, label, on }) => (
+          <span key={label} className={cn('flex flex-col items-center gap-0.5', on ? 'text-[var(--color-text-text-link)]' : 'text-[var(--color-text-text-subtle)]')}>
+            <Icon className="size-4" />
+            {label}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** The second screen: an article open for reading, a passage highlighted. */
+function ArticleScreen() {
+  return (
+    <div className="flex h-full flex-col text-[var(--color-text-text)]">
+      <div className="flex items-center justify-between px-4 pt-11 pb-2">
+        <NavArrowLeft className="size-4" />
+        <span className="flex gap-3">
+          <ShareIos className="size-4" />
+          <BookmarkSolid className="size-4 text-[var(--color-icon-icon-primary)]" />
+        </span>
+      </div>
+      <img src="asset-examples/photos/still-coffee-plums.webp" alt="" className="mx-4 aspect-[4/3] w-[calc(100%-2rem)] rounded-[0.75rem] object-cover" />
+      <div className="flex flex-col gap-2 px-4 pt-3">
+        <span className="text-[0.5625rem] font-semibold uppercase tracking-[0.08em] text-[var(--color-text-text-subtle)]">essays.example · 12 min</span>
+        <span className="font-heading text-[1rem] font-semibold leading-snug">The case for slow software</span>
+        <p className="m-0 text-[0.625rem] leading-relaxed text-[var(--color-text-text-subtle)]">
+          Some tools ask for nothing. They open fast, keep quiet and wait.{' '}
+          <mark className="rounded-[0.125rem] bg-[var(--color-bg-accent-yellow)] px-0.5 text-[var(--color-text-on-accent-yellow)]">The best ones disappear while you work</mark>, and come back
+          the moment you need them again.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Get the app (5 of 56): two phones with real-looking screens, a list and
+ * an open article, one in front of the other and turned a little; the store
+ * buttons, and a QR code for people reading on a computer (hidden on a
+ * phone, where it cannot be scanned). The phones are decoration.
  */
 export const AppDownload: Story = {
   name: '5 · App download',
   render: () => (
     <Page>
-      <SectionPanel tone="subtle" className={inset} padding="none">
-        <div data-scale="display" className="container-display grid items-center gap-12 pt-[var(--display-section-padding)] lg:grid-cols-2 lg:gap-16">
-          <div className="flex flex-col items-start gap-8 lg:pb-[var(--display-section-padding)]">
+      <SectionPanel tone="subtle" className={inset}>
+        <div data-scale="display" className="container-display grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div className="flex flex-col items-start gap-8">
             <SectionHead title="Your reading list goes where you go" description="Save on the computer, read on the train. The app keeps every folder in step." />
             <StoreButtons show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
             <div className="flex items-center gap-4 max-md:hidden">
@@ -207,14 +322,16 @@ export const AppDownload: Story = {
               <p className="m-0 max-w-[14rem] font-body text-body-s text-[var(--color-text-text-subtle)]">Or point your phone’s camera here.</p>
             </div>
           </div>
-          {/* The phone stands on the panel's bottom edge, cropped by it. */}
-          <div className="flex justify-center self-end">
-            <DeviceFrame className="-mb-24 w-[280px]">
-              <div className="flex flex-col gap-2 p-3">
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <DemoMiniLink key={i} index={i} />
-                ))}
-              </div>
+          {/* Two phones: the article behind and turned left, the list in front
+              and turned right, overlapping by about a third. A soft disc of
+              the primary sits behind them. */}
+          <div aria-hidden className="relative mx-auto flex h-[38rem] w-full max-w-[32rem] items-center justify-center max-sm:h-[28rem]">
+            <span className="absolute size-[32rem] rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-bg-primary-bg-primary)_28%,transparent),transparent)] max-sm:size-[22rem]" />
+            <DeviceFrame className="absolute top-4 left-[2%] w-[15.5rem] -rotate-[8deg] max-sm:w-[11rem]">
+              <ArticleScreen />
+            </DeviceFrame>
+            <DeviceFrame className="absolute right-[2%] bottom-2 w-[17rem] rotate-[5deg] max-sm:w-[12rem]">
+              <ListScreen />
             </DeviceFrame>
           </div>
         </div>
