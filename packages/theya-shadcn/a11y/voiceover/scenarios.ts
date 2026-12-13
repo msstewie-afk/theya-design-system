@@ -70,15 +70,15 @@ export const SCENARIOS: Scenario[] = [
     act: async (page) => { const boxes = page.getByRole('checkbox'); await boxes.nth(1).focus(); await press(page, 'Space'); await page.waitForTimeout(1200); await boxes.nth(2).focus(); await press(page, 'Space'); },
   },
   {
-    id: 'toaster-success', component: 'Toaster', story: 'status-feedback-toaster--success', expect: ["License issued"],
+    id: 'toaster-success', component: 'Toaster', story: 'status-feedback-toaster--done', expect: ["License issued"],
     act: async (page) => { await page.getByRole('button', { name: 'Issue license' }).focus(); await press(page, 'Enter'); },
   },
   {
-    id: 'toaster-error', component: 'Toaster', story: 'status-feedback-toaster--error-with-retry', expect: ["Couldn't reissue license"], listen: 3500,
+    id: 'toaster-error', component: 'Toaster', story: 'status-feedback-toaster--failed-try-again', expect: ["Couldn't reissue license"], listen: 3500,
     act: async (page) => { await page.getByRole('button', { name: /Reissue/ }).focus(); await press(page, 'Enter'); },
   },
   {
-    id: 'undotoast', component: 'UndoToast', story: 'status-feedback-undotoast--default', expect: ["Gallery deleted"],
+    id: 'actiontoast', component: 'ActionToast', story: 'status-feedback-actiontoast--default', expect: ["Gallery deleted"],
     act: async (page) => { await page.getByRole('button', { name: 'Delete gallery' }).focus(); await press(page, 'Enter'); },
   },
   {
@@ -130,8 +130,8 @@ export const SCENARIOS: Scenario[] = [
     act: async (page) => { const f = page.getByRole('combobox', { name: 'Filter galleries' }); await f.click(); await typeText(page, f, 'zzqx'); },
   },
   {
-    id: 'datatabletoolbar', component: 'DataTableToolbar', story: 'data-datatabletoolbar--default', expect: ["1 selected"],
-    act: async (page) => { await page.getByRole('checkbox', { name: 'Select row', exact: true }).first().focus(); await press(page, 'Space'); await page.waitForTimeout(1200); await page.getByRole('checkbox', { name: 'Select all' }).focus(); await press(page, 'Space'); },
+    id: 'datagridtoolbar', component: 'DataGridToolbar', story: 'data-datagridtoolbar--default', expect: ["1 selected"],
+    act: async (page) => { await page.getByRole('checkbox', { name: 'Select Golden hour' }).focus(); await press(page, 'Space'); await page.waitForTimeout(1200); await page.getByRole('checkbox', { name: 'Select all' }).focus(); await press(page, 'Space'); },
   },
   {
     id: 'kanban', component: 'Kanban', story: 'data-kanban--default', expect: ["Picked up", "moved to", "Dropped"],
@@ -142,7 +142,7 @@ export const SCENARIOS: Scenario[] = [
     act: async (page) => { await page.getByRole('button', { name: 'Next week' }).focus(); await press(page, 'Enter'); },
   },
   {
-    id: 'chartrangeselection', component: 'ChartRangeSelection', story: 'charts-chartrangeselection--line', expect: ["Aug 1", "Selected Aug 1 to Aug 3", "Selection cleared"],
+    id: 'rangebrush', component: 'RangeBrush', story: 'charts-rangebrush--line', expect: ["Aug 1", "Selected Aug 1 to Aug 3", "Selection cleared"],
     act: async (page) => { await page.getByRole('group', { name: 'Select a date range' }).focus(); await press(page, 'ArrowRight'); await press(page, 'Shift+ArrowRight'); await press(page, 'Shift+ArrowRight'); await page.waitForTimeout(800); await press(page, 'Escape'); },
   },
   {
@@ -154,7 +154,7 @@ export const SCENARIOS: Scenario[] = [
     act: async (page) => { await page.getByRole('button', { name: /^Open image 1/ }).focus(); await press(page, 'Enter'); await page.waitForTimeout(800); await press(page, 'ArrowRight'); },
   },
   {
-    id: 'swipedeck', component: 'SwipeDeck', story: 'motion-swipedeck--default', expect: ["1 card left"],
+    id: 'swipedeck', component: 'SwipeDeck', story: 'motion-swipedeck--default', expect: ["3 cards left"],
     act: async (page) => { await page.getByRole('button', { name: 'Keep' }).focus(); await press(page, 'Enter'); },
   },
   {
@@ -162,7 +162,7 @@ export const SCENARIOS: Scenario[] = [
     manual: 'Stories show static banners (no role, by design). A live alert is role=alert/status on mount; covered by code review.',
   },
   {
-    id: 'terminal', component: 'Terminal', story: 'code-terminal--connection-states', expect: [], act: async () => {},
+    id: 'terminal', component: 'Terminal', story: 'code-terminal--reconnect', expect: [], act: async () => {},
     manual: 'The story shows each connection state side by side; nothing changes. Covered by code review (role=status on the header line).',
   },
   {
@@ -171,11 +171,11 @@ export const SCENARIOS: Scenario[] = [
   },
   // Patterns
   {
-    id: 'accesstokens', component: 'AccessTokens', story: 'patterns-accesstokens--default', expect: ["Key revoked"],
+    id: 'accesstokens', component: 'AccessTokens', story: 'patterns-app-accesstokens--default', expect: ["Key revoked"],
     act: async (page) => { await page.getByRole('button', { name: 'Revoke Portfolio website' }).focus(); await press(page, 'Enter'); await page.getByRole('alertdialog').getByRole('button', { name: 'Revoke' }).focus(); await press(page, 'Enter'); },
   },
   {
-    id: 'auditlog', component: 'AuditLog', story: 'patterns-auditlog--default', expect: ["0 events match your filters"],
+    id: 'activityhistory', component: 'ActivityHistory', story: 'patterns-app-activityhistory--default', expect: ["0 events match your filters"],
     act: async (page) => { const f = page.getByRole('searchbox', { name: /Search events/ }); await f.focus(); await typeText(page, f, 'zzqx'); },
   },
   {
@@ -205,16 +205,21 @@ export const SCENARIOS: Scenario[] = [
     act: async (page) => { await page.getByRole('button', { name: '5 stars 3 reviews' }).focus(); await press(page, 'Enter'); },
   },
   {
-    id: 'listview', component: 'ListView', story: 'patterns-listview--with-bulk-and-row-actions', expect: ["1 user"],
+    id: 'listview', component: 'ListView', story: 'patterns-app-listview--with-bulk-and-row-actions', expect: ["1 user"],
     act: async (page) => { const f = page.getByRole('combobox', { name: /Search users/ }); await f.focus(); await typeText(page, f, 'Elio'); },
   },
   {
-    id: 'notificationsinbox', component: 'NotificationsInbox', story: 'patterns-notificationsinbox--default', expect: ["No notifications match"],
-    act: async (page) => { await page.getByRole('radio', { name: 'Unread' }).focus(); await press(page, 'Space'); },
+    id: 'notificationcenter', component: 'NotificationCenter', story: 'patterns-app-notificationcenter--default', expect: ["3 notifications"],
+    act: async (page) => { await page.getByRole('radio', { name: /^Unread/ }).focus(); await press(page, 'Space'); },
   },
   {
-    id: 'onboardingwizard', component: 'OnboardingWizard', story: 'patterns-onboardingwizard--default', expect: ["Step 1 of 3: Portal"],
-    act: async (page) => { await page.getByRole('button', { name: 'Back' }).first().focus(); await press(page, 'Enter'); },
+    id: 'setupflow', component: 'SetupFlow', story: 'patterns-app-setupflow--default', expect: ["Enter a portal address", "Step 2 of 3"], listen: 3500,
+    act: async (page) => {
+      await page.getByRole('button', { name: 'Next' }).focus(); await press(page, 'Enter');
+      await page.waitForTimeout(1200);
+      const f = page.getByRole('textbox', { name: 'Portal address' }); await typeText(page, f, 'selene-weddings.aether.photo');
+      await page.getByRole('button', { name: 'Next' }).focus(); await press(page, 'Enter');
+    },
   },
   {
     id: 'orderhistory', component: 'OrderHistory', story: 'patterns-account-orderhistory--default', expect: ["1 order"],
@@ -229,7 +234,7 @@ export const SCENARIOS: Scenario[] = [
     },
   },
   {
-    id: 'preferences', component: 'Preferences', story: 'patterns-preferences--default', expect: ["Saved"],
+    id: 'preferences', component: 'Preferences', story: 'patterns-app-preferences--default', expect: ["Saved"],
     act: async (page) => { await page.getByRole('switch').first().focus(); await press(page, 'Space'); },
   },
   {
@@ -245,7 +250,7 @@ export const SCENARIOS: Scenario[] = [
     act: async () => {},
   },
   {
-    id: 'teammembers', component: 'TeamMembers', story: 'patterns-teammembers--default', expect: ["needs an @", "Invite sent"], listen: 3500,
+    id: 'teammemberlist', component: 'TeamMemberList', story: 'patterns-app-teammemberlist--default', expect: ["needs an @", "Invite sent"], listen: 3500,
     act: async (page) => {
       const f = page.getByRole('textbox').first(); await f.focus(); await typeText(page, f, 'nope');
       await page.getByRole('button', { name: 'Send invite' }).first().focus(); await press(page, 'Enter');
