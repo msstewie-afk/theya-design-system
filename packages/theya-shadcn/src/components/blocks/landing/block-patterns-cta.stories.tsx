@@ -270,14 +270,14 @@ export const AppDownload: Story = {
               </div>
             </div>
             {/* A soft disc of the primary behind the photo. */}
-            <div aria-hidden className={cn('relative flex justify-center', photo.person ? 'items-end pt-12 lg:pt-16' : 'items-center py-12 lg:py-[var(--display-section-padding)]')}>
+            <div aria-hidden className={cn('relative flex justify-center', photo.person ? 'items-end pt-10 lg:pt-12' : 'items-center py-12 lg:py-[var(--display-section-padding)]')}>
               <span className="absolute top-1/2 left-1/2 size-[min(32rem,100%)] -translate-1/2 rounded-full bg-[radial-gradient(closest-side,color-mix(in_oklab,var(--color-bg-primary-bg-primary)_28%,transparent),transparent)]" />
               <img
                 src={`asset-examples/photos/${photo.file}.webp`}
                 alt=""
                 width={photo.w}
                 height={photo.h}
-                className={cn('relative block w-auto max-w-full', photo.person ? 'h-[24rem] sm:h-[30rem] lg:h-[38rem]' : 'h-[20rem] sm:h-[26rem] lg:h-[32rem]')}
+                className={cn('relative block w-auto max-w-full object-contain object-bottom', photo.person ? 'h-[30rem] sm:h-[38rem] lg:h-[47rem]' : 'h-[20rem] sm:h-[26rem] lg:h-[32rem]')}
               />
             </div>
           </div>
