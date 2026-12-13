@@ -187,6 +187,13 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
       // delay and talk over the announcements under test; push it out of the
       // run. This is Guidepup's own VoiceOver preference set, not the user's.
       await voiceOver.start({ capture: false, settings: { SCRContextualHelpDelayInSeconds: 3600 } });
+      // Ctrl+C or a crash skips the `finally` below and left VoiceOver running and
+      // holding the keyboard (2026-12-13): quit it however this process ends.
+      const quitVoiceOver = () => {
+        try { execFileSync('killall', ['VoiceOver'], { stdio: 'ignore', timeout: 5_000 }); } catch { /* not running */ }
+      };
+      process.once('exit', quitVoiceOver);
+      for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(sig, () => { quitVoiceOver(); process.exit(130); });
       bringBrowserToFront(browserName);
       await page.bringToFront();
       const spoken: Spoken[] = [];
@@ -202,9 +209,21 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
       await waitForQuiet(page, spoken, { maxMs: 15_000 });
       // Before each key: wait until VoiceOver has said something since the last
       // key (the focus move), then until it is quiet — as a person would.
+      // On macOS 26 (runs of 2026-12-13) VoiceOver often doesn't follow focus that
+      // Playwright moved: it said nothing for 3 s, then spoke the control only when the
+      // key arrived — over the announcement under test, which it dropped. So when it
+      // stays silent, move the VoiceOver cursor to keyboard focus (it then speaks the
+      // control), and press the key only after that.
       pace.beforeKey = async (p) => {
-        const from = Date.now();
-        while (spoken.length <= pace.mark && Date.now() - from < 3_000) await p.waitForTimeout(100);
+        const heardSinceMark = async (ms: number) => {
+          const from = Date.now();
+          while (spoken.length <= pace.mark && Date.now() - from < ms) await p.waitForTimeout(100);
+          return spoken.length > pace.mark;
+        };
+        if (!(await heardSinceMark(1_200))) {
+          await voiceOver.perform(voiceOver.keyboardCommands.moveCursorToKeyboardFocus).catch(() => {});
+          await heardSinceMark(3_000);
+        }
         await waitForQuiet(p, spoken, { quietMs: 400, maxMs: 6_000 });
         pace.mark = spoken.length;
       };
