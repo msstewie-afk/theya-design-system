@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { FilterField, FILTER_FIELD_SEARCH_KEY, parseFilterDate, parseFilterNumber, type FilterAttribute, type AppliedFilter } from './filter-field';
@@ -411,8 +411,19 @@ function FocusLog() {
     const inPopover = el.closest('[data-radix-popper-content-wrapper]') ? ' [in popover]' : '';
     return `${el.tagName.toLowerCase()}${role ? `[role=${role}]` : ''} "${name}"${inPopover}`;
   };
+  // Lines are buffered and drawn from a timer, never with setState inside an
+  // event: a re-render between the browser inserting a letter and React's
+  // onChange put the controlled input back to its old value, so the first
+  // version of this log itself stopped typing.
+  const buffer = useRef<string[]>([]);
   useEffect(() => {
-    const add = (s: string) => setLines((l) => [...l, `${((performance.now() - t0) / 1000).toFixed(2)}s  ${s}`].slice(-60));
+    const id = setInterval(() => setLines([...buffer.current]), 300);
+    return () => clearInterval(id);
+  }, []);
+  useEffect(() => {
+    const add = (s: string) => {
+      buffer.current = [...buffer.current, `${((performance.now() - t0) / 1000).toFixed(2)}s  ${s}`].slice(-60);
+    };
     const on: [EventTarget, string, (e: Event) => void][] = [
       [document, 'focusin', (e) => add(`FOCUS → ${describe(e.target as Element)}`)],
       [document, 'focusout', (e) => add(`blur ← ${describe(e.target as Element)}; next: ${describe((e as FocusEvent).relatedTarget as Element | null)}`)],
@@ -443,7 +454,7 @@ function FocusLog() {
       <div className="w-[420px] shrink-0">
         <Field>
           <Label id="log-filter-label">Filter galleries</Label>
-          <FilterField attributes={ATTRIBUTES} aria-labelledby="log-filter-label" onQueryChange={(q) => setLines((l) => [...l, `  onQueryChange "${q}"`].slice(-60))} />
+          <FilterField attributes={ATTRIBUTES} aria-labelledby="log-filter-label" onQueryChange={(q) => buffer.current.push(`  onQueryChange "${q}"`)} />
         </Field>
       </div>
       <ol aria-hidden="true" className="font-mono text-body-s leading-snug text-[var(--color-text-text)]">
