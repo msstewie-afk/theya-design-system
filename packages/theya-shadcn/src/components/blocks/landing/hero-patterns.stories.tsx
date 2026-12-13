@@ -723,9 +723,10 @@ export const Bento: Story = {
 /* 8 · Object in the middle ------------------------------------------------ */
 
 /**
- * One object in the middle (here a cut-out figure on the page's ground), a
+ * One object in the middle (here a cut-out figure, cropped by the section's
+ * bottom edge), a
  * claim on each side, store buttons under the second. On a phone the
- * columns stack: claim, object, claim.
+ * columns stack: claim, claim, then the object at the bottom edge.
  *
  * Gap: no Hero layout for "object between two texts"; LayoutGrid places it.
  * Its spans are column numbers, so in an 18-column theme (ash) the three
@@ -741,24 +742,34 @@ export const ObjectCentre: Story = {
     <Page>
       <Header width="wide" />
       <main id="main" tabIndex={-1} className="outline-none" data-scale="display">
-        <section className="section-display relative isolate overflow-hidden" aria-labelledby="hp-object-title">
+        {/* The figure is cut by the section's bottom edge, no fade: the next
+            block simply starts below it. On wide screens the section has a
+            fixed height that fits a laptop screen with the header. */}
+        <section
+          className="relative isolate overflow-hidden pt-[var(--display-section-padding)] lg:h-[min(38rem,calc(100svh-4rem))] lg:pt-0"
+          aria-labelledby="hp-object-title"
+        >
           <AmbientBlobs tone="primary" className="-z-10" />
-          <LayoutGrid className="items-center gap-y-12">
+          <LayoutGrid className="items-center gap-y-12 lg:h-full">
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 1, to: 6 } : { from: 1, to: 4 }} className="lg:row-start-1">
               <h1 id="hp-object-title" className="m-0 font-heading text-heading-2xl text-balance">
                 A feed you finish
               </h1>
               <p className="m-0 mt-4 max-w-[26rem] font-body text-body-l text-[var(--color-text-text-subtle)]">Thirty posts a day from people you chose, then it says you are done.</p>
             </LayoutGridItem>
-            <LayoutGridItem md={ash ? { from: 2, to: 5 } : { from: 3, to: 6 }} lg={ash ? { from: 7, to: 12 } : { from: 5, to: 8 }} className="flex justify-center lg:row-start-1">
-              {/* The object: a cut-out figure (transparent PNG), its cut edge
-                  faded into the page so it stands on any theme's ground. */}
+            <LayoutGridItem
+              md={ash ? { from: 2, to: 5 } : { from: 3, to: 6 }}
+              lg={ash ? { from: 7, to: 12 } : { from: 5, to: 8 }}
+              className="relative order-last h-[28rem] self-stretch lg:order-none lg:row-start-1 lg:h-auto"
+            >
+              {/* The object: a transparent cut-out, wider than its column and
+                  taller than the section, so the section's edge crops it. */}
               <img
-                src="asset-examples/photos/object-robot.webp"
-                alt="A white and gold humanoid robot, seen from the waist up"
-                width={906}
-                height={1208}
-                className="h-auto w-[min(100%,26rem)] [mask-image:linear-gradient(to_bottom,black_80%,transparent)]"
+                src="asset-examples/photos/object-android.webp"
+                alt="An android woman in white plating, looking up from the phone in her hand"
+                width={1000}
+                height={1500}
+                className="absolute top-0 left-1/2 h-auto w-[min(120%,24rem)] max-w-none -translate-x-1/2 lg:top-10 lg:w-[min(130%,34rem)]"
               />
             </LayoutGridItem>
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 13, to: -1 } : { from: 9, to: -1 }} className="lg:row-start-1">
