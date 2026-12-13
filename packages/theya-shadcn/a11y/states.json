@@ -905,10 +905,10 @@
       "3.2.2": []
     },
     "FilterField": {
-      "stories": 6,
+      "stories": 8,
       "errors": 0,
       "hovered": 0,
-      "inputs": 0,
+      "inputs": 7,
       "4.1.2": [],
       "2.1.1": [],
       "2.4.3": [],
@@ -1183,7 +1183,7 @@
       "stories": 4,
       "errors": 0,
       "hovered": 0,
-      "inputs": 1,
+      "inputs": 4,
       "4.1.2": [],
       "2.1.1": [],
       "2.4.3": [],

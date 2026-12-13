@@ -6962,7 +6962,7 @@
       "name": "FilterField",
       "title": "Search & Filter/FilterField",
       "axe": {
-        "stories": 6,
+        "stories": 8,
         "themes": [
           "light",
           "dark"
@@ -21356,10 +21356,10 @@
       },
       "autoFindings": {
         "3.3.2": [
-          "Default: input[type=text][role=combobox] placeholder \"Search users…\": the only label is the placeholder, which disappears on input",
-          "Loading: input[type=text][role=combobox] placeholder \"Search users…\": the only label is the placeholder, which disappears on input",
-          "Test Interactions: input[type=text][role=combobox] placeholder \"Search users…\": the only label is the placeholder, which disappears on input",
-          "With Bulk And Row Actions: input[type=text][role=combobox] placeholder \"Search users…\": the only label is the placeholder, which disappears on input"
+          "Default: input[type=text] placeholder \"Search users…\": the only label is the placeholder, which disappears on input",
+          "Loading: input[type=text] placeholder \"Search users…\": the only label is the placeholder, which disappears on input",
+          "Test Interactions: input[type=text] placeholder \"Search users…\": the only label is the placeholder, which disappears on input",
+          "With Bulk And Row Actions: input[type=text] placeholder \"Search users…\": the only label is the placeholder, which disappears on input"
         ]
       }
     },

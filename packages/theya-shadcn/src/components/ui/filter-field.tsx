@@ -244,19 +244,42 @@ export function FilterField({
   // that Enter can't act on.
   const firstActiveRow = normalizedQuery ? 0 : 1;
   const [activeRow, setActiveRow] = useState(firstActiveRow);
-  // The highlighted row is exposed as aria-activedescendant only once the user
-  // moves it with the arrow keys. Pointing at it as soon as the list opened
-  // (on the first typed letter) sent VoiceOver in Safari into the list, and it
-  // took keyboard focus out of the field: the caret vanished after one letter
-  // (hand checks, 2026-12-13). Enter still acts on the highlighted row.
-  const [navigated, setNavigated] = useState(false);
   useEffect(() => {
     setActiveRow(firstActiveRow);
-    setNavigated(false);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- firstActiveRow derives from normalizedQuery
   }, [normalizedQuery, open, activeKey]);
   const optionId = (index: number) => `${listboxId}-option-${index}`;
   const stepOneOpen = open && activeKey === null;
+  // The arrow keys move REAL focus into the list and back (GitHub-filter
+  // style). The usual combobox pattern — focus stays in the input and
+  // aria-activedescendant points at the row — made VoiceOver in Safari
+  // swallow every letter after the first, while the same page's plain
+  // search inputs typed fine (hand checks, 2026-12-13).
+  const rowEls = () =>
+    Array.from(document.getElementById(listboxId)?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? []);
+  const onRowKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const rows = rowEls();
+    const index = rows.indexOf(event.currentTarget);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      rows[Math.min(index + 1, rows.length - 1)]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (index <= 0) inputRef.current?.focus();
+      else rows[index - 1]?.focus();
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.currentTarget.click();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      closePopover();
+      inputRef.current?.focus();
+    } else if (event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      // Typing goes on in the field: focus moves before the character is
+      // inserted, so the letter lands in the input.
+      inputRef.current?.focus();
+    }
+  };
   // Step one has no Radix dismissable layer, so close it ourselves when the
   // pointer or focus leaves the field (the inline list is inside the wrapper).
   useEffect(() => {
@@ -420,22 +443,13 @@ export function FilterField({
       closePopover();
       return;
     }
-    const lastIndex = filteredAttributes.length;
-    if (event.key === 'ArrowDown') {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      setNavigated(true);
-      setActiveRow((h) => Math.min(h + 1, lastIndex));
-    } else if (event.key === 'ArrowUp') {
-      event.preventDefault();
-      setNavigated(true);
-      setActiveRow((h) => Math.max(h - 1, firstActiveRow));
+      const rows = rowEls();
+      (event.key === 'ArrowDown' ? rows[0] : rows[rows.length - 1])?.focus();
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      if (activeRow === 0) commitSearch();
-      else {
-        const attribute = filteredAttributes[activeRow - 1];
-        if (attribute) openStep(attribute.key);
-      }
+      commitSearch();
     }
   };
 
@@ -483,11 +497,12 @@ export function FilterField({
             }
           }}
         >
+          {/* A plain button, no popup ARIA: the whole field is deliberately a
+              plain-input pattern (see the input below), and Escape puts focus
+              back in the input, not on this button. */}
           <button
             type="button"
             aria-label={addLabel}
-            aria-haspopup="listbox"
-            aria-expanded={stepOneOpen}
             disabled={disabled}
             onClick={() => {
               if (stepOneOpen) closePopover();
@@ -584,15 +599,12 @@ export function FilterField({
             }}
             onKeyDown={handleKeyDown}
             onBlur={() => setChipsSelected(false)}
-            // Step one's listbox is driven from this input (focus never
-            // moves into it), so the input has to be a combobox pointing at
-            // the highlighted row — otherwise arrow keys moved an invisible
-            // highlight screen readers never heard.
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={stepOneOpen}
-            aria-controls={stepOneOpen ? listboxId : undefined}
-            aria-activedescendant={stepOneOpen && navigated ? optionId(activeRow) : undefined}
+            // A plain text field on purpose, no combobox semantics: with
+            // role="combobox" + aria-expanded/-controls/-activedescendant,
+            // VoiceOver in Safari swallowed every letter after the first,
+            // while plain search inputs on the same pages typed fine (hand
+            // checks, 2026-12-13). The arrow keys move real focus into the
+            // list instead, so screen readers hear the rows natively.
             aria-label={ariaLabel ?? placeholder}
             aria-labelledby={ariaLabelledby}
             aria-describedby={ariaDescribedby}
@@ -632,7 +644,10 @@ export function FilterField({
                   role="option"
                   aria-selected={activeRow === 0}
                   aria-disabled={normalizedQuery === '' || undefined}
+                  tabIndex={normalizedQuery === '' ? undefined : -1}
                   onMouseEnter={() => setActiveRow(0)}
+                  onFocus={() => setActiveRow(0)}
+                  onKeyDown={onRowKeyDown}
                   onClick={commitSearch}
                   className={cn(
                     'flex cursor-default select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',
@@ -656,7 +671,10 @@ export function FilterField({
                       id={optionId(index + 1)}
                       role="option"
                       aria-selected={isActiveRow}
+                      tabIndex={-1}
                       onMouseEnter={() => setActiveRow(index + 1)}
+                      onFocus={() => setActiveRow(index + 1)}
+                      onKeyDown={onRowKeyDown}
                       onClick={() => openStep(attribute.key)}
                       className={cn(
                         'flex cursor-pointer select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',

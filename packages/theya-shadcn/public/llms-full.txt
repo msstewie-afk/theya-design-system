@@ -4593,7 +4593,7 @@ Docs: ./?path=/docs/search-filter-filterfield--docs
 
 **Accessibility**
 
-- The input is a `combobox` named with `aria-label`; attributes are a listbox.
+- The input is a plain text field named with `aria-label`; the arrow keys move focus into the attribute listbox (combobox ARIA on the input breaks typing under VoiceOver in Safari).
 - Each chip is a button named “Status: Active” with a separate remove button.
 - Focus moves into step two when it opens and back to the input when a filter is applied.
 
