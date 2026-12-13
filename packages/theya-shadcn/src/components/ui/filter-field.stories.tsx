@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { FilterField, FILTER_FIELD_SEARCH_KEY, parseFilterDate, parseFilterNumber, type FilterAttribute, type AppliedFilter } from './filter-field';
@@ -394,4 +394,58 @@ export const TestInteractions: Story = {
     await userEvent.keyboard('{Escape}');
     await waitClosed();
   },
+};
+
+// Temporary diagnostic story (2026-12-13): with VoiceOver in Safari, typing in
+// the field stops after the first letter. This logs every focus move, key and
+// value change on screen so one hand check shows where focus goes. The log is
+// aria-hidden so VoiceOver doesn't read it. Remove once the defect is fixed.
+function FocusLog() {
+  const [lines, setLines] = useState<string[]>([]);
+  const t0 = useState(() => performance.now())[0];
+  const describe = (el: Element | null) => {
+    if (!el) return '(nothing)';
+    if (el === document.body) return 'BODY';
+    const role = el.getAttribute('role');
+    const name = el.getAttribute('aria-label') ?? el.getAttribute('placeholder') ?? el.textContent?.trim().slice(0, 24) ?? '';
+    const inPopover = el.closest('[data-radix-popper-content-wrapper]') ? ' [in popover]' : '';
+    return `${el.tagName.toLowerCase()}${role ? `[role=${role}]` : ''} "${name}"${inPopover}`;
+  };
+  useEffect(() => {
+    const add = (s: string) => setLines((l) => [...l, `${((performance.now() - t0) / 1000).toFixed(2)}s  ${s}`].slice(-40));
+    const on: [EventTarget, string, (e: Event) => void][] = [
+      [document, 'focusin', (e) => add(`FOCUS → ${describe(e.target as Element)}`)],
+      [document, 'focusout', (e) => add(`blur ← ${describe(e.target as Element)}; next: ${describe((e as FocusEvent).relatedTarget as Element | null)}`)],
+      [document, 'keydown', (e) => add(`key "${(e as KeyboardEvent).key}" on ${describe(document.activeElement)}`)],
+      [document, 'input', (e) => add(`value = "${(e.target as HTMLInputElement).value}"`)],
+      [window, 'blur', () => add('WINDOW lost focus')],
+      [window, 'focus', () => add('window got focus')],
+    ];
+    for (const [t, type, fn] of on) t.addEventListener(type, fn, true);
+    return () => {
+      for (const [t, type, fn] of on) t.removeEventListener(type, fn, true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- set up once
+  }, []);
+  return (
+    <div className="flex w-full max-w-[1000px] gap-6">
+      <div className="w-[420px] shrink-0">
+        <Field>
+          <Label id="log-filter-label">Filter galleries</Label>
+          <FilterField attributes={ATTRIBUTES} aria-labelledby="log-filter-label" />
+        </Field>
+      </div>
+      <ol aria-hidden="true" className="font-mono text-body-s leading-snug text-[var(--color-text-text)]">
+        {lines.map((l, i) => (
+          <li key={i}>{l}</li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/** Diagnostic, temporary: logs where focus goes while typing (for the VoiceOver check). */
+export const DebugFocusLog: Story = {
+  tags: ['!autodocs', '!test'],
+  render: () => <FocusLog />,
 };
