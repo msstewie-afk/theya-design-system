@@ -825,8 +825,8 @@
       ],
       "counts": {
         "n/a": 135,
-        "verified": 25,
-        "partial": 4
+        "verified": 24,
+        "partial": 5
       },
       "patternCounts": {
         "n/a": 54,
@@ -949,12 +949,13 @@
       ],
       "counts": {
         "n/a": 130,
-        "verified": 32,
-        "untested": 2
+        "verified": 31,
+        "untested": 3
       },
       "patternCounts": {
-        "verified": 17,
+        "verified": 15,
         "n/a": 49,
+        "untested": 2,
         "fails": 1
       }
     }
@@ -4671,6 +4672,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Blocks: the timer sentence (\"2 days, 4 hours, 12 minutes left\") is read first, but VO + arrows then also step through each tile although the tiles are aria-hidden (not reproduced in the Chromium accessibility tree). Redundant, not wrong or out of order; kept as is (decided 2026-10-29)."
+        },
+        {
+          "at": "VoiceOver",
+          "browser": "Safari",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "data-countdown--resend-code by hand (Мария): \"Resend code\" spoken when the countdown ends. The automated run heard nothing on this story: with no key pressed VoiceOver stays on the web area and does not read the page (2026-12-13)."
         }
       ],
       "deviations": [],
@@ -6974,6 +6982,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Typing a query with no matching attribute: \"No attributes\" is spoken once typing pauses (status set by CommandEmpty). The automated run missed it because its click opened the attribute list and the text never reached the field."
+        },
+        {
+          "at": "VoiceOver",
+          "browser": "Safari",
+          "date": "2026-12-13",
+          "result": "fail",
+          "notes": "search-filter-filterfield--default by hand (Мария): after the first letter typing stopped; VoiceOver moved into the \"Add filter\" popover (role=dialog) and took keyboard focus, so \"No attributes\" never came. Fixed by agent 3 the same day (step one is no longer a dialog); needs a new hand check."
         }
       ],
       "deviations": [
@@ -7042,14 +7057,14 @@
         "3.2.3": "product",
         "3.2.4": "product",
         "3.2.6": "product",
-        "3.3.1": "verified",
+        "3.3.1": "partial",
         "3.3.2": "verified",
         "3.3.3": "product",
         "3.3.4": "product",
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "verified"
+        "4.1.3": "untested"
       },
       "forcedRun": {
         "stories": 6,
@@ -16305,6 +16320,13 @@
           "date": "2026-11-01",
           "result": "pass",
           "notes": "files-uploadpanel--live by hand (Мария): \"Uploaded 3 files\" spoken. The start isn't announced (the panel mounts with its text already in the live region), reported to agent1."
+        },
+        {
+          "at": "VoiceOver",
+          "browser": "Safari",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "files-uploadpanel--live by hand (Мария): Upload 3 files, Enter, \"Uploaded 3 files\" spoken."
         }
       ],
       "deviations": [],
@@ -17191,6 +17213,13 @@
           "date": "2026-10-28",
           "result": "pass",
           "notes": "Automated run (a11y/voiceover): heard live progress: \"… of 5\"."
+        },
+        {
+          "at": "VoiceOver",
+          "browser": "Safari",
+          "date": "2026-12-13",
+          "result": "pass",
+          "notes": "patterns-account-statustracker--live by hand (Мария): the step updates (\"step 2 of 5\", \"step 3 of 5\") spoken. Not heard by the automated run, same reason as Countdown."
         }
       ],
       "deviations": [],
@@ -17288,6 +17317,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Typing a query with no matches: \"0 events match your filters\" is spoken."
+        },
+        {
+          "at": "VoiceOver",
+          "browser": "Safari",
+          "date": "2026-12-13",
+          "result": "fail",
+          "notes": "patterns-app-activityhistory--default by hand (Мария): typed zzqx; VoiceOver said \"misspelled\" and the status \"0 events match your filters\" was not spoken."
         }
       ],
       "deviations": [],
@@ -17357,7 +17393,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "verified"
+        "4.1.3": "untested"
       },
       "forcedRun": {
         "stories": 4,
@@ -21230,6 +21266,13 @@
           "date": "2026-10-29",
           "result": "pass",
           "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken."
+        },
+        {
+          "at": "VoiceOver",
+          "browser": "Safari",
+          "date": "2026-12-13",
+          "result": "fail",
+          "notes": "patterns-app-listview--with-bulk-and-row-actions by hand (Мария): same as FilterField (its search is FilterField): only the first letter of \"Elio\" reached the field, \"1 user\" never spoken. Fixed with FilterField; needs a new hand check."
         }
       ],
       "deviations": [
@@ -21304,7 +21347,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "verified"
+        "4.1.3": "untested"
       },
       "forcedRun": {
         "stories": 4,

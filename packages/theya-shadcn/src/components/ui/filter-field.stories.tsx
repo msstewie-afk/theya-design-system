@@ -49,8 +49,9 @@ const activeRowText = (input: HTMLElement) => {
   return id ? document.getElementById(id)?.textContent?.trim() : undefined;
 };
 
+// Step one is a bare listbox, not a dialog, so wait for the popover itself to go.
 async function waitClosed() {
-  await waitFor(() => expect(body().queryByRole('dialog')).toBeNull());
+  await waitFor(() => expect(document.querySelector('[data-radix-popper-content-wrapper]')).toBeNull());
 }
 
 const ATTRIBUTES: FilterAttribute[] = [

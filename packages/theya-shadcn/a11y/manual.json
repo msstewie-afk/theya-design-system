@@ -15,7 +15,8 @@
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): attachment-upload. Every expected status message was heard." }
     ],
     "UploadPanel": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-uploadpanel--live by hand (Мария): \"Uploaded 3 files\" spoken. The start isn't announced (the panel mounts with its text already in the live region), reported to agent1." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-uploadpanel--live by hand (Мария): \"Uploaded 3 files\" spoken. The start isn't announced (the panel mounts with its text already in the live region), reported to agent1." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "files-uploadpanel--live by hand (Мария): Upload 3 files, Enter, \"Uploaded 3 files\" spoken." }
     ],
     "OrbitCarousel": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run (a11y/voiceover, Мария's Mac): orbit-wall and orbit-fan, Next/Previous slide: \"{{i}} of 6: {{heading}}\" spoken, one update per step (fixed by agent1 the same day); the arrow-key hint is read with the carousel." },
@@ -137,7 +138,8 @@
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): orderhistory. Every expected status message was heard." }
     ],
     "StatusTracker": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard live progress: \"… of 5\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard live progress: \"… of 5\"." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "patterns-account-statustracker--live by hand (Мария): the step updates (\"step 2 of 5\", \"step 3 of 5\") spoken. Not heard by the automated run, same reason as Countdown." }
     ],
     "TeamMemberList": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"needs an @\", \"Invite sent\"." },
@@ -153,7 +155,8 @@
     ],
     "ListView": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard search: \"1 user\"." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-listview--with-bulk-and-row-actions by hand (Мария): same as FilterField (its search is FilterField): only the first letter of \"Elio\" reached the field, \"1 user\" never spoken. Fixed with FilterField; needs a new hand check." }
     ],
     "Preferences": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Switch toggled with Space: \"Saved\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." },
@@ -166,7 +169,8 @@
     ],
     "Countdown": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend-code story left alone: \"Resend code\" is spoken when the timer ends. The automated run did not hear it; checked by hand instead." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Blocks: the timer sentence (\"2 days, 4 hours, 12 minutes left\") is read first, but VO + arrows then also step through each tile although the tiles are aria-hidden (not reproduced in the Chromium accessibility tree). Redundant, not wrong or out of order; kept as is (decided 2026-10-29)." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Blocks: the timer sentence (\"2 days, 4 hours, 12 minutes left\") is read first, but VO + arrows then also step through each tile although the tiles are aria-hidden (not reproduced in the Chromium accessibility tree). Redundant, not wrong or out of order; kept as is (decided 2026-10-29)." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "data-countdown--resend-code by hand (Мария): \"Resend code\" spoken when the countdown ends. The automated run heard nothing on this story: with no key pressed VoiceOver stays on the web area and does not read the page (2026-12-13)." }
     ],
     "SecretField": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Copy with Enter: \"Copied\" is spoken." },
@@ -177,7 +181,8 @@
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): rangebrush. Every expected status message was heard." }
     ],
     "ActivityHistory": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matches: \"0 events match your filters\" is spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matches: \"0 events match your filters\" is spoken." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-activityhistory--default by hand (Мария): typed zzqx; VoiceOver said \"misspelled\" and the status \"0 events match your filters\" was not spoken." }
     ],
     "PasswordReset": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend after 30 s: \"Link sent again to …\" is spoken." },
@@ -232,7 +237,8 @@
       { "at": "VoiceOver", "browser": "Safari", "date": "2026-11-08", "result": "pass", "notes": "patterns-search-searchresults--default at 360, by hand (Мария): the tabs are read; the overflow chevrons (aria-hidden) are not." }
     ],
     "FilterField": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matching attribute: \"No attributes\" is spoken once typing pauses (status set by CommandEmpty). The automated run missed it because its click opened the attribute list and the text never reached the field." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matching attribute: \"No attributes\" is spoken once typing pauses (status set by CommandEmpty). The automated run missed it because its click opened the attribute list and the text never reached the field." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "search-filter-filterfield--default by hand (Мария): after the first letter typing stopped; VoiceOver moved into the \"Add filter\" popover (role=dialog) and took keyboard focus, so \"No attributes\" never came. Fixed by agent 3 the same day (step one is no longer a dialog); needs a new hand check." }
     ],
     "Alert": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-30", "result": "pass", "notes": "Live, on action: \"Backup started…\" (live=\"polite\") and \"Backup failed…\" (live=\"assertive\") are spoken when the banner mounts." },
