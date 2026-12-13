@@ -24,6 +24,8 @@
  *      "componentText"?: { "drawer-description": "body-m" },
  *      "displayFont"?: { "family": "Archivo", "stretch": 75, "weight": 600 },
  *      "displayHeavyFont"?: "Bowlby One" | "Rammetto One" | "Paytone One" | "Fredoka Heavy",
+ *      "serifFont"?: "Instrument Serif",   // the serif italic of HeroAccent's serif line (SERIF_FONTS)
+ *      "displayTitleWeight"?: 800,          // weight of landing titles (heading-3xl/2xl in data-scale="display", display-xl/2xl)
  *      "gradient"?: { "base": "#625d8c", "spots": [{ "color": "#a94f44", "at": "15% 60%", "size": "60% 70%" }] }
  *    }
  *    `gradient`: the theme's gradient canvas (gr-01) — a base color with
@@ -334,7 +336,7 @@ const PAIRS = [
 
 /** Heading typefaces a theme can name in `headingFont`, with their fallbacks. */
 // Weight range of each heading face as loaded in fonts/fonts.css.
-const HEADING_WEIGHTS = { 'EB Garamond': [400, 800], 'Playfair Display': [400, 900], 'Bona Nova': [400, 400] };
+const HEADING_WEIGHTS = { 'EB Garamond': [400, 800], 'Playfair Display': [400, 900], 'Bona Nova': [400, 700] };
 const HEADING_STACKS = {
   'EB Garamond': "'EB Garamond', ui-serif, Georgia, 'Times New Roman', serif",
   'Playfair Display': "'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif",
@@ -643,6 +645,24 @@ for (const profile of profiles) {
     const pair = HEAVY[profile.displayHeavyFont];
     if (!pair) problems.push(`${profile.name}: displayHeavyFont must be one of ${Object.keys(HEAVY).join(', ')}`);
     else shared.set('--font-display-heavy', `'${profile.displayHeavyFont}', 'Theya Heavy Cyrillic ${pair}', Geologica, sans-serif`);
+  }
+
+  // Serif italic (Maria 12.12): each theme's own face for HeroAccent's serif
+  // line. The fonts ship Latin only, so Cyrillic falls through to EB
+  // Garamond, Theya's shared serif (and the base theme's face).
+  if (profile.serifFont) {
+    const SERIF_FONTS = ['Instrument Serif', 'Newsreader', 'Fraunces', 'DM Serif Display', 'Cormorant Garamond', 'Crimson Pro', 'Literata', 'EB Garamond'];
+    if (!SERIF_FONTS.includes(profile.serifFont)) problems.push(`${profile.name}: serifFont must be one of ${SERIF_FONTS.join(', ')} (and in fonts/fonts.css)`);
+    else shared.set('--font-display-serif', `'${profile.serifFont}', 'EB Garamond', ui-serif, Georgia, serif`);
+  }
+
+  // Landing title weight (Maria 12.12: heavier first lines in ember and ash).
+  // A raw weight of the theme's heading face, inside its loaded range.
+  if (profile.displayTitleWeight != null) {
+    const w = profile.displayTitleWeight;
+    const [lo, hi] = HEADING_WEIGHTS[profile.headingFont] ?? [100, 900];
+    if (!Number.isInteger(w) || w < lo || w > hi) problems.push(`${profile.name}: displayTitleWeight ${w} is outside ${profile.headingFont ?? 'the face'}'s ${lo}–${hi}`);
+    else shared.set('--display-title-weight', String(w));
   }
 
   // Gradient canvas (gr-01): `data-canvas="gradient"` paints

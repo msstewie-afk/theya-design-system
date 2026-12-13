@@ -30,8 +30,11 @@ export function DeviceFrame({ type = 'phone', url, screen = 'page', className, c
       <div
         data-slot="device-frame"
         data-type="browser"
+        // The window is the theme's own surface, also on a gradient canvas:
+        // data-surface="card" brings the theme's ink back, as the phone's page screen does.
+        data-surface="card"
         className={cn(
-          'flex min-w-0 flex-col overflow-hidden rounded-[var(--size-border-radius-border-radius-3xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] shadow-elevation-lg',
+          'flex min-w-0 flex-col overflow-hidden rounded-[var(--size-border-radius-border-radius-3xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] text-[var(--color-text-text)] shadow-elevation-lg',
           className,
         )}
         {...props}

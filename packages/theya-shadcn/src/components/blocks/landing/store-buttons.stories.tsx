@@ -43,3 +43,8 @@ export const Android: Story = {
 export const BothSmall: Story = {
   args: { device: 'ios', show: 'both', size: 'md' },
 };
+
+/** `size="xl"` is 56px, for a hero. */
+export const BothLarge: Story = {
+  args: { device: 'ios', show: 'both', size: 'xl' },
+};

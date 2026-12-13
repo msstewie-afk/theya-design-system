@@ -137,5 +137,7 @@
     "lg": {
       "columns": 18
     }
-  }
+  },
+  "serifFont": "Cormorant Garamond",
+  "displayTitleWeight": 700
 }

@@ -55,6 +55,8 @@ const twMerge = extendTailwindMerge<'shadow-state'>({
             'heading-2xl',
             'heading-3xl',
             'display-s',
+            'display-xl',
+            'display-2xl',
             'eyebrow-s',
             'eyebrow-m',
           ],

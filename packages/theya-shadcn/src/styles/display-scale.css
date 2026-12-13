@@ -61,16 +61,18 @@
 /* Tailwind utilities: text-display-xl, text-display-2xl. display-2xl
    reaches 192 px at 1440 and stops at 200 (ld-02, after the Awwwards 2026
    atlas: presentation sites set 130–200 px); its line-height is unitless
-   so it follows the size. */
+   so it follows the size.
+   Landing titles take the theme's --display-title-weight (profile
+   `displayTitleWeight`, ember 800 and ash 700), medium by default. */
 @theme {
   --text-display-2xl: var(--display-display-2xl-size);
   --text-display-2xl--line-height: 0.9;
   --text-display-2xl--letter-spacing: -0.04em;
-  --text-display-2xl--font-weight: var(--typography-weight-medium);
+  --text-display-2xl--font-weight: var(--display-title-weight, var(--typography-weight-medium));
   --text-display-xl: var(--display-display-xl-size);
   --text-display-xl--line-height: var(--display-display-xl-line-height);
   --text-display-xl--letter-spacing: -0.035em;
-  --text-display-xl--font-weight: var(--typography-weight-medium);
+  --text-display-xl--font-weight: var(--display-title-weight, var(--typography-weight-medium));
 }
 
 /* The utilities read --text-*, so the remap is on those (the --typography-*
@@ -79,11 +81,11 @@
   --text-heading-3xl: var(--display-heading-3xl-size);
   --text-heading-3xl--line-height: var(--display-heading-3xl-line-height);
   --text-heading-3xl--letter-spacing: -0.03em;
-  --text-heading-3xl--font-weight: var(--typography-weight-medium);
+  --text-heading-3xl--font-weight: var(--display-title-weight, var(--typography-weight-medium));
   --text-heading-2xl: var(--display-heading-2xl-size);
   --text-heading-2xl--line-height: var(--display-heading-2xl-line-height);
   --text-heading-2xl--letter-spacing: -0.025em;
-  --text-heading-2xl--font-weight: var(--typography-weight-medium);
+  --text-heading-2xl--font-weight: var(--display-title-weight, var(--typography-weight-medium));
   --text-heading-xl: var(--display-heading-xl-size);
   --text-heading-xl--line-height: var(--display-heading-xl-line-height);
   --text-heading-xl--letter-spacing: -0.015em;
