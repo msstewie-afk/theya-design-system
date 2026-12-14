@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useId } from 'react';
+import { useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 import { Key, Plus, Trash } from 'iconoir-react';
 import { toast } from '../ui/sonner';
@@ -68,6 +68,11 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
   const [name, setName] = useState('');
   const nameId = useId();
   const [createdSecret, setCreatedSecret] = useState<{ name: string; secret: string } | null>(null);
+  // Where focus goes after a revoke: the dialog's opener row is gone, and the
+  // dialog's own fallback (the whole section) makes a screen reader read the
+  // page block and lose the "Key revoked" toast (2.4.3, 4.1.3).
+  const revokeButtons = useRef(new Map<string, HTMLButtonElement>());
+  const keysHeading = useRef<HTMLHeadingElement>(null);
 
   const handleCreate = async (e: FormEvent) => {
     e.preventDefault();
@@ -82,7 +87,16 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
 
   const revokeKey = (key: AccessToken) => {
     const index = keys.findIndex((k) => k.id === key.id);
+    // The next key's Revoke button, else the previous one, else the list heading.
+    const neighbour = keys[index + 1] ?? keys[index - 1];
     setKeys((prev) => prev.filter((k) => k.id !== key.id));
+    // Two frames: after the dialog has closed and tried to restore focus itself.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const target = (neighbour && revokeButtons.current.get(neighbour.id)) || keysHeading.current;
+        target?.focus();
+      }),
+    );
     onRevoke?.(key);
     actionToast({
       title: 'Key revoked',
@@ -126,7 +140,9 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
 
       <div className="flex flex-col gap-4">
         <div className="min-w-0">
-          <h3 className="font-body text-body-l font-semibold leading-tight text-[var(--color-text-text)]">Your keys</h3>
+          <h3 ref={keysHeading} tabIndex={-1} className="font-body text-body-l font-semibold leading-tight text-[var(--color-text-text)] outline-none focus-visible:focus-ring">
+            Your keys
+          </h3>
           <CardDescription>
             <span className="tabular-nums">{keys.length}</span> active {keys.length === 1 ? 'key' : 'keys'}
           </CardDescription>
@@ -173,7 +189,20 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
                       description="Any requests using this key will immediately start failing. You can undo this for a short time after."
                       confirmLabel="Revoke"
                       confirmIcon={<Trash width={16} height={16} />}
-                      trigger={<Button appearance="ghost" tone="danger" iconOnly size="md" aria-label={`Revoke ${key.name}`} leftIcon={<Trash />} />}
+                      trigger={
+                        <Button
+                          ref={(el) => {
+                            if (el) revokeButtons.current.set(key.id, el);
+                            else revokeButtons.current.delete(key.id);
+                          }}
+                          appearance="ghost"
+                          tone="danger"
+                          iconOnly
+                          size="md"
+                          aria-label={`Revoke ${key.name}`}
+                          leftIcon={<Trash />}
+                        />
+                      }
                       onConfirm={() => revokeKey(key)}
                     />
                   </TableCell>

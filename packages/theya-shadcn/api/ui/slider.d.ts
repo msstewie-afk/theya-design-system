@@ -9,9 +9,10 @@ export interface SliderProps extends Omit<React.ComponentProps<typeof SliderPrim
     formatValue?: (value: number, index: number) => string;
     invalid?: boolean;
     'aria-label'?: string;
+    'aria-labelledby'?: string;
     'aria-describedby'?: string;
 }
-declare function Slider({ className, defaultValue, value, min, max, formatValue, invalid, 'aria-label': ariaLabel, 'aria-describedby': ariaDescribedby, onValueChange, onValueCommit, onKeyDown, minStepsBetweenThumbs, step, ...props }: SliderProps): import("react").JSX.Element;
+declare function Slider({ className, defaultValue, value, min, max, formatValue, invalid, 'aria-label': ariaLabel, 'aria-labelledby': ariaLabelledby, 'aria-describedby': ariaDescribedby, onValueChange, onValueCommit, onKeyDown, minStepsBetweenThumbs, step, ...props }: SliderProps): import("react").JSX.Element;
 export { Slider };
 
 // Defaults

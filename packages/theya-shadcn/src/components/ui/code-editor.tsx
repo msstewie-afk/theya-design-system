@@ -210,6 +210,8 @@ export function CodeEditor({
       tabindex: disabled ? '-1' : '0',
       ...(ariaLabel ? { 'aria-label': ariaLabel } : {}),
       ...(ariaLabelledby ? { 'aria-labelledby': ariaLabelledby } : {}),
+      // Without a label from the caller the editor still needs a name (4.1.2).
+      ...(!ariaLabel && !ariaLabelledby ? { 'aria-label': m.codeEditing.label } : {}),
       dir: 'ltr',
     });
 
@@ -283,7 +285,7 @@ export function CodeEditor({
   useEffect(() => {
     view.current?.dispatch({ effects: compartments.label.reconfigure(labelExt()) });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ariaLabel, ariaLabelledby, disabled, compartments]);
+  }, [ariaLabel, ariaLabelledby, disabled, m.codeEditing.label, compartments]);
 
   useEffect(() => {
     if (copyState === 'idle') return;
@@ -304,6 +306,9 @@ export function CodeEditor({
     const v = view.current;
     if (!v) return;
     v.dispatch({ changes: { from: 0, to: v.state.doc.length, insert: '' } });
+    // The Clear button disables itself once the editor is empty, which would
+    // drop focus to the body (2.4.3); keep the user in the editor instead.
+    v.focus();
   };
 
   const hasHeader = Boolean(filename || language || copy || clearable);
@@ -343,7 +348,14 @@ export function CodeEditor({
                     <CopyAnimated trigger="active" active={copyState === 'done'} />
                   </Button>
                 </TooltipTrigger>
-                <TooltipContent tone={copyState === 'done' ? 'success' : copyState === 'failed' ? 'danger' : 'neutral'}>
+                <TooltipContent
+                  tone={copyState === 'done' ? 'success' : copyState === 'failed' ? 'danger' : 'neutral'}
+                  // Escape dismisses the "Copied" feedback too, not only the hover label (1.4.13).
+                  onEscapeKeyDown={() => {
+                    setCopyState('idle');
+                    setCopyHover(false);
+                  }}
+                >
                   {copyState === 'done' ? m.common.copied : copyState === 'failed' ? m.common.copyFailed : (copyLabel ?? m.codeEditing.copy)}
                 </TooltipContent>
               </Tooltip>
