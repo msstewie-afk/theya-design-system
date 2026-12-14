@@ -42,7 +42,10 @@ export function auditQueue({ reviews, files, lastChange, open = [], only = null,
     if (!src?.length) continue;
     for (const [sc, r] of Object.entries(byCriterion)) {
       if (!r?.date) continue;
-      const change = lastChange(src, r.date);
+      // A person's record the audit re-checked keeps its own date; the re-check
+      // date is what the next change is measured from.
+      const since = r.rechecked?.date && r.rechecked.date > r.date ? r.rechecked.date : r.date;
+      const change = lastChange(src, since);
       if (!change) continue;
       items.push({ id: `${component}:${sc}:review`, kind: 'stale', component, sc, files: src, review: r, changedOn: change.date, diff: change.diff });
     }
@@ -102,25 +105,52 @@ export function checkAudit(data, queue) {
   return { kept, dropped, unanswered };
 }
 
+export const AUDIT_BY = 'Claude (audit)';
+
 /**
- * New hand-kept records from the kept answers: holds → the old result,
- * re-dated; pass → "pass"; fail and broken → "fail". unsure is not written
- * (it becomes an issue). Returns { component: { sc: record } }.
+ * New hand-kept records from the kept answers: holds → the old result;
+ * pass → "pass"; fail and broken → "fail". unsure is not written (it becomes
+ * an issue). Returns { component: { sc: record } }.
+ *
+ * The audit never erases who decided something and why (2026-12-14: holds
+ * re-dated Мария's decisions under "Claude (audit)"):
+ * - holds on a record not written by the audit keeps that record whole and
+ *   adds `rechecked: { date, by, note }`;
+ * - broken on such a record writes the audit's fail and keeps the old record
+ *   under `previous`;
+ * - every record carries `basedOn` (the date and author of the record the
+ *   auditor read, or null), so apply can refuse to overwrite a record that
+ *   changed after the audit read it.
  */
 export function auditRecords(kept, today) {
   const out = {};
   for (const a of kept) {
     if (a.verdict === 'unsure') continue;
-    const result = a.verdict === 'holds' ? a.item.review.result : a.verdict === 'pass' ? 'pass' : 'fail';
-    const prefix = a.verdict === 'holds' ? `Re-checked against the changes since ${a.item.review.date}: ` : '';
-    (out[a.item.component] ??= {})[a.item.sc] = { result, date: today, by: 'Claude (audit)', note: `${prefix}${a.reason}${a.evidence ? ` ${a.evidence}` : ''}`.trim() };
+    const old = a.item.review ?? null;
+    const note = `${a.reason}${a.evidence ? ` ${a.evidence}` : ''}`.trim();
+    const basedOn = old ? { date: old.date, by: old.by } : null;
+    const byPerson = old && old.by !== AUDIT_BY;
+    let record;
+    if (a.verdict === 'holds' && byPerson) {
+      const { basedOn: _drop, ...keep } = old;
+      record = { ...keep, rechecked: { date: today, by: AUDIT_BY, note }, basedOn };
+    } else {
+      const result = a.verdict === 'holds' ? old.result : a.verdict === 'pass' ? 'pass' : 'fail';
+      const prefix = a.verdict === 'holds' ? `Re-checked against the changes since ${old.date}: ` : '';
+      record = { result, date: today, by: AUDIT_BY, note: `${prefix}${note}`, basedOn };
+      if (byPerson) {
+        const { basedOn: _drop, previous: _prev, ...keep } = old;
+        record.previous = keep;
+      }
+    }
+    (out[a.item.component] ??= {})[a.item.sc] = record;
   }
   return out;
 }
 
 /** Deterministic sample (seeded by `seed`) of `n` audit records for a person to re-check. */
 export function sample(records, n, seed) {
-  const all = Object.entries(records).flatMap(([component, bySc]) => Object.entries(bySc).filter(([, r]) => r.by === 'Claude (audit)').map(([sc, r]) => ({ component, sc, ...r })));
+  const all = Object.entries(records).flatMap(([component, bySc]) => Object.entries(bySc).filter(([, r]) => r.by === AUDIT_BY).map(([sc, r]) => ({ component, sc, ...r })));
   const key = (r) => crypto.createHash('sha1').update(`${seed}|${r.component}|${r.sc}`).digest('hex');
   return all.sort((a, b) => key(a).localeCompare(key(b))).slice(0, n);
 }

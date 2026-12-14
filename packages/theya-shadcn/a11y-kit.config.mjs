@@ -124,6 +124,7 @@ const config = {
       // The end of the reviews block: the first line back at its indent.
       const end = lines.findIndex((l, i) => i > start && l.startsWith('  }'));
       let n = 0;
+      const skipped = [];
       for (const [component, bySc] of Object.entries(records)) {
         let open = lines.findIndex((l, i) => i > start && i < end && l === `    ${JSON.stringify(component)}: {`);
         if (open < 0) {
@@ -133,9 +134,21 @@ const config = {
           lines.splice(at, 0, `    ${JSON.stringify(component)}: {`, '    }');
           open = at;
         }
-        for (const [sc, record] of Object.entries(bySc)) {
+        for (const [sc, incoming] of Object.entries(bySc)) {
           const close = lines.findIndex((l, i) => i > open && l.startsWith('    }'));
           const at = lines.findIndex((l, i) => i > open && i < close && l.startsWith(`      ${JSON.stringify(sc)}: `));
+          // Only over the record the auditor read: a record written after the
+          // audit's base (a hand check the same day, a decision by Мария) is
+          // kept, and the audit's answer is reported instead (2026-12-14).
+          const { basedOn, ...record } = incoming;
+          if ('basedOn' in incoming) {
+            const existing = at > -1 ? JSON.parse(lines[at].slice(lines[at].indexOf(': ') + 2).replace(/,\s*$/, '')) : null;
+            const same = basedOn ? existing && existing.date === basedOn.date && existing.by === basedOn.by : !existing;
+            if (!same) {
+              skipped.push(`${component} ${sc}: kept ${existing ? `${existing.result} by ${existing.by} (${existing.date})` : 'no record'}, the audit read ${basedOn ? `${basedOn.by} (${basedOn.date})` : 'no record'}`);
+              continue;
+            }
+          }
           if (at > -1) lines[at] = `      ${JSON.stringify(sc)}: ${one(record)}${lines[at].trimEnd().endsWith(',') ? ',' : ''}`;
           else {
             if (close - 1 > open) lines[close - 1] = lines[close - 1].endsWith(',') ? lines[close - 1] : lines[close - 1] + ',';
@@ -147,6 +160,7 @@ const config = {
       const text = lines.join('\n');
       JSON.parse(text); // still valid JSON, or nothing is written
       fs.writeFileSync(file, text);
+      for (const s of skipped) console.log(`a11y-kit audit-apply: skipped ${s}`);
       return n;
     },
   },
