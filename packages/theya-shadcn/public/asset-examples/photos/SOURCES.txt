@@ -57,3 +57,18 @@ avatar-01..10.webp	square face crops (256 px) of portrait-01..10.webp for Avatar
 person-foldable.webp	ChatGPT image supplied by Maria (13 Dec 2026), transparent cut-out, trimmed to the figure (907x1190)
 person-phone.webp	ChatGPT image supplied by Maria (13 Dec 2026), transparent cut-out, trimmed to the figure (712x1290)
 object-foldable.webp	ChatGPT image supplied by Maria (13 Dec 2026), transparent cut-out with its shadow, trimmed with 8 px room (936x1077)
+team-01.webp, team-01-face.webp	Unsplash, Syle Studio (unsplash.com/photos/uH7qOqEYCJk), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-02.webp, team-02-face.webp	Unsplash, Tran Nhu Tuan (unsplash.com/photos/qZAcEkDWvcc), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-03.webp, team-03-face.webp	Unsplash, Oludemilade Aremu (unsplash.com/photos/7oMpkXrMCmw), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-04.webp, team-04-face.webp	Unsplash, Vincenzo De Simone (unsplash.com/photos/BjnXKceifJA), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-05.webp, team-05-face.webp	Unsplash, Ashley Nicole (unsplash.com/photos/PSKF68GImxA), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-06.webp, team-06-face.webp	Unsplash, Vitaly Gariev (unsplash.com/photos/WClprSdAIlU), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-07.webp, team-07-face.webp	Unsplash, Saad Manzoor (unsplash.com/photos/c3FaSSL1xj0), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-08.webp, team-08-face.webp	Unsplash, Af Hfmn (unsplash.com/photos/InWUkRKyNbI), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-09.webp, team-09-face.webp	Unsplash, Yevgeniy Khvan (unsplash.com/photos/gxUE6FJE7lk), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+team-10.webp, team-10-face.webp	Unsplash, Zulfugar Karimov (unsplash.com/photos/44uuXQBryt0), Unsplash License; picked by Maria 14 Dec 2026; 4:5 crop with room above the head, down to below the chest; face crop for avatars
+office-01.webp	Unsplash, Vitaly Gariev (unsplash.com/photos/Y32qbykD69g), Unsplash License; picked by Maria 14 Dec 2026; scaled to 1920 px
+office-02.webp	Unsplash, Vitaly Gariev (unsplash.com/photos/7aRaTGnWcCU), Unsplash License; picked by Maria 14 Dec 2026; scaled to 1920 px
+office-03.webp	Unsplash, Brooke Cagle (unsplash.com/photos/g1Kr4Ozfoac), Unsplash License; picked by Maria 14 Dec 2026; laptop brand marks and on-screen wordmark blurred (no real brands in Theya content); scaled to 1920 px
+office-04.webp	Unsplash, Surface (unsplash.com/photos/XdWkFaHI97c), Unsplash License; picked by Maria 14 Dec 2026; laptop logo blurred; scaled to 1920 px
+office-05.webp	Unsplash, S O C I A L . C U T (unsplash.com/photos/r0saAQNjEjQ), Unsplash License; picked by Maria 14 Dec 2026; laptop logos, stickers and tissue-box brand blurred; scaled to 1920 px

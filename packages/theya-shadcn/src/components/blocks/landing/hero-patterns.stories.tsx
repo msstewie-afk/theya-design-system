@@ -352,7 +352,7 @@ export const Split: Story = {
                 />
               }
               media={
-                <ProductCollage image={{ src: 'asset-examples/photos/team-desk.webp', alt: 'Two people reading at a shared desk' }} ratio="4 / 5">
+                <ProductCollage image={{ src: 'asset-examples/photos/office-04.webp', alt: 'Three friends gathered round a laptop' }} ratio="4 / 5">
                   <CollageItem x={6} y={7} width={52} depth={0.4}>
                     <PhotoCard>
                       <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-primary-bg-primary-subtle)] font-body text-body-m font-semibold text-[var(--color-text-text-link-on-tonal)]">

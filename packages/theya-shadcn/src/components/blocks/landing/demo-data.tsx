@@ -361,6 +361,27 @@ export function DemoFeatureVisual({ id }: { id: DemoFeatureId }) {
   );
 }
 
+/**
+ * The bookmarks product's team, for team, about and contact schemes. Each
+ * person has a 4:5 portrait (team-NN: room above the head, cut below the
+ * chest) and a square face crop (team-NN-face) of the same Unsplash photo.
+ */
+export const DEMO_TEAM = [
+  { id: 'nora', name: 'Linh Tran', role: 'Founder, CEO', team: 'Leadership', bio: 'Started Daybook to find one article again.' },
+  { id: 'mei', name: 'Mei Tanaka', role: 'Design lead', team: 'Design', bio: 'Draws every screen on paper first.' },
+  { id: 'ada', name: 'Ada Okafor', role: 'Head of product', team: 'Product', bio: 'Reads every support ticket.' },
+  { id: 'luca', name: 'Luca Ferri', role: 'Engineer, search', team: 'Engineering', bio: 'Made search find half-remembered words.' },
+  { id: 'lea', name: 'Lea Haddad', role: 'Engineer, sync', team: 'Engineering', bio: 'Keeps every device in step.' },
+  { id: 'sam', name: 'Sam Keller', role: 'Partnerships', team: 'Sales', bio: 'Brings Daybook to schools and libraries.' },
+  { id: 'omar', name: 'Omar Aziz', role: 'Support lead', team: 'Support', bio: 'Answers within the hour, most days.' },
+  { id: 'theo', name: 'Theo Marsh', role: 'Marketing', team: 'Sales', bio: 'Writes the monthly letter.' },
+  { id: 'greta', name: 'Greta Holm', role: 'Finance and people', team: 'Leadership', bio: 'Keeps the lights on and the team paid.' },
+  { id: 'ingrid', name: 'Ingrid Berg', role: 'Advisor', team: 'Leadership', bio: 'Moved a city library network online.' },
+].map((p, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  return { ...p, portrait: `asset-examples/photos/team-${n}.webp`, avatar: `asset-examples/photos/team-${n}-face.webp` };
+});
+
 /** Footer columns of the bookmarks product's landing page (for SiteFooter). */
 export const DEMO_LANDING_FOOTER: FooterColumn[] = [
   { title: 'Product', links: [{ label: 'Import', href: '#import' }, { label: 'Search', href: '#search' }, { label: 'Teams', href: '#teams' }, { label: 'Pricing', href: '#pricing' }] },

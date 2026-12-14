@@ -255,7 +255,9 @@ export const RatingSplit: Story = {
             </div>
             <Button rightIcon={<ArrowRight />}>Start reading free</Button>
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
+          {/* The second column starts lower; items-start lets each column keep
+              its own height, so its cards are never squeezed by the row. */}
+          <div className="grid items-start gap-6 md:grid-cols-2">
             <div className="flex flex-col gap-6">
               <ReviewCard review={REVIEWS[0]} />
               <ReviewCard review={REVIEWS[3]} />
@@ -292,7 +294,7 @@ export const Stories: Story = {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             <StoryCard
-              media={<img src="asset-examples/photos/team-meeting.webp" alt="" />}
+              media={<img src="asset-examples/photos/office-05.webp" alt="" />}
               label="Publishing"
               company="Orbitly"
               stat={{ value: '6 → 1', label: 'reading lists for the whole newsroom' }}
@@ -301,7 +303,7 @@ export const Stories: Story = {
               href="#orbitly"
             />
             <StoryCard
-              media={<img src="asset-examples/photos/team-desk.webp" alt="" />}
+              media={<img src="asset-examples/photos/office-02.webp" alt="" />}
               label="Research"
               company="Lumen"
               stat={{ value: '40%', label: 'less time looking for a source' }}
@@ -310,7 +312,7 @@ export const Stories: Story = {
               href="#lumen"
             />
             <StoryCard
-              media={<img src="asset-examples/photos/team-office.webp" alt="" />}
+              media={<img src="asset-examples/photos/office-03.webp" alt="" />}
               label="Agency"
               company="Greenhouse"
               stat={{ value: '3×', label: 'more client folders opened' }}
