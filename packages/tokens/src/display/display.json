@@ -1,8 +1,9 @@
 {
-  "$description": "Fluid display scale for landing pages (ld-01, retuned 2026-10-26; moved to @theya/tokens 2026-12-01 for FUME T2.6). Each value grows linearly from the phone width to the desktop width and stops at both ends; `round` is the step it snaps to (sizes 1 px, line-heights and spacing 4 px). `cap` lets a value keep growing past the desktop width up to that limit. Built into build/css/display.css by scripts/build-display.mjs. Figma carries the same values in the 8. Breakpoint collection (360 / 768 / 1440). Line-heights of display-xl, heading-3xl and heading-2xl raised 2026-12-13 (Maria): the gap between a descender and the cap of the next line was 0 to -4 px in ash and 0-3 px in lime; now at least 0.1em in every theme.",
+  "$description": "Fluid display scale for landing pages (ld-01, retuned 2026-10-26; moved to @theya/tokens 2026-12-01 for FUME T2.6). Each value grows linearly from the phone width to the desktop width and stops at both ends; `round` is the step it snaps to (sizes 1 px, line-heights and spacing 4 px). `cap` lets a value keep growing past the desktop width up to that limit. Built into build/css/display.css by scripts/build-display.mjs. Figma carries the same values in the 8. Breakpoint collection (360 / 768 / 1440). Line-heights of display-xl, heading-3xl and heading-2xl raised 2026-12-13 (Maria): the gap between a descender and the cap of the next line was 0 to -4 px in ash and 0-3 px in lime; now at least 0.1em in every theme. Past the desktop width (14.12, Maria, after thunder-buns.com) every value keeps growing in proportion up to viewport.wide, so a 1920 screen shows the 1440 composition scaled up, not a smaller one in wide margins. Each value also has a -fit twin for sections set to one screen (data-fit=\"screen\"): it shrinks with the window height against fit.height, never below the phone value.",
   "viewport": {
     "min": 360,
-    "max": 1440
+    "max": 1440,
+    "wide": 1920
   },
   "tokens": {
     "display-2xl-size": {
@@ -100,5 +101,9 @@
         "gap": 24
       }
     ]
+  },
+  "fit": {
+    "$description": "Screen-fit twins (--display-<name>-fit): the value scaled by window height against this reference height (a 1440×900 laptop shows the full size), never below the phone value and never above the width-based value.",
+    "height": 900
   }
 }

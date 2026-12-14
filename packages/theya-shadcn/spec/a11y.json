@@ -21,7 +21,7 @@
       },
       "patternCounts": {
         "verified": 64,
-        "partial": 3
+        "partial": 4
       }
     },
     {
@@ -34,7 +34,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -47,7 +47,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -60,7 +60,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -73,7 +73,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -86,7 +86,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -107,7 +107,7 @@
       },
       "patternCounts": {
         "verified": 64,
-        "partial": 3
+        "partial": 4
       }
     },
     {
@@ -125,7 +125,7 @@
       },
       "patternCounts": {
         "verified": 64,
-        "untested": 3
+        "untested": 4
       }
     },
     {
@@ -138,7 +138,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -151,7 +151,7 @@
         "library": 164
       },
       "patternCounts": {
-        "library": 67
+        "library": 68
       }
     },
     {
@@ -170,7 +170,7 @@
         "verified": 13
       },
       "patternCounts": {
-        "n/a": 58,
+        "n/a": 59,
         "verified": 9
       }
     },
@@ -191,7 +191,8 @@
       },
       "patternCounts": {
         "verified": 53,
-        "n/a": 14
+        "n/a": 14,
+        "untested": 1
       }
     },
     {
@@ -204,7 +205,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -219,7 +220,7 @@
         "verified": 164
       },
       "patternCounts": {
-        "verified": 67
+        "verified": 68
       }
     },
     {
@@ -239,7 +240,8 @@
       },
       "patternCounts": {
         "verified": 66,
-        "n/a": 1
+        "n/a": 1,
+        "untested": 1
       }
     },
     {
@@ -252,7 +254,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -271,6 +273,7 @@
       },
       "patternCounts": {
         "verified": 66,
+        "untested": 1,
         "fails": 1
       }
     },
@@ -293,6 +296,7 @@
       "patternCounts": {
         "verified": 54,
         "n/a": 9,
+        "untested": 1,
         "partial": 4
       }
     },
@@ -314,7 +318,7 @@
       },
       "patternCounts": {
         "verified": 65,
-        "partial": 1,
+        "partial": 2,
         "n/a": 1
       }
     },
@@ -336,7 +340,7 @@
         "partial": 2
       },
       "patternCounts": {
-        "n/a": 54,
+        "n/a": 55,
         "verified": 13
       }
     },
@@ -362,7 +366,7 @@
       "patternCounts": {
         "verified": 57,
         "n/a": 9,
-        "partial": 1
+        "partial": 2
       }
     },
     {
@@ -384,7 +388,7 @@
       "patternCounts": {
         "verified": 57,
         "n/a": 9,
-        "untested": 1
+        "untested": 2
       }
     },
     {
@@ -403,7 +407,7 @@
         "verified": 1
       },
       "patternCounts": {
-        "n/a": 66,
+        "n/a": 67,
         "verified": 1
       }
     },
@@ -424,7 +428,8 @@
       },
       "patternCounts": {
         "n/a": 60,
-        "verified": 7
+        "verified": 7,
+        "untested": 1
       }
     },
     {
@@ -445,7 +450,7 @@
         "deviation": 1
       },
       "patternCounts": {
-        "n/a": 63,
+        "n/a": 64,
         "partial": 1,
         "verified": 3
       }
@@ -460,7 +465,7 @@
         "library": 164
       },
       "patternCounts": {
-        "library": 67
+        "library": 68
       }
     },
     {
@@ -473,7 +478,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -486,7 +491,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -509,7 +514,7 @@
       "patternCounts": {
         "verified": 57,
         "n/a": 9,
-        "untested": 1
+        "untested": 2
       }
     },
     {
@@ -526,7 +531,7 @@
         "verified": 7
       },
       "patternCounts": {
-        "n/a": 33,
+        "n/a": 34,
         "verified": 34
       }
     },
@@ -540,7 +545,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -557,7 +562,7 @@
       },
       "patternCounts": {
         "verified": 52,
-        "n/a": 15
+        "n/a": 16
       }
     },
     {
@@ -577,7 +582,8 @@
       },
       "patternCounts": {
         "verified": 58,
-        "n/a": 9
+        "n/a": 9,
+        "untested": 1
       }
     },
     {
@@ -597,7 +603,7 @@
       },
       "patternCounts": {
         "verified": 22,
-        "n/a": 45
+        "n/a": 46
       }
     },
     {
@@ -616,7 +622,7 @@
         "verified": 5
       },
       "patternCounts": {
-        "n/a": 66,
+        "n/a": 67,
         "verified": 1
       }
     },
@@ -630,7 +636,7 @@
         "library": 164
       },
       "patternCounts": {
-        "library": 67
+        "library": 68
       }
     },
     {
@@ -650,7 +656,8 @@
       },
       "patternCounts": {
         "verified": 58,
-        "n/a": 9
+        "n/a": 9,
+        "untested": 1
       }
     },
     {
@@ -663,7 +670,7 @@
         "library": 164
       },
       "patternCounts": {
-        "library": 67
+        "library": 68
       }
     },
     {
@@ -683,7 +690,7 @@
         "verified": 11
       },
       "patternCounts": {
-        "n/a": 66,
+        "n/a": 67,
         "verified": 1
       }
     },
@@ -700,7 +707,7 @@
         "n/a": 46
       },
       "patternCounts": {
-        "verified": 58,
+        "verified": 59,
         "n/a": 9
       }
     },
@@ -714,7 +721,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -727,7 +734,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -750,6 +757,7 @@
       "patternCounts": {
         "verified": 57,
         "n/a": 9,
+        "untested": 1,
         "partial": 1
       }
     },
@@ -770,7 +778,7 @@
       },
       "patternCounts": {
         "verified": 30,
-        "n/a": 37
+        "n/a": 38
       }
     },
     {
@@ -783,7 +791,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -796,7 +804,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -809,7 +817,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -830,7 +838,7 @@
         "partial": 4
       },
       "patternCounts": {
-        "n/a": 54,
+        "n/a": 55,
         "verified": 11,
         "partial": 2
       }
@@ -854,7 +862,7 @@
       },
       "patternCounts": {
         "verified": 27,
-        "n/a": 39,
+        "n/a": 40,
         "deviation": 1
       }
     },
@@ -868,7 +876,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -881,7 +889,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -894,7 +902,7 @@
         "product": 164
       },
       "patternCounts": {
-        "product": 67
+        "product": 68
       }
     },
     {
@@ -913,7 +921,7 @@
         "verified": 2
       },
       "patternCounts": {
-        "n/a": 62,
+        "n/a": 63,
         "verified": 5
       }
     },
@@ -937,7 +945,7 @@
       "patternCounts": {
         "verified": 55,
         "n/a": 9,
-        "partial": 3
+        "partial": 4
       }
     },
     {
@@ -955,7 +963,7 @@
       },
       "patternCounts": {
         "verified": 16,
-        "n/a": 49,
+        "n/a": 50,
         "untested": 1,
         "fails": 1
       }
@@ -20012,6 +20020,89 @@
         "stories": 11,
         "errors": 0,
         "findings": []
+      }
+    },
+    {
+      "name": "Flourishes",
+      "title": "Patterns: Landing/Flourishes",
+      "axe": {
+        "stories": 5,
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "exclusions": []
+      },
+      "keyboard": {
+        "tested": 0,
+        "playTests": 5
+      },
+      "reducedMotion": "respected",
+      "forcedColors": "global",
+      "screenReader": [],
+      "deviations": [],
+      "traits": [
+        "colorMeaning",
+        "graphics",
+        "interactive",
+        "timed"
+      ],
+      "wcag": {
+        "1.1.1": "partial",
+        "1.2.1": "product",
+        "1.2.2": "product",
+        "1.2.3": "product",
+        "1.2.4": "product",
+        "1.2.5": "product",
+        "1.3.1": "partial",
+        "1.3.2": "untested",
+        "1.3.3": "product",
+        "1.3.4": "library",
+        "1.3.5": "n/a",
+        "1.4.1": "untested",
+        "1.4.2": "product",
+        "1.4.3": "verified",
+        "1.4.4": "untested",
+        "1.4.5": "product",
+        "1.4.10": "untested",
+        "1.4.11": "untested",
+        "1.4.12": "partial",
+        "1.4.13": "n/a",
+        "2.1.1": "partial",
+        "2.1.2": "untested",
+        "2.1.4": "n/a",
+        "2.2.1": "untested",
+        "2.2.2": "n/a",
+        "2.3.1": "library",
+        "2.4.1": "product",
+        "2.4.2": "product",
+        "2.4.3": "untested",
+        "2.4.4": "n/a",
+        "2.4.5": "product",
+        "2.4.6": "n/a",
+        "2.4.7": "untested",
+        "2.4.11": "n/a",
+        "2.5.1": "n/a",
+        "2.5.2": "library",
+        "2.5.3": "untested",
+        "2.5.4": "library",
+        "2.5.7": "n/a",
+        "2.5.8": "verified",
+        "3.1.1": "product",
+        "3.1.2": "product",
+        "3.2.1": "untested",
+        "3.2.2": "n/a",
+        "3.2.3": "product",
+        "3.2.4": "product",
+        "3.2.6": "product",
+        "3.3.1": "n/a",
+        "3.3.2": "n/a",
+        "3.3.3": "product",
+        "3.3.4": "product",
+        "3.3.7": "product",
+        "3.3.8": "n/a",
+        "4.1.2": "partial",
+        "4.1.3": "n/a"
       }
     },
     {

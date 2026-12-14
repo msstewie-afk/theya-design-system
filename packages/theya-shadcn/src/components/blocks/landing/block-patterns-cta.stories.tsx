@@ -62,6 +62,8 @@ function Page({ children }: { children: ReactNode }) {
  * "card" shape for SectionPanel).
  */
 const inset = 'mx-[var(--display-gutter)] overflow-hidden rounded-[var(--size-border-radius-border-radius-5xl)]';
+/** A one-screen panel inside Page: the page's own padding comes off the screen height. */
+const fitInPage = '[--site-header-height:calc(var(--display-gutter)*3)]';
 
 const twoActions = (
   <>
@@ -85,7 +87,7 @@ export const Statement: Story = {
   name: '1 · Statement on colour',
   render: () => (
     <Page>
-      <SectionPanel tone="inverse" padding="none" className={inset}>
+      <SectionPanel data-fit="screen" tone="inverse" padding="none" className={cn(inset, fitInPage)}>
         <CtaBand title="Your library is one click away" description="Free for good, no card needed. Bring your bookmarks from any browser in a minute." actions={twoActions} />
       </SectionPanel>
     </Page>
@@ -104,7 +106,7 @@ export const CardOnGradient: Story = {
   name: '2 · Card on a gradient',
   render: () => (
     <Page>
-      <SectionPanel tone="gradient" className={inset}>
+      <SectionPanel data-fit="screen" tone="gradient" className={cn(inset, fitInPage)}>
         <div className="container-display flex justify-center">
           <LandingCard data-surface="card" data-scale="display" className="flex max-w-[44rem] flex-col items-center gap-6 p-8 text-center sm:p-12">
             <SectionHead align="center" title="Read more, keep everything" description="Start free. Upgrade when your library outgrows it." />
@@ -259,7 +261,7 @@ export const AppDownload: Story = {
     const gradient = GRADIENT_THEMES.has(brand);
     return (
       <Page>
-        <SectionPanel tone={gradient ? 'gradient' : 'subtle'} padding="none" className={inset}>
+        <SectionPanel data-fit="screen" tone={gradient ? 'gradient' : 'subtle'} padding="none" className={cn(inset, fitInPage)}>
           <div data-scale="display" className="container-display grid gap-x-16 lg:grid-cols-2">
             <div className="section-display flex flex-col items-start justify-center gap-8 max-lg:pb-0">
               <SectionHead title="Your reading list goes where you go" description="Save on the computer, read on the train. The app keeps every folder in step." />
@@ -277,7 +279,7 @@ export const AppDownload: Story = {
                 alt=""
                 width={photo.w}
                 height={photo.h}
-                className={cn('relative block w-auto max-w-full object-contain object-bottom', photo.person ? 'h-[30rem] sm:h-[38rem] lg:h-[47rem]' : 'h-[20rem] sm:h-[26rem] lg:h-[32rem]')}
+                className={cn('relative block w-auto max-w-full object-contain object-bottom', photo.person ? 'h-[30rem] sm:h-[38rem] lg:h-[min(47rem,76svh)]' : 'h-[20rem] sm:h-[26rem] lg:h-[min(32rem,56svh)]')}
               />
             </div>
           </div>

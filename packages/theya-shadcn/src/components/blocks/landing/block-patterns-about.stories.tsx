@@ -29,10 +29,10 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 };
 
 /** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
+function Block({ children, className, fit }: { children: (titleId: string) => ReactNode; className?: string; fit?: boolean }) {
   const id = useId();
   return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
+    <section data-scale="display" data-fit={fit ? 'screen' : undefined} aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
       <div className="container-display">{children(`${id}-title`)}</div>
     </section>
   );
@@ -50,7 +50,7 @@ const rounded = 'rounded-[var(--size-border-radius-border-radius-5xl)]';
 export const MissionPhoto: Story = {
   name: '1 · Mission and a team photo',
   render: () => (
-    <Block>
+    <Block fit>
       {(id) => (
         <div className="flex flex-col gap-12">
           <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
@@ -61,7 +61,7 @@ export const MissionPhoto: Story = {
               Daybook is a small, independent company. No investors to please, no ads to sell: the people who pay for it are the people we build it for.
             </p>
           </div>
-          <img src={photo('office-01')} alt="Four of the team around one screen in the studio" className={cn('aspect-[21/9] w-full object-cover object-[50%_35%] max-md:aspect-[4/3]', rounded)} />
+          <img src={photo('office-01')} alt="Four of the team around one screen in the studio" className={cn('h-[clamp(14rem,40svh,40rem)] w-full object-cover object-[50%_35%]', rounded)} />
         </div>
       )}
     </Block>
@@ -189,7 +189,7 @@ export const PortraitBio: Story = {
   render: () => {
     const ingrid = DEMO_TEAM.find((p) => p.id === 'ingrid')!;
     return (
-      <Block className="bg-[var(--color-bg-neutral-bg-neutral-subtler)]">
+      <Block fit className="bg-[var(--color-bg-neutral-bg-neutral-subtler)]">
         {(id) => (
           <div className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
             <div className="flex flex-col gap-6 md:order-last">
@@ -209,7 +209,7 @@ export const PortraitBio: Story = {
                 </div>
               </dl>
             </div>
-            <img src={ingrid.portrait} alt="" className={cn('aspect-[4/5] w-full max-w-[30rem] object-cover object-[50%_20%]', rounded)} />
+            <img src={ingrid.portrait} alt="" className={cn('aspect-[4/5] w-full max-w-[min(30rem,57svh)] object-cover object-[50%_20%]', rounded)} />
           </div>
         )}
       </Block>
