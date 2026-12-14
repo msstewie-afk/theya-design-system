@@ -61,7 +61,7 @@ export const MissionPhoto: Story = {
               Daybook is a small, independent company. No investors to please, no ads to sell: the people who pay for it are the people we build it for.
             </p>
           </div>
-          <img src={photo('team-office')} alt="Four of the team at their desks in the studio" className={cn('aspect-[21/9] w-full object-cover max-md:aspect-[4/3]', rounded)} />
+          <img src={photo('office-01')} alt="Four of the team around one screen in the studio" className={cn('aspect-[21/9] w-full object-cover object-[50%_35%] max-md:aspect-[4/3]', rounded)} />
         </div>
       )}
     </Block>
@@ -160,9 +160,9 @@ export const Collage: Story = {
       {(id) => (
         <div className="grid items-center gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
           <div aria-hidden className="grid grid-cols-2 grid-rows-2 gap-4">
-            <img src={photo('team-desk')} alt="" className={cn('row-span-2 size-full min-h-[18rem] object-cover', rounded)} />
-            <img src={photo('team-meeting')} alt="" className={cn('aspect-square size-full object-cover', rounded)} />
-            <img src={photo('man-laptop-board')} alt="" className={cn('aspect-square size-full object-cover', rounded)} />
+            <img src={photo('office-04')} alt="" className={cn('row-span-2 size-full min-h-[18rem] object-cover object-[50%_55%]', rounded)} />
+            <img src={photo('office-03')} alt="" className={cn('aspect-square size-full object-cover object-[55%_40%]', rounded)} />
+            <img src={photo('office-02')} alt="" className={cn('aspect-square size-full object-cover object-[55%_30%]', rounded)} />
           </div>
           <div className="flex flex-col gap-6">
             <SectionHead title={<span id={id}>A studio, not an office</span>} description="We meet in Lisbon twice a year and work from wherever the rest of the time. Fridays are for reading: no calls, no tickets, just the backlog of things we saved." />

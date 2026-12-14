@@ -292,7 +292,7 @@ export const Stories: Story = {
           </div>
           <div className="mt-12 grid gap-6 md:grid-cols-3">
             <StoryCard
-              media={<img src="asset-examples/photos/team-meeting.webp" alt="" />}
+              media={<img src="asset-examples/photos/office-05.webp" alt="" />}
               label="Publishing"
               company="Orbitly"
               stat={{ value: '6 → 1', label: 'reading lists for the whole newsroom' }}
@@ -301,7 +301,7 @@ export const Stories: Story = {
               href="#orbitly"
             />
             <StoryCard
-              media={<img src="asset-examples/photos/team-desk.webp" alt="" />}
+              media={<img src="asset-examples/photos/office-02.webp" alt="" />}
               label="Research"
               company="Lumen"
               stat={{ value: '40%', label: 'less time looking for a source' }}
@@ -310,7 +310,7 @@ export const Stories: Story = {
               href="#lumen"
             />
             <StoryCard
-              media={<img src="asset-examples/photos/team-office.webp" alt="" />}
+              media={<img src="asset-examples/photos/office-03.webp" alt="" />}
               label="Agency"
               company="Greenhouse"
               stat={{ value: '3×', label: 'more client folders opened' }}
