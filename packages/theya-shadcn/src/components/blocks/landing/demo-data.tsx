@@ -361,6 +361,28 @@ export function DemoFeatureVisual({ id }: { id: DemoFeatureId }) {
   );
 }
 
+/**
+ * The bookmarks product's team, for team, about and contact schemes. Each
+ * person has a 4:5 portrait (portrait-NN) and a square face crop
+ * (avatar-NN) of the same photo, so the face is never cut.
+ */
+export const DEMO_TEAM = [
+  { id: 'nora', name: 'Nora Lind', role: 'Founder, CEO', team: 'Leadership', n: 1, bio: 'Started Daybook to find one article again.' },
+  { id: 'mei', name: 'Mei Tanaka', role: 'Design lead', team: 'Design', n: 2, bio: 'Draws every screen on paper first.' },
+  { id: 'ada', name: 'Ada Okafor', role: 'Head of product', team: 'Product', n: 3, bio: 'Reads every support ticket.' },
+  { id: 'kai', name: 'Kai Nguyen', role: 'Engineer, search', team: 'Engineering', n: 7, bio: 'Made search find half-remembered words.' },
+  { id: 'lea', name: 'Lea Haddad', role: 'Engineer, sync', team: 'Engineering', n: 5, bio: 'Keeps every device in step.' },
+  { id: 'sam', name: 'Sam Mensah', role: 'Partnerships', team: 'Sales', n: 6, bio: 'Brings Daybook to schools and libraries.' },
+  { id: 'ravi', name: 'Ravi Menon', role: 'Support lead', team: 'Support', n: 8, bio: 'Answers within the hour, most days.' },
+  { id: 'theo', name: 'Theo Marsh', role: 'Marketing', team: 'Sales', n: 10, bio: 'Writes the monthly letter.' },
+  { id: 'greta', name: 'Greta Holm', role: 'Finance and people', team: 'Leadership', n: 4, bio: 'Keeps the lights on and the team paid.' },
+  { id: 'ingrid', name: 'Ingrid Berg', role: 'Advisor', team: 'Leadership', n: 9, bio: 'Ran a library network for twenty years.' },
+].map((p) => ({
+  ...p,
+  portrait: `asset-examples/photos/portrait-${String(p.n).padStart(2, '0')}.webp`,
+  avatar: `asset-examples/photos/avatar-${String(p.n).padStart(2, '0')}.webp`,
+}));
+
 /** Footer columns of the bookmarks product's landing page (for SiteFooter). */
 export const DEMO_LANDING_FOOTER: FooterColumn[] = [
   { title: 'Product', links: [{ label: 'Import', href: '#import' }, { label: 'Search', href: '#search' }, { label: 'Teams', href: '#teams' }, { label: 'Pricing', href: '#pricing' }] },
