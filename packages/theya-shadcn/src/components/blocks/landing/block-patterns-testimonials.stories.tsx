@@ -255,7 +255,9 @@ export const RatingSplit: Story = {
             </div>
             <Button rightIcon={<ArrowRight />}>Start reading free</Button>
           </div>
-          <div className="grid gap-6 md:grid-cols-2">
+          {/* The second column starts lower; items-start lets each column keep
+              its own height, so its cards are never squeezed by the row. */}
+          <div className="grid items-start gap-6 md:grid-cols-2">
             <div className="flex flex-col gap-6">
               <ReviewCard review={REVIEWS[0]} />
               <ReviewCard review={REVIEWS[3]} />
