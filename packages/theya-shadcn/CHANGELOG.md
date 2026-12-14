@@ -1,5 +1,49 @@
 # @theya/shadcn
 
+## 0.10.0
+
+### Minor Changes
+
+- 2d2a63e: **Changed default:** AmbientBlobs: by default the blobs drift for 4.8 s after load and settle, so a page needs no pause (WCAG 2.2.2). The endless drift is the new `loop` prop, to use only with a visible pause wired to `paused`. Stories check that pausing stops the animation itself (animation-play-state), not only the attribute.
+- cf683b4: Button `badge` takes `shape: 'square'`; a square BadgeIndicator reads its corners from the radius tokens (4 / 6 px in Theya, as before; 0 in a square theme such as ash). New story Button › IconCounter: a cart counter that disappears at 0 (FUME T3).
+- 1513964: Landing block patterns, batch 3: Patterns: Landing/Blocks/CTA, seven call-to-action stories (statement on colour, card on a gradient, text and product, an email field and its answer after sending, app download with store buttons, a QR code and a product photo per theme, two ways).
+- 83ad464: Landing block patterns, batch 4: Patterns: Landing/Blocks/FAQ (five schemes: heading left with the accordion right, centred in a card, category tabs, two columns, with a contact card) and Patterns: Landing/Blocks/Footer (five schemes: CTA band on top, newsletter field, giant wordmark, footer as a card, dark footer). Three transparent product photos in asset-examples/photos (CTA app download).
+- 3bdeef1: Landing block patterns, batch 1: Patterns: Landing/Blocks/Testimonials, eight familiar SaaS testimonial schemes (wall of cards, one quote with logos, three cards, carousel, rating split, customer stories, portrait and quote, logo wall with stories). DEMO_LOGOS is exported from the landing demo data.
+
+  Landing titles: the display serif (titleFont "display-serif") sets 1.12 instead of 0.92, a HeroAccent serif on its own line 1.05 instead of 0.82, and TestimonialCase's serif quote 1.25 instead of 1.05, so descenders no longer meet the next line. Square face crops (avatar-01…10) for Avatar in the landing stories.
+
+  Batch 2: Patterns: Landing/Blocks/Pricing, seven pricing schemes (three tiers, monthly / yearly switch with four tiers, comparison table, two plans, one price, usage with a slider, tiers and questions). PricingSection: `periodSwitch={false}` hides the monthly / yearly switch for single-period plans; two plans keep a 56rem column.
+
+- 5d407c1: Combobox `multiple`: the field stays one line high — the chips that fit, then a filled "+N" chip (tooltip and accessible name list the hidden values); one chip is always shown, truncated in a narrow field. The open list keeps selected options in place (tinted, check on the left, × hint on the right) and a row click toggles; the list is `aria-multiselectable`. New locale string `combobox.more`. With both clear and chevron buttons the field reserves room for both, so text no longer runs under the clear button.
+- f1642c0: Hero patterns: eight first-screen schemes in Storybook (Patterns: Landing/Hero patterns), built from Theya blocks only. For them, Hero gets a `proof` slot under the actions (faces and a rating, a StatsRow, logos; `note` stays a one-line paragraph), and FeatureCard and MediaCard get `titleAs` (h2 when the cards sit right under the page's h1).
+
+  Fix: `cn()` kept a heading's color class and dropped `text-display-xl` / `text-display-2xl` (or the reverse) when both were on one element. A display-size Hero title on a dark ground lost its color and showed the page's dark text; the statement layout's title lost its display size.
+
+  Hero pattern 1 lies on the theme's gradient in gradient themes (dusk, lagoon, ochre, ember). For that: DeviceFrame `browser` keeps the theme's own colors on a gradient canvas (data-surface="card", as the phone's page screen already did), and NavigationMenuTrigger has a transparent fill instead of the page surface, so the menu bar sits on any ground.
+
+  Landing titles (heading-3xl/2xl in data-scale="display", display-xl/2xl) take the theme's `--display-title-weight`; HeroAccent's serif line is set at regular weight, so it keeps its own color under a heavier title.
+
+  SiteHeader `width`: `default` (container-display, 1200 px, for centred and split heroes) or `wide` (container-display-wide, 1440 px), so the bar lines up with full-width heroes — statement, wordmark, inset — and with LayoutGrid's edges.
+
+  Wordmark refits when a theme switch swaps its face (it kept the previous face's size). Big type pattern: the silk film recolored per theme.
+
+  StoreButtons: borderless, the stores' own marks (a filled white apple, the four-colour play triangle), type on a fixed line grid, and a new `size="xl"` (56px) for heroes.
+
+- cf683b4: Column grid (FUME T4): tokens `--layout-grid-columns` (4 / 8 / 12), `--layout-grid-gap` (16 / 24 / 24 px), `--layout-grid-margin` (the page gutter) and `--layout-grid-max` in display.css; `LayoutGrid` / `LayoutGridItem` and the class `.layout-grid` place items by first and last column per breakpoint and can bleed to the screen edge. Opt-in: nothing changes on pages that don't use it. LANDING.md §5a.
+- cf683b4: Light islands: `[data-theme="light"]` inside a dark page now resolves every token to its light value (variables.css and each theme in profiles.css), as `[data-theme="dark"]` already did for dark islands. SectionPanel `contentTheme="light"` uses it: dark text on a light picture in either site theme (ld-09, agent 3's scan 25.11: 1.0–3.4:1 in dark).
+- cf683b4: MediaStage (FUME T2.5): the first screen's media field — full width, 4:5 on a phone and 21:9 from 768 px, 420 px to 78vh; a picture, a muted looping video or crossfading slides, caption on a dark scrim. Pause / Play stops all movement and is remembered; prefers-reduced-motion starts it paused; slides hold on hover and focus (WCAG 2.2.2).
+- cf683b4: TeamGrid: the people behind a product or workshop — 4 : 5 portrait (or initials), name, role, a line; 2 / 3 / 4 across; with `href` the card is one link named by the person (ld-03).
+- cf683b4: A theme can bring its own column grid: `grid` in the profile (and in a `theya-theme` file) sets columns and gap per breakpoint. ash has 18 columns from 1024 px and 6 from 768 px (FUME, 06.12). `LayoutGrid gap="none"` (or `data-gap="none"`) lets blocks meet edge to edge while the outer margin stays.
+
+### Patch Changes
+
+- cf683b4: ProductCollage hides its cards from the keyboard and screen readers on React 18 too: `inert` goes through the shared `inertProps` helper, which React 18 renders as an attribute (a bare boolean was dropped there, and broke the React 18 type check).
+- cf683b4: ProductCollage reads as one image: the collage is `role="img"` named by the new `label` prop (default: the locale's "Product screenshot"; `label={false}` hides a decorative collage), and the cards inside are inert — Tab no longer stops on their buttons and a screen reader no longer reads them one by one (WCAG 1.3.1; Maria, 01.12, option A).
+- cf683b4: ProductCollage: on a narrow screen a photo leads, whole, and the cards stack under it; new story OverlapThroughCorner and rules for cards over a photo (anchor + satellites through a corner, never over a face) in the guidelines and LANDING.md.
+- cf683b4: FaqSection chat: the chosen question is semibold, as a chosen Toggle is, so the state does not rest on a 1.18:1 fill (WCAG 1.4.11); a hidden bold copy keeps the row height steady.
+- cf683b4: SiteFooter newsletter: a refused sign-up is read out (status region) and focus returns to the email field (WCAG 4.1.3).
+- cf683b4: Each package has a README on npm: how to install (with the `@theya` alias), the one stylesheet, a first component, `npx theya-theme` for your own theme, what each folder holds, and links to the guides.
+
 ## 0.9.0
 
 ### Minor Changes
