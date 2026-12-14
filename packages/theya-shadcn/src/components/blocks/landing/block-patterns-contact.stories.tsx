@@ -418,11 +418,13 @@ export const Booking: Story = {
         {(id) => (
           <div className="grid gap-10 lg:grid-cols-[2fr_3fr] lg:gap-20">
             <div className="flex flex-col gap-6">
-              <SectionHead title={<span id={id}>Book a 20‑minute demo</span>} description="Ada or Sam walks you through Daybook with your own bookmarks. Times are Lisbon time." />
+              <SectionHead title={<span id={id}>Book a 20‑minute demo</span>} description="Ada or Sam walk you through Daybook with your own bookmarks. Times are Lisbon time." />
               <div className="flex items-center gap-3">
                 <img src={DEMO_TEAM[2]!.avatar} alt="" className="size-12 rounded-full object-cover" />
                 <img src={DEMO_TEAM[5]!.avatar} alt="" className="-ms-6 size-12 rounded-full border-2 border-solid border-[var(--color-bg-surface-bg-surface)] object-cover" />
-                <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">Ada Okafor and Sam Mensah</span>
+                <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">
+                  {DEMO_TEAM[2]!.name} and {DEMO_TEAM[5]!.name}
+                </span>
               </div>
             </div>
             <LandingCard surface="outlined" className="p-4 sm:p-6">

@@ -195,7 +195,7 @@ export const PortraitBio: Story = {
             <div className="flex flex-col gap-6 md:order-last">
               <SectionHead eyebrow="Advisor" title={<span id={id}>{ingrid.name}</span>} />
               <div className="flex flex-col gap-4 font-body text-body-l text-[var(--color-text-text-subtle)]">
-                <p className="m-0">Ingrid ran a network of 42 public libraries for twenty years and moved their catalogue online long before it was easy.</p>
+                <p className="m-0">Ingrid moved the catalogue of a city's 42 public libraries online, from paper cards to a search box, before she was thirty.</p>
                 <p className="m-0">She joined Daybook in 2023 to help schools keep their reading lists in one place, and still answers every librarian who writes in.</p>
               </div>
               <dl className="m-0 grid grid-cols-2 gap-6 border-t border-solid border-x-0 border-b-0 border-[var(--color-border-border-subtle)] pt-6">

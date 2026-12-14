@@ -363,25 +363,24 @@ export function DemoFeatureVisual({ id }: { id: DemoFeatureId }) {
 
 /**
  * The bookmarks product's team, for team, about and contact schemes. Each
- * person has a 4:5 portrait (portrait-NN) and a square face crop
- * (avatar-NN) of the same photo, so the face is never cut.
+ * person has a 4:5 portrait (team-NN: room above the head, cut below the
+ * chest) and a square face crop (team-NN-face) of the same Unsplash photo.
  */
 export const DEMO_TEAM = [
-  { id: 'nora', name: 'Nora Lind', role: 'Founder, CEO', team: 'Leadership', n: 1, bio: 'Started Daybook to find one article again.' },
-  { id: 'mei', name: 'Mei Tanaka', role: 'Design lead', team: 'Design', n: 2, bio: 'Draws every screen on paper first.' },
-  { id: 'ada', name: 'Ada Okafor', role: 'Head of product', team: 'Product', n: 3, bio: 'Reads every support ticket.' },
-  { id: 'kai', name: 'Kai Nguyen', role: 'Engineer, search', team: 'Engineering', n: 7, bio: 'Made search find half-remembered words.' },
-  { id: 'lea', name: 'Lea Haddad', role: 'Engineer, sync', team: 'Engineering', n: 5, bio: 'Keeps every device in step.' },
-  { id: 'sam', name: 'Sam Mensah', role: 'Partnerships', team: 'Sales', n: 6, bio: 'Brings Daybook to schools and libraries.' },
-  { id: 'ravi', name: 'Ravi Menon', role: 'Support lead', team: 'Support', n: 8, bio: 'Answers within the hour, most days.' },
-  { id: 'theo', name: 'Theo Marsh', role: 'Marketing', team: 'Sales', n: 10, bio: 'Writes the monthly letter.' },
-  { id: 'greta', name: 'Greta Holm', role: 'Finance and people', team: 'Leadership', n: 4, bio: 'Keeps the lights on and the team paid.' },
-  { id: 'ingrid', name: 'Ingrid Berg', role: 'Advisor', team: 'Leadership', n: 9, bio: 'Ran a library network for twenty years.' },
-].map((p) => ({
-  ...p,
-  portrait: `asset-examples/photos/portrait-${String(p.n).padStart(2, '0')}.webp`,
-  avatar: `asset-examples/photos/avatar-${String(p.n).padStart(2, '0')}.webp`,
-}));
+  { id: 'nora', name: 'Linh Tran', role: 'Founder, CEO', team: 'Leadership', bio: 'Started Daybook to find one article again.' },
+  { id: 'mei', name: 'Mei Tanaka', role: 'Design lead', team: 'Design', bio: 'Draws every screen on paper first.' },
+  { id: 'ada', name: 'Ada Okafor', role: 'Head of product', team: 'Product', bio: 'Reads every support ticket.' },
+  { id: 'luca', name: 'Luca Ferri', role: 'Engineer, search', team: 'Engineering', bio: 'Made search find half-remembered words.' },
+  { id: 'lea', name: 'Lea Haddad', role: 'Engineer, sync', team: 'Engineering', bio: 'Keeps every device in step.' },
+  { id: 'sam', name: 'Sam Keller', role: 'Partnerships', team: 'Sales', bio: 'Brings Daybook to schools and libraries.' },
+  { id: 'omar', name: 'Omar Aziz', role: 'Support lead', team: 'Support', bio: 'Answers within the hour, most days.' },
+  { id: 'theo', name: 'Theo Marsh', role: 'Marketing', team: 'Sales', bio: 'Writes the monthly letter.' },
+  { id: 'greta', name: 'Greta Holm', role: 'Finance and people', team: 'Leadership', bio: 'Keeps the lights on and the team paid.' },
+  { id: 'ingrid', name: 'Ingrid Berg', role: 'Advisor', team: 'Leadership', bio: 'Moved a city library network online.' },
+].map((p, i) => {
+  const n = String(i + 1).padStart(2, '0');
+  return { ...p, portrait: `asset-examples/photos/team-${n}.webp`, avatar: `asset-examples/photos/team-${n}-face.webp` };
+});
 
 /** Footer columns of the bookmarks product's landing page (for SiteFooter). */
 export const DEMO_LANDING_FOOTER: FooterColumn[] = [
