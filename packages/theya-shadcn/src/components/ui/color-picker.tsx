@@ -623,9 +623,12 @@ export function ColorPicker({
   };
   const describedBy = inputError ? errorId : undefined;
 
+  // A number out of range is clamped silently; a draft with no digit in it
+  // ("abc") is not a number and gets the message (WCAG 3.3.1).
   const intIn = (min: number, max: number) => (draft: string) => {
+    if (!/\d/.test(draft)) return null;
     const n = Number(draft.replace(/[^\d.-]/g, ''));
-    return Number.isFinite(n) && draft.trim() !== '' ? clamp(Math.round(n), min, max) : null;
+    return Number.isFinite(n) ? clamp(Math.round(n), min, max) : null;
   };
 
   const channelFields =

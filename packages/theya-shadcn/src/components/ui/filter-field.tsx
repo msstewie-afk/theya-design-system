@@ -15,7 +15,7 @@ import { Kbd } from './kbd';
 import { StatusDot, type StatusTone } from './status-dot';
 import { Command, CommandInput, CommandList, CommandEmpty, CommandItem } from './command';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
-import { Popover, PopoverAnchor, PopoverTrigger, PopoverContent } from './popover';
+import { Popover, PopoverAnchor, PopoverContent } from './popover';
 import { useTheyaI18n } from '../../lib/i18n';
 
 /**
@@ -250,6 +250,52 @@ export function FilterField({
   }, [normalizedQuery, open, activeKey]);
   const optionId = (index: number) => `${listboxId}-option-${index}`;
   const stepOneOpen = open && activeKey === null;
+  // The arrow keys move REAL focus into the list and back (GitHub-filter
+  // style). The usual combobox pattern — focus stays in the input and
+  // aria-activedescendant points at the row — made VoiceOver in Safari
+  // swallow every letter after the first, while the same page's plain
+  // search inputs typed fine (hand checks, 2026-12-13).
+  const rowEls = () =>
+    Array.from(document.getElementById(listboxId)?.querySelectorAll<HTMLElement>('[role="option"]:not([aria-disabled="true"])') ?? []);
+  const onRowKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const rows = rowEls();
+    const index = rows.indexOf(event.currentTarget);
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      rows[Math.min(index + 1, rows.length - 1)]?.focus();
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (index <= 0) inputRef.current?.focus();
+      else rows[index - 1]?.focus();
+    } else if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      event.currentTarget.click();
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      closePopover();
+      inputRef.current?.focus();
+    } else if (event.key.length === 1 && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      // Typing goes on in the field: focus moves before the character is
+      // inserted, so the letter lands in the input.
+      inputRef.current?.focus();
+    }
+  };
+  // Step one has no Radix dismissable layer, so close it ourselves when the
+  // pointer or focus leaves the field (the inline list is inside the wrapper).
+  useEffect(() => {
+    if (!stepOneOpen) return;
+    const away = (event: Event) => {
+      const target = event.target as Node | null;
+      if (target && fieldRef.current && !fieldRef.current.contains(target)) closePopover();
+    };
+    document.addEventListener('pointerdown', away, true);
+    document.addEventListener('focusin', away, true);
+    return () => {
+      document.removeEventListener('pointerdown', away, true);
+      document.removeEventListener('focusin', away, true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- closePopover is stable enough per open cycle
+  }, [stepOneOpen]);
 
   const setFilters = (next: AppliedFilter[]) => {
     if (!isControlled) setInternal(next);
@@ -392,26 +438,32 @@ export function FilterField({
       return;
     }
     if (!open || activeKey !== null) return;
-    const lastIndex = filteredAttributes.length;
-    if (event.key === 'ArrowDown') {
+    if (event.key === 'Escape') {
       event.preventDefault();
-      setActiveRow((h) => Math.min(h + 1, lastIndex));
-    } else if (event.key === 'ArrowUp') {
+      closePopover();
+      return;
+    }
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
       event.preventDefault();
-      setActiveRow((h) => Math.max(h - 1, firstActiveRow));
+      const rows = rowEls();
+      (event.key === 'ArrowDown' ? rows[0] : rows[rows.length - 1])?.focus();
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      if (activeRow === 0) commitSearch();
-      else {
-        const attribute = filteredAttributes[activeRow - 1];
-        if (attribute) openStep(attribute.key);
-      }
+      commitSearch();
     }
   };
 
+  // Step one (the attribute list) is NOT a Radix popover: while any Radix
+  // popover is open, Radix mounts portalled content plus two focusable,
+  // nameless focus-guard spans on <body>, and with VoiceOver in Safari a
+  // letter was inserted into the field only while all of that was closed,
+  // whatever ARIA was stripped (hand checks, 2026-12-13). The list is a plain
+  // positioned block inside the field wrapper; it never takes focus, so it
+  // needs none of the popover focus handling. Step two, the value editor
+  // that takes focus, stays a Radix popover.
   return (
     <Popover
-      open={open}
+      open={open && activeKey !== null}
       onOpenChange={(next) => {
         if (next) {
           interactedOutsideRef.current = false;
@@ -427,7 +479,7 @@ export function FilterField({
           ref={fieldRef}
           data-disabled={disabled || undefined}
           className={cn(
-            'flex min-h-[var(--size-size-control-size-control-2xl)] w-[25rem] max-w-full shrink flex-wrap items-center gap-1',
+            'relative flex min-h-[var(--size-size-control-size-control-2xl)] w-[25rem] max-w-full shrink flex-wrap items-center gap-1',
             'rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-lg))] border border-solid p-1',
             'border-[var(--color-border-border)] bg-[var(--color-bg-input-bg-input)] shadow-field',
             'transition-[border-color,box-shadow] duration-standard ease-enter motion-reduce:transition-none',
@@ -445,22 +497,31 @@ export function FilterField({
             }
           }}
         >
-          <PopoverTrigger asChild>
-            <button
-              type="button"
-              aria-label={addLabel}
-              disabled={disabled}
-              className={cn(
-                'grid size-6 shrink-0 place-items-center rounded-[var(--size-border-radius-border-radius-md)] text-[var(--color-icon-icon-subtle)]',
-                'transition-colors duration-standard ease-enter motion-reduce:transition-none',
-                'hover:bg-[var(--color-bg-neutral-bg-neutral-subtle)] hover:text-[var(--color-icon-icon)]',
-                'focus-visible:outline-none focus-visible:focus-ring',
-                'disabled:pointer-events-none',
-              )}
-            >
-              <FilterList width={16} height={16} aria-hidden="true" />
-            </button>
-          </PopoverTrigger>
+          {/* A plain button, no popup ARIA: the whole field is deliberately a
+              plain-input pattern (see the input below), and Escape puts focus
+              back in the input, not on this button. */}
+          <button
+            type="button"
+            aria-label={addLabel}
+            disabled={disabled}
+            onClick={() => {
+              if (stepOneOpen) closePopover();
+              else {
+                setActiveKey(null);
+                setOpen(true);
+              }
+              inputRef.current?.focus();
+            }}
+            className={cn(
+              'grid size-6 shrink-0 place-items-center rounded-[var(--size-border-radius-border-radius-md)] text-[var(--color-icon-icon-subtle)]',
+              'transition-colors duration-standard ease-enter motion-reduce:transition-none',
+              'hover:bg-[var(--color-bg-neutral-bg-neutral-subtle)] hover:text-[var(--color-icon-icon)]',
+              'focus-visible:outline-none focus-visible:focus-ring',
+              'disabled:pointer-events-none',
+            )}
+          >
+            <FilterList width={16} height={16} aria-hidden="true" />
+          </button>
 
           {filters.map((filter, index) => {
             const isSearch = filter.key === FILTER_FIELD_SEARCH_KEY;
@@ -538,15 +599,12 @@ export function FilterField({
             }}
             onKeyDown={handleKeyDown}
             onBlur={() => setChipsSelected(false)}
-            // Step one's listbox is driven from this input (focus never
-            // moves into it), so the input has to be a combobox pointing at
-            // the highlighted row — otherwise arrow keys moved an invisible
-            // highlight screen readers never heard.
-            role="combobox"
-            aria-autocomplete="list"
-            aria-expanded={stepOneOpen}
-            aria-controls={stepOneOpen ? listboxId : undefined}
-            aria-activedescendant={stepOneOpen ? optionId(activeRow) : undefined}
+            // A plain text field on purpose, no combobox semantics: with
+            // role="combobox" + aria-expanded/-controls/-activedescendant,
+            // VoiceOver in Safari swallowed every letter after the first,
+            // while plain search inputs on the same pages typed fine (hand
+            // checks, 2026-12-13). The arrow keys move real focus into the
+            // list instead, so screen readers hear the rows natively.
             aria-label={ariaLabel ?? placeholder}
             aria-labelledby={ariaLabelledby}
             aria-describedby={ariaDescribedby}
@@ -565,6 +623,74 @@ export function FilterField({
                 ? t.filterField.none
                 : t.filterField.applied(filters.length)}
           </span>
+          {/* "No attributes" lives here, next to the field and always mounted, not
+              in the list: inside the listbox VoiceOver counted it as an item
+              ("list, 2 items" with one row), and a live region that appears
+              together with the popover is often not read. */}
+          <span className="sr-only" role="status">
+            {stepOneOpen && filteredAttributes.length === 0 ? emptyMessage : ''}
+          </span>
+          {stepOneOpen && (
+            <div
+              className={cn(
+                'absolute inset-x-0 top-full z-popover mt-1 overflow-hidden',
+                'rounded-[var(--size-border-radius-border-radius-xl)] border border-solid border-[var(--color-border-border)]',
+                'bg-[var(--color-bg-surface-bg-surface-overlay)] text-[var(--color-text-text)] shadow-elevation-md',
+              )}
+            >
+              <div id={listboxId} role="listbox" aria-label={attributeLabel} className="max-h-64 overflow-y-auto p-1">
+                <div
+                  id={optionId(0)}
+                  role="option"
+                  aria-selected={activeRow === 0}
+                  aria-disabled={normalizedQuery === '' || undefined}
+                  tabIndex={normalizedQuery === '' ? undefined : -1}
+                  onMouseEnter={() => setActiveRow(0)}
+                  onFocus={() => setActiveRow(0)}
+                  onKeyDown={onRowKeyDown}
+                  onClick={commitSearch}
+                  className={cn(
+                    'flex cursor-default select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',
+                    'px-3 py-2 font-body text-body-s outline-none',
+                    '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-[var(--color-icon-icon-subtle)]',
+                    normalizedQuery === ''
+                      ? 'pointer-events-none text-[var(--color-text-text-subtler)] opacity-70'
+                      : cn('cursor-pointer text-[var(--color-text-text)]', activeRow === 0 && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]'),
+                  )}
+                >
+                  <Search width={16} height={16} aria-hidden="true" />
+                  <span className="min-w-0 flex-1 truncate">{normalizedQuery === '' ? searchLabel : `${searchLabel} "${normalizedQuery}"`}</span>
+                  <Kbd className="ms-auto shrink-0">Enter</Kbd>
+                </div>
+                {filteredAttributes.map((attribute, index) => {
+                  const Icon = ATTRIBUTE_ICON[attribute.type];
+                  const isActiveRow = activeRow === index + 1;
+                  return (
+                    <div
+                      key={attribute.key}
+                      id={optionId(index + 1)}
+                      role="option"
+                      aria-selected={isActiveRow}
+                      tabIndex={-1}
+                      onMouseEnter={() => setActiveRow(index + 1)}
+                      onFocus={() => setActiveRow(index + 1)}
+                      onKeyDown={onRowKeyDown}
+                      onClick={() => openStep(attribute.key)}
+                      className={cn(
+                        'flex cursor-pointer select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',
+                        'px-3 py-2 font-body text-body-s text-[var(--color-text-text)] outline-none',
+                        '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-[var(--color-icon-icon-subtle)]',
+                        isActiveRow && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
+                      )}
+                    >
+                      {attribute.icon ?? <Icon width={16} height={16} aria-hidden="true" />}
+                      <span className="min-w-0 truncate">{attribute.label}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </PopoverAnchor>
 
@@ -572,10 +698,6 @@ export function FilterField({
         align={align}
         onOpenAutoFocus={(event) => {
           event.preventDefault();
-          if (activeKey == null) {
-            inputRef.current?.focus();
-            return;
-          }
           focusEditor();
         }}
         onFocusOutside={(event) => {
@@ -599,56 +721,7 @@ export function FilterField({
         // clear button widened the field). 320 = 12 + 136 operator + 8 + 152 value + 12.
         className={cn('max-h-[var(--radix-popover-content-available-height)] overflow-y-auto p-0', active?.type === 'date' ? 'w-auto' : 'w-80 max-w-[var(--radix-popover-trigger-width)]')}
       >
-        {active === undefined ? (
-          <div id={listboxId} role="listbox" aria-label={attributeLabel} className="max-h-64 overflow-y-auto p-1">
-            <div
-              id={optionId(0)}
-              role="option"
-              aria-selected={activeRow === 0}
-              aria-disabled={normalizedQuery === '' || undefined}
-              onMouseEnter={() => setActiveRow(0)}
-              onClick={commitSearch}
-              className={cn(
-                'flex cursor-default select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',
-                'px-3 py-2 font-body text-body-s outline-none',
-                '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-[var(--color-icon-icon-subtle)]',
-                normalizedQuery === ''
-                  ? 'pointer-events-none text-[var(--color-text-text-subtler)] opacity-70'
-                  : cn('cursor-pointer text-[var(--color-text-text)]', activeRow === 0 && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]'),
-              )}
-            >
-              <Search width={16} height={16} aria-hidden="true" />
-              <span className="min-w-0 flex-1 truncate">{normalizedQuery === '' ? searchLabel : `${searchLabel} "${normalizedQuery}"`}</span>
-              <Kbd className="ms-auto shrink-0">Enter</Kbd>
-            </div>
-            <span className="sr-only" role="status">
-              {filteredAttributes.length === 0 ? emptyMessage : null}
-            </span>
-            {filteredAttributes.map((attribute, index) => {
-              const Icon = ATTRIBUTE_ICON[attribute.type];
-              const isActiveRow = activeRow === index + 1;
-              return (
-                <div
-                  key={attribute.key}
-                  id={optionId(index + 1)}
-                  role="option"
-                  aria-selected={isActiveRow}
-                  onMouseEnter={() => setActiveRow(index + 1)}
-                  onClick={() => openStep(attribute.key)}
-                  className={cn(
-                    'flex cursor-pointer select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',
-                    'px-3 py-2 font-body text-body-s text-[var(--color-text-text)] outline-none',
-                    '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg]:text-[var(--color-icon-icon-subtle)]',
-                    isActiveRow && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
-                  )}
-                >
-                  {attribute.icon ?? <Icon width={16} height={16} aria-hidden="true" />}
-                  <span className="min-w-0 truncate">{attribute.label}</span>
-                </div>
-              );
-            })}
-          </div>
-        ) : (
+        {active === undefined ? null : (
           <div ref={editorRef}>
             <div className="flex items-center gap-1 border-b border-solid border-[var(--color-border-border-subtler)] p-2">
               <button

@@ -110,7 +110,10 @@ const patterns = fs
   .sort()
   .map((f) => {
     const base = path.join(BLOCKS_DIR, f.slice(0, -'.stories.tsx'.length));
-    const title = /\btitle:\s*'([^']+)'/.exec(fs.readFileSync(`${base}.stories.tsx`, 'utf8'))?.[1] ?? null;
+    // The meta title is a sidebar path ("Group/Name"); a story's data can have a
+    // `title:` of its own earlier in the file (BlogTeaser's posts), so take the
+    // first one with a slash.
+    const title = /\btitle:\s*'([^'/]+\/[^']+)'/.exec(fs.readFileSync(`${base}.stories.tsx`, 'utf8'))?.[1] ?? null;
     return { name: title?.split('/').pop() ?? path.basename(base), base, title };
   })
   .filter((p) => fs.existsSync(`${p.base}.tsx`));
@@ -330,11 +333,21 @@ const ALL_TRAITS = readAllTraits([
 ]);
 
 /** One matrix row: a component, or a pattern (traitKey "pattern:<Name>", reviews from its notes). */
+// Browser-check findings a person accepted (a11y-kit.config.mjs `known`, a reason
+// that starts with "accepted deviation"): the matrix shows them as deviations, not
+// fails. Tracked findings (an owner fixing them) stay fails.
+const { default: kitConfig } = await import(path.join(ROOT, 'a11y-kit.config.mjs'));
+const acceptedKnown = (name) =>
+  Object.entries(kitConfig.known ?? {}).flatMap(([criterion, byName]) =>
+    typeof byName?.[name] === 'string' && /^accepted deviation/i.test(byName[name]) ? [{ criterion, note: byName[name] }] : [],
+  );
+
 function buildRow({ name, base, title, traitKey = name, reviews: ownReviews = {} }) {
   const storiesFile = `${base}.stories.tsx`;
   const sourceFile = `${base}.tsx`;
   const s = fs.existsSync(storiesFile) ? readStories(storiesFile) : { stories: 0, play: 0, keyboard: 0, exclusions: [] };
   const deviations = [...(manual.deviations[name] ?? [])];
+  for (const d of acceptedKnown(name)) if (!deviations.some((x) => x.criterion === d.criterion)) deviations.push(d);
   if (manual.focusRingOnly.includes(name)) {
     deviations.push({ criterion: '1.4.11', note: 'The focus ring is the only visible focus change, and it is under 3:1 (1.53:1 light, ~1.9:1 dark). Library-wide accepted deviation, 2026-09-27; confirmed 2026-10-26 after comparing a solid 2px ring on live components.' });
   }
@@ -372,7 +385,9 @@ function buildRow({ name, base, title, traitKey = name, reviews: ownReviews = {}
       ? !!autoRow && autoRow.stories > autoRow.errors && Array.isArray(autoRow[id]) && !autoRow[id].length &&
         (!autoRow.truncated?.some((t) => t.includes(`: ${id}: `)) || reviews[id]?.result === 'pass')
     : kind === 'code' ? !!codeRow && codeRow.files > 0 && Array.isArray(codeRow[id]) && !codeRow[id].length
-    : kind === 'screenReader' ? sr.some((p) => p.result === 'pass')
+    // The latest pass decides: a newer failed pass (a hand check after a rewrite)
+    // takes back the older ones.
+    : kind === 'screenReader' ? [...sr].sort((a, b) => String(a.date).localeCompare(String(b.date))).at(-1)?.result === 'pass'
     : kind === 'tree'
       ? !!treeRow && treeRow.stories > treeRow.errors &&
         (id === '1.3.2'

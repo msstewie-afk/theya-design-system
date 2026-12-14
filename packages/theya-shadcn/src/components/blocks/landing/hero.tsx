@@ -100,11 +100,14 @@ const ACCENT: Record<NonNullable<HeroAccentProps['variant']>, string> = {
 export function HeroAccent({ variant = 'weight', line = false, className, ...props }: HeroAccentProps) {
   // A tight serif line lets its descenders hang below the title box; on its
   // own line, give that space back so the description keeps its distance.
+  // On its own line the accent also gets its own line height: at 0.82 its
+  // ascenders rose into the line above and met its descenders (Maria 13.12,
+  // "y" over "f"); 1.05 of the 1.12em face keeps them apart in every theme.
   return (
     <em
       data-slot="hero-accent"
       data-variant={variant}
-      className={cn(ACCENT[variant], line && 'block', line && variant === 'serif' && 'pb-[0.1em]', className)}
+      className={cn(ACCENT[variant], line && 'block', line && variant === 'serif' && 'pb-[0.1em] leading-[1.05]', className)}
       {...props}
     />
   );
@@ -159,7 +162,7 @@ export function Hero({
             : cn(
                 centered ? 'text-heading-3xl' : 'text-heading-2xl',
                 // EB Garamond's small x-height makes the sans line-height (~1.04) look
-                // loose; titleFontClass sets it at 0.92.
+                // loose, but below 1.12 its descenders touch the next line (titleFontClass).
                 titleFontClass(titleFont),
               ),
         )}
