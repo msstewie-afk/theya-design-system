@@ -23,6 +23,8 @@
  *   a11y-kit audit-post --queue <file> --answers <file> --out <records.json> [--repo o/n] [--run url] [--no-issues] [--dry-run]
  *                                      checks the auditor's answers, opens issues for broken/fail/unsure, writes records
  *   a11y-kit audit-apply <records.json>   writes the records into the hand-kept ones (config audit.apply)
+ *   a11y-kit audit-evidence (--issues <issues.json> | --answers <audit.json>) [--list] [--dir a11y]
+ *                                      what the browser scripts' records say on the auditor's unsure items (never closes)
  *   a11y-kit audit-sample [--n 10] [--seed s] [--pick "C sc, …"] [--by <name> [--wrong "C sc, …"]]   a sample of audit records to re-check; --by records the verdict (precision)
  *   The agents' methods: review/agent.md (change review), review/auditor.md (audit).
  *
@@ -398,6 +400,54 @@ async function audit(cmd, { config, cwd, at, opt, positional, DRY, NO_ISSUES }) 
     const text = renderAudit(result);
     console.log(text);
     if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, text);
+  } else if (cmd === 'audit-evidence') {
+    // The auditor reads code and can't render. For its "unsure" items on criteria the
+    // browser scripts measure, this prints what the scripts' records say, so a person
+    // decides with that in hand. It never closes anything: the scripts check a fixed list
+    // of things, and on 2026-12-13 they showed 0 findings on 7 unsure items that a manual
+    // check confirmed as defects (focus lost to body, a tooltip Escape ignores).
+    // Input: the open a11y-audit issues (--issues, from `gh issue list --json number,title`)
+    // or the auditor's answers (--answers). --list prints the components to run the
+    // scripts on (for --only). Without it: one JSON line per item
+    // { issue?, id?, component, sc, records: [{ source, findings, stories, errors }] }.
+    const SOURCES = {
+      auto: ['2.5.3', '2.4.7', '2.4.11', '1.4.12', '1.4.4', '1.4.10', '2.1.1', '2.1.2', '2.4.3', '3.2.1', '1.4.1', '3.3.2'],
+      contrast: ['1.4.3', '1.4.11'],
+      states: ['4.1.2', '2.1.1', '2.4.3', '1.4.13', '3.2.2'],
+      tree: ['1.1.1', '1.3.1', '4.1.2', '3.3.1'],
+    };
+    const measured = new Set(Object.values(SOURCES).flat());
+    const readJson = (o) => JSON.parse(fs.readFileSync(path.resolve(opt(o)), 'utf8'));
+    let unsure = [];
+    if (opt('issues')) {
+      for (const i of readJson('issues')) {
+        const m = /^a11y audit: (.+) (\d+\.\d+\.\d+) — unsure$/.exec(i.title ?? '');
+        if (m) unsure.push({ issue: i.number, component: m[1], sc: m[2] });
+      }
+    }
+    if (opt('answers')) {
+      for (const a of readJson('answers').items ?? []) {
+        if (a.verdict !== 'unsure' || typeof a.id !== 'string') continue;
+        const parts = a.id.split(':');
+        unsure.push({ id: a.id, component: parts.slice(0, -2).join(':'), sc: parts.at(-2) });
+      }
+    }
+    unsure = unsure.filter((u) => measured.has(u.sc));
+    if (process.argv.includes('--list')) {
+      console.log([...new Set(unsure.map((u) => u.component))].join(','));
+      return;
+    }
+    const dir = path.resolve(opt('dir') ?? 'a11y');
+    const read = (f) => (fs.existsSync(path.join(dir, `${f}.json`)) ? JSON.parse(fs.readFileSync(path.join(dir, `${f}.json`), 'utf8')).components ?? {} : {});
+    const data = Object.fromEntries(Object.keys(SOURCES).map((f) => [f, read(f)]));
+    for (const u of unsure) {
+      const records = Object.entries(SOURCES).filter(([, keys]) => keys.includes(u.sc)).map(([source]) => {
+        const row = data[source][u.component];
+        if (!row || !Array.isArray(row[u.sc])) return { source, findings: null };
+        return { source, findings: row[u.sc].length, stories: row[`stories:${u.sc}`] ?? row.stories ?? 0, errors: row.errors ?? 0, sample: row[u.sc].slice(0, 3) };
+      });
+      console.log(JSON.stringify({ ...u, records }));
+    }
   } else if (cmd === 'audit-apply') {
     // records.json, or a downloaded log of the audit's post job (the records sit between markers).
     let text = fs.readFileSync(path.resolve(positional[0]), 'utf8');

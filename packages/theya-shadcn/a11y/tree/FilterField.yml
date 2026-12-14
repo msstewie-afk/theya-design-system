@@ -6,8 +6,9 @@
 - 'button "Status: Published"'
 - text: "Status: Published"
 - 'button "Remove filter Status: Published"'
-- combobox "Filter galleries"
+- textbox "Filter galleries"
 - status: 1 filter applied
+- status
 
 # Disabled (search-filter-filterfield--disabled)
 - text: Filter galleries
@@ -15,20 +16,25 @@
 - 'button "Status: Published" [disabled]'
 - text: "Status: Published"
 - 'button "Remove filter Status: Published" [disabled]'
-- combobox "Filter galleries" [disabled]
+- textbox "Filter galleries" [disabled]
 - status: 1 filter applied
+- status
 
 # Empty (search-filter-filterfield--empty)
 - text: Filter galleries
 - button "Add filter"
-- combobox "Filter galleries"
+- textbox "Filter galleries":
+  - /placeholder: Filter or search…
 - status: No filters applied
+- status
 
 # Filters As You Type (search-filter-filterfield--filters-as-you-type)
 - text: Filter audit log
 - button "Add filter"
-- combobox "Filter audit log"
+- textbox "Filter audit log":
+  - /placeholder: Filter or search…
 - status: No filters applied
+- status
 - table:
   - rowgroup:
     - row "Created Severity Actor Attempts Note":
@@ -118,8 +124,9 @@
 - 'button "Status: Published"'
 - text: "Status: Published"
 - 'button "Remove filter Status: Published"'
-- combobox "Filter galleries"
+- textbox "Filter galleries"
 - status: 1 filter applied
+- status
 
 # Test: interactions (search-filter-filterfield--test-interactions)
 - text: Filter galleries
@@ -130,5 +137,6 @@
 - 'button "Status: Expired"'
 - text: "Status: Expired"
 - 'button "Remove filter Status: Expired"'
-- combobox "Filter galleries"
+- textbox "Filter galleries"
 - status: 2 filters applied
+- status

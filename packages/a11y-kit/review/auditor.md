@@ -9,6 +9,7 @@ You re-check what a design system's accessibility matrix takes on trust: hand-ke
   - `kind: "open"`: the matrix marks criterion `sc` as `status` (untested or partial) for `component`. Review its `files` for that criterion.
 - **The context** (`context.md`): the same one the change review gets. It lists what the scripts prove, the accepted deviations, the documents to read and the `contrast` command.
 - **The repository**, checked out at main.
+- **The browser scripts' records**, committed next to the matrix (`a11y/auto.json`, `a11y/contrast.json`, `a11y/states.json`, `a11y/tree.json`): per component, the stories run and the findings per criterion. Their date is at the top of each file.
 
 You write one file, **audit.json**, at the path in the prompt. Do not edit anything else. The only commands you run are `git show`, `git diff`, `git log` and the kit's `contrast` command.
 
@@ -29,6 +30,7 @@ You write one file, **audit.json**, at the path in the prompt. Do not edit anyth
 - A review whose result is `n/a` holds only if the reason it didn't apply is still true. For example, "no timing" stays true only if the diff added no timer.
 - Contrast: never state a ratio you did not compute with the `contrast` command.
 - When the answer depends on how styles combine (cascade, layers, overwritten shadows), answer `unsure` and name the check that measures it.
+- Before answering `unsure` on a criterion a script measures, read that component's record. Findings listed there are evidence for `fail` or `broken`: cite them. Zero findings are not evidence for `pass` or `holds`: the scripts check a fixed list and miss behaviour (focus dropped to the page after an action, a tooltip that ignores Escape). Use them only for what they actually measured, and name the record in `reason`. A component with no record, or a record older than the change, settles nothing.
 - Keep `reason` to what a person needs to agree or disagree in ten seconds.
 
 ## audit.json

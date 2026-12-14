@@ -36,7 +36,7 @@
  * print as warnings; any other finding fails the run. A known entry the run covered but
  * didn't need is reported, so it is removed with its fix.
  *
- * --record (a full run, no --only): writes a11y/contrast.json, the matrix's "contrast"
+ * --record: writes a11y/contrast.json (with --only, just the components scanned; the rest stay), the matrix's "contrast"
  * evidence per component (theya, light + dark), read by scripts/build-a11y.mjs. With
  * --nontext it is 1.4.11's evidence. Re-record after a change that affects colors.
  */
@@ -78,7 +78,9 @@ const knownFor = (g) =>
   );
 
 const index = await (await fetch(`${URL_BASE}/index.json`)).json();
-const stories = Object.values(index.entries).filter((e) => e.type === 'story' && (!ONLY || e.title.includes(ONLY)));
+// --only: one or more comma-separated parts of a story title (as in the a11y-kit scripts).
+const ONLY_PARTS = ONLY.split(',').map((s) => s.trim()).filter(Boolean);
+const stories = Object.values(index.entries).filter((e) => e.type === 'story' && (!ONLY_PARTS.length || ONLY_PARTS.some((p) => e.title.includes(p))));
 
 /** Runs in the page: every low-contrast text run (or, with nontext, control part) in #storybook-root. */
 function scan(nontext) {
@@ -463,7 +465,6 @@ if (CI) {
 // per component: stories scanned and the findings of the default look (theya, light and dark).
 // A full run only (no --only), so a component missing from the file was not scanned.
 if (RECORD) {
-  if (ONLY) throw new Error('--record needs a full run (no --only): a partial run would drop components');
   const { context } = await import('../../a11y-kit/src/engine/context.mjs');
   const { outDir, componentTitles } = await context();
   const file = path.join(outDir, 'contrast.json');
@@ -471,7 +472,13 @@ if (RECORD) {
   const criterion = NONTEXT ? '1.4.11' : '1.4.3';
   const nameOf = (title) => componentTitles?.get(title) ?? title.split('/').pop();
   const components = prev.components;
-  for (const row of Object.values(components)) { delete row[criterion]; delete row[`stories:${criterion}`]; }
+  // A full run replaces every component's record for this criterion; a run with
+  // --only replaces just the components it scanned and keeps the rest.
+  const scanned = new Set(stories.map((s) => nameOf(s.title)));
+  for (const [name, row] of Object.entries(components)) {
+    if (ONLY && !scanned.has(name)) continue;
+    delete row[criterion]; delete row[`stories:${criterion}`];
+  }
   for (const s of stories) {
     const row = (components[nameOf(s.title)] ??= { stories: 0 });
     row[criterion] ??= [];

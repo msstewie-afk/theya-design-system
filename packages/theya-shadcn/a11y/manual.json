@@ -11,19 +11,24 @@
       { "at": "VoiceOver", "browser": "Safari", "date": "2026-11-08", "result": "pass", "notes": "overlays-messagepopup--open, phone width, by hand (Мария): one sheet titled \"Assistant\", then the message and the composer; no second, empty sheet." }
     ],
     "Attachment": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-attachment--upload-flow by hand (Мария): \"Uploading 2024-my-portfolio.pdf\" and \"2024-my-portfolio.pdf uploaded\" spoken. The automated run heard the start and published the end but VoiceOver dropped it while reading the relabelled story button; the hand check confirmed it." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-attachment--upload-flow by hand (Мария): \"Uploading 2024-my-portfolio.pdf\" and \"2024-my-portfolio.pdf uploaded\" spoken. The automated run heard the start and published the end but VoiceOver dropped it while reading the relabelled story button; the hand check confirmed it." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): attachment-upload. Every expected status message was heard." }
     ],
     "UploadPanel": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-uploadpanel--live by hand (Мария): \"Uploaded 3 files\" spoken. The start isn't announced (the panel mounts with its text already in the live region), reported to agent1." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "files-uploadpanel--live by hand (Мария): \"Uploaded 3 files\" spoken. The start isn't announced (the panel mounts with its text already in the live region), reported to agent1." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "files-uploadpanel--live by hand (Мария): Upload 3 files, Enter, \"Uploaded 3 files\" spoken." }
     ],
     "OrbitCarousel": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run (a11y/voiceover, Мария's Mac): orbit-wall and orbit-fan, Next/Previous slide: \"{{i}} of 6: {{heading}}\" spoken, one update per step (fixed by agent1 the same day); the arrow-key hint is read with the carousel." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run (a11y/voiceover, Мария's Mac): orbit-wall and orbit-fan, Next/Previous slide: \"{{i}} of 6: {{heading}}\" spoken, one update per step (fixed by agent1 the same day); the arrow-key hint is read with the carousel." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): orbit-wall, orbit-fan. Every expected status message was heard." }
     ],
     "Card motion": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: landing-ring and landing-fan (OrbitCarousel inside), \"{{i}} of {{n}}: {{heading}}\" spoken after Next/Previous." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: landing-ring and landing-fan (OrbitCarousel inside), \"{{i}} of {{n}}: {{heading}}\" spoken after Next/Previous." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): landing-ring, landing-fan. Every expected status message was heard." }
     ],
     "CompletionBurst": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: completionburst, Start: \"Preparing your plan. Setting up your reading goals\" then \"Your plan is ready. Twelve weeks, three sessions a week\" spoken (role=status)." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-01", "result": "pass", "notes": "Automated run: completionburst, Start: \"Preparing your plan. Setting up your reading goals\" then \"Your plan is ready. Twelve weeks, three sessions a week\" spoken (role=status)." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): completionburst. Every expected status message was heard." }
     ],
     "Dialog": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Opened from its trigger; focus lands in the first field (Radix and ARIA APG default). From inside the text field VO + arrows don't move until one Tab (WebKit bug 311125, VoiceOver cursor doesn't follow focus into a modal); after that title, description and controls read in order. Kept as is (decided 2026-10-27)." },
@@ -41,118 +46,153 @@
     ],
     "CopyButton": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "fail", "notes": "\"Copied\" is spoken, but the revert to \"Copy\" was announced too and cut it off; the VoiceOver cursor frame stayed at the old width. Fixed the same day: no announcement on the return to the resting label, and the button keeps the width of the longer label." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Re-check after the fix: \"Copied\" spoken in full, the cursor frame matches the button." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Re-check after the fix: \"Copied\" spoken in full, the cursor frame matches the button." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): copybutton, copybutton-icon. Every expected status message was heard." }
     ],
     "Button": [
       { "at": "VoiceOver", "browser": "Safari", "date": "2026-10-27", "result": "fail", "notes": "Interactive: loading -> success: \"Saved\" was not spoken (the aria-live span sat inside the focused button). Fixed the same day: label changes go through announce()." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-27", "result": "pass", "notes": "Re-check after the fix: \"Saving…\" and then \"Saved\" are spoken, focus stays on the button." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): button-loading. Every expected status message was heard." }
     ],
     "StickyActionBar": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard bulk selection: \"1 selected\", \"2 selected\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard bulk selection: \"1 selected\", \"2 selected\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): stickyactionbar. Every expected status message was heard." }
     ],
     "Toaster": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard success and error-with-retry toasts: \"Certificate issued\", \"Couldn't reissue certificate\"." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "After the Aether texts (pass 7), by hand (Мария): Issue license → \"License issued\" spoken. The automated run published it but logged only the button: the run's capture, not the toast." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "After the Aether texts (pass 7), by hand (Мария): Issue license → \"License issued\" spoken. The automated run published it but logged only the button: the run's capture, not the toast." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): toaster-success, toaster-error. Every expected status message was heard." }
     ],
     "ActionToast": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Site deleted\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Site deleted\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): actiontoast. Every expected status message was heard." }
     ],
     "FeedbackWidget": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Thanks for your feedback\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Thanks for your feedback\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): feedbackwidget. Every expected status message was heard." }
     ],
     "Field": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard error on blur: \"Enter a valid domain\"." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Sign in\" (patterns-app-signinform--sign-in-error): labels read with their fields, the error is spoken and read again with its field." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): field. Every expected status message was heard." }
     ],
     "PromptArea": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard over the limit: \"exceeds the 120-character limit\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard over the limit: \"exceeds the 120-character limit\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): promptarea-limit. Every expected status message was heard." }
     ],
     "Kanban": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard keyboard drag: \"Picked up\", \"moved to\", \"Dropped\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard keyboard drag: \"Picked up\", \"moved to\", \"Dropped\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): kanban. Every expected status message was heard." }
     ],
     "Lightbox": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Image 2 of 5\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Image 2 of 5\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): lightbox. Every expected status message was heard." }
     ],
     "SwipeDeck": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 card left\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 card left\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): swipedeck. Every expected status message was heard." }
     ],
     "TimeField": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard out of range: \"Choose a time from 9:00 AM to 5:00 PM\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard out of range: \"Choose a time from 9:00 AM to 5:00 PM\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): timefield. Every expected status message was heard." }
     ],
     "TagInput": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Added backups\", \"Removed backups\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Added backups\", \"Removed backups\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): taginput. Every expected status message was heard." }
     ],
     "HoldToTalk": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Release to send\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Release to send\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): holdtotalk. Every expected status message was heard." }
     ],
     "AccessTokens": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Key revoked\"." }
     ],
     "Cart": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard promo code: \"Enter a promo code\", \"isn't a valid code\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard promo code: \"Enter a promo code\", \"isn't a valid code\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): cart. Every expected status message was heard." }
     ],
     "FacetedList": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"6 extensions\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"6 extensions\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): facetedlist. Every expected status message was heard." }
     ],
     "ItemPage": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard screenshot carousel: \"… of 4\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard screenshot carousel: \"… of 4\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): itempage. Every expected status message was heard." }
     ],
     "Reviews": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"3 reviews with 5 stars\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"3 reviews with 5 stars\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): reviews. Every expected status message was heard." }
     ],
     "NotificationCenter": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"No notifications match\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"No notifications match\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): notificationcenter. Every expected status message was heard." }
     ],
     "SetupFlow": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Step 1 of 3: Domain\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Step 1 of 3: Domain\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): setupflow. Every expected status message was heard." }
     ],
     "OrderHistory": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 order\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 order\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): orderhistory. Every expected status message was heard." }
     ],
     "StatusTracker": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard live progress: \"… of 5\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard live progress: \"… of 5\"." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "patterns-account-statustracker--live by hand (Мария): the step updates (\"step 2 of 5\", \"step 3 of 5\") spoken. Not heard by the automated run, same reason as Countdown." }
     ],
     "TeamMemberList": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"needs an @\", \"Invite sent\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"needs an @\", \"Invite sent\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): teammemberlist. Every expected status message was heard." }
     ],
     "SavedItems": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Removed “Hardware security key”\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Removed “Hardware security key”\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): saveditems. Every expected status message was heard." }
     ],
     "SearchBox": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 option. Use up and down arrows to choose.\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"1 option. Use up and down arrows to choose.\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): searchbox. Every expected status message was heard." }
     ],
     "ListView": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard search: \"1 user\"." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-listview--with-bulk-and-row-actions by hand (Мария): same as FilterField (its search is FilterField): only the first letter of \"Elio\" reached the field, \"1 user\" never spoken. Fixed with FilterField; needs a new hand check." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "By hand (Мария), after the FilterField roving-focus rewrite: typed Elio in Search users, the result count was spoken. Closes the failed check from earlier the same day." }
     ],
     "Preferences": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Switch toggled with Space: \"Saved\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Switch toggled with Space: \"Saved\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): preferences. Every expected status message was heard." }
     ],
     "Comparison": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Checkbox toggled with Space: \"… of 4 selected for comparison\" is spoken. The automated run loses this announcement (spoken over the control's own state change after scripted input); checked by hand instead." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "By hand (Мария), after the count was moved to 700 ms after the toggle (9dd78d6): ticking a Compare checkbox → \"… of 4 selected for comparison\" spoken. Before the fix Safari dropped it while reading the checkbox." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-11-03", "result": "pass", "notes": "By hand (Мария), after the count was moved to 700 ms after the toggle (9dd78d6): ticking a Compare checkbox → \"… of 4 selected for comparison\" spoken. Before the fix Safari dropped it while reading the checkbox." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): comparison. Every expected status message was heard." }
     ],
     "Countdown": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend-code story left alone: \"Resend code\" is spoken when the timer ends. The automated run did not hear it; checked by hand instead." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Blocks: the timer sentence (\"2 days, 4 hours, 12 minutes left\") is read first, but VO + arrows then also step through each tile although the tiles are aria-hidden (not reproduced in the Chromium accessibility tree). Redundant, not wrong or out of order; kept as is (decided 2026-10-29)." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Blocks: the timer sentence (\"2 days, 4 hours, 12 minutes left\") is read first, but VO + arrows then also step through each tile although the tiles are aria-hidden (not reproduced in the Chromium accessibility tree). Redundant, not wrong or out of order; kept as is (decided 2026-10-29)." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "data-countdown--resend-code by hand (Мария): \"Resend code\" spoken when the countdown ends. The automated run heard nothing on this story: with no key pressed VoiceOver stays on the web area and does not read the page (2026-12-13)." }
     ],
     "SecretField": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Copy with Enter: \"Copied\" is spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Copy with Enter: \"Copied\" is spoken." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): secretfield. Every expected status message was heard." }
     ],
     "RangeBrush": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Arrow, Shift + arrows, Esc: \"Aug 1\", \"Selected Aug 1 to Aug 3\", \"Selection cleared\" are spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Arrow, Shift + arrows, Esc: \"Aug 1\", \"Selected Aug 1 to Aug 3\", \"Selection cleared\" are spoken." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): rangebrush. Every expected status message was heard." }
     ],
     "ActivityHistory": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matches: \"0 events match your filters\" is spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matches: \"0 events match your filters\" is spoken." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-activityhistory--default by hand (Мария): typed zzqx; VoiceOver said \"misspelled\" and the status \"0 events match your filters\" was not spoken." }
     ],
     "PasswordReset": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend after 30 s: \"Link sent again to …\" is spoken." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend after 30 s: \"Link sent again to …\" is spoken." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): passwordreset. Every expected status message was heard." }
     ],
     "Command": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Typing a query with no matches: \"No results found\" is not spoken (typing echo talks over it; set on the first keystroke, it never changes again). Fixed the same day: the status is set once typing pauses. Re-check pending." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: \"No results found\" is spoken once typing pauses." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: \"No results found\" is spoken once typing pauses." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): command. Every expected status message was heard." }
     ],
     "DataGridToolbar": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Row checkbox with Space: only \"ticked/unticked\" is spoken, \"1 selected\" is dropped. Fixed the same day: announced 700 ms later. Re-check pending." },
@@ -162,7 +202,8 @@
     ],
     "Scheduler": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Next week: the new range (\"Oct 12 – 18, 2026\", aria-live on the heading) is not spoken. Fixed the same day: announced through the shared announcer. Re-check pending." },
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: Next week speaks \"Oct 12 – 18, 2026\"." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: Next week speaks \"Oct 12 – 18, 2026\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): scheduler. Every expected status message was heard." }
     ],
     "SignInFormSplit": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Reading order with VO + arrows: the image side does not break into the form." }
@@ -197,7 +238,9 @@
       { "at": "VoiceOver", "browser": "Safari", "date": "2026-11-08", "result": "pass", "notes": "patterns-search-searchresults--default at 360, by hand (Мария): the tabs are read; the overflow chevrons (aria-hidden) are not." }
     ],
     "FilterField": [
-      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matching attribute: \"No attributes\" is spoken once typing pauses (status set by CommandEmpty). The automated run missed it because its click opened the attribute list and the text never reached the field." }
+      { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matching attribute: \"No attributes\" is spoken once typing pauses (status set by CommandEmpty). The automated run missed it because its click opened the attribute list and the text never reached the field." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "search-filter-filterfield--default by hand (Мария): after the first letter typing stopped; VoiceOver moved into the \"Add filter\" popover (role=dialog) and took keyboard focus, so \"No attributes\" never came. Fixed by agent 3 the same day (step one is no longer a dialog); needs a new hand check." },
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "pass", "notes": "By hand (Мария), after the roving-focus rewrite 9a2f0fb: typing in the field works under VoiceOver (zzqx typed in full; before the rewrite input died after the first letter). Combobox ARIA on the input is what broke typing on macOS 26." }
     ],
     "Alert": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-30", "result": "pass", "notes": "Live, on action: \"Backup started…\" (live=\"polite\") and \"Backup failed…\" (live=\"assertive\") are spoken when the banner mounts." },
@@ -279,7 +322,7 @@
     "AnimatedIcon": {
       "1.3.2": {"result": "pass", "date": "2026-11-21", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-26: Every icon, including the new morph Plus/Menu (makeMorph, 201-228) and StarAnimated (237-244), still renders one aria-hidden SVG through Base (animated-icon.tsx:47-67). There is no content order."},
       "1.4.1": {"result": "pass", "date": "2026-11-21", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-26: The new active states still change shape. Plus and Menu morph into × (231, 234), and Star goes from hollow to filled (motion.css:488-497), like Heart. The fill change is a change of form, not only of hue."},
-      "1.4.11": {"result": "fail", "date": "2026-11-21", "by": "Claude (audit)", "note": "The note's basis, currentColor with no fixed color of its own, no longer covers every icon. The new StarAnimated active state paints stroke and fill in the fixed rating yellow, which falls far below 3:1 on light surfaces. animated-icon.tsx:237-244 (added in this diff) adds StarAnimated. motion.css:493-496 sets its [data-active] fill and stroke to var(--color-icon-icon-rating), #efb300. Before, every stroke and fill was currentColor (Base, 53). Contrast: icon-rating on bg-surface/background, light 1.89:1 (needs 3:1), dark 7.46:1."},
+      "1.4.11": {"result": "pass", "date": "2026-12-13", "by": "Claude (agent 3)", "note": "The active star's edge is now border-rating (motion.css, star [data-active]), as on Rating's filled star; the yellow fill stays. Computed with a11y-kit contrast on bg-surface: light 4.11:1 (ash 3.02:1), dark 7.32–9.74:1, every theme ≥ 3:1."},
       "2.2.2": {"result": "pass", "date": "2026-11-21", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-27: The new motions all play once. Plus/Menu morph on each active change (morphTo, 215-218) with reducedMotion 'user' (209). Star twinkles once on hover or active with no infinite iteration (motion.css:493-502). Loop is still only for busy states."}
     },
     "AnnouncementBar": {
@@ -507,7 +550,9 @@
       "1.3.2": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-11-23: The header (filename, language badge, clear, copy) still renders before the CodeMirror host in the DOM (code-editor.tsx:323-353 vs :354-359), with no CSS reordering; the frame shadow is now shadow-elevation-sm (:315), which doesn't affect order."},
       "1.4.1": {"result": "pass", "date": "2026-11-23", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-26: highlightStyle is unchanged (code-editor.tsx:106-117), and links are still underlined (:116). The diff only changes the frame shadow (:293)."},
       "1.4.11": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-26: The frame is still border-border with a primary border on hover/focus (code-editor.tsx:315, :317): recomputed 3.00:1 light / 3.01:1 dark against the page background (2.78:1 light / 4.12:1 dark against code-bg), and at least 3.00:1 in every brand. The caret now uses text-link instead of primary (:108, :136), which raises it to 6.34:1 light / 8.16:1 dark on code-bg (5.97:1 or more across all brands); the inverse caret code-selector-inverse on code-bg-inverse is still 8.17:1 (:151)."},
-      "3.2.1": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "No focus handler in the component changes context: focus only reaches the content or the header buttons, and the copy tooltip that opens on focus is content, not a context change. code-editor.tsx has no onFocus handler. The content tab stop (:208-214) only receives focus. Clear acts on click (:335). Copy acts on click (:342), and its Tooltip (:340) only shows the label. No navigation or dialog anywhere in the file."}
+      "3.2.1": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "No focus handler in the component changes context: focus only reaches the content or the header buttons, and the copy tooltip that opens on focus is content, not a context change. code-editor.tsx has no onFocus handler. The content tab stop (:208-214) only receives focus. Clear acts on click (:335). Copy acts on click (:342), and its Tooltip (:340) only shows the label. No navigation or dialog anywhere in the file."},
+      "2.1.1": {"result": "pass", "date": "2026-12-13", "by": "Claude (agent 3)", "note": "Checked in the browser (issue #66): the read-only content is a Tab stop, and Copy and Clear are reachable by Tab."},
+      "2.1.2": {"result": "pass", "date": "2026-12-13", "by": "Claude (agent 3)", "note": "Checked in the browser (issue #17): in the editable content Tab indents; Escape then Tab moves focus out of the editor, so the keyboard is never trapped."}
     },
     "Collapsible": {
       "1.3.2": {"result": "pass", "date": "2026-10-26", "by": "Claude (code review)", "note": "Radix Root, Trigger and Content in consumer DOM order. Content only animates height (collapsible.tsx:19-29)."},
@@ -659,7 +704,8 @@
       "1.4.12": {"result": "pass", "date": "2026-11-24", "by": "Claude (agent 3: run + audit issue)", "note": "a11y-auto --only DataTableToolbar on 2026-11-24 (after the filter slot became flex-1): no 1.4.12 failure; the only cut text is TruncatedText in the table cells, the 2026-11-01 decision. Issue #18."},
       "1.4.4": {"result": "pass", "date": "2026-11-24", "by": "Claude (agent 3: run + audit issue)", "note": "a11y-auto --only DataTableToolbar on 2026-11-24 (after the filter slot became flex-1): no 1.4.4 failure; the only cut text is TruncatedText in the table cells, the 2026-11-01 decision. Issue #17."},
       "2.1.2": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "Nothing in the toolbar holds focus. The cluster's key handler acts only on arrows/Home/End and returns for every other key, Tab included. The focus effect only runs when the selection state flips. The menu and the confirm dialog are Radix and close on Escape. data-grid-toolbar.tsx:397-408: onKeyDown returns unless ArrowLeft/ArrowRight/Home/End, and keeps one tab stop with tabIndex 0 on the first item (432, 457). Lines 202-204: focus moves to the checkbox only when `active` changes and focus has left the root. Lines 455-473 DropdownMenu and 476-489 ConfirmDialog, closed via onOpenChange (478)."},
-      "3.2.1": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "Focus alone changes no context. The root's focus handlers only record whether focus is inside, and the tooltips that open on focus are content, not a change of context. data-grid-toolbar.tsx:205-209, wired at 276-277: onFocus/onBlur only set the hadFocus ref. The focus move at 202-204 runs on a selection change (`active`), not on focus. The focus-opened tooltips are at 257-262 and 443-447. The menu and dialog open only on activation (437, 456, 385)."}
+      "3.2.1": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "Focus alone changes no context. The root's focus handlers only record whether focus is inside, and the tooltips that open on focus are content, not a change of context. data-grid-toolbar.tsx:205-209, wired at 276-277: onFocus/onBlur only set the hadFocus ref. The focus move at 202-204 runs on a selection change (`active`), not on focus. The focus-opened tooltips are at 257-262 and 443-447. The menu and dialog open only on activation (437, 456, 385)."},
+      "2.1.1": {"result": "pass", "date": "2026-12-13", "by": "Claude (agent 3)", "note": "Checked in the browser (issue #31): with rows selected, every bulk action is a Tab stop and runs on Enter/Space. Focus after ticking a row is a separate defect (issues #32, #33)."}
     },
     "DatePicker": {
       "2.4.6": {"result": "pass", "date": "2026-11-24", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-22: The labels are still \"Pick a date\" (placeholder) and \"Clear date\" (locale-en.ts:129, used at date-picker.tsx:108, 194). The diff makes the phone sheet title the field's own label when there is one (113-116, 173), which describes the purpose at least as well."},
@@ -1912,7 +1958,9 @@
       "1.3.2": {"result": "pass", "date": "2026-12-01", "by": "Claude (audit)", "note": "Only the shown item is exposed at any time, so the arc transforms (which move items visually, not in the DOM) cannot produce a reading order that differs from the visual one. arc-stage.tsx:136-179 items render in array order; arc-stage.tsx:145 aria-hidden={!shown}; position comes only from transform/rotate (:155, :172), no CSS order or reverse."},
       "1.4.4": {"result": "pass", "date": "2026-11-24", "by": "Claude (audit)", "note": "The component renders no text of its own. Its content is the consumer's pictures (documented as pictures), sized in cqw of the stage, so text zoom changes nothing it draws. arc-stage.tsx:10 items are 'The pictures'; arc-stage.tsx:167-171 sizes in cqw; no text nodes in arc-stage.tsx:125-181."},
       "1.4.10": {"result": "pass", "date": "2026-11-24", "by": "Claude (audit)", "note": "The stage is w-full with an aspect ratio, and every size and offset is in cqw of the stage. It scales with its column and lays out the same at 320px, and overflow-hidden keeps the moving items from adding page scroll. arc-stage.tsx:132 '@container relative w-full overflow-hidden'; arc-stage.tsx:133 aspectRatio; arc-stage.tsx:167-171 width/height/offset in cqw."},
-      "1.4.12": {"result": "pass", "date": "2026-11-24", "by": "Claude (audit)", "note": "There is no text in the component, so text-spacing overrides have nothing to clip. arc-stage.tsx:125-181 renders only wrappers around the consumer's pictures ({item}, :175)."}
+      "1.4.12": {"result": "pass", "date": "2026-11-24", "by": "Claude (audit)", "note": "There is no text in the component, so text-spacing overrides have nothing to clip. arc-stage.tsx:125-181 renders only wrappers around the consumer's pictures ({item}, :175)."},
+      "2.2.1": {"result": "pass", "date": "2026-12-13", "by": "Claude (agent 3)", "note": "Checked in the browser (issue #11): autoplay comes with a visible Pause control that stops the rotation, so the timing can be turned off."},
+      "2.2.2": {"result": "pass", "date": "2026-12-13", "by": "Claude (agent 3)", "note": "Checked in the browser (issue #10): the auto-advancing stage has a Pause control next to it."}
     },
     "DeviceFrame": {
       "1.4.4": {"result": "n/a", "date": "2026-11-24", "by": "Мария (decision) + Claude (agent 3)", "note": "The frame is decoration around a product shot: its phone screen is a fixed 9:19.5 and clips what grows. What goes inside is the consumer's: a screenshot with alt, or content that keeps its text (guidelines). Мария, 2026-11-24 (issue #23)."},
@@ -2031,10 +2079,10 @@
       "4.1.2": {"result": "pass", "date": "2026-12-13", "by": "Claude (audit)", "note": "The only control is a native link named by its text. The ARIA used is valid and true: aria-labelledby points to an id rendered by the same component, and aria-hidden is only on a non-focusable div. team-grid.tsx:67-69 native <a href> with text name; team-grid.tsx:45 aria-labelledby={`${uid}-title`} resolves to the span at :48; team-grid.tsx:58 aria-hidden div with text only."},
       "2.1.2": {"result": "pass", "date": "2026-12-13", "by": "Claude (audit)", "note": "Nothing can trap focus. There are only native links, with no key or focus handlers and no tabindex, so Tab and Shift+Tab move through and out normally. team-grid.tsx:67 native <a href>; the file has no onKeyDown, onFocus or tabIndex."}
     },
-    "Why we read less than we save": {
-      "1.1.1": {"result": "pass", "date": "2026-12-13", "by": "Claude (audit)", "note": "This matrix row is really BlogTeaser (Patterns: Landing/BlogTeaser), filed under a post title from its story. Its only non-text content is the cover and the middle-dot separator. The cover is decorative because the post title next to it names the post, and the dot is hidden. packages/theya-shadcn/src/components/blocks/landing/blog-teaser.tsx:64-67 <img alt=\"\"> (the prop doc at :14 calls the cover decorative); :76-81 the title link names the card; :87 <span aria-hidden>·</span>."},
-      "1.3.1": {"result": "pass", "date": "2026-12-13", "by": "Claude (audit)", "note": "The structure is in the markup: a section named by its h2, a real list of posts, an h3 for each post title, and the date in a <time> element. blog-teaser.tsx:44 section aria-labelledby points at the span at :47, which SectionHead renders inside an h2 (feature-shared.tsx:36 titleAs defaults to 'h2', :48); blog-teaser.tsx:51-52 ul role=\"list\" (puts back the list semantics that list-none removes) with an li per post at :60; :74 h3 per post; :86 <time dateTime>."},
-      "1.3.2": {"result": "pass", "date": "2026-12-13", "by": "Claude (audit)", "note": "The DOM order is the visual order: head, action, then the cards in posts order. Inside a card it is cover, category, title, excerpt, meta. Nothing in the file reorders content. blog-teaser.tsx:46 flex-col / md:flex-row (no -reverse); :51-57 flex / md:grid with only grid-cols-* (no order-*, col-start or row-start); :61 and :72 flex-col."},
+    "BlogTeaser": {
+      "1.1.1": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "The only non-text content is the cover image and the separator dot. The cover is decorative and empty-alt, because the post title next to it is the link that names the post. The dot is hidden. Note: this matrix row is BlogTeaser (Patterns: Landing/BlogTeaser) under a misread name, a post title from its story. blog-teaser.tsx:64-69 img alt=\"\" (the prop doc at :14 says it is decorative); blog-teaser.tsx:76-81 the title link is the card's name; blog-teaser.tsx:87 the middle dot is aria-hidden."},
+      "1.3.1": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "The structure is in markup: a section named by its heading, a list of posts, an h3 per post under the section's h2, and the date in a time element. blog-teaser.tsx:44 section aria-labelledby the title span (:47) inside SectionHead's h2 (feature-shared.tsx:34,46); blog-teaser.tsx:51-52 ul role=list (restoring list semantics removed by list-none) with li per post (:60); blog-teaser.tsx:74 h3 for each post title; blog-teaser.tsx:86 <time dateTime>."},
+      "1.3.2": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "The DOM order is the visual order: head, then action, then cards in posts order. Within each card the order is cover, category, title, excerpt, meta. Nothing reorders it. blog-teaser.tsx:46 flex-col / md:flex-row (no -reverse); blog-teaser.tsx:51-58 flex / md:grid with only grid-cols-* (no order-*, col-start or row-start); blog-teaser.tsx:61 and :72 flex-col."},
       "1.4.1": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "No information is carried by colour alone. The only link is each card's title, a heading on its own rather than a link inside a run of text, so it doesn't need to stand out from surrounding text by colour. The subtle-coloured category, excerpt and meta are plain text. blog-teaser.tsx:74-82 the link is the whole h3 content; blog-teaser.tsx:73, :83, :85 are text-subtle paragraphs that carry no state."},
       "1.4.11": {"result": "pass", "date": "2026-12-12", "by": "Claude (audit)", "note": "The block has no non-text element whose edge or fill identifies a control or state. The card's link is identified by its title text, and the cover and its sunken backdrop are decorative. The soft focus ring is the library-wide accepted deviation and is not judged here. blog-teaser.tsx:63-70 cover is decorative (alt=\"\"); blog-teaser.tsx:76-81 the link is text with no border or fill; blog-teaser.tsx:78 focus is the shared focus-ring utility (globals.css:609)."},
       "2.1.1": {"result": "pass", "date": "2026-12-13", "by": "Claude (audit)", "note": "The only controls are native links with href. Clicking the card goes through the same link's stretched ::after. The swipe row holds those focusable links, so tabbing to each one scrolls its card into view. The file has no pointer-only handlers. blog-teaser.tsx:76-81 <a href={post.href}> with after:absolute after:inset-0; href is a required string (:11); the file has no onClick, onPointer* or onTouch* handler; the action at :48 is caller content (a Button-as-link in blog-teaser.stories.tsx:50-54)."},

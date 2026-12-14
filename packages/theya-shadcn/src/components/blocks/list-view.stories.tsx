@@ -58,7 +58,7 @@ export const Loading: Story = { args: { loading: true } };
 export const TestInteractions: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const search = canvas.getByRole('combobox', { name: 'Search users…' });
+    const search = canvas.getByRole('textbox', { name: 'Search users…' });
     await userEvent.type(search, 'elio');
     await expect(canvas.getByText('Elio Sanz')).toBeInTheDocument();
     await expect(canvas.queryByText('Thea Marlow')).not.toBeInTheDocument();

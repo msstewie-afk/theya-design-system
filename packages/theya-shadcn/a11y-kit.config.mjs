@@ -13,7 +13,7 @@ const config = {
     }
     for (const f of fs.readdirSync(path.join(root, 'src/components/blocks'), { recursive: true })) {
       if (!f.endsWith('.stories.tsx')) continue;
-      const title = /\btitle:\s*'([^']+)'/.exec(fs.readFileSync(path.join(root, 'src/components/blocks', f), 'utf8'))?.[1];
+      const title = /\btitle:\s*'([^'/]+\/[^']+)'/.exec(fs.readFileSync(path.join(root, 'src/components/blocks', f), 'utf8'))?.[1];
       if (title) map.set(title, title.split('/').pop());
     }
     return map;
@@ -73,7 +73,8 @@ const config = {
       for (const f of fs.readdirSync(blocks, { recursive: true }).filter((f) => f.endsWith('.stories.tsx')).sort()) {
         const base = path.join(blocks, f.slice(0, -'.stories.tsx'.length));
         if (!fs.existsSync(`${base}.tsx`)) continue;
-        const title = /\btitle:\s*'([^']+)'/.exec(fs.readFileSync(`${base}.stories.tsx`, 'utf8'))?.[1];
+        // The meta title (a sidebar path with a slash), not a `title:` in a story's data.
+        const title = /\btitle:\s*'([^'/]+\/[^']+)'/.exec(fs.readFileSync(`${base}.stories.tsx`, 'utf8'))?.[1];
         targets.push({ name: title?.split('/').pop() ?? path.basename(base), file: `${base}.tsx` });
       }
       return targets;

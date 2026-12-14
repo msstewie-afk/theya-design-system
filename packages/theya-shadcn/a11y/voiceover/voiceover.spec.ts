@@ -84,10 +84,10 @@ const POLLER = [
   'tell application "VoiceOver" to set p to content of last phrase',
   'end try',
   'if p is missing value then set p to ""',
-  ...(DEBUG ? ['log "§DBG§" & p'] : []),
+  ...(DEBUG ? ['log "§DBG§" & p & "§END§"'] : []),
   'if p is not "" and p is not lastPhrase then',
   'set lastPhrase to p',
-  'log "§VO§" & p',
+  'log "§VO§" & p & "§END§"',
   'end if',
   `delay ${POLL_SECONDS}`,
   'end repeat',
@@ -96,23 +96,28 @@ function startPoller(onPhrase: (text: string) => void, onError: (text: string) =
   const child = spawn('osascript', POLLER.flatMap((line) => ['-e', line]));
   let buffer = '';
   child.stderr.setEncoding('utf8');
+  // Each record is closed by §END§, so a phrase is reported the moment VoiceOver
+  // has it. Splitting on the opening marker alone held every phrase back until the
+  // next one arrived: the run heard each phrase one step late, and the last phrase
+  // of a scenario (the announcement under test) never (found 2026-12-13).
   child.stderr.on('data', (chunk: string) => {
-    if (DEBUG) {
-      for (const d of chunk.split('§DBG§').slice(1)) onDebug?.(d.split('§VO§')[0].replace(/\s+/g, ' ').trim());
-      chunk = chunk.replace(/§DBG§[^§]*/g, '');
-    }
     buffer += chunk;
-    const parts = buffer.split('§VO§');
-    buffer = parts.pop() ?? '';
-    for (const part of parts) {
-      const text = part.replace(/\s+/g, ' ').trim();
-      if (text) onPhrase(text);
+    let end: number;
+    while ((end = buffer.indexOf('§END§')) !== -1) {
+      const record = buffer.slice(0, end);
+      buffer = buffer.slice(end + '§END§'.length);
+      const vo = record.lastIndexOf('§VO§');
+      const dbg = record.lastIndexOf('§DBG§');
+      if (vo !== -1 && vo > dbg) {
+        const text = record.slice(vo + '§VO§'.length).replace(/\s+/g, ' ').trim();
+        if (text) onPhrase(text);
+      } else if (dbg !== -1) {
+        onDebug?.(record.slice(dbg + '§DBG§'.length).replace(/\s+/g, ' ').trim());
+      }
     }
   });
   child.on('error', (error) => onError(String(error)));
   child.on('exit', (code) => {
-    const rest = buffer.replace(/\s+/g, ' ').trim();
-    if (rest) onPhrase(rest);
     if (code && code !== 143 && code !== 0) onError(`poller exited with ${code}`);
   });
   return child;
@@ -187,6 +192,13 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
       // delay and talk over the announcements under test; push it out of the
       // run. This is Guidepup's own VoiceOver preference set, not the user's.
       await voiceOver.start({ capture: false, settings: { SCRContextualHelpDelayInSeconds: 3600 } });
+      // Ctrl+C or a crash skips the `finally` below and left VoiceOver running and
+      // holding the keyboard (2026-12-13): quit it however this process ends.
+      const quitVoiceOver = () => {
+        try { execFileSync('killall', ['VoiceOver'], { stdio: 'ignore', timeout: 5_000 }); } catch { /* not running */ }
+      };
+      process.once('exit', quitVoiceOver);
+      for (const sig of ['SIGINT', 'SIGTERM', 'SIGHUP'] as const) process.once(sig, () => { quitVoiceOver(); process.exit(130); });
       bringBrowserToFront(browserName);
       await page.bringToFront();
       const spoken: Spoken[] = [];
@@ -200,14 +212,6 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
       );
       await page.waitForTimeout(1000);
       await waitForQuiet(page, spoken, { maxMs: 15_000 });
-      // Before each key: wait until VoiceOver has said something since the last
-      // key (the focus move), then until it is quiet — as a person would.
-      pace.beforeKey = async (p) => {
-        const from = Date.now();
-        while (spoken.length <= pace.mark && Date.now() - from < 3_000) await p.waitForTimeout(100);
-        await waitForQuiet(p, spoken, { quietMs: 400, maxMs: 6_000 });
-        pace.mark = spoken.length;
-      };
       // Real key presses go to the frontmost app: make sure it is the browser,
       // so a stray window never receives the scenario's keys.
       const names = BROWSER_PROCESSES[browserName] ?? [];
@@ -219,6 +223,21 @@ const test = base.extend<object, { vo: { page: Page; spoken: Spoken[]; pollerErr
         if (!names.includes(front)) throw new Error(`"${front}" is in front, not the browser; not sending keys.`);
       };
       pace.key = async (_p, key) => { ensureFront(); await voiceOver.press(key); };
+      // Before each key: wait until VoiceOver has spoken the focus move, then until it
+      // is quiet — as a person would.
+      pace.beforeKey = async (p) => {
+        // "Storybook web content" is VoiceOver catching up on the page load, not the
+        // focus move, so it does not count as the focus being heard.
+        const focusHeard = () => spoken.slice(pace.mark).some((l) => !/web content$/i.test(l.text));
+        const heardSinceMark = async (ms: number) => {
+          const from = Date.now();
+          while (!focusHeard() && Date.now() - from < ms) await p.waitForTimeout(100);
+          return focusHeard();
+        };
+        await heardSinceMark(3_000);
+        await waitForQuiet(p, spoken, { quietMs: 400, maxMs: 6_000 });
+        pace.mark = spoken.length;
+      };
       // Text stays with Playwright: OS keystrokes follow the active keyboard
       // layout (a Russian layout types "ф" for "a"), and typing echo is not
       // what the scenarios test.
