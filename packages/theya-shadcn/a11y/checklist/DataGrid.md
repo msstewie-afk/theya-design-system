@@ -152,6 +152,66 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Selene Weddings**, cell
 - **186**, cell
 
+## Pinned Columns (`data-datagrid--pinned-columns`)
+
+### As rendered
+
+- **Galleries**, table
+- "Galleries" — plain text (no role)
+- (no name), rowgroup
+- **Select all on this page Gallery Status Owner Studio Photos Actions**, row
+- **Select all on this page**, column header
+- **Select all on this page**, checkbox
+- **Gallery**, column header
+- **Gallery**, button
+- **Status**, column header
+- **Status**, button
+- **Owner**, column header
+- **Owner**, button
+- **Studio**, column header
+- **Studio**, button
+- **Photos**, column header
+- **Photos**, button
+- **Actions**, column header
+- **Select Golden hour Golden hour Active thea@aether.photo Helios Studio 248 Actions for Golden hour**, row
+- **Select Golden hour**, cell
+- **Select Golden hour**, checkbox
+- **Golden hour**, cell
+- **Active**, cell
+- **thea@aether.photo**, cell
+- **Helios Studio**, cell
+- **248**, cell
+- **Actions for Golden hour**, cell
+- **Actions for Golden hour**, button
+- **Select First light First light Active elio@aether.photo Eos Portraits 132 Actions for First light**, row
+- **Select First light**, cell
+- **Select First light**, checkbox
+- **First light**, cell
+- **elio@aether.photo**, cell
+- **Eos Portraits**, cell
+- **132**, cell
+- **Actions for First light**, cell
+- **Actions for First light**, button
+- **Select Moonrise over Othrys Moonrise over Othrys Paused mina@aether.photo Othrys Lodge 74 Actions for Moonrise over Othrys**, row
+- **Select Moonrise over Othrys**, cell
+- **Select Moonrise over Othrys**, checkbox
+- **Moonrise over Othrys**, cell
+- **Paused**, cell
+- **mina@aether.photo**, cell
+- **Othrys Lodge**, cell
+- **74**, cell
+- **Actions for Moonrise over Othrys**, cell
+- **Actions for Moonrise over Othrys**, button
+- **Select Blue hour Blue hour Active selin@aether.photo Selene Weddings 186 Actions for Blue hour**, row
+- **Select Blue hour**, cell
+- **Select Blue hour**, checkbox
+- **Blue hour**, cell
+- **selin@aether.photo**, cell
+- **Selene Weddings**, cell
+- **186**, cell
+- **Actions for Blue hour**, cell
+- **Actions for Blue hour**, button
+
 ## Two Line Rows (`data-datagrid--two-line-rows`)
 
 ### As rendered

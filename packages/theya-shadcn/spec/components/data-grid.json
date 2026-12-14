@@ -376,6 +376,10 @@
         "id": "data-datagrid--with-selection-and-row-menu"
       },
       {
+        "name": "PinnedColumns",
+        "id": "data-datagrid--pinned-columns"
+      },
+      {
         "name": "PagedColumns",
         "id": "data-datagrid--paged-columns"
       },

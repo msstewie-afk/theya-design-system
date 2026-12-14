@@ -411,7 +411,7 @@ export const ar: TheyaMessages = {
   rating: { value: (value, max) => `${value} من ${max}` },
   productTour: { next: 'التالي', back: 'السابق', done: 'تم', skip: 'تخطي الجولة', close: 'إغلاق الجولة', progress: (step, total) => `${step} من ${total}` },
   slider: { minimum: (label) => `الحد الأدنى لـ ${label}`, maximum: (label) => `الحد الأقصى لـ ${label}`, value: (label, n) => `${label}، القيمة ${n}` },
-  usageBar: { label: (summary) => `الاستخدام حسب الجزء: ${summary}` },
+  usageBar: { label: (summary) => `الاستخدام حسب الجزء: ${summary}`, free: 'متاح', total: (total) => `الإجمالي ${total}` },
   mapView: {
     origin: 'أنت هنا',
     unavailable: 'لا يمكن عرض الخريطة هنا. الأماكن موجودة في القائمة.',

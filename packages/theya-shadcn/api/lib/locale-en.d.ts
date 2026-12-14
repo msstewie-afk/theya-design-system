@@ -815,6 +815,8 @@ export declare const en: {
     };
     usageBar: {
         label: (summary: string) => string;
+        free: string;
+        total: (total: string) => string;
     };
     mapView: {
         origin: string;
@@ -1708,6 +1710,8 @@ export declare const enLocale: {
         };
         usageBar: {
             label: (summary: string) => string;
+            free: string;
+            total: (total: string) => string;
         };
         mapView: {
             origin: string;
