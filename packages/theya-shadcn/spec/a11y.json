@@ -235,7 +235,8 @@
       ],
       "counts": {
         "verified": 162,
-        "untested": 2
+        "fails": 1,
+        "untested": 1
       },
       "patternCounts": {
         "verified": 66,
@@ -310,7 +311,8 @@
       ],
       "counts": {
         "verified": 158,
-        "partial": 6
+        "partial": 5,
+        "fails": 1
       },
       "patternCounts": {
         "verified": 65,
@@ -446,8 +448,7 @@
       },
       "patternCounts": {
         "n/a": 63,
-        "partial": 1,
-        "verified": 3
+        "verified": 4
       }
     },
     {
@@ -12405,11 +12406,11 @@
         "1.4.1": "verified",
         "1.4.2": "product",
         "1.4.3": "verified",
-        "1.4.4": "untested",
+        "1.4.4": "fails",
         "1.4.5": "product",
         "1.4.10": "verified",
         "1.4.11": "verified",
-        "1.4.12": "partial",
+        "1.4.12": "fails",
         "1.4.13": "verified",
         "2.1.1": "verified",
         "2.1.2": "verified",
@@ -19098,7 +19099,7 @@
         "2.1.2": "n/a",
         "2.1.4": "n/a",
         "2.2.1": "n/a",
-        "2.2.2": "partial",
+        "2.2.2": "verified",
         "2.3.1": "library",
         "2.4.1": "product",
         "2.4.2": "product",
