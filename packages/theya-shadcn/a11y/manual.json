@@ -107,7 +107,8 @@
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-13", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-13 17:20): holdtotalk. Every expected status message was heard." }
     ],
     "AccessTokens": [
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Key revoked\"." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Key revoked\"." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-14", "result": "fail", "notes": "Automated run 2026-12-14 on main 150ea20: after Revoke the toast \"Key revoked\" is published, and 3 ms later focus moves (first to the page wrapper \"API keys…\", 36 ms later to the next key's Revoke). VoiceOver speaks the focus move and drops the toast. Sent to agent 9." }
     ],
     "Cart": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard promo code: \"Enter a promo code\", \"isn't a valid code\"." },
@@ -183,7 +184,8 @@
     ],
     "ActivityHistory": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Typing a query with no matches: \"0 events match your filters\" is spoken." },
-      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-activityhistory--default by hand (Мария): typed zzqx; VoiceOver said \"misspelled\" and the status \"0 events match your filters\" was not spoken." }
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-12-13", "result": "fail", "notes": "patterns-app-activityhistory--default by hand (Мария): typed zzqx; VoiceOver said \"misspelled\" and the status \"0 events match your filters\" was not spoken." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-14", "result": "pass", "notes": "Automated run 2026-12-14 on main 150ea20 (after the #84 fix): typed zzqx; \"0 events match your filters\" spoken once after the pause. Supersedes the failed hand check of 2026-12-13." }
     ],
     "PasswordReset": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Resend after 30 s: \"Link sent again to …\" is spoken." },
@@ -198,7 +200,8 @@
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Row checkbox with Space: only \"ticked/unticked\" is spoken, \"1 selected\" is dropped. Fixed the same day: announced 700 ms later. Re-check pending." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Re-check after the fix: \"ticked\", then \"1 selected\"." },
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "pass", "notes": "Flow \"Table work\" (patterns-app-listview--with-bulk-and-row-actions): selection count, sort state and the row action toast are spoken." },
-      { "at": "VoiceOver", "browser": "Safari", "date": "2026-11-08", "result": "pass", "notes": "data-datatabletoolbar--selected, phone width, by hand (Мария): each stacked item's checkbox is named by its row; ticking one announces the selected count once, focus stays." }
+      { "at": "VoiceOver", "browser": "Safari", "date": "2026-11-08", "result": "pass", "notes": "data-datatabletoolbar--selected, phone width, by hand (Мария): each stacked item's checkbox is named by its row; ticking one announces the selected count once, focus stays." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-14", "result": "pass", "notes": "Automated run 2026-12-14 on main 150ea20 (after the #84 fix): ticking a row keeps focus on its checkbox and \"1 selected\" is spoken, then Select all → \"5 selected\"." }
     ],
     "Scheduler": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-29", "result": "fail", "notes": "Next week: the new range (\"Oct 12 – 18, 2026\", aria-live on the heading) is not spoken. Fixed the same day: announced through the shared announcer. Re-check pending." },
