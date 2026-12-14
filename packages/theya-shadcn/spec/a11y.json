@@ -827,7 +827,8 @@
       "counts": {
         "n/a": 135,
         "verified": 25,
-        "partial": 4
+        "fails": 1,
+        "partial": 3
       },
       "patternCounts": {
         "n/a": 54,
@@ -3878,7 +3879,7 @@
         "3.2.3": "product",
         "3.2.4": "product",
         "3.2.6": "product",
-        "3.3.1": "partial",
+        "3.3.1": "fails",
         "3.3.2": "deviation",
         "3.3.3": "product",
         "3.3.4": "product",

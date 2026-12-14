@@ -53,7 +53,7 @@
 | 3.2.3 Consistent Navigation | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.2.4 Consistent Identification | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.2.6 Consistent Help | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 3.3.1 Error Identification | A | ручная проверка + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | частично | 25 (11) | 4 (2) | 0 | 0 | 135 (54) |
+| 3.3.1 Error Identification | A | ручная проверка + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | частично | 25 (11) | 3 (2) | 0 | 1 | 135 (54) |
 | 3.3.2 Labels or Instructions | A | axe-core (test-runner, светлая и тёмная) + ручная проверка | a11y-auto | частично | 39 (27) | 0 | 0 | 0 | 121 (39) |
 | 3.3.3 Error Suggestion | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.3.4 Error Prevention (Legal, Financial, Data) | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
