@@ -3,6 +3,7 @@
 import {
   Suspense,
   lazy,
+  useId,
   useLayoutEffect,
   useRef,
   useState,
@@ -577,7 +578,10 @@ function reveal(on?: boolean) {
 }
 
 function CellContent(p: DataGridCellValueProps) {
-  const errId = `${'id' in p && p.id ? p.id : 'cell'}-error`;
+  // One id per cell: a shared 'cell-error' would point every invalid cell in
+  // the grid at the first error text on the page (1.3.1, 4.1.2).
+  const autoId = useId();
+  const errId = `${'id' in p && p.id ? p.id : autoId}-error`;
   switch (p.kind ?? 'text') {
     case 'text': {
       const q = p as TextCellProps;
@@ -830,17 +834,19 @@ function CellContent(p: DataGridCellValueProps) {
     case 'switch': {
       const q = p as SwitchCellProps;
       return (
-        <div className={reveal(q.revealOnHover)}>
+        <div className={cn(q.invalid && q.errorMessage && 'py-2', reveal(q.revealOnHover))}>
           <Switch
             id={q.id}
             aria-label={q.label}
             aria-labelledby={q.labelledBy}
-            aria-describedby={q.describedBy}
+            aria-describedby={[q.describedBy, q.invalid && q.errorMessage ? errId : null].filter(Boolean).join(' ') || undefined}
+            aria-invalid={q.invalid || undefined}
             checked={q.checked}
             onCheckedChange={q.readOnly ? undefined : q.onCheckedChange}
             aria-readonly={q.readOnly || undefined}
             disabled={q.disabled}
           />
+          {q.invalid && <ErrorText id={errId}>{q.errorMessage}</ErrorText>}
         </div>
       );
     }
@@ -848,14 +854,16 @@ function CellContent(p: DataGridCellValueProps) {
       const q = p as SliderCellProps;
       const fmt = q.formatValue ?? ((v: number) => String(v));
       return (
-        <div className={cn('flex w-full max-w-48 items-center gap-2', reveal(q.revealOnHover))}>
+        <div className={cn('w-full max-w-48', q.invalid && q.errorMessage && 'py-2', reveal(q.revealOnHover))}>
+          <div className="flex w-full items-center gap-2">
           <span aria-hidden="true" className="shrink-0 text-body-m font-medium tabular-nums">
             {fmt(q.value)}
           </span>
           <Slider
             className="flex-1"
             aria-label={q.label}
-            aria-describedby={q.describedBy}
+            aria-labelledby={q.labelledBy}
+            aria-describedby={[q.describedBy, q.invalid && q.errorMessage ? errId : null].filter(Boolean).join(' ') || undefined}
             value={[q.value]}
             onValueChange={(v) => q.onValueChange?.(v[0])}
             min={q.min}
@@ -865,6 +873,8 @@ function CellContent(p: DataGridCellValueProps) {
             disabled={q.disabled || q.readOnly}
             invalid={q.invalid}
           />
+          </div>
+          {q.invalid && <ErrorText id={errId}>{q.errorMessage}</ErrorText>}
         </div>
       );
     }

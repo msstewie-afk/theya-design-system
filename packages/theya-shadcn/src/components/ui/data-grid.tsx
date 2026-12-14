@@ -396,7 +396,14 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
   const [pagination, setPagination] = useMaybeControlled(props.pagination, props.onPaginationChange, { pageIndex: 0, pageSize });
   const [rowSelection, setRowSelection] = useMaybeControlled(props.rowSelection, props.onRowSelectionChange, {});
 
-  const labelOf = useCallback((row: TData) => getRowLabel?.(row), [getRowLabel]);
+  // Inline callbacks and nodes from the caller (getRowLabel={(r) => r.name},
+  // selectAllTooltip={<>…</>}) change on every render. Read them through a ref
+  // so the selection column keeps one cell renderer: a new renderer would
+  // remount every row checkbox and drop the focus to the body (2.4.3).
+  const latest = useRef({ getRowLabel, selectAllTooltip });
+  latest.current = { getRowLabel, selectAllTooltip };
+  const labelOf = useCallback((row: TData) => latest.current.getRowLabel?.(row), []);
+  const hasRowMenu = Boolean(rowMenu);
 
   // Development warning: controls would all get the same generic name.
   useEffect(() => {
@@ -415,7 +422,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
         meta: { control: true, kind: 'selector', pin: pinSelection ? 'left' : undefined } satisfies DataGridColumnMeta,
         header: ({ table }) =>
           selectAll === 'header' ? (
-            <HeaderSelectAll table={table} tooltip={selectAllTooltip} label={t.dataGridText.selectAllPage} />
+            <HeaderSelectAll table={table} tooltip={latest.current.selectAllTooltip} label={t.dataGridText.selectAllPage} />
           ) : (
             <span className="sr-only">{t.dataGridText.selectColumn}</span>
           ),
@@ -434,7 +441,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
       });
     }
     out.push(...columns);
-    if (rowMenu) {
+    if (hasRowMenu) {
       out.push({
         id: MENU_COLUMN_ID,
         enableSorting: false,
@@ -443,8 +450,12 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
         cell: () => null, // rendered by the row, which owns the menu state
       });
     }
-    return out;
-  }, [columns, enableSelection, pinSelection, selectAll, selectAllTooltip, rowMenu, labelOf, t]);
+    // A column pinned to a side is moved to that side in the DOM too, so the
+    // reading and Tab order match what is drawn once the grid scrolls (1.3.2,
+    // 2.4.3). The order within each group stays as given.
+    const side = (c: ColumnDef<TData, unknown>) => (c.meta as DataGridColumnMeta | undefined)?.pin;
+    return [...out.filter((c) => side(c) === 'left'), ...out.filter((c) => !side(c)), ...out.filter((c) => side(c) === 'right')];
+  }, [columns, enableSelection, pinSelection, selectAll, hasRowMenu, labelOf, t]);
 
   const table = useReactTable<TData>({
     // Every column starts ascending, numbers too: one rule to learn.
@@ -635,7 +646,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
           >
             {enableSelection && selectAll === 'header' && !firstLoad && !empty && (
               <div className="flex items-center gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-4 py-3 [&>div]:px-0">
-                <HeaderSelectAll table={table} tooltip={selectAllTooltip} label={t.dataGridText.selectAllPage} />
+                <HeaderSelectAll table={table} tooltip={latest.current.selectAllTooltip} label={t.dataGridText.selectAllPage} />
                 <span aria-hidden="true" className="text-body-m">{t.dataGridText.selectAll}</span>
               </div>
             )}
