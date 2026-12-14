@@ -71,6 +71,12 @@
           "description": "Defines a string value that labels the current element."
         },
         {
+          "name": "aria-labelledby",
+          "type": "string",
+          "required": false,
+          "description": "Names a single thumb by another element's id (e.g. a grid column header)."
+        },
+        {
           "name": "defaultValue",
           "type": "number[]",
           "required": false

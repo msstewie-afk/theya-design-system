@@ -33,7 +33,11 @@ export interface TruncatedTextProps extends React.ComponentProps<'span'> {
   lines?: 1 | 2;
 }
 
-const FOCUSABLE = 'a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"]),[role=option],[role=row],[role=gridcell],[role=menuitem],[role=tab],[role=treeitem]';
+// A region focusable only so it can be scrolled by keyboard (a table container,
+// a scroll area viewport) is not a control around the text: its focus is not
+// tied to one cell, so it neither owns nor opens the tooltip.
+const SCROLL_ONLY = ':not([data-slot="table-container"]):not([data-slot="scroll-area-viewport"])';
+const FOCUSABLE = `a[href],button,input,select,textarea,summary,[tabindex]:not([tabindex="-1"])${SCROLL_ONLY},[role=option],[role=row],[role=gridcell],[role=menuitem],[role=tab],[role=treeitem]`;
 
 export function TruncatedText({ className, asChild = false, side = 'top', lines = 1, children, ...props }: TruncatedTextProps) {
   const ref = useRef<HTMLSpanElement>(null);

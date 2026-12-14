@@ -200,8 +200,21 @@ export function DataGridToolbar<TData>({
   const checkbox = useRef<HTMLButtonElement>(null);
   const hadFocus = useRef(false);
   useEffect(() => {
-    if (hadFocus.current && !root.current?.contains(document.activeElement)) checkbox.current?.focus();
+    // Only recover focus that the switch itself dropped (the focused control
+    // unmounted, so focus fell to the body). Focus that already moved on, e.g.
+    // to a row checkbox the user just toggled, stays where it is (2.4.3, 3.2.2).
+    const lost = !document.activeElement || document.activeElement === document.body;
+    if (hadFocus.current && lost) checkbox.current?.focus();
   }, [active]);
+  // A press outside the toolbar means the user went elsewhere, even where the
+  // browser doesn't focus the pressed control (Safari buttons and checkboxes).
+  useEffect(() => {
+    const onPointerDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) hadFocus.current = false;
+    };
+    document.addEventListener('pointerdown', onPointerDown, true);
+    return () => document.removeEventListener('pointerdown', onPointerDown, true);
+  }, []);
   const onFocusIn = () => (hadFocus.current = true);
   const onFocusOut = (e: FocusEvent) => {
     const to = e.relatedTarget as Node | null;
