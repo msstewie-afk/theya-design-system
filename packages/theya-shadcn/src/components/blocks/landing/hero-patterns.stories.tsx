@@ -330,7 +330,7 @@ export const Split: Story = {
       <Page>
         <div data-canvas={gradient ? 'gradient' : undefined} data-canvas-blooms={gradient ? '' : undefined}>
           <Header sticky={!gradient} />
-          <main id="main" tabIndex={-1} className="outline-none">
+          <main id="main" tabIndex={-1} data-fit="screen" className="outline-none [--site-header-height:calc(4rem+1px)]">
             <Hero
               layout="split"
               className="pt-12 lg:pt-16"
@@ -352,7 +352,7 @@ export const Split: Story = {
                 />
               }
               media={
-                <ProductCollage image={{ src: 'asset-examples/photos/office-04.webp', alt: 'Three friends gathered round a laptop' }} ratio="4 / 5">
+                <ProductCollage image={{ src: 'asset-examples/photos/office-04.webp', alt: 'Three friends gathered round a laptop' }} ratio="4 / 5" className="mx-auto w-full max-w-[min(100%,46svh)]">
                   <CollageItem x={6} y={7} width={52} depth={0.4}>
                     <PhotoCard>
                       <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-primary-bg-primary-subtle)] font-body text-body-m font-semibold text-[var(--color-text-text-link-on-tonal)]">
@@ -627,7 +627,7 @@ export const BigType: Story = {
     return (
     <Page>
       <Header width="wide" />
-      <main id="main" tabIndex={-1} className="outline-none">
+      <main id="main" tabIndex={-1} data-fit="screen" className="outline-none [--site-header-height:calc(4rem+1px)]">
         <Hero
           layout="wordmark"
           title="Verdeal"
@@ -650,6 +650,8 @@ export const BigType: Story = {
               caption="Winter line, woven in the Minho"
               label="Winter line film"
               storageKey={false}
+              // One screen: the film gives way to the wordmark on a low window.
+              className="max-h-[32svh] min-h-[13rem]"
             />
           }
         />

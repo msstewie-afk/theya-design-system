@@ -91,6 +91,17 @@ Open these first, pick the closest one, then change its content. Don't lay out a
 - Positions are chosen for the picture by the designer: cards on its empty parts, flowing towards the subject; a desk or a shoulder may be covered, a face never.
 - On a narrow screen the photo comes first and the cards stack under it.
 
+## 5b. One screen and big screens
+
+- The display scale grows from 360 to 1440 px and then in proportion up to 1920 px: a large monitor shows the 1440 composition scaled up, like a picture, not a small page in wide margins. Containers grow with it.
+- `data-fit="screen"` on a display section makes it one window tall, content centred, and takes the type and padding from the `-fit` tokens: full size on a 1440×900 laptop, smaller on a low window, never below the phone sizes. A sticky header subtracts itself with `--site-header-height`.
+- Use it for first screens and presentational sections (a statement, one big number, an app download, a founder's letter, a mission with a photo). Long sections (pricing, a team directory, FAQ, a wall of quotes) stay long: squeezing them into a screen means small text.
+- Inside a one-screen section give pictures a height in `svh` (`h-[40svh]`, `max-w-[min(28rem,57svh)]` for a 4:5 portrait), so they give way on a low window.
+
+### Flourishes
+
+`SectionEdge` (torn, zigzag, wave, scallop seams), `BackdropWord` (a giant pale word behind a block), `TickerStrip` (a thin band of repeated words over the page, one per page), `Doodle` (drawn marks that fly in once). Decoration for presentational pages, after thunder-buns.com; none of them carries meaning. Storybook: Patterns: Landing/Flourishes, "In a page".
+
 ## 6. Motion
 
 - UI durations stop at 450 ms. Landings have two more: `--transition-duration-journey` (1600 ms, an object travelling a long path, with `--ease-travel`; `glide` is too sharp for that) and `--transition-duration-ambient` (16 s, one loop of a ground that breathes: `AmbientBlobs`). Never use them for UI feedback.

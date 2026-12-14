@@ -31,10 +31,10 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 };
 
 /** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
+function Block({ children, className, fit }: { children: (titleId: string) => ReactNode; className?: string; fit?: boolean }) {
   const id = useId();
   return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
+    <section data-scale="display" data-fit={fit ? 'screen' : undefined} aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
       <div className="container-display">{children(`${id}-title`)}</div>
     </section>
   );
@@ -141,10 +141,10 @@ export const SplitPhoto: Story = {
 export const OneNumber: Story = {
   name: '4 · One huge number',
   render: () => (
-    <Block>
+    <Block fit>
       {(id) => (
         <div className="grid items-end gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16">
-          <p className="m-0 font-heading text-[clamp(7rem,24vw,22rem)] leading-[0.85] font-semibold tracking-[-0.04em] tabular-nums text-[var(--color-text-text)]">
+          <p className="m-0 font-heading text-[clamp(7rem,min(24vw,34svh),22rem)] leading-[0.85] font-semibold tracking-[-0.04em] tabular-nums text-[var(--color-text-text)]">
             <CountUp to={48} suffix="M" />
           </p>
           <div className="flex flex-col gap-4 lg:pb-6">

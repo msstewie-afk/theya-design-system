@@ -92,10 +92,10 @@ function ReviewCard({ review, className }: { review: Review; className?: string 
 }
 
 /** A display-scale section with its heading as the label. */
-function Block({ children, className, label }: { children: (titleId: string) => ReactNode; className?: string; label?: string }) {
+function Block({ children, className, label, fit }: { children: (titleId: string) => ReactNode; className?: string; label?: string; fit?: boolean }) {
   const id = useId();
   return (
-    <section data-scale="display" aria-labelledby={label ? undefined : `${id}-title`} aria-label={label} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
+    <section data-scale="display" data-fit={fit ? 'screen' : undefined} aria-labelledby={label ? undefined : `${id}-title`} aria-label={label} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
       <div className="container-display">{children(`${id}-title`)}</div>
     </section>
   );
@@ -142,7 +142,7 @@ export const Wall: Story = {
 export const OneQuote: Story = {
   name: '2 · One quote, logos under',
   render: () => (
-    <Block>
+    <Block fit>
       {(id) => (
         <div className="flex flex-col items-center text-center">
           <h2 id={id} className="m-0 font-body text-body-s font-semibold uppercase tracking-[0.08em] text-[var(--color-text-text-subtle)]">
@@ -152,7 +152,7 @@ export const OneQuote: Story = {
           <figure className="m-0 mt-6 flex max-w-[52rem] flex-col items-center gap-8">
             <blockquote className="m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)]">
               <span aria-hidden>“</span>
-              We moved eight years of research into Daybook in a minute, and for the first time the whole team can find what anyone saved.
+              Eight years of research moved in a minute. Now the whole team finds what anyone saved.
               <span aria-hidden>”</span>
             </blockquote>
             <figcaption className="flex items-center gap-3 text-start">
@@ -163,7 +163,7 @@ export const OneQuote: Story = {
               </span>
             </figcaption>
           </figure>
-          <LogoStrip motion="static" label="Teams that read with Daybook" className="mt-16 w-full">
+          <LogoStrip motion="static" label="Teams that read with Daybook" className="mt-10 w-full">
             <DemoLogos count={6} />
           </LogoStrip>
         </div>

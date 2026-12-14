@@ -576,3 +576,14 @@
     transform: scale(0.98) rotate(-6deg);
   }
 }
+
+/* Doodle (landing flourishes, 14.12): a drawn mark flies in from off its
+   spot once, turning as it lands. --doodle-x/y/r set per doodle. Uses
+   `translate` and `rotate`, so it doesn't fight a transform on the mark. */
+@keyframes theya-doodle-in {
+  from {
+    opacity: 0;
+    translate: var(--doodle-x, 0) var(--doodle-y, 0);
+    rotate: var(--doodle-r, 0deg);
+  }
+}

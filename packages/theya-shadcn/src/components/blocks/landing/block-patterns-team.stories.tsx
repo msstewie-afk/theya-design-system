@@ -33,10 +33,10 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 };
 
 /** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
+function Block({ children, className, fit }: { children: (titleId: string) => ReactNode; className?: string; fit?: boolean }) {
   const id = useId();
   return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
+    <section data-scale="display" data-fit={fit ? 'screen' : undefined} aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
       <div className="container-display">{children(`${id}-title`)}</div>
     </section>
   );
@@ -112,10 +112,10 @@ export const FounderSpotlight: Story = {
   render: () => {
     const nora = DEMO_TEAM[0]!;
     return (
-      <Block className="bg-[var(--color-bg-neutral-bg-neutral-subtler)]">
+      <Block fit className="bg-[var(--color-bg-neutral-bg-neutral-subtler)]">
         {(id) => (
           <div className="grid items-center gap-10 md:grid-cols-[2fr_3fr] lg:gap-20">
-            <img src={nora.portrait} alt="" className="aspect-[4/5] w-full max-w-[28rem] rounded-[var(--size-border-radius-border-radius-5xl)] object-cover object-[50%_20%]" />
+            <img src={nora.portrait} alt="" className="aspect-[4/5] w-full max-w-[min(28rem,57svh)] rounded-[var(--size-border-radius-border-radius-5xl)] object-cover object-[50%_20%]" />
             <div className="flex flex-col gap-6">
               <p className="m-0 font-body text-body-m font-semibold text-[var(--color-text-text-subtle)]">A letter from our founder</p>
               <h2 id={id} className="m-0 font-heading text-heading-2xl text-balance text-[var(--color-text-text)]">

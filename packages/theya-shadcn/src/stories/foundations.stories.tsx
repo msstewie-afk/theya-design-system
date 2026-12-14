@@ -1213,7 +1213,7 @@ const DISPLAY_ROWS: SpecRow[] = [
   { token: 'text-heading-xl', value: '26/32 → 36/44', use: 'Inside data-scale="display": card and column titles in a section.', usedBy: 'Feature cards, Stats numbers' },
   { token: 'text-body-l', value: '17/24 → 20/28', use: 'Inside data-scale="display": the lead paragraph under a headline.', usedBy: 'Hero and section intros' },
   { token: 'section-display', value: 'padding 64 → 128', use: 'Vertical padding of a landing section.', usedBy: 'Every landing section' },
-  { token: 'container-display', value: 'max 1200 · gutter 16 → 40', use: 'The centred content column of a section. -narrow (720) for text, -wide (1440) for full-bleed grids.', usedBy: 'Every landing section' },
+  { token: 'container-display', value: 'max 1200 · gutter 16 → 40 (× width / 1440 up to 1920)', use: 'The centred content column of a section. -narrow (720) for text, -wide (1440) for full-bleed grids.', usedBy: 'Every landing section' },
 ];
 
 const DISPLAY_SAMPLES = ['text-display-2xl', 'text-display-xl', 'text-heading-3xl', 'text-heading-2xl', 'text-heading-xl', 'text-body-l'] as const;
@@ -1265,7 +1265,7 @@ export const DisplayScale: Story = {
   render: () => (
     <DocsPage
       title="Display scale"
-      description='For landing pages. data-scale="display" on a section makes the big type fluid: it grows with the window from a phone (360 px) to a desktop (1440 px) and stops at both ends. Components stay the same — a Button or Card inside a display section is the product one.'
+      description='For landing pages. data-scale="display" on a section makes the big type fluid: it grows with the window from a phone (360 px) to a desktop (1440 px), then in proportion up to 1920 px, so a large monitor shows the same composition scaled up. data-fit="screen" makes a section one window tall and fits its type to the window height. Components stay the same — a Button or Card inside a display section is the product one.'
     >
       <DocsSection title="Example">
         <div data-scale="display" className="overflow-hidden rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)]">
