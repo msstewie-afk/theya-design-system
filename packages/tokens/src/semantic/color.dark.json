@@ -109,7 +109,7 @@
         "value": "{color.green.green-200}"
       },
       "text-warning-on-dark": {
-        "value": "{color.orange.orange-100}"
+        "value": "{color.orange.orange-200}"
       },
       "text-danger-on-dark": {
         "value": "{color.red.red-200}"
@@ -460,7 +460,7 @@
           "value": "{color.orange-a.orange-a200}"
         },
         "bg-warning-on-dark": {
-          "value": "{color.yellow.yellow-100}"
+          "value": "{color.orange.orange-100}"
         },
         "bg-warning-subtler-hover": {
           "value": "{color.orange-a.orange-a100}"
@@ -639,7 +639,7 @@
         "value": "{color.green-a.green-a400}"
       },
       "focus-ring-warning": {
-        "value": "{color.yellow-a.yellow-a400}"
+        "value": "{color.orange-a.orange-a400}"
       }
     },
     "code": {
