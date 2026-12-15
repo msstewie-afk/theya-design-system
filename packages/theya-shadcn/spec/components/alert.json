@@ -30,7 +30,7 @@
   "anatomy": [
     {
       "part": "Container",
-      "description": "`tone`, optional `indicator=\"stripe\"`."
+      "description": "`tone`, optional `indicator=\"stripe\"`; `size` md (default) or lg for the main message of a wide page."
     },
     {
       "part": "Icon",
@@ -133,6 +133,17 @@
           "description": "Adds `shadow-elevation-sm`. Off by default — an inline banner usually sits flush in\nthe page flow and doesn't need to lift off it; turn on for an alert\nfloating over content (e.g. a toast-like placement) instead of inline."
         },
         {
+          "name": "size",
+          "type": "AlertSize",
+          "values": [
+            "md",
+            "lg"
+          ],
+          "required": false,
+          "default": "md",
+          "description": "Text and spacing scale. See `AlertSize`. Default `'md'`. Use `size=\"md\"` buttons in `AlertActions` with `lg`."
+        },
+        {
           "name": "tone",
           "type": "AlertTone",
           "values": [
@@ -183,6 +194,10 @@
       {
         "name": "Shadow",
         "id": "status-feedback-alert--shadow"
+      },
+      {
+        "name": "Large",
+        "id": "status-feedback-alert--large"
       },
       {
         "name": "ClosableNotice",

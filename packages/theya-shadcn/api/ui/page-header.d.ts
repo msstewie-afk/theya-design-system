@@ -11,9 +11,12 @@ export interface PageHeaderProps extends Omit<React.ComponentProps<'div'>, 'titl
     actions?: ReactNode;
     contentActions?: ReactNode;
     as?: 'h1' | 'h2' | 'h3';
+    size?: PageHeaderSize;
     children?: ReactNode;
 }
-export declare function PageHeader({ title, icon, tags, description, breadcrumb, actions, contentActions, as: Heading, className, children, ...props }: PageHeaderProps): import("react").JSX.Element;
+export type PageHeaderSize = 's' | 'm' | 'l';
+export declare function PageHeader({ title, icon, tags, description, breadcrumb, actions, contentActions, as: Heading, size, className, children, ...props }: PageHeaderProps): import("react").JSX.Element;
 
 // Defaults
 // PageHeader.as = h1
+// PageHeader.size = s

@@ -122,7 +122,7 @@ Docs: ./?path=/docs/status-feedback-alert--docs
 
 **Anatomy**
 
-- Container: `tone`, optional `indicator="stripe"`.
+- Container: `tone`, optional `indicator="stripe"`; `size` md (default) or lg for the main message of a wide page.
 - Icon: the first child; matches the tone.
 - Title: what happened.
 - Description (optional): what to do about it.
@@ -137,6 +137,7 @@ Docs: ./?path=/docs/status-feedback-alert--docs
 - `live?`: `"assertive" | "polite"` — Announce as a live region when mounted dynamically. Omit for static banners.
 - `onDismiss?`: `(() => void)`
 - `shadow?`: `boolean`, default `false` — Adds `shadow-elevation-sm`. Off by default — an inline banner usually sits flush in
+- `size?`: `"md" | "lg"`, default `md` — Text and spacing scale. See `AlertSize`. Default `'md'`. Use `size="md"` buttons in `AlertActions` with `lg`.
 - `tone?`: `"neutral" | "info" | "success" | "warning" | "danger"`, default `neutral`
 
 Also accepts the props of: HTMLAttributes.
@@ -6553,7 +6554,7 @@ Docs: ./?path=/docs/layout-pageheader--docs
 
 **Anatomy**
 
-- Title: h1 by default (`as` h2/h3 for sections); optional `icon` and `tags`.
+- Title: h1 by default (`as` h2/h3 for sections); `size` s/m/l sets its visual size (20/24/28px) apart from the level — the description follows (13px at s, 15px at m and l); optional `icon` and `tags`.
 - Description (optional): one or two lines.
 - Actions (optional): right-aligned on the top row: one primary, maybe one secondary.
 - Breadcrumb / meta (optional): `breadcrumb`, `children` for meta rows.
@@ -6567,6 +6568,7 @@ Docs: ./?path=/docs/layout-pageheader--docs
 - `contentActions?`: `ReactNode` — A second action row tied to the description/content — always below it, outside the actions-centering row.
 - `description?`: `ReactNode` — Supporting line below the title. Capped at 540px so a long line wraps for readability.
 - `icon?`: `ReactNode` — Leading icon beside the title. Plain — no chip/circle background, sized to the title's own scale.
+- `size?`: `"s" | "m" | "l"`, default `s` — Visual size of the title, independent of `as` (the heading level).
 - `tags?`: `ReactNode` — Row of tags/chips below the title, above the description.
 
 Also accepts the props of: HTMLAttributes.

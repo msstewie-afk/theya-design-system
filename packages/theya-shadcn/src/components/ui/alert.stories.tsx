@@ -33,6 +33,11 @@ const meta = {
       options: ['neutral', 'info', 'success', 'warning', 'danger'],
       description: 'Tone of the banner.',
     },
+    size: {
+      control: 'inline-radio',
+      options: ['md', 'lg'],
+      description: 'Text and spacing scale. md (default): title 15px, description 13px, icon 18px. lg: title 17px, description 15px, icon 20px, padding 20/16, dismiss button md — for the main message of a wide product page.',
+    },
     indicator: {
       control: 'select',
       options: ['none', 'stripe'],
@@ -56,7 +61,7 @@ const meta = {
       description: 'Accessible name for the dismiss control. Default "Dismiss".',
     },
   },
-  args: { tone: 'neutral', indicator: 'none', shadow: false },
+  args: { tone: 'neutral', indicator: 'none', size: 'md', shadow: false },
   decorators: [
     (Story) => (
       <div className="mx-auto w-full max-w-xl">
@@ -180,6 +185,23 @@ export const Shadow: Story = {
         <AlertTitle>New feature available</AlertTitle>
         <AlertDescription>Try out the new dashboard layout.</AlertDescription>
       </div>
+    </Alert>
+  ),
+};
+
+/** `size="lg"` — for the main message of a wide product page (e.g. an incident
+ * on a 1920px dashboard), where 13px description text reads smaller than the
+ * text around it. Pair it with `size="md"` buttons. */
+export const Large: Story = {
+  args: { tone: 'danger', indicator: 'stripe', size: 'lg', dismissible: true },
+  render: (args) => (
+    <Alert {...args}>
+      <WarningCircle />
+      <AlertTitle>Frankfurt 1 is unreachable since 05:41</AlertTitle>
+      <AlertDescription>60 servers · about 6,000 sites offline. Tickets and cancellations rose after it.</AlertDescription>
+      <AlertActions>
+        <Button size="md" appearance="outlined" tone="danger">Open incident</Button>
+      </AlertActions>
     </Alert>
   ),
 };

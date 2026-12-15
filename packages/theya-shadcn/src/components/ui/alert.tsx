@@ -22,6 +22,13 @@ export type AlertTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
  */
 export type AlertIndicator = 'none' | 'stripe';
 
+/**
+ * `md` (default): title body-m 15px, description body-s 13px, icon 18px, padding 16/12.
+ * `lg`: title heading-xs 17px, description body-m 15px, icon 20px, padding 20/16, dismiss button md —
+ * for the main message of a wide product page, where 13px text reads smaller than everything around it.
+ */
+export type AlertSize = 'md' | 'lg';
+
 // Ghost action buttons sit on the tinted fill, so they take the on-tonal
 // text (plain text-{tone} was 3.72:1 for warning in dark).
 const TONE_CLASS: Record<AlertTone, string> = {
@@ -74,6 +81,8 @@ export interface AlertProps extends React.ComponentProps<'div'> {
   shadow?: boolean;
   /** Announce as a live region when mounted dynamically. Omit for static banners. */
   live?: 'polite' | 'assertive';
+  /** Text and spacing scale. See `AlertSize`. Default `'md'`. Use `size="md"` buttons in `AlertActions` with `lg`. */
+  size?: AlertSize;
   dismissible?: boolean;
   dismissLabel?: string;
   onDismiss?: () => void;
@@ -83,6 +92,7 @@ export function Alert({
   className,
   tone = 'neutral',
   indicator = 'none',
+  size = 'md',
   shadow = false,
   live,
   dismissible = false,
@@ -100,22 +110,25 @@ export function Alert({
   return (
     <div
       ref={iconsRef}
+      data-alert-size={size}
       role={live === 'assertive' ? 'alert' : live === 'polite' ? 'status' : undefined}
       className={cn(
         // Grid, not a flex row: title, description and actions stack in one
         // column (a row put a bare title and description side by side, Prose
         // story); a leading icon gets its own column and spans the rows.
-        'relative grid grid-cols-[minmax(0,1fr)] gap-x-2 rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid px-4 py-3',
+        'relative grid grid-cols-[minmax(0,1fr)] rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid',
+        size === 'lg' ? 'gap-x-3 px-5 py-4' : 'gap-x-2 px-4 py-3',
         // Inside a Card: a step less round than the card (xl), not as round
         // as it (nested corners, 2026-11-14).
         '[[data-slot=card]_&]:rounded-[var(--size-border-radius-border-radius-xl)]',
         // The stripe is left out: an absolute child with a grid column takes that
         // column as its box, so the stripe sat beside the text, not on the edge.
         'has-[>svg]:grid-cols-[auto_minmax(0,1fr)] [&>svg]:row-span-4 has-[>svg]:[&>:not(svg):not([data-alert-stripe])]:col-start-2',
-        'font-body text-body-s [&>svg]:size-[1.125rem] [&>svg]:mt-px [&>svg]:shrink-0',
+        'font-body [&>svg]:mt-px [&>svg]:shrink-0',
+        size === 'lg' ? 'text-body-m [&>svg]:size-5' : 'text-body-s [&>svg]:size-[1.125rem]',
         TONE_CLASS[tone],
         shadow && 'shadow-elevation-sm',
-        dismissible && 'pe-10',
+        dismissible && (size === 'lg' ? 'pe-14' : 'pe-10'),
         className,
       )}
       {...props}
@@ -133,10 +146,10 @@ export function Alert({
           appearance="ghost"
           tone={TONE_TO_BUTTON_TONE[tone]}
           iconOnly
-          size="sm"
+          size={size === 'lg' ? 'md' : 'sm'}
           aria-label={dismissLabel}
           onClick={onDismiss}
-          className={cn('absolute end-2 top-2', "max-sm:after:absolute max-sm:after:-inset-2 max-sm:after:content-['']", DISMISS_STATE_CLASS[tone])}
+          className={cn(size === 'lg' ? 'absolute end-3 top-3' : 'absolute end-2 top-2', "max-sm:after:absolute max-sm:after:-inset-2 max-sm:after:content-['']", DISMISS_STATE_CLASS[tone])}
           leftIcon={<Xmark />}
         />
       )}
@@ -145,11 +158,11 @@ export function Alert({
 }
 
 export function AlertTitle({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div className={cn('font-semibold text-body-m', className)} {...props} />;
+  return <div className={cn('font-semibold text-body-m [[data-alert-size=lg]_&]:text-heading-xs', className)} {...props} />;
 }
 
 export function AlertDescription({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-alert-description className={cn('mt-0.5 text-body-s [&_p]:leading-[var(--size-size20)]', className)} {...props} />;
+  return <div data-alert-description className={cn('mt-0.5 text-body-s [&_p]:leading-[var(--size-size20)] [[data-alert-size=lg]_&]:mt-1 [[data-alert-size=lg]_&]:text-body-m', className)} {...props} />;
 }
 
 /** The row of buttons/links under the body. */
