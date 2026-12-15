@@ -1,5 +1,14 @@
 # @theya/shadcn
 
+## 0.11.0
+
+### Minor Changes
+
+- 4e4d057: Alert takes `size` — `'md'` (the default; title body-m 15px, description body-s 13px, icon 18px) or `'lg'` (title heading-xs 17px, description body-m 15px, icon 20px, padding 20/16, dismiss button md) for the main message of a wide product page. New story Large.
+- 4ec6ec5: Landing block patterns, batch 5: Patterns: Landing/Blocks/Team (portrait grid, large cards, founder spotlight, avatars in a row, directory with search), About (mission and photo, values, story by year, photo collage, portrait and biography), Contact (contacts and a form, channel cards, form and FAQ, offices with people, contacts and a map, "what do you need" chips, book a call), Stats (row, tiles, numbers beside a photo, one huge number, bars and charts) and Bento (one large tile, product fragments, with numbers, alternating rows, feature cards, tabs per feature). DEMO_TEAM added to the landing demo data, with ten Unsplash portraits (team-01…10) and their face crops; five Unsplash office photos (office-01…05, brand marks blurred) replace the old office photos in about, stats, testimonials and the hero split.
+- 7daaf81: Landing: data-fit="screen" makes a display section one window tall, content centred, type and padding from the -fit tokens (a sticky header subtracts itself with --site-header-height). Applied to presentational schemes (CTA statement, card on a gradient, app download; one quote; one huge number; mission and photo; portrait and biography; founder spotlight) and the split and big-type first screens. New landing flourishes (Patterns: Landing/Flourishes): SectionEdge, BackdropWord, TickerStrip, Doodle. LANDING.md section 5b.
+- 4e4d057: PageHeader takes `size` — `'s'` (heading-s 20px, icon 24px; the default, so existing screens don't change), `'m'` (heading-m 24px, icon 28px) or `'l'` (heading-l 28px, icon 32px) — independent of the heading level `as`. The description follows: body-s 13px at `'s'`, body-m 15px at `'m'` and `'l'`, so the page keeps its text pair. New story Sizes.
+
 ## 0.10.0
 
 ### Minor Changes
