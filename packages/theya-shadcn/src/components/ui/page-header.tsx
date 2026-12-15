@@ -37,10 +37,21 @@ export interface PageHeaderProps extends Omit<React.ComponentProps<'div'>, 'titl
   /** A second action row tied to the description/content — always below it, outside the actions-centering row. */
   contentActions?: ReactNode;
   as?: 'h1' | 'h2' | 'h3';
+  /**
+   * Visual size of the title, independent of `as` (the heading level).
+   * `s` = heading-s 20px (default, sections and dense pages), `m` = heading-m 24px,
+   * `l` = heading-l 28px (page titles on wide product screens). The icon scales with it.
+   */
+  size?: PageHeaderSize;
   children?: ReactNode;
 }
 
-export function PageHeader({ title, icon, tags, description, breadcrumb, actions, contentActions, as: Heading = 'h1', className, children, ...props }: PageHeaderProps) {
+export type PageHeaderSize = 's' | 'm' | 'l';
+
+const TITLE_SIZE: Record<PageHeaderSize, string> = { s: 'text-heading-s', m: 'text-heading-m', l: 'text-heading-l' };
+const ICON_SIZE: Record<PageHeaderSize, string> = { s: '[&_svg]:size-6', m: '[&_svg]:size-7', l: '[&_svg]:size-8' };
+
+export function PageHeader({ title, icon, tags, description, breadcrumb, actions, contentActions, as: Heading = 'h1', size = 's', className, children, ...props }: PageHeaderProps) {
   return (
     <div data-slot="page-header" className={cn('flex flex-col gap-4', className)} {...props}>
       {breadcrumb && (
@@ -53,11 +64,11 @@ export function PageHeader({ title, icon, tags, description, breadcrumb, actions
         <div className="flex min-w-0 flex-col">
           <div className="flex min-w-0 items-center gap-2">
             {icon && (
-              <span aria-hidden="true" className="shrink-0 text-[var(--color-icon-icon-subtle)] [&_svg]:size-6">
+              <span aria-hidden="true" className={cn('shrink-0 text-[var(--color-icon-icon-subtle)]', ICON_SIZE[size])}>
                 {icon}
               </span>
             )}
-            <Heading className="min-w-0 break-words font-body text-heading-s font-semibold text-[var(--color-text-text)]">{title}</Heading>
+            <Heading className={cn('min-w-0 break-words font-body font-semibold text-[var(--color-text-text)]', TITLE_SIZE[size])}>{title}</Heading>
           </div>
           {tags && <div data-slot="page-header-tags" className="mt-4 flex flex-wrap items-center gap-1">{tags}</div>}
           {description && <p data-slot="page-header-description" className={cn('max-w-[540px] font-body text-body-s text-[var(--color-text-text-subtler)]', tags ? 'mt-3' : 'mt-1')}>{description}</p>}

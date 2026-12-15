@@ -9962,7 +9962,7 @@
       "name": "PageHeader",
       "title": "Layout/PageHeader",
       "axe": {
-        "stories": 12,
+        "stories": 13,
         "themes": [
           "light",
           "dark"

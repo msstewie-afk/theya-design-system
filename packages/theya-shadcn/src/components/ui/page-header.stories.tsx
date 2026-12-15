@@ -28,6 +28,7 @@ const meta: Meta<typeof PageHeader> = {
     title: { control: 'text', description: 'Page heading text.' },
     description: { control: 'text', description: "Supporting line below the title. Capped at 540px so a long line wraps for readability." },
     as: { control: 'inline-radio', options: ['h1', 'h2', 'h3'], description: 'Heading element rendered for the title.' },
+    size: { control: 'inline-radio', options: ['s', 'm', 'l'], description: 'Visual size of the title: s = heading-s 20px (default), m = heading-m 24px, l = heading-l 28px. Independent of `as`; the icon scales with it.' },
     icon: { control: false, description: "Leading icon beside the title. Plain — no chip/circle background, sized to the title's own scale." },
     tags: { control: false, description: 'Row of tags/chips below the title, above the description.' },
     breadcrumb: { control: false, description: 'Content above the title — typically a Breadcrumb.' },
@@ -191,6 +192,19 @@ export const WithIcon: Story = {
     icon: <MediaImage />,
     description: undefined,
   },
+};
+
+/** The three title sizes. `size` is visual only — the heading level still comes
+ * from `as`. Use `s` for sections and dense pages, `m` or `l` for the page title
+ * on wide product screens, so it stays above the page's key numbers. */
+export const Sizes: Story = {
+  render: (args) => (
+    <div className="flex flex-col gap-8">
+      {(['s', 'm', 'l'] as const).map((size) => (
+        <PageHeader key={size} {...args} size={size} icon={<MediaImage />} title={`Galleries · size ${size}`} />
+      ))}
+    </div>
+  ),
 };
 
 /** A row of tags below the title, above the description — small static
