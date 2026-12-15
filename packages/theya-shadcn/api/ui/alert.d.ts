@@ -3,16 +3,18 @@
 
 export type AlertTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
 export type AlertIndicator = 'none' | 'stripe';
+export type AlertSize = 'md' | 'lg';
 export interface AlertProps extends React.ComponentProps<'div'> {
     tone?: AlertTone;
     indicator?: AlertIndicator;
     shadow?: boolean;
     live?: 'polite' | 'assertive';
+    size?: AlertSize;
     dismissible?: boolean;
     dismissLabel?: string;
     onDismiss?: () => void;
 }
-export declare function Alert({ className, tone, indicator, shadow, live, dismissible, dismissLabel, onDismiss, children, ...props }: AlertProps): import("react").JSX.Element;
+export declare function Alert({ className, tone, indicator, size, shadow, live, dismissible, dismissLabel, onDismiss, children, ...props }: AlertProps): import("react").JSX.Element;
 export declare function AlertTitle({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 export declare function AlertDescription({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 export declare function AlertActions({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
@@ -22,4 +24,5 @@ export declare function AlertActions({ className, ...props }: React.ComponentPro
 // Alert.dismissible = false
 // Alert.indicator = none
 // Alert.shadow = false
+// Alert.size = md
 // Alert.tone = neutral

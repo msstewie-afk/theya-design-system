@@ -15,7 +15,7 @@ export const alertGuidelines: ComponentGuidelines = {
     { text: 'A decision that blocks the page', instead: 'AlertDialog' },
   ],
   anatomy: [
-    { part: 'Container', description: <><C>tone</C>, optional <C>indicator="stripe"</C>.</> },
+    { part: 'Container', description: <><C>tone</C>, optional <C>indicator="stripe"</C>; <C>size</C> md (default) or lg for the main message of a wide page.</> },
     { part: 'Icon', description: 'the first child; matches the tone.' },
     { part: 'Title', description: 'what happened.' },
     { part: 'Description', optional: true, description: 'what to do about it.' },

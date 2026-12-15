@@ -122,7 +122,7 @@ Docs: ./?path=/docs/status-feedback-alert--docs
 
 **Anatomy**
 
-- Container: `tone`, optional `indicator="stripe"`.
+- Container: `tone`, optional `indicator="stripe"`; `size` md (default) or lg for the main message of a wide page.
 - Icon: the first child; matches the tone.
 - Title: what happened.
 - Description (optional): what to do about it.
@@ -137,6 +137,7 @@ Docs: ./?path=/docs/status-feedback-alert--docs
 - `live?`: `"assertive" | "polite"` — Announce as a live region when mounted dynamically. Omit for static banners.
 - `onDismiss?`: `(() => void)`
 - `shadow?`: `boolean`, default `false` — Adds `shadow-elevation-sm`. Off by default — an inline banner usually sits flush in
+- `size?`: `"md" | "lg"`, default `md` — Text and spacing scale. See `AlertSize`. Default `'md'`. Use `size="md"` buttons in `AlertActions` with `lg`.
 - `tone?`: `"neutral" | "info" | "success" | "warning" | "danger"`, default `neutral`
 
 Also accepts the props of: HTMLAttributes.
