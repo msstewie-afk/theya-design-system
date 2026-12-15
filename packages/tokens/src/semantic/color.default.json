@@ -436,7 +436,7 @@
           "value": "{color.yellow.yellow-300}"
         },
         "bg-warning-status": {
-          "value": "{color.yellow.yellow-300}"
+          "value": "{color.yellow.yellow-400}"
         },
         "bg-warning-hover": {
           "value": "{color.yellow.yellow-400}"
