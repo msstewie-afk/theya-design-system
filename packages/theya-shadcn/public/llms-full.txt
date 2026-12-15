@@ -6554,7 +6554,7 @@ Docs: ./?path=/docs/layout-pageheader--docs
 
 **Anatomy**
 
-- Title: h1 by default (`as` h2/h3 for sections); `size` s/m/l sets its visual size (20/24/28px) apart from the level; optional `icon` and `tags`.
+- Title: h1 by default (`as` h2/h3 for sections); `size` s/m/l sets its visual size (20/24/28px) apart from the level — the description follows (13px at s, 15px at m and l); optional `icon` and `tags`.
 - Description (optional): one or two lines.
 - Actions (optional): right-aligned on the top row: one primary, maybe one secondary.
 - Breadcrumb / meta (optional): `breadcrumb`, `children` for meta rows.

@@ -13,7 +13,7 @@ export const pageHeaderGuidelines: ComponentGuidelines = {
     { text: 'Sub-sections inside a page', instead: 'a heading, or PageHeader with as="h2"' },
   ],
   anatomy: [
-    { part: 'Title', description: <>h1 by default (<C>as</C> h2/h3 for sections); <C>size</C> s/m/l sets its visual size (20/24/28px) apart from the level; optional <C>icon</C> and <C>tags</C>.</> },
+    { part: 'Title', description: <>h1 by default (<C>as</C> h2/h3 for sections); <C>size</C> s/m/l sets its visual size (20/24/28px) apart from the level — the description follows (13px at s, 15px at m and l); optional <C>icon</C> and <C>tags</C>.</> },
     { part: 'Description', optional: true, description: 'one or two lines.' },
     { part: 'Actions', optional: true, description: 'right-aligned on the top row: one primary, maybe one secondary.' },
     { part: 'Breadcrumb / meta', optional: true, description: <><C>breadcrumb</C>, <C>children</C> for meta rows.</> },

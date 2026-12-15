@@ -21,7 +21,7 @@
   "anatomy": [
     {
       "part": "Title",
-      "description": "h1 by default (`as` h2/h3 for sections); `size` s/m/l sets its visual size (20/24/28px) apart from the level; optional `icon` and `tags`."
+      "description": "h1 by default (`as` h2/h3 for sections); `size` s/m/l sets its visual size (20/24/28px) apart from the level — the description follows (13px at s, 15px at m and l); optional `icon` and `tags`."
     },
     {
       "part": "Description",
@@ -114,7 +114,7 @@
           ],
           "required": false,
           "default": "s",
-          "description": "Visual size of the title, independent of `as` (the heading level).\n`s` = heading-s 20px (default, sections and dense pages), `m` = heading-m 24px,\n`l` = heading-l 28px (page titles on wide product screens). The icon scales with it."
+          "description": "Visual size of the title, independent of `as` (the heading level).\n`s` = heading-s 20px (default, sections and dense pages), `m` = heading-m 24px,\n`l` = heading-l 28px (page titles on wide product screens). The icon scales with it, and the\ndescription steps up from body-s 13px (s) to body-m 15px (m, l) to keep the page's text pair."
         },
         {
           "name": "tags",

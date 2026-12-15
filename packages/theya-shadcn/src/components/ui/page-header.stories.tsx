@@ -28,7 +28,7 @@ const meta: Meta<typeof PageHeader> = {
     title: { control: 'text', description: 'Page heading text.' },
     description: { control: 'text', description: "Supporting line below the title. Capped at 540px so a long line wraps for readability." },
     as: { control: 'inline-radio', options: ['h1', 'h2', 'h3'], description: 'Heading element rendered for the title.' },
-    size: { control: 'inline-radio', options: ['s', 'm', 'l'], description: 'Visual size of the title: s = heading-s 20px (default), m = heading-m 24px, l = heading-l 28px. Independent of `as`; the icon scales with it.' },
+    size: { control: 'inline-radio', options: ['s', 'm', 'l'], description: 'Visual size of the title: s = heading-s 20px (default), m = heading-m 24px, l = heading-l 28px. Independent of `as`; the icon scales with it (24/28/32), and the description steps up from 13px (s) to 15px (m, l).' },
     icon: { control: false, description: "Leading icon beside the title. Plain — no chip/circle background, sized to the title's own scale." },
     tags: { control: false, description: 'Row of tags/chips below the title, above the description.' },
     breadcrumb: { control: false, description: 'Content above the title — typically a Breadcrumb.' },

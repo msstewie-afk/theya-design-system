@@ -40,7 +40,8 @@ export interface PageHeaderProps extends Omit<React.ComponentProps<'div'>, 'titl
   /**
    * Visual size of the title, independent of `as` (the heading level).
    * `s` = heading-s 20px (default, sections and dense pages), `m` = heading-m 24px,
-   * `l` = heading-l 28px (page titles on wide product screens). The icon scales with it.
+   * `l` = heading-l 28px (page titles on wide product screens). The icon scales with it, and the
+   * description steps up from body-s 13px (s) to body-m 15px (m, l) to keep the page's text pair.
    */
   size?: PageHeaderSize;
   children?: ReactNode;
@@ -50,6 +51,8 @@ export type PageHeaderSize = 's' | 'm' | 'l';
 
 const TITLE_SIZE: Record<PageHeaderSize, string> = { s: 'text-heading-s', m: 'text-heading-m', l: 'text-heading-l' };
 const ICON_SIZE: Record<PageHeaderSize, string> = { s: '[&_svg]:size-6', m: '[&_svg]:size-7', l: '[&_svg]:size-8' };
+// Description keeps the page's text pair (Maria, 15.12): s pairs 15/13, m and l sit on pages set in 17/15, so 15.
+const DESCRIPTION_SIZE: Record<PageHeaderSize, string> = { s: 'text-body-s', m: 'text-body-m', l: 'text-body-m' };
 
 export function PageHeader({ title, icon, tags, description, breadcrumb, actions, contentActions, as: Heading = 'h1', size = 's', className, children, ...props }: PageHeaderProps) {
   return (
@@ -71,7 +74,7 @@ export function PageHeader({ title, icon, tags, description, breadcrumb, actions
             <Heading className={cn('min-w-0 break-words font-body font-semibold text-[var(--color-text-text)]', TITLE_SIZE[size])}>{title}</Heading>
           </div>
           {tags && <div data-slot="page-header-tags" className="mt-4 flex flex-wrap items-center gap-1">{tags}</div>}
-          {description && <p data-slot="page-header-description" className={cn('max-w-[540px] font-body text-body-s text-[var(--color-text-text-subtler)]', tags ? 'mt-3' : 'mt-1')}>{description}</p>}
+          {description && <p data-slot="page-header-description" className={cn('max-w-[540px] font-body text-[var(--color-text-text-subtler)]', DESCRIPTION_SIZE[size], tags ? 'mt-3' : 'mt-1')}>{description}</p>}
         </div>
         {!breadcrumb && actions && <div data-slot="page-header-actions" className="flex flex-wrap items-center gap-1 sm:shrink-0">{actions}</div>}
       </div>
