@@ -434,6 +434,10 @@
       }
     },
     "gray-a": {
+      "gray-a050": {
+        "value": "rgba(249, 249, 254, 0.05)",
+        "comment": "5% white on dark: a tonal strip lighter than hover (dark bg-neutral-subtler, Мария 15.12.2026)."
+      },
       "gray-a100": {
         "value": "rgba(249, 249, 254, 0.1)"
       },

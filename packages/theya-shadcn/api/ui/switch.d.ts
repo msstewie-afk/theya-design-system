@@ -5,7 +5,7 @@ import type { ComponentPropsWithoutRef, ReactNode } from 'react';
 import * as SwitchPrimitive from '@radix-ui/react-switch';
 import { type VariantProps } from 'class-variance-authority';
 declare const switchVariants: (props?: ({
-    tone?: "warning" | "danger" | "primary" | null | undefined;
+    tone?: "warning" | "primary" | "danger" | null | undefined;
 } & import("class-variance-authority/types").ClassProp) | undefined) => string;
 export interface SwitchProps extends ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>, VariantProps<typeof switchVariants> {
     label?: ReactNode;

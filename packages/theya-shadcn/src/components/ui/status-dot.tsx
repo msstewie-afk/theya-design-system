@@ -63,6 +63,7 @@ export interface StatusDotProps extends Omit<React.ComponentProps<'span'>, 'chil
   inverse?: boolean;
 }
 
+// 8px (was 7, off the 4px grid; Мария 15.12.2026): with a 12px gap the label starts on a 20px edge.
 export function StatusDot({ className, tone = 'neutral', inverse = false, ...props }: StatusDotProps) {
-  return <span data-slot="status-dot" role="presentation" className={cn('inline-block size-[0.4375rem] shrink-0 rounded-full', inverse ? TONE_CLASS_INVERSE[tone] : TONE_CLASS[tone], className)} {...props} />;
+  return <span data-slot="status-dot" role="presentation" className={cn('inline-block size-2 shrink-0 rounded-full', inverse ? TONE_CLASS_INVERSE[tone] : TONE_CLASS[tone], className)} {...props} />;
 }

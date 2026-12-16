@@ -17,8 +17,8 @@ export const statusDotGuidelines: ComponentGuidelines = {
       do: {
         example: (
           <div className="flex flex-col gap-2 text-body-s">
-            <span className="inline-flex items-center gap-2"><StatusDot tone="success" />Running</span>
-            <span className="inline-flex items-center gap-2"><StatusDot tone="danger" />Stopped</span>
+            <span className="inline-flex items-center gap-3"><StatusDot tone="success" />Running</span>
+            <span className="inline-flex items-center gap-3"><StatusDot tone="danger" />Stopped</span>
           </div>
         ),
         caption: 'The word says the state; the dot helps scanning.',
@@ -26,8 +26,8 @@ export const statusDotGuidelines: ComponentGuidelines = {
       dont: {
         example: (
           <div className="flex flex-col gap-2 text-body-s">
-            <span className="inline-flex items-center gap-2"><StatusDot tone="success" />web-01</span>
-            <span className="inline-flex items-center gap-2"><StatusDot tone="danger" />web-02</span>
+            <span className="inline-flex items-center gap-3"><StatusDot tone="success" />web-01</span>
+            <span className="inline-flex items-center gap-3"><StatusDot tone="danger" />web-02</span>
           </div>
         ),
         caption: 'Color alone: not everyone can tell these two apart.',
