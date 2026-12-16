@@ -149,10 +149,10 @@ export function ChartTooltipBox({
         <div className="flex flex-col gap-0.5">
           {rows.map((r) => (
             <div key={r.key} className="flex items-center gap-2 font-body text-body-xs">
-              {r.color ? (
+              {r.color && r.kind !== 'line' ? (
                 <span className="inline-block size-2 shrink-0 rounded-[var(--size-border-radius-border-radius-sm)]" style={{ background: r.color }} />
               ) : (
-                r.index !== undefined && <SeriesKey index={r.index} kind={r.kind ?? 'line'} size={8} />
+                r.index !== undefined && <SeriesKey index={r.index} kind={r.kind ?? 'line'} size={8} color={r.color} />
               )}
               {r.name !== undefined && <span className="text-[var(--color-text-text-subtler)]">{r.name}</span>}
               <span className="ms-auto font-semibold tabular-nums text-[var(--color-text-text)]">{r.value}</span>
