@@ -119,7 +119,8 @@
             "info",
             "success",
             "warning",
-            "danger"
+            "danger",
+            "primary"
           ],
           "required": false,
           "default": "neutral"

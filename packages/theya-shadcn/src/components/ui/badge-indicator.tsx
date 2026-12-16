@@ -14,7 +14,7 @@ import { cn } from '../../lib/utils';
  * CSS vars (see Avatar). Colors stay as Tailwind arbitrary-value classes,
  * which are confirmed to work fine.
  */
-export type BadgeIndicatorTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+export type BadgeIndicatorTone = 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
 export type BadgeIndicatorAppearance = 'filled' | 'outlined';
 export type BadgeIndicatorShape = 'circle' | 'square';
 export type BadgeIndicatorSize = 'sm' | 'md';
@@ -82,6 +82,17 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     outlinedBg: 'bg-[var(--color-bg-secondary-bg-secondary-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-strong)]',
     outlinedText: 'text-[var(--color-text-text-subtler)]',
+  },
+  primary: {
+    // Brand blue for a count within its usual range that should not look disabled
+    // (Мария 15.12.2026, Lumendesk nav "Orders 4"). Light: bg-primary with white,
+    // 5.2:1. Dark: bg-primary is 2.7:1 on the dark nav, so like danger it takes the
+    // lighter icon-primary fill (5.9:1 on #282944) with dark ink (7.6:1).
+    filledBg: 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:bg-[var(--color-icon-icon-primary)]',
+    filledText: 'text-[var(--color-text-text-on-dark)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    outlinedBg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]',
+    outlinedBorder: 'border-[var(--color-border-border-primary)]',
+    outlinedText: 'text-[var(--color-text-text-link-on-tonal)]',
   },
   info: {
     filledBg: 'bg-[var(--color-bg-info-bg-info)]',

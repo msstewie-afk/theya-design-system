@@ -861,7 +861,7 @@ Docs: ./?path=/docs/labels-avatar--docs
 - `separator?`: `boolean`, default `true` — Ring in the surface background color, separating the badge from the
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "sm"`, default `sm`
-- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger"`, default `danger`
+- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary"`, default `danger`
 - `value?`: `ReactNode`
 
 Also accepts the props of: HTMLAttributes, AvatarImageProps, SVGAttributes, ImgHTMLAttributes, AvatarFallbackProps.
@@ -1046,7 +1046,7 @@ Docs: ./?path=/docs/status-feedback-badgeindicator--docs
 - `pulseKey?`: `string | number` — Replays the pulse whenever it changes.
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "sm"`, default `sm`
-- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger"`, default `neutral`
+- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary"`, default `neutral`
 - `value?`: `ReactNode` — Qty/text content, e.g. '5' or '99+'. Ignored when `dot` is set; if `icon` is also set, `icon` wins.
 
 Also accepts the props of: HTMLAttributes.
@@ -9069,8 +9069,8 @@ Also accepts the props of: HTMLAttributes.
 
   ```tsx
   <div className="flex flex-col gap-2 text-body-s">
-    <span className="inline-flex items-center gap-2"><StatusDot tone="success" />Running</span>
-    <span className="inline-flex items-center gap-2"><StatusDot tone="danger" />Stopped</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="success" />Running</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="danger" />Stopped</span>
   </div>
   ```
 
@@ -9078,8 +9078,8 @@ Also accepts the props of: HTMLAttributes.
 
   ```tsx
   <div className="flex flex-col gap-2 text-body-s">
-    <span className="inline-flex items-center gap-2"><StatusDot tone="success" />web-01</span>
-    <span className="inline-flex items-center gap-2"><StatusDot tone="danger" />web-02</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="success" />web-01</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="danger" />web-02</span>
   </div>
   ```
 
