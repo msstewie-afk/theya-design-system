@@ -175,7 +175,9 @@ export function CommandInput({ className, value, onValueChange, ...props }: Comm
   };
 
   return (
-    <div className="flex h-12 items-center gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-4">
+    // ps-5 + gap-3: the search icon sits at 20 from the edge and the text starts at 48,
+    // in line with item icons (8 group + 12 item) and labels (Мария 15.12.2026).
+    <div className="flex h-12 items-center gap-3 border-b border-solid border-[var(--color-border-border-subtler)] ps-5 pe-4">
       <Search width={16} height={16} className="shrink-0 text-[var(--color-icon-icon-subtle)]" aria-hidden="true" />
       <input
         // "search" in name keeps iCloud Passwords from offering credentials
@@ -311,10 +313,12 @@ export function CommandGroup({ className, heading, children, ...props }: Command
     <div
       role="group"
       aria-labelledby={heading != null ? headingId : undefined}
-      className={cn('overflow-hidden p-1 text-[var(--color-text-text)]', '[&:not(:has([data-command-item]))]:hidden', className)}
+      // p-2 and a 2px gap between items; the heading sits 12 below the group top and 8 above
+      // the first item (6 + the 2px gap) — Мария 15.12.2026, tried on the Lumendesk case.
+      className={cn('flex flex-col gap-0.5 overflow-hidden p-2 text-[var(--color-text-text)]', '[&:not(:has([data-command-item]))]:hidden', className)}
       {...props}
     >
-      {heading != null && <div id={headingId} className="px-3 pb-1 pt-2 font-body text-body-xs font-medium uppercase tracking-[0.05em] text-[var(--color-text-text-subtler)]">{heading}</div>}
+      {heading != null && <div id={headingId} className="px-3 pb-1.5 pt-3 font-body text-body-xs font-medium uppercase tracking-[0.05em] text-[var(--color-text-text-subtler)]">{heading}</div>}
       {children}
     </div>
   );
@@ -366,8 +370,9 @@ export function CommandItem({ className, value, keywords, onSelect, disabled, ic
       onMouseEnter={() => !disabled && ctx.setActiveValue(itemValue)}
       onClick={() => !disabled && onSelect?.(value ?? itemValue)}
       className={cn(
-        'relative flex cursor-default select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',
-        'px-3 py-[var(--size-density-density-item-py)] font-body text-body-m text-[var(--color-text-text)] outline-none',
+        // 40px (56 with a description): density padding + 2px; radius lg like other 40px controls; icon gap 12.
+        'relative flex cursor-default select-none items-center gap-3 rounded-[var(--size-border-radius-border-radius-lg)]',
+        'px-3 py-[calc(var(--size-density-density-item-py)+0.125rem)] font-body text-body-m text-[var(--color-text-text)] outline-none',
         // Plain bg fill, matching Select's own dropdown-item highlight convention — no extra ring.
         'data-[highlighted]:bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
         disabled && 'pointer-events-none opacity-50',
