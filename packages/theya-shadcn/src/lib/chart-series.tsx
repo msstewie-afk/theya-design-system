@@ -92,19 +92,19 @@ export function ChartPatternDefs({ prefix, count, cut = 'var(--color-bg-surface-
  * forced-color-adjust-none: in Windows High Contrast the key must keep the
  * colors the SVG series keep, or it can't be matched to them.
  */
-export function SeriesKey({ index, kind, size = 10 }: { index: number; kind: 'square' | 'line' | 'pattern'; size?: number }) {
+export function SeriesKey({ index, kind, size = 10, color }: { index: number; kind: 'square' | 'line' | 'pattern'; size?: number; color?: string }) {
   if (kind === 'square') {
     return (
       <span
         className="inline-block shrink-0 rounded-[var(--size-border-radius-border-radius-sm)] forced-color-adjust-none"
-        style={{ width: size, height: size, background: seriesColor(index) }}
+        style={{ width: size, height: size, background: color ?? seriesColor(index) }}
       />
     );
   }
   if (kind === 'line') {
     return (
       <svg width={16} height={size} viewBox={`0 0 16 ${size}`} aria-hidden="true" className="shrink-0 forced-color-adjust-none">
-        <line x1={1} y1={size / 2} x2={15} y2={size / 2} strokeWidth={2} strokeLinecap="round" strokeDasharray={seriesDash(index)} style={{ stroke: seriesColor(index) }} />
+        <line x1={1} y1={size / 2} x2={15} y2={size / 2} strokeWidth={2} strokeLinecap="round" strokeDasharray={seriesDash(index)} style={{ stroke: color ?? seriesColor(index) }} />
       </svg>
     );
   }

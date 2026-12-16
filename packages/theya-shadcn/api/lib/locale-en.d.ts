@@ -221,6 +221,10 @@ export declare const en: {
         comparison: (n: number, leader: string, value: string) => string;
         range: (first: string, last: string, peak: string, peakLabel: string) => string;
         trends: (names: string, n: number, parts: string) => string;
+        band: (label: string, from: string, to: string) => string;
+        events: (list: string) => string;
+        event: (text: string, at: string) => string;
+        above: (name: string, threshold: string, at: string) => string;
     };
     rangeBrush: {
         label: string;
@@ -1104,6 +1108,10 @@ export declare const enLocale: {
             comparison: (n: number, leader: string, value: string) => string;
             range: (first: string, last: string, peak: string, peakLabel: string) => string;
             trends: (names: string, n: number, parts: string) => string;
+            band: (label: string, from: string, to: string) => string;
+            events: (list: string) => string;
+            event: (text: string, at: string) => string;
+            above: (name: string, threshold: string, at: string) => string;
         };
         rangeBrush: {
             label: string;

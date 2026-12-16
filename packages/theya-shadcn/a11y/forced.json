@@ -6,7 +6,7 @@
     "icon-lost",
     "checked-same"
   ],
-  "date": "2026-12-13",
+  "date": "2026-12-16",
   "components": {
     "AccessTokens": {
       "stories": 3,
@@ -539,7 +539,7 @@
       "findings": []
     },
     "LineChart": {
-      "stories": 5,
+      "stories": 8,
       "errors": 0,
       "findings": []
     },

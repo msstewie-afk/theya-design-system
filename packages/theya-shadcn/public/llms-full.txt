@@ -5500,6 +5500,7 @@ Docs: ./?path=/docs/charts-linechart--docs
 **When to use**
 
 - Several trends over the same time, up to five: downloads against views, this week against last.
+- A dashboard trend with context: a normal band (`band`), what happened when (`events`), where a line left the band (`alertAbove`), and the latest values at the line ends (`endLabels`).
 
 **When not to use**
 
@@ -5509,15 +5510,22 @@ Docs: ./?path=/docs/charts-linechart--docs
 
 **Anatomy**
 
-- Lines: 2 px, smoothed; each series the next chart colour plus its own dash.
+- Lines: 2 px, smoothed; each series the next chart colour plus its own dash, or a semantic `tone` (primary for the series the block is about, neutral for context, danger · warning · success · info).
+- Normal band (optional): a quiet filled range behind the lines (`band`), named in the legend.
+- Event markers (optional): a dashed vertical line with a short label (`events`).
+- Out of range (optional): the part of a line above `alertAbove`, in danger, 3 px, with a dot where it ends.
+- End labels (optional): value and short text at each line end (`endLabels`, `series[].endLabel`), spread so they never overlap; works without the y axis.
 - Legend (optional): repeats each series name next to its key (colour and dash).
 
 **LineChart props**
 
 - `data`: `LineChartPoint[]`
-- `series`: `LineChartSeries[]` — Up to 5 series; each takes the next chart colour.
+- `series`: `LineChartSeries[]` — Up to 5 series; each takes the next chart colour, or its `tone`.
 - `ariaLabel?`: `string` — The takeaway, not "line chart". Without it a summary is built.
+- `band?`: `LineChartBand` — A quiet filled range behind the lines; the legend and summary read "Usual cancellations 0–2".
 - `className?`: `string`
+- `endLabels?`: `boolean`, default `false` — Value and short text at the end of each line, spread so they never overlap.
+- `events?`: `LineChartEvent[]` — Dashed vertical lines with a short label ("web-03 down"), at a point's `label` or `index`.
 - `format?`: `((v: number) => string)`
 - `height?`: `number`, default `260` — Default 260.
 - `labelPrefix?`: `string`, default ``
@@ -5533,6 +5541,8 @@ Docs: ./?path=/docs/charts-linechart--docs
 - One image with a name: write the takeaway. Without one, a summary gives each series' range.
 - Series differ without colour: dashes, repeated in the legend and tooltip (1.4.1). With seriesPatterns off, only the legend tells them apart.
 - The legend is hidden from screen readers; the summary carries it.
+- The built summary also names the band, each event with its point, and where a line went above its alert value; end labels are hidden from screen readers (the summary has the values).
+- Tones are icon tokens (text-subtler for neutral): every line is at least 3:1 against the surface in light and dark. Out of range is not colour-only: the line is thicker and ends with a dot.
 
 ## Link
 
