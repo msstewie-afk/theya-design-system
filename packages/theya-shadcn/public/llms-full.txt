@@ -1034,7 +1034,7 @@ Docs: ./?path=/docs/status-feedback-badgeindicator--docs
 
 **Anatomy**
 
-- Container: 16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone`.
+- Container: 16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone` (`primary` for a count within its usual range that should not look disabled).
 - Content: a short `value`, an `icon`, or nothing with `dot`.
 
 **BadgeIndicator props**

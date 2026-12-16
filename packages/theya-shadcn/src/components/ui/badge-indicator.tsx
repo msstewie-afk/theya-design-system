@@ -85,11 +85,12 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
   },
   primary: {
     // Brand blue for a count within its usual range that should not look disabled
-    // (Мария 15.12.2026, Lumendesk nav "Orders 4"). Light: bg-primary with white,
-    // 5.2:1. Dark: bg-primary is 2.7:1 on the dark nav, so like danger it takes the
+    // (Мария 15.12.2026, Lumendesk nav "Orders 4"). Light: bg-primary with the
+    // brand-aware text-on-primary (white in Theya 5.2:1; dark green in lime 9.5:1,
+    // where white was 1.47:1 — issue #116). Dark: bg-primary is 2.7:1 on the dark nav, so like danger it takes the
     // lighter icon-primary fill (5.9:1 on #282944) with dark ink (7.6:1).
     filledBg: 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:bg-[var(--color-icon-icon-primary)]',
-    filledText: 'text-[var(--color-text-text-on-dark)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledText: 'text-[var(--color-text-text-on-primary)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
     outlinedBg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-primary)]',
     outlinedText: 'text-[var(--color-text-text-link-on-tonal)]',
