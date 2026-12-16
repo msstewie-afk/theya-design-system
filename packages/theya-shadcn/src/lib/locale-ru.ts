@@ -474,6 +474,12 @@ export const ru: TheyaMessages = {
     away: (distance) => `${distance} от вас`,
     cluster: (n) => `${n} ${plural(n, 'место', 'места', 'мест')} здесь — нажмите, чтобы приблизить`,
   },
+  bulletChart: {
+    value: (value, max) => `${value} из ${max}`,
+    target: (target) => `цель ${target}`,
+    projected: (projected) => `прогноз ${projected}`,
+    range: (label) => `в диапазоне «${label}»`,
+  },
   meter: {
     of: (value, max) => `${value} из ${max}`,
     above: (threshold) => `выше порога ${threshold}`,

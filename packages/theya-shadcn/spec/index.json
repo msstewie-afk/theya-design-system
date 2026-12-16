@@ -366,6 +366,28 @@
       "spec": "spec/components/breadcrumb.json"
     },
     {
+      "name": "BulletChart",
+      "file": "ui/bullet-chart",
+      "category": "Charts",
+      "status": "beta",
+      "summary": "How much now, against a target and against last period: month to date against last month, sales against quota.",
+      "instead": [
+        {
+          "when": "How full something is, with limits",
+          "use": "Meter"
+        },
+        {
+          "when": "A trend over time",
+          "use": "LineChart / Sparkline"
+        },
+        {
+          "when": "How far along a running task is",
+          "use": "Progress"
+        }
+      ],
+      "spec": "spec/components/bullet-chart.json"
+    },
+    {
       "name": "Button",
       "file": "ui/button",
       "category": "Actions",
