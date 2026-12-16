@@ -453,6 +453,12 @@ export const en = {
     away: (distance: string) => `${distance} away`,
     cluster: (n: number) => `${n} ${plural(n, 'place', 'places')} here — click to zoom in`,
   },
+  bulletChart: {
+    value: (value: string, max: string) => `${value} of ${max}`,
+    target: (target: string) => `target ${target}`,
+    projected: (projected: string) => `on pace for ${projected}`,
+    range: (label: string) => `in the ${label} range`,
+  },
   meter: {
     of: (value: string, max: string) => `${value} of ${max}`,
     above: (threshold: string) => `above the ${threshold} threshold`,

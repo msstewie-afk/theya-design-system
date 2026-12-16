@@ -460,6 +460,12 @@ export const de: TheyaMessages = {
     away: (distance) => `${distance} entfernt`,
     cluster: (n) => `${n} ${plural(n, 'Ort', 'Orte')} hier – zum Vergrößern klicken`,
   },
+  bulletChart: {
+    value: (value, max) => `${value} von ${max}`,
+    target: (target) => `Ziel ${target}`,
+    projected: (projected) => `Prognose ${projected}`,
+    range: (label) => `im Bereich „${label}“`,
+  },
   meter: {
     of: (value, max) => `${value} von ${max}`,
     above: (threshold) => `über dem Grenzwert ${threshold}`,

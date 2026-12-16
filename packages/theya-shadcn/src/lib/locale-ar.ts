@@ -428,6 +428,12 @@ export const ar: TheyaMessages = {
     away: (distance) => `على بُعد ${distance}`,
     cluster: (n) => `${plural(n, { one: 'مكان واحد', two: 'مكانان', few: 'أماكن', many: 'مكانًا' })} هنا — انقر للتكبير`,
   },
+  bulletChart: {
+    value: (value, max) => `${value} من ${max}`,
+    target: (target) => `الهدف ${target}`,
+    projected: (projected) => `المتوقع ${projected}`,
+    range: (label) => `في نطاق ${label}`,
+  },
   meter: {
     of: (value, max) => `${value} من ${max}`,
     above: (threshold) => `فوق الحد ${threshold}`,

@@ -828,6 +828,12 @@ export declare const en: {
         away: (distance: string) => string;
         cluster: (n: number) => string;
     };
+    bulletChart: {
+        value: (value: string, max: string) => string;
+        target: (target: string) => string;
+        projected: (projected: string) => string;
+        range: (label: string) => string;
+    };
     meter: {
         of: (value: string, max: string) => string;
         above: (threshold: string) => string;
@@ -1710,6 +1716,12 @@ export declare const enLocale: {
             sorted: (name: string, distance: string) => string;
             away: (distance: string) => string;
             cluster: (n: number) => string;
+        };
+        bulletChart: {
+            value: (value: string, max: string) => string;
+            target: (target: string) => string;
+            projected: (projected: string) => string;
+            range: (label: string) => string;
         };
         meter: {
             of: (value: string, max: string) => string;

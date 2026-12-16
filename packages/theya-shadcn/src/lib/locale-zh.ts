@@ -408,6 +408,12 @@ export const zh: TheyaMessages = {
     away: (distance) => `距你 ${distance}`,
     cluster: (n) => `此处有 ${n} 个地点 — 点击放大`,
   },
+  bulletChart: {
+    value: (value, max) => `${value} / ${max}`,
+    target: (target) => `目标 ${target}`,
+    projected: (projected) => `预计 ${projected}`,
+    range: (label) => `处于“${label}”区间`,
+  },
   meter: {
     of: (value, max) => `${value}，共 ${max}`,
     above: (threshold) => `高于阈值 ${threshold}`,

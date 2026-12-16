@@ -1267,6 +1267,83 @@ Also accepts the props of: HTMLAttributes, OlHTMLAttributes, ButtonHTMLAttribute
 - Separators are hidden from screen readers.
 - The ellipsis is a button named “Show N more levels”.
 
+## BulletChart
+
+`import { BulletChart } from '@theya/shadcn/ui/bullet-chart';`
+
+Status: beta · Category: Charts
+Docs: ./?path=/docs/charts-bulletchart--docs
+
+**When to use**
+
+- How much now, against a target and against last period: month to date against last month, sales against quota.
+- A dashboard figure that needs a target tick or a projection (“on pace for”).
+
+**When not to use**
+
+- How full something is, with limits → use Meter
+- A trend over time → use LineChart / Sparkline
+- How far along a running task is → use Progress
+
+**Anatomy**
+
+- Track: the whole scale (`max`), e.g. last month’s total.
+- Value bar: `value` to date; `tone` primary, or success / warning / danger for ahead / at risk / behind.
+- Projection (optional): a lighter, dash-outlined extension to `projected`.
+- Target tick (optional): a line at `target`, e.g. last month by this day.
+- Ranges (optional): 2–3 qualitative zones (`ranges`), labelled under the bar.
+- Figures (optional): up to 3 (`figures`): value on top, label under it.
+
+**BulletChart props**
+
+- `max`: `number` — The track: the whole scale, e.g. last month's total.
+- `value`: `number` — Current value, e.g. this month to date.
+- `ariaLabel?`: `string` — Sentence for screen readers; built from value, max, target, projection and range when omitted.
+- `figures?`: `BulletChartFigure[]` — Up to 3 figures under the bar.
+- `format?`: `NumberFormatOptions`
+- `projected?`: `number` — Projected end value ("on pace for"), drawn as a lighter extension.
+- `ranges?`: `BulletChartRange[]` — 2–3 qualitative zones from 0 upwards.
+- `size?`: `"md" | "sm"`, default `md`
+- `target?`: `number` — Target tick, e.g. last month by this day.
+- `tone?`: `"success" | "warning" | "danger" | "primary"`, default `primary` — Value bar tone: primary (default), or success / warning / danger for ahead / at risk / behind.
+
+Also accepts the props of: HTMLAttributes.
+
+**Do / Don’t**
+
+- Do: The figures say what the tick and the projection mean.
+
+  ```tsx
+  <div className="w-72">
+    <BulletChart
+      value={412}
+      max={829}
+      target={389}
+      projected={913}
+      figures={[
+        { label: 'So far', value: 412 },
+        { label: 'Last month by today', value: 389 },
+        { label: 'On pace for', value: 913 },
+      ]}
+    />
+  </div>
+  ```
+
+- Don’t: A Meter has no target or pace: “412 of 829” says nothing about being ahead.
+
+  ```tsx
+  <div className="w-72">
+    <Meter value={412} max={829} label="Revenue" />
+  </div>
+  ```
+
+
+**Accessibility**
+
+- The bar is `role="img"` with a sentence: value of max, target, projection, range. Pass `ariaLabel` for a better sentence (“December €412,300 so far; November had €389,000 by this day”).
+- Figures stay plain text (a description list), so their values are read as they are shown.
+- Every part is at least 3:1 against the surface in light and dark; the projection is outlined, the target is a line — neither is colour-only.
+
 ## Button
 
 `import { Button } from '@theya/shadcn/ui/button';`
