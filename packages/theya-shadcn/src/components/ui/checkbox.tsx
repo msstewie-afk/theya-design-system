@@ -84,6 +84,10 @@ const checkboxVariants = cva(
           // for a UI-component boundary. border-default (= border-subtle:
           // slate-350 light / slate-400 dark) clears 3:1 in both themes.
           'border-[var(--color-border-border)]',
+          // On a table header's fill (neutral-subtle, #edeef8 light) border-default fell to 2.60:1 (1.4.11, select-all in
+          // DataGrid, issue #107). border-secondary is the next ramp step: 4.06:1 there; in dark it equals border-default.
+          '[[data-slot=table-head]_&]:not-disabled:aria-[checked=false]:border-[var(--color-border-border-secondary)]',
+          '[[data-slot=table-head]_&]:hover:not-disabled:aria-[checked=false]:border-[var(--color-border-border-primary)]',
           'hover:not-disabled:aria-[checked=false]:border-[var(--color-border-border-primary)]',
           // The edge is the primary border: it matches the fill in most themes, and
           // shows where the fill is pale (Lime light #9fe870, 1.47:1 on white).
