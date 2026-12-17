@@ -5,6 +5,7 @@ import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { Check, HelpCircle } from 'iconoir-react';
 import { Chip, ChipRemove } from './chip';
 import { StatusDot } from './status-dot';
+import { TruncatedText } from './truncated-text';
 import { chipGuidelines } from './chip.guidelines';
 import { testOnly } from '../../lib/test-only';
 
@@ -429,7 +430,7 @@ export const LongLabelCut: Story = {
   render: (args) => (
     <div className="w-40">
       <Chip {...args}>
-        <span className="min-w-0 truncate">A very long value that should truncate</span>
+        <TruncatedText className="min-w-0">A very long value that should truncate</TruncatedText>
         <ChipRemove aria-label="Remove value" onClick={() => {}} />
       </Chip>
     </div>

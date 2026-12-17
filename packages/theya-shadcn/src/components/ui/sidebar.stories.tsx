@@ -164,7 +164,7 @@ function AccountLayout() {
                   </Avatar>
                   <span className="min-w-0 flex-1">
                     <TruncatedText className="font-body text-body-m font-medium text-[var(--color-text-text)]">Maria Smith</TruncatedText>
-                    <span className="block truncate font-body text-body-xs text-[var(--color-text-text-subtler)]">Design system specialist</span>
+                    <TruncatedText className="font-body text-body-xs text-[var(--color-text-text-subtler)]">Design system specialist</TruncatedText>
                   </span>
                   <KebabIconHorizontal className="shrink-0 text-[var(--color-text-text)]" />
                 </button>

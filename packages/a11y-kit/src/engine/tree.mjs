@@ -140,7 +140,7 @@ function domRules() {
     const ids = `${el.getAttribute('aria-describedby') || ''} ${el.getAttribute('aria-errormessage') || ''}`.split(/\s+/).filter(Boolean);
     return ids.map((id) => document.getElementById(id)).filter((t) => t && t.textContent.trim());
   };
-  const fields = document.querySelectorAll('input, select, textarea, [role="textbox"], [role="combobox"], [role="checkbox"], [role="radio"], [role="radiogroup"], [role="switch"], [role="listbox"], [role="spinbutton"]');
+  const fields = document.querySelectorAll('input, select, textarea, [role="textbox"], [role="combobox"], [role="checkbox"], [role="radio"], [role="radiogroup"], [role="switch"], [role="listbox"], [role="spinbutton"], [role="slider"], [aria-invalid="true"]');
   for (const field of fields) {
     if (field.closest('[aria-hidden="true"]')) continue;
     if (!visible(field)) continue;
