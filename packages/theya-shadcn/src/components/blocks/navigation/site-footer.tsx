@@ -7,6 +7,7 @@ import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { TextField } from '../../ui/text-field';
+import { FieldErrorIcon } from '../../ui/field-error-icon';
 import { StatusDot } from '../../ui/status-dot';
 
 export interface FooterColumn {
@@ -70,9 +71,12 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
     // A surface panel, not the footer's tinted ground: the field's border is
     // measured against what it sits on, and on the tinted footer it fell
     // under 3:1 (contrast scan 1.4.11, 23.11). On the surface it holds.
+    // Wide: both sides start at the top (the title level with the field's
+    // label). The bottom moves when an error shows, so nothing aligns to it
+    // (Maria, issue #130).
     <section
       aria-labelledby={`${uid}-title`}
-      className="grid gap-6 rounded-[var(--size-border-radius-border-radius-3xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-6 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] @3xl:items-end @3xl:p-8"
+      className="grid gap-6 rounded-[var(--size-border-radius-border-radius-3xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-6 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] @3xl:items-start @3xl:p-8"
     >
       <div className="flex flex-col gap-2">
         <h2 id={`${uid}-title`} className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">
@@ -89,17 +93,27 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
         </p>
         {state !== 'done' && (
           <form ref={formRef} onSubmit={submit} className="flex flex-col gap-2">
-            <div className="flex flex-col gap-2 @md:flex-row @md:items-end">
+            {/* The label sits above the row and the error under it (not inside
+                TextField), so the button lines up with the input itself. */}
+            <label htmlFor={`${uid}-email`} className="flex items-center gap-1 self-start font-body text-[var(--color-text-text)]">
+              Email
+              <span className="leading-none text-[var(--color-text-text-danger)]" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <div className="flex flex-col gap-2 @md:flex-row">
               <div className="min-w-0 flex-1">
                 <TextField
+                  id={`${uid}-email`}
                   name="email"
                   type="email"
                   autoComplete="email"
                   required
-                  label="Email"
                   placeholder="you@company.com"
                   widthSize="full"
-                  error={error}
+                  // true: the red border and aria-invalid; the message is drawn below the row.
+                  error={error ? true : undefined}
+                  aria-describedby={error ? `${uid}-error` : undefined}
                   disabled={state === 'sending'}
                 />
               </div>
@@ -108,7 +122,17 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
                 {action}
               </Button>
             </div>
-            {note && <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{note}</p>}
+            {(error || note) && (
+              <div className="flex flex-col gap-2">
+                {error && (
+                  <div id={`${uid}-error`} className="flex items-start gap-1">
+                    <FieldErrorIcon className="mt-px shrink-0 text-[var(--color-icon-icon-danger)]" />
+                    <span className="font-body text-body-xs font-normal text-[var(--color-text-text-danger)]">{error}</span>
+                  </div>
+                )}
+                {note && <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{note}</p>}
+              </div>
+            )}
           </form>
         )}
       </div>
