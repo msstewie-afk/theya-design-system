@@ -815,8 +815,7 @@
       ],
       "counts": {
         "n/a": 136,
-        "verified": 28,
-        "partial": 1
+        "verified": 29
       },
       "patternCounts": {
         "n/a": 56,
@@ -937,13 +936,12 @@
       ],
       "counts": {
         "n/a": 131,
-        "verified": 32,
-        "untested": 2
+        "verified": 34
       },
       "patternCounts": {
-        "untested": 2,
+        "untested": 1,
         "n/a": 50,
-        "verified": 16
+        "verified": 17
       }
     }
   ],
@@ -1830,7 +1828,22 @@
       },
       "reducedMotion": "none",
       "forcedColors": "global",
-      "screenReader": [],
+      "screenReader": [
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-17",
+          "result": "fail",
+          "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): autocomplete, \"zzqx\" in Search sections. \"No results.\" was published at the first keystroke (2928 ms) and never changed; VoiceOver spoke the typing echo over it. Fixed in 80b3b94 (status next to the field, set after a 500 ms pause)."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-17",
+          "result": "pass",
+          "notes": "Automated run after 80b3b94 (a11y/voiceover, 2026-12-17 20:51): \"No results.\" is spoken at 4005 ms, after the last letter (3522 ms) and the pause."
+        }
+      ],
       "deviations": [
         {
           "criterion": "1.4.11",
@@ -1904,7 +1917,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "untested"
+        "4.1.3": "verified"
       },
       "forcedRun": {
         "stories": 9,
@@ -3884,7 +3897,15 @@
       },
       "reducedMotion": "none",
       "forcedColors": "global",
-      "screenReader": [],
+      "screenReader": [
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-17",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): colorpicker, Hex only. \"zz\" + Enter puts the colour back and \"Enter a hex color: 3 or 6 characters, 0–9 and A–F.\" is spoken (5251 ms)."
+        }
+      ],
       "deviations": [
         {
           "criterion": "3.3.2",
@@ -3951,7 +3972,7 @@
         "3.2.3": "product",
         "3.2.4": "product",
         "3.2.6": "product",
-        "3.3.1": "partial",
+        "3.3.1": "verified",
         "3.3.2": "deviation",
         "3.3.3": "product",
         "3.3.4": "product",
@@ -8826,7 +8847,15 @@
       },
       "reducedMotion": "respected",
       "forcedColors": "component",
-      "screenReader": [],
+      "screenReader": [
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-17",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): mapview. Find near me with a granted location: \"Sorted by distance. Nearest: Pickup · Alvalade, 420 m.\" is spoken (2191 ms)."
+        }
+      ],
       "deviations": [],
       "traits": [
         "colorMeaning",
@@ -8893,7 +8922,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "untested"
+        "4.1.3": "verified"
       },
       "forcedRun": {
         "stories": 6,
@@ -21760,7 +21789,15 @@
       },
       "reducedMotion": "none",
       "forcedColors": "global",
-      "screenReader": [],
+      "screenReader": [
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-17",
+          "result": "pass",
+          "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): sitefooter, Newsletter Error, a second Subscribe: \"This address bounced before. Check it and try again.\" is spoken (2378 ms), and with the field it returns to (invalid, described by the error)."
+        }
+      ],
       "deviations": [],
       "traits": [
         "choice",
@@ -21829,7 +21866,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "untested"
+        "4.1.3": "verified"
       },
       "forcedRun": {
         "stories": 4,

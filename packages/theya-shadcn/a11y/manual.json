@@ -263,6 +263,19 @@
     ],
     "Form": [
       { "at": "VoiceOver", "browser": "Safari 26.6", "date": "2026-10-30", "result": "pass", "notes": "Default: an invalid domain and Tab: the FormMessage error (role=alert) is spoken." }
+    ],
+    "ColorPicker": [
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-17", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): colorpicker, Hex only. \"zz\" + Enter puts the colour back and \"Enter a hex color: 3 or 6 characters, 0–9 and A–F.\" is spoken (5251 ms)." }
+    ],
+    "MapView": [
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-17", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): mapview. Find near me with a granted location: \"Sorted by distance. Nearest: Pickup · Alvalade, 420 m.\" is spoken (2191 ms)." }
+    ],
+    "SiteFooter": [
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-17", "result": "pass", "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): sitefooter, Newsletter Error, a second Subscribe: \"This address bounced before. Check it and try again.\" is spoken (2378 ms), and with the field it returns to (invalid, described by the error)." }
+    ],
+    "Autocomplete": [
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-17", "result": "fail", "notes": "Automated run (a11y/voiceover, 2026-12-17 20:16): autocomplete, \"zzqx\" in Search sections. \"No results.\" was published at the first keystroke (2928 ms) and never changed; VoiceOver spoke the typing echo over it. Fixed in 80b3b94 (status next to the field, set after a 500 ms pause)." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-17", "result": "pass", "notes": "Automated run after 80b3b94 (a11y/voiceover, 2026-12-17 20:51): \"No results.\" is spoken at 4005 ms, after the last letter (3522 ms) and the pause." }
     ]
   },
   "traits": {
