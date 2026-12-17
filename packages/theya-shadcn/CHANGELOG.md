@@ -1,5 +1,17 @@
 # @theya/shadcn
 
+## 0.12.0
+
+### Minor Changes
+
+- 9a53870: BadgeIndicator `tone="primary"` (light: bg-primary + white; dark: icon-primary fill + dark ink, like danger). StatusDot is 8px (was 7px). Dark `bg-neutral-subtler` is 5% white (new primitive `gray-a050`), so a tonal strip is lighter than a hover on it.
+- e37f2f3: New `BulletChart` (target meter): value bar against a track, optional target tick, projection, 2–3 qualitative ranges and a figures row (value on top, label under it), one scale for all parts. `role="img"` with a sentence label (new locale strings `bulletChart.*`); every part ≥ 3:1 against the surface in light and dark.
+- eadb5aa: LineChart for dashboards: `series[].tone` (primary · neutral · danger · warning · success · info), `band` (normal range behind the lines, in the legend), `events` (dashed vertical marker with a label), `series[].alertAbove` (part above the value in danger, 3px, end dot), `endLabels` + `series[].endLabel` (value and text at the line ends, never overlapping). The built summary names the band, events and out-of-range points (new locale strings `chartText.band / events / event / above`). SeriesKey takes an optional `color`.
+
+### Patch Changes
+
+- aba9783: Command: looser list — items 40px (56 with a description), 2px between items, radius lg, icon gap 12, group padding 8, heading 12 above / 8 to the first item; the input row lines up with the items (search icon at 20, text at 48). Font sizes unchanged.
+
 ## 0.11.0
 
 ### Minor Changes
