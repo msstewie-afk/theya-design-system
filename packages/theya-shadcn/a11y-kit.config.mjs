@@ -29,8 +29,6 @@ const config = {
   // Each names its owner and where it is tracked; remove the entry with the fix.
   known: {
     '1.4.10': {
-      SiteHeader: 'agent 1: header overflows 320px by 9px (backlog 21.11)',
-      'Landing page': 'agent 1: the SiteHeader overflow above (backlog 21.11)',
       Hero: 'agent 1: "Split with chips" media overflows 320px (backlog 21.11)',
     },
     // Found by the 3.3.2 pass added 26.11: tracked while the stories get visible labels
