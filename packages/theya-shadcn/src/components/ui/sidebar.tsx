@@ -242,7 +242,8 @@ export function SidebarSection({
     <div className={className} {...props}>
       {label && !collapsed && (
         <div className="flex items-center gap-1 px-2 pb-1.5 pt-4">
-          <span className="min-w-0 flex-1 break-words font-body text-body-s font-semibold uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]">
+          {/* Uppercase section heading in the main text colour, darker than the items (issue #131). */}
+          <span className="min-w-0 flex-1 break-words font-body text-body-s font-semibold uppercase tracking-[0.07em] text-[var(--color-text-text)]">
             {label}
           </span>
           {action}
