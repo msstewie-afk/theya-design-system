@@ -1,5 +1,12 @@
 # @theya/tokens
 
+## 0.11.0
+
+### Minor Changes
+
+- 9a53870: BadgeIndicator `tone="primary"` (light: bg-primary + white; dark: icon-primary fill + dark ink, like danger). StatusDot is 8px (was 7px). Dark `bg-neutral-subtler` is 5% white (new primitive `gray-a050`), so a tonal strip is lighter than a hover on it.
+- eba7367: New Yellow ramp, light steps 400–800 (Мария, 15.12.2026): yellow-400 #de7c00, 500 #c86f00, 600 #a65700, 700 #7b3d00, 800 #552600; 005–300 and 900 unchanged. Light `bg-warning-status` → yellow-400 (3.00:1 on white, was 1.89:1). Light icon-warning / border-warning are brighter, bg-warning-hover / -pressed turn orange.
+
 ## 0.10.1
 
 ### Patch Changes

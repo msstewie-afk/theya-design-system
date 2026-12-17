@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { resetFocus } from '../../../test/keyboard';
+import { resetFocus, tabTo } from '../../../test/keyboard';
 import { testOnly } from '../../../lib/test-only';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { ArrowRight } from 'iconoir-react';
@@ -62,6 +62,32 @@ export const Testimonial: Story = {
   },
 };
 
+/**
+ * The accordion by keyboard (2.1.1, 2.1.2, 2.4.3, 3.2.1): Tab reaches the first question, the arrows
+ * move between questions, Enter / Space open and close one while focus stays on it, and Shift+Tab
+ * goes back. Each question is its own Tab stop (a disclosure list), so Tab walks out after the last.
+ */
+async function faqAccordionKeys(section: HTMLElement) {
+  const qs = within(section).getAllByRole('button');
+  resetFocus();
+  await tabTo(qs[0]);
+  await userEvent.keyboard('{ArrowDown}');
+  await expect(qs[1]).toHaveFocus();
+  await userEvent.keyboard('{End}');
+  await expect(qs[qs.length - 1]).toHaveFocus();
+  await userEvent.keyboard('{Home}{ArrowDown}{Enter}');
+  await expect(qs[1]).toHaveAttribute('aria-expanded', 'true');
+  await expect(within(section).getByText(FAQ[1].answer)).toBeVisible();
+  await expect(qs[1]).toHaveFocus();
+  await userEvent.keyboard(' ');
+  await expect(qs[1]).toHaveAttribute('aria-expanded', 'false');
+  await userEvent.tab({ shift: true });
+  await expect(qs[0]).toHaveFocus();
+  await tabTo(qs[qs.length - 1]);
+  await userEvent.tab();
+  await expect(section.contains(document.activeElement)).toBe(false);
+}
+
 /** The FAQ as an accordion: the heading stays on the start side while the questions open on the end side. */
 export const FaqAccordion: Story = {
   name: 'FAQ, accordion',
@@ -74,6 +100,8 @@ export const FaqAccordion: Story = {
     await userEvent.click(q);
     await expect(q).toHaveAttribute('aria-expanded', 'true');
     await expect(within(section).getByText(/Free for one person/)).toBeVisible();
+    await userEvent.click(q); // close it again for the keyboard pass
+    await faqAccordionKeys(section);
     // Leave no focus ring behind: the story opens at rest, as a reader would see it.
     resetFocus();
   }),
@@ -99,7 +127,7 @@ export const FaqChat: Story = {
   play: testOnly(async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const section = canvas.getByRole('region', { name: 'Questions, answered' });
-    if (section.dataset.variant !== 'chat') return; // narrow viewport: the accordion, tested above
+    if (section.dataset.variant !== 'chat') return faqAccordionKeys(section); // narrow viewport: the accordion
     const tabs = within(section).getAllByRole('tab');
     await expect(tabs).toHaveLength(5);
     await userEvent.click(tabs[2]);
@@ -110,6 +138,32 @@ export const FaqChat: Story = {
     const question = tabs[2].querySelector('span > span')?.textContent ?? '';
     await expect(tabs[2]).toHaveAccessibleName(question);
     await waitFor(() => expect(within(section).getByRole('tabpanel')).toHaveTextContent(/Only you/), { timeout: 2000 });
+
+    // Keyboard (2.1.1, 2.1.2, 2.4.3, 3.2.1): Tab reaches the list at the chosen question, the arrows move
+    // between questions, Enter / Space choose one, and focus stays on the question while the answer appears.
+    resetFocus();
+    await tabTo(tabs[2]);
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(tabs[3]).toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}{ArrowUp}');
+    await expect(tabs[1]).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(tabs[1]).toHaveAttribute('aria-selected', 'true');
+    await waitFor(() => expect(within(section).getByRole('tabpanel')).toHaveTextContent(FAQ[1].answer), { timeout: 2000 });
+    await expect(tabs[1]).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown} ');
+    await expect(tabs[2]).toHaveAttribute('aria-selected', 'true');
+    await expect(tabs[2]).toHaveFocus();
+    // One Tab leaves the list (no stop on every question): to the answer, then on out of the section.
+    await userEvent.tab();
+    await expect(within(section).getByRole('tabpanel')).toHaveFocus();
+    await userEvent.tab();
+    await expect(section.contains(document.activeElement)).toBe(false);
+    // Shift+Tab comes back: the answer, then the chosen question.
+    await userEvent.tab({ shift: true });
+    await expect(within(section).getByRole('tabpanel')).toHaveFocus();
+    await userEvent.tab({ shift: true });
+    await expect(tabs[2]).toHaveFocus();
     // Leave no focus ring behind: the story opens at rest, as a reader would see it.
     resetFocus();
   }),
