@@ -100,6 +100,50 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **No galleries yet.**, row
 - **No galleries yet.**, cell
 
+## Select all in header, wrapped titles (`data-datagrid--header-select-all-wrapped-titles`)
+
+### As rendered
+
+- **Galleries**, table
+- "Galleries" — plain text (no role)
+- (no name), rowgroup
+- **Select all on this page Gallery Open tickets Client since Status**, row
+- **Select all on this page**, column header
+- **Select all on this page**, checkbox
+- **Gallery**, column header
+- **Gallery**, button
+- **Open tickets**, column header
+- **Open tickets**, button
+- **Client since**, column header
+- **Status**, column header
+- **Status**, button
+- **Select Golden hour Golden hour 248 Helios Studio Active**, row
+- **Select Golden hour**, cell
+- **Select Golden hour**, checkbox
+- **Golden hour**, cell
+- **248**, cell
+- **Helios Studio**, cell
+- **Active**, cell
+- **Select First light First light 132 Eos Portraits Active**, row
+- **Select First light**, cell
+- **Select First light**, checkbox
+- **First light**, cell
+- **132**, cell
+- **Eos Portraits**, cell
+- **Select Moonrise over Othrys Moonrise over Othrys 74 Othrys Lodge Paused**, row
+- **Select Moonrise over Othrys**, cell
+- **Select Moonrise over Othrys**, checkbox
+- **Moonrise over Othrys**, cell
+- **74**, cell
+- **Othrys Lodge**, cell
+- **Paused**, cell
+- **Select Blue hour Blue hour 186 Selene Weddings Active**, row
+- **Select Blue hour**, cell
+- **Select Blue hour**, checkbox
+- **Blue hour**, cell
+- **186**, cell
+- **Selene Weddings**, cell
+
 ## Loading (`data-datagrid--loading`)
 
 ### As rendered

@@ -871,17 +871,17 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Friday, December 11th, 2026**, button
 - **Saturday, December 12th, 2026**, gridcell
 - **Saturday, December 12th, 2026**, button
-- **Today, Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
-- **Today, Sunday, December 13th, 2026**, gridcell
-- **Today, Sunday, December 13th, 2026**, button
+- **Sunday, December 13th, 2026 Monday, December 14th, 2026 Tuesday, December 15th, 2026 Wednesday, December 16th, 2026 Today, Thursday, December 17th, 2026 Friday, December 18th, 2026 Saturday, December 19th, 2026**, row
+- **Sunday, December 13th, 2026**, gridcell
+- **Sunday, December 13th, 2026**, button
 - **Monday, December 14th, 2026**, gridcell
 - **Monday, December 14th, 2026**, button
 - **Tuesday, December 15th, 2026**, gridcell
 - **Tuesday, December 15th, 2026**, button
 - **Wednesday, December 16th, 2026**, gridcell
 - **Wednesday, December 16th, 2026**, button
-- **Thursday, December 17th, 2026**, gridcell
-- **Thursday, December 17th, 2026**, button
+- **Today, Thursday, December 17th, 2026**, gridcell
+- **Today, Thursday, December 17th, 2026**, button
 - **Friday, December 18th, 2026**, gridcell
 - **Friday, December 18th, 2026**, button
 - **Saturday, December 19th, 2026**, gridcell
