@@ -33,11 +33,11 @@
     {
       "do": {
         "caption": "The word says the state; the dot helps scanning.",
-        "example": "<div className=\"flex flex-col gap-2 text-body-s\">\n  <span className=\"inline-flex items-center gap-2\"><StatusDot tone=\"success\" />Running</span>\n  <span className=\"inline-flex items-center gap-2\"><StatusDot tone=\"danger\" />Stopped</span>\n</div>"
+        "example": "<div className=\"flex flex-col gap-2 text-body-s\">\n  <span className=\"inline-flex items-center gap-3\"><StatusDot tone=\"success\" />Running</span>\n  <span className=\"inline-flex items-center gap-3\"><StatusDot tone=\"danger\" />Stopped</span>\n</div>"
       },
       "dont": {
         "caption": "Color alone: not everyone can tell these two apart.",
-        "example": "<div className=\"flex flex-col gap-2 text-body-s\">\n  <span className=\"inline-flex items-center gap-2\"><StatusDot tone=\"success\" />web-01</span>\n  <span className=\"inline-flex items-center gap-2\"><StatusDot tone=\"danger\" />web-02</span>\n</div>"
+        "example": "<div className=\"flex flex-col gap-2 text-body-s\">\n  <span className=\"inline-flex items-center gap-3\"><StatusDot tone=\"success\" />web-01</span>\n  <span className=\"inline-flex items-center gap-3\"><StatusDot tone=\"danger\" />web-02</span>\n</div>"
       }
     }
   ],

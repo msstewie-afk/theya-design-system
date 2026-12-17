@@ -436,13 +436,13 @@
           "value": "{color.yellow.yellow-300}"
         },
         "bg-warning-status": {
-          "value": "{color.yellow.yellow-300}"
-        },
-        "bg-warning-hover": {
           "value": "{color.yellow.yellow-400}"
         },
+        "bg-warning-hover": {
+          "value": "{color.orange.orange-300}"
+        },
         "bg-warning-pressed": {
-          "value": "{color.yellow.yellow-500}"
+          "value": "{color.yellow.yellow-400}"
         },
         "bg-warning-subtle": {
           "value": "{color.yellow.yellow-100}"

@@ -349,7 +349,7 @@
           "value": "{color.gray-a.gray-a200}"
         },
         "bg-neutral-subtler": {
-          "value": "{color.gray-a.gray-a100}"
+          "value": "{color.gray-a.gray-a050}"
         },
         "bg-neutral-subtle-hover-2": {
           "value": "{color.gray-a.gray-a300}"

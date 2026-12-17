@@ -137,6 +137,7 @@ const FIGMA = {
   AreaChart: { code: 'AreaChart' },
   DonutChart: { code: 'DonutChart' },
   Sparkline: { code: 'Sparkline' },
+  BulletChart: { code: 'BulletChart' },
   ChartRangeSelection: { code: 'ChartRangeSelection', text: 'wraps a Recharts chart (here AreaChart) and adds drag / keyboard range selection; the band is chart-01 at 16% with a 65% edge.' },
   UsageBar: { code: 'UsageBar' },
   CodeEditor: { code: 'CodeEditor', text: 'header shows with filename / language / copy / clearable; `inverse` darkens only the code area (header stays on the surface). Highlight colors are the code/* tokens.' },

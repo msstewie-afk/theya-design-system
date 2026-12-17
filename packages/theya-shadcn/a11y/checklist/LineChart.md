@@ -11,11 +11,23 @@ Go through every step with the keyboard in VoiceOver + Safari (and NVDA + Chrome
 
 Record the pass in a11y/manual.json (screenReader: reader, browser, date, result).
 
+## Dashboard: band, event, out of range (`charts-linechart--dashboard`)
+
+### As rendered
+
+- (nothing announced)
+
 ## Default Summary (`charts-linechart--default-summary`)
 
 ### As rendered
 
 - (nothing announced)
+
+## End Labels No Axis (`charts-linechart--end-labels-no-axis`)
+
+### As rendered
+
+- **New orders rising to 48 a day; 3 cancellations on the last day.**, image
 
 ## Lines Only (`charts-linechart--lines-only`)
 
@@ -34,6 +46,12 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 ### As rendered
 
 - **Galleries downloaded vs opened across the week; opened runs higher.**, image
+
+## Series Tones (`charts-linechart--series-tones`)
+
+### As rendered
+
+- **New orders over 30 days, rising from 31 to 48; cancellations stay low.**, image
 
 ## Three Lines (`charts-linechart--three-lines`)
 

@@ -155,7 +155,7 @@ export const ru: TheyaMessages = {
   carouselNav: { label: 'Карусель', previous: 'Предыдущий слайд', next: 'Следующий слайд', slides: 'Слайды', goTo: (n: number) => `К слайду ${n}` },
   shortcutsHelp: { title: 'Сочетания клавиш', then: 'затем' },
   codeEditing: { copy: 'Копировать код', label: 'Редактор кода' },
-  chartText: { noData: 'График без данных', comparison: (n: number, leader: string, value: string) => `Сравнение ${n} категорий; впереди ${leader} — ${value}`, range: (first: string, last: string, peak: string, peakLabel: string) => `от ${first} до ${last}, пик ${peak} в точке ${peakLabel}`, trends: (names: string, n: number, parts: string) => `Тренд по ${n} точкам: ${parts}` },
+  chartText: { noData: 'График без данных', comparison: (n: number, leader: string, value: string) => `Сравнение ${n} категорий; впереди ${leader} — ${value}`, range: (first: string, last: string, peak: string, peakLabel: string) => `от ${first} до ${last}, пик ${peak} в точке ${peakLabel}`, trends: (names: string, n: number, parts: string) => `Тренд по ${n} точкам: ${parts}`, band: (label, from, to) => `${label}: ${from}–${to}`, events: (list) => `События: ${list}`, event: (text, at) => `${text} (${at})`, above: (name, threshold, at) => `${name} выше ${threshold}: ${at}` },
   rangeBrush: { label: 'Выберите диапазон', roleDescription: 'выбор диапазона', help: 'Стрелки двигают по категориям, Shift со стрелками растягивает диапазон, Escape очищает.', cleared: 'Выбор очищен', selected: (from: string, to: string) => `Выбрано с ${from} по ${to}` },
   dataGridText: { badges: 'меток', unlimited: 'Без ограничений', selectAllPage: 'Выбрать всё на странице', selectColumn: 'Выбор', selectRow: (name: string) => `Выбрать ${name}`, selectRowGeneric: 'Выбрать строку', actionsColumn: 'Действия', rowActions: (name: string) => `Действия для ${name}`, rowActionsGeneric: 'Действия строки', openRow: (name: string) => `Подробнее о ${name}`, pagination: 'Страницы', previous: 'Назад', next: 'Вперёд', goToPage: (n: number) => `Перейти на страницу ${n}`, selectAll: 'Выбрать всё', selectedCount: (n: number) => `Выбрано: ${n}`, selectionCleared: 'Выделение снято', clearSelection: 'Снять выделение', bulkActions: 'Массовые действия', moreActions: 'Ещё действия' },
   activityHistory: { title: 'Журнал действий', description: 'Все действия в этом аккаунте. Фильтруйте по категории или дате либо ищите по человеку, действию или объекту.', search: 'Поиск событий по человеку, действию или объекту', searchPlaceholder: 'Поиск событий', category: 'Категория', allCategories: 'Все категории', date: 'Дата', anyDate: 'Любая дата', clear: 'Сбросить фильтры', when: 'Когда', event: 'Событие', actor: 'Кто', ip: 'IP-адрес', noMatches: 'Под фильтры ничего не подходит', noMatchesHint: 'Попробуйте другой запрос, категорию или даты.', empty: 'Действий пока нет', emptyHint: 'Здесь появятся действия в этом аккаунте.', loading: 'Загружаем события…', count: (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'событие' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'события' : 'событий'; }, countFiltered: (n: number) => { const m10 = n % 10, m100 = n % 100; return m10 === 1 && m100 !== 11 ? 'событие подходит под фильтры' : m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14) ? 'события подходят под фильтры' : 'событий подходят под фильтры'; } },
@@ -473,6 +473,12 @@ export const ru: TheyaMessages = {
     sorted: (name, distance) => `Отсортировано по расстоянию. Ближайшее: ${name}, ${distance}.`,
     away: (distance) => `${distance} от вас`,
     cluster: (n) => `${n} ${plural(n, 'место', 'места', 'мест')} здесь — нажмите, чтобы приблизить`,
+  },
+  bulletChart: {
+    value: (value, max) => `${value} из ${max}`,
+    target: (target) => `цель ${target}`,
+    projected: (projected) => `прогноз ${projected}`,
+    range: (label) => `в диапазоне «${label}»`,
   },
   meter: {
     of: (value, max) => `${value} из ${max}`,

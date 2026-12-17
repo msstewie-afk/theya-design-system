@@ -30,7 +30,7 @@ const meta = {
     shape: { control: 'inline-radio', options: ['circle', 'square'], description: 'Outer silhouette.' },
     tone: {
       control: 'select',
-      options: ['neutral', 'info', 'success', 'warning', 'danger'],
+      options: ['neutral', 'primary', 'info', 'success', 'warning', 'danger'],
       description: 'Semantic tone.',
     },
     size: { control: 'inline-radio', options: ['sm', 'md'], description: 'Badge size.' },
@@ -56,6 +56,7 @@ export const Intents: Story = {
   render: (args) => (
     <div className="flex flex-wrap items-center gap-3">
       <BadgeIndicator {...args} tone="neutral" />
+      <BadgeIndicator {...args} tone="primary" />
       <BadgeIndicator {...args} tone="info" />
       <BadgeIndicator {...args} tone="success" />
       <BadgeIndicator {...args} tone="warning" />
@@ -71,12 +72,12 @@ export const TypeComparison: Story = {
   render: (args) => (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (
+        {(['neutral', 'primary', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (
           <BadgeIndicator key={tone} {...args} appearance="filled" tone={tone} />
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (
+        {(['neutral', 'primary', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (
           <BadgeIndicator key={tone} {...args} appearance="outlined" tone={tone} />
         ))}
       </div>

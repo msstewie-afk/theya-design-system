@@ -50,7 +50,7 @@ type Story = StoryObj<typeof meta>;
  */
 export const Default: Story = {
   render: (args) => (
-    <span className="inline-flex items-center gap-2 font-body text-body-m text-[var(--color-text-text)]">
+    <span className="inline-flex items-center gap-3 font-body text-body-m text-[var(--color-text-text)]">
       <StatusDot {...args} />
       Running
     </span>
@@ -73,7 +73,7 @@ export const ColorTones: Story = {
   render: () => (
     <ul className="flex flex-col gap-3 font-body text-body-m text-[var(--color-text-text)]">
       {DOT_TONES.map(([tone, label]) => (
-        <li key={tone} className="inline-flex items-center gap-2">
+        <li key={tone} className="inline-flex items-center gap-3">
           <StatusDot tone={tone} />
           {label}
         </li>
@@ -89,19 +89,19 @@ export const Inverse: Story = {
   parameters: { controls: { exclude: ['tone'] } },
   render: () => (
     <ul className="flex flex-col gap-3 rounded-[var(--size-border-radius-border-radius-2xl)] bg-[var(--color-code-bg-inverse)] p-4 font-body text-body-m text-[var(--color-text-text-on-dark)]">
-      <li className="inline-flex items-center gap-2">
+      <li className="inline-flex items-center gap-3">
         <StatusDot tone="success" inverse />
         Running
       </li>
-      <li className="inline-flex items-center gap-2">
+      <li className="inline-flex items-center gap-3">
         <StatusDot tone="warning" inverse />
         Degraded
       </li>
-      <li className="inline-flex items-center gap-2">
+      <li className="inline-flex items-center gap-3">
         <StatusDot tone="danger" inverse />
         Error
       </li>
-      <li className="inline-flex items-center gap-2">
+      <li className="inline-flex items-center gap-3">
         <StatusDot tone="neutral" inverse />
         Suspended
       </li>

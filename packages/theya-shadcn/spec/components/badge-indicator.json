@@ -26,7 +26,7 @@
   "anatomy": [
     {
       "part": "Container",
-      "description": "16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone`."
+      "description": "16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone` (`primary` for a count within its usual range that should not look disabled)."
     },
     {
       "part": "Content",
@@ -119,7 +119,8 @@
             "info",
             "success",
             "warning",
-            "danger"
+            "danger",
+            "primary"
           ],
           "required": false,
           "default": "neutral"

@@ -114,7 +114,7 @@ export const zh: TheyaMessages = {
   carouselNav: { label: '轮播', previous: '上一张', next: '下一张', slides: '幻灯片', goTo: (n: number) => `转到第 ${n} 张` },
   shortcutsHelp: { title: '键盘快捷键', then: '然后' },
   codeEditing: { copy: '复制代码', label: '代码编辑器' },
-  chartText: { noData: '无数据的图表', comparison: (n: number, leader: string, value: string) => `${n} 个类别的比较；${leader} 领先，为 ${value}`, range: (first: string, last: string, peak: string, peakLabel: string) => `从 ${first} 到 ${last}，峰值 ${peak}（${peakLabel}）`, trends: (names: string, n: number, parts: string) => `${n} 个点的趋势：${parts}` },
+  chartText: { noData: '无数据的图表', comparison: (n: number, leader: string, value: string) => `${n} 个类别的比较；${leader} 领先，为 ${value}`, range: (first: string, last: string, peak: string, peakLabel: string) => `从 ${first} 到 ${last}，峰值 ${peak}（${peakLabel}）`, trends: (names: string, n: number, parts: string) => `${n} 个点的趋势：${parts}`, band: (label, from, to) => `${label}：${from}–${to}`, events: (list) => `事件：${list}`, event: (text, at) => `${text}（${at}）`, above: (name, threshold, at) => `${name} 在 ${at} 高于 ${threshold}` },
   rangeBrush: { label: '选择范围', roleDescription: '范围选择', help: '方向键在类别间移动，Shift 加方向键扩展范围，Esc 清除。', cleared: '已清除选择', selected: (from: string, to: string) => `已选择 ${from} 至 ${to}` },
   dataGridText: { badges: '个标签', unlimited: '无限制', selectAllPage: '选择本页全部', selectColumn: '选择', selectRow: (name: string) => `选择 ${name}`, selectRowGeneric: '选择行', actionsColumn: '操作', rowActions: (name: string) => `${name} 的操作`, rowActionsGeneric: '行操作', openRow: (name: string) => `${name} 的详情`, pagination: '分页', previous: '上一页', next: '下一页', goToPage: (n: number) => `转到第 ${n} 页`, selectAll: '全选', selectedCount: (n: number) => `已选择 ${n} 项`, selectionCleared: '已取消选择', clearSelection: '取消选择', bulkActions: '批量操作', moreActions: '更多操作' },
   // TODO(i18n): translate the four pattern namespaces below (English for now).
@@ -407,6 +407,12 @@ export const zh: TheyaMessages = {
     sorted: (name, distance) => `已按距离排序。最近：${name}，${distance}。`,
     away: (distance) => `距你 ${distance}`,
     cluster: (n) => `此处有 ${n} 个地点 — 点击放大`,
+  },
+  bulletChart: {
+    value: (value, max) => `${value} / ${max}`,
+    target: (target) => `目标 ${target}`,
+    projected: (projected) => `预计 ${projected}`,
+    range: (label) => `处于“${label}”区间`,
   },
   meter: {
     of: (value, max) => `${value}，共 ${max}`,

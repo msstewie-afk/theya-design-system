@@ -2,7 +2,7 @@
 // import from "@theya/shadcn/ui/badge-indicator"
 
 import { type ReactNode } from 'react';
-export type BadgeIndicatorTone = 'neutral' | 'info' | 'success' | 'warning' | 'danger';
+export type BadgeIndicatorTone = 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
 export type BadgeIndicatorAppearance = 'filled' | 'outlined';
 export type BadgeIndicatorShape = 'circle' | 'square';
 export type BadgeIndicatorSize = 'sm' | 'md';

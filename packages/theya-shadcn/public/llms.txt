@@ -1,6 +1,6 @@
 # Theya
 
-> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v0.11.0, 164 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
+> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v0.11.0, 165 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
 
 Rules for building UI with Theya:
 
@@ -38,6 +38,7 @@ Full text of every component: [llms-full.txt](llms-full.txt). Machine-readable r
 
 - [AreaChart](./?path=/docs/charts-areachart--docs): One quantity over time where volume matters: gallery views, downloads, storage used.
 - [BarChart](./?path=/docs/charts-barchart--docs): One value compared across categories: storage per studio, exports per day, photos per album.
+- [BulletChart](./?path=/docs/charts-bulletchart--docs) (beta): How much now, against a target and against last period: month to date against last month, sales against quota.
 - [DonutChart](./?path=/docs/charts-donutchart--docs): Parts of one whole, up to 7: storage by file type, plan mix, downloads by source.
 - [LineChart](./?path=/docs/charts-linechart--docs): Several trends over the same time, up to five: downloads against views, this week against last.
 - [RangeBrush](./?path=/docs/charts-rangebrush--docs) (beta): Selecting a range along an ordered X axis to zoom or filter: "show views from Aug 3 to Aug 6".

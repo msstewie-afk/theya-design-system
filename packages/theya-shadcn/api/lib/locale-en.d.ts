@@ -221,6 +221,10 @@ export declare const en: {
         comparison: (n: number, leader: string, value: string) => string;
         range: (first: string, last: string, peak: string, peakLabel: string) => string;
         trends: (names: string, n: number, parts: string) => string;
+        band: (label: string, from: string, to: string) => string;
+        events: (list: string) => string;
+        event: (text: string, at: string) => string;
+        above: (name: string, threshold: string, at: string) => string;
     };
     rangeBrush: {
         label: string;
@@ -828,6 +832,12 @@ export declare const en: {
         away: (distance: string) => string;
         cluster: (n: number) => string;
     };
+    bulletChart: {
+        value: (value: string, max: string) => string;
+        target: (target: string) => string;
+        projected: (projected: string) => string;
+        range: (label: string) => string;
+    };
     meter: {
         of: (value: string, max: string) => string;
         above: (threshold: string) => string;
@@ -1104,6 +1114,10 @@ export declare const enLocale: {
             comparison: (n: number, leader: string, value: string) => string;
             range: (first: string, last: string, peak: string, peakLabel: string) => string;
             trends: (names: string, n: number, parts: string) => string;
+            band: (label: string, from: string, to: string) => string;
+            events: (list: string) => string;
+            event: (text: string, at: string) => string;
+            above: (name: string, threshold: string, at: string) => string;
         };
         rangeBrush: {
             label: string;
@@ -1710,6 +1724,12 @@ export declare const enLocale: {
             sorted: (name: string, distance: string) => string;
             away: (distance: string) => string;
             cluster: (n: number) => string;
+        };
+        bulletChart: {
+            value: (value: string, max: string) => string;
+            target: (target: string) => string;
+            projected: (projected: string) => string;
+            range: (label: string) => string;
         };
         meter: {
             of: (value: string, max: string) => string;

@@ -7,7 +7,8 @@
   "category": "Charts",
   "description": "Several trends over the same time, up to five.",
   "whenToUse": [
-    "Several trends over the same time, up to five: downloads against views, this week against last."
+    "Several trends over the same time, up to five: downloads against views, this week against last.",
+    "A dashboard trend with context: a normal band (`band`), what happened when (`events`), where a line left the band (`alertAbove`), and the latest values at the line ends (`endLabels`)."
   ],
   "whenNotToUse": [
     {
@@ -26,7 +27,27 @@
   "anatomy": [
     {
       "part": "Lines",
-      "description": "2 px, smoothed; each series the next chart colour plus its own dash."
+      "description": "2 px, smoothed; each series the next chart colour plus its own dash, or a semantic `tone` (primary for the series the block is about, neutral for context, danger · warning · success · info)."
+    },
+    {
+      "part": "Normal band",
+      "description": "a quiet filled range behind the lines (`band`), named in the legend.",
+      "optional": true
+    },
+    {
+      "part": "Event markers",
+      "description": "a dashed vertical line with a short label (`events`).",
+      "optional": true
+    },
+    {
+      "part": "Out of range",
+      "description": "the part of a line above `alertAbove`, in danger, 3 px, with a dot where it ends.",
+      "optional": true
+    },
+    {
+      "part": "End labels",
+      "description": "value and short text at each line end (`endLabels`, `series[].endLabel`), spread so they never overlap; works without the y axis.",
+      "optional": true
     },
     {
       "part": "Legend",
@@ -38,7 +59,9 @@
   "a11y": [
     "One image with a name: write the takeaway. Without one, a summary gives each series' range.",
     "Series differ without colour: dashes, repeated in the legend and tooltip (1.4.1). With seriesPatterns off, only the legend tells them apart.",
-    "The legend is hidden from screen readers; the summary carries it."
+    "The legend is hidden from screen readers; the summary carries it.",
+    "The built summary also names the band, each event with its point, and where a line went above its alert value; end labels are hidden from screen readers (the summary has the values).",
+    "Tones are icon tokens (text-subtler for neutral): every line is at least 3:1 against the surface in light and dark. Out of range is not colour-only: the line is thicker and ends with a dot."
   ],
   "components": [
     {
@@ -54,7 +77,7 @@
           "name": "series",
           "type": "LineChartSeries[]",
           "required": true,
-          "description": "Up to 5 series; each takes the next chart colour."
+          "description": "Up to 5 series; each takes the next chart colour, or its `tone`."
         },
         {
           "name": "ariaLabel",
@@ -63,9 +86,28 @@
           "description": "The takeaway, not \"line chart\". Without it a summary is built."
         },
         {
+          "name": "band",
+          "type": "LineChartBand",
+          "required": false,
+          "description": "A quiet filled range behind the lines; the legend and summary read \"Usual cancellations 0–2\"."
+        },
+        {
           "name": "className",
           "type": "string",
           "required": false
+        },
+        {
+          "name": "endLabels",
+          "type": "boolean",
+          "required": false,
+          "default": "false",
+          "description": "Value and short text at the end of each line, spread so they never overlap."
+        },
+        {
+          "name": "events",
+          "type": "LineChartEvent[]",
+          "required": false,
+          "description": "Dashed vertical lines with a short label (\"web-03 down\"), at a point's `label` or `index`."
         },
         {
           "name": "format",
@@ -151,6 +193,18 @@
       {
         "name": "LinesOnly",
         "id": "charts-linechart--lines-only"
+      },
+      {
+        "name": "SeriesTones",
+        "id": "charts-linechart--series-tones"
+      },
+      {
+        "name": "Dashboard",
+        "id": "charts-linechart--dashboard"
+      },
+      {
+        "name": "EndLabelsNoAxis",
+        "id": "charts-linechart--end-labels-no-axis"
       }
     ]
   }

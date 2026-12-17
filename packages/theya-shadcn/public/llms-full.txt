@@ -861,7 +861,7 @@ Docs: ./?path=/docs/labels-avatar--docs
 - `separator?`: `boolean`, default `true` — Ring in the surface background color, separating the badge from the
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "sm"`, default `sm`
-- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger"`, default `danger`
+- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary"`, default `danger`
 - `value?`: `ReactNode`
 
 Also accepts the props of: HTMLAttributes, AvatarImageProps, SVGAttributes, ImgHTMLAttributes, AvatarFallbackProps.
@@ -1034,7 +1034,7 @@ Docs: ./?path=/docs/status-feedback-badgeindicator--docs
 
 **Anatomy**
 
-- Container: 16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone`.
+- Container: 16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone` (`primary` for a count within its usual range that should not look disabled).
 - Content: a short `value`, an `icon`, or nothing with `dot`.
 
 **BadgeIndicator props**
@@ -1046,7 +1046,7 @@ Docs: ./?path=/docs/status-feedback-badgeindicator--docs
 - `pulseKey?`: `string | number` — Replays the pulse whenever it changes.
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "sm"`, default `sm`
-- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger"`, default `neutral`
+- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary"`, default `neutral`
 - `value?`: `ReactNode` — Qty/text content, e.g. '5' or '99+'. Ignored when `dot` is set; if `icon` is also set, `icon` wins.
 
 Also accepts the props of: HTMLAttributes.
@@ -1266,6 +1266,83 @@ Also accepts the props of: HTMLAttributes, OlHTMLAttributes, ButtonHTMLAttribute
 - It’s a `nav` named “Breadcrumb”; the current page has `aria-current="page"`.
 - Separators are hidden from screen readers.
 - The ellipsis is a button named “Show N more levels”.
+
+## BulletChart
+
+`import { BulletChart } from '@theya/shadcn/ui/bullet-chart';`
+
+Status: beta · Category: Charts
+Docs: ./?path=/docs/charts-bulletchart--docs
+
+**When to use**
+
+- How much now, against a target and against last period: month to date against last month, sales against quota.
+- A dashboard figure that needs a target tick or a projection (“on pace for”).
+
+**When not to use**
+
+- How full something is, with limits → use Meter
+- A trend over time → use LineChart / Sparkline
+- How far along a running task is → use Progress
+
+**Anatomy**
+
+- Track: the whole scale (`max`), e.g. last month’s total.
+- Value bar: `value` to date; `tone` primary, or success / warning / danger for ahead / at risk / behind.
+- Projection (optional): a lighter, dash-outlined extension to `projected`.
+- Target tick (optional): a line at `target`, e.g. last month by this day.
+- Ranges (optional): 2–3 qualitative zones (`ranges`), labelled under the bar.
+- Figures (optional): up to 3 (`figures`): value on top, label under it.
+
+**BulletChart props**
+
+- `max`: `number` — The track: the whole scale, e.g. last month's total.
+- `value`: `number` — Current value, e.g. this month to date.
+- `ariaLabel?`: `string` — Sentence for screen readers; built from value, max, target, projection and range when omitted.
+- `figures?`: `BulletChartFigure[]` — Up to 3 figures under the bar.
+- `format?`: `NumberFormatOptions`
+- `projected?`: `number` — Projected end value ("on pace for"), drawn as a lighter extension.
+- `ranges?`: `BulletChartRange[]` — 2–3 qualitative zones from 0 upwards.
+- `size?`: `"md" | "sm"`, default `md`
+- `target?`: `number` — Target tick, e.g. last month by this day.
+- `tone?`: `"success" | "warning" | "danger" | "primary"`, default `primary` — Value bar tone: primary (default), or success / warning / danger for ahead / at risk / behind.
+
+Also accepts the props of: HTMLAttributes.
+
+**Do / Don’t**
+
+- Do: The figures say what the tick and the projection mean.
+
+  ```tsx
+  <div className="w-72">
+    <BulletChart
+      value={412}
+      max={829}
+      target={389}
+      projected={913}
+      figures={[
+        { label: 'So far', value: 412 },
+        { label: 'Last month by today', value: 389 },
+        { label: 'On pace for', value: 913 },
+      ]}
+    />
+  </div>
+  ```
+
+- Don’t: A Meter has no target or pace: “412 of 829” says nothing about being ahead.
+
+  ```tsx
+  <div className="w-72">
+    <Meter value={412} max={829} label="Revenue" />
+  </div>
+  ```
+
+
+**Accessibility**
+
+- The bar is `role="img"` with a sentence: value of max, target, projection, range. Pass `ariaLabel` for a better sentence (“December €412,300 so far; November had €389,000 by this day”).
+- Figures stay plain text (a description list), so their values are read as they are shown.
+- Every part is at least 3:1 against the surface in light and dark; the projection is outlined, the target is a line — neither is colour-only.
 
 ## Button
 
@@ -5500,6 +5577,7 @@ Docs: ./?path=/docs/charts-linechart--docs
 **When to use**
 
 - Several trends over the same time, up to five: downloads against views, this week against last.
+- A dashboard trend with context: a normal band (`band`), what happened when (`events`), where a line left the band (`alertAbove`), and the latest values at the line ends (`endLabels`).
 
 **When not to use**
 
@@ -5509,15 +5587,22 @@ Docs: ./?path=/docs/charts-linechart--docs
 
 **Anatomy**
 
-- Lines: 2 px, smoothed; each series the next chart colour plus its own dash.
+- Lines: 2 px, smoothed; each series the next chart colour plus its own dash, or a semantic `tone` (primary for the series the block is about, neutral for context, danger · warning · success · info).
+- Normal band (optional): a quiet filled range behind the lines (`band`), named in the legend.
+- Event markers (optional): a dashed vertical line with a short label (`events`).
+- Out of range (optional): the part of a line above `alertAbove`, in danger, 3 px, with a dot where it ends.
+- End labels (optional): value and short text at each line end (`endLabels`, `series[].endLabel`), spread so they never overlap; works without the y axis.
 - Legend (optional): repeats each series name next to its key (colour and dash).
 
 **LineChart props**
 
 - `data`: `LineChartPoint[]`
-- `series`: `LineChartSeries[]` — Up to 5 series; each takes the next chart colour.
+- `series`: `LineChartSeries[]` — Up to 5 series; each takes the next chart colour, or its `tone`.
 - `ariaLabel?`: `string` — The takeaway, not "line chart". Without it a summary is built.
+- `band?`: `LineChartBand` — A quiet filled range behind the lines; the legend and summary read "Usual cancellations 0–2".
 - `className?`: `string`
+- `endLabels?`: `boolean`, default `false` — Value and short text at the end of each line, spread so they never overlap.
+- `events?`: `LineChartEvent[]` — Dashed vertical lines with a short label ("web-03 down"), at a point's `label` or `index`.
 - `format?`: `((v: number) => string)`
 - `height?`: `number`, default `260` — Default 260.
 - `labelPrefix?`: `string`, default ``
@@ -5533,6 +5618,8 @@ Docs: ./?path=/docs/charts-linechart--docs
 - One image with a name: write the takeaway. Without one, a summary gives each series' range.
 - Series differ without colour: dashes, repeated in the legend and tooltip (1.4.1). With seriesPatterns off, only the legend tells them apart.
 - The legend is hidden from screen readers; the summary carries it.
+- The built summary also names the band, each event with its point, and where a line went above its alert value; end labels are hidden from screen readers (the summary has the values).
+- Tones are icon tokens (text-subtler for neutral): every line is at least 3:1 against the surface in light and dark. Out of range is not colour-only: the line is thicker and ends with a dot.
 
 ## Link
 
@@ -9069,8 +9156,8 @@ Also accepts the props of: HTMLAttributes.
 
   ```tsx
   <div className="flex flex-col gap-2 text-body-s">
-    <span className="inline-flex items-center gap-2"><StatusDot tone="success" />Running</span>
-    <span className="inline-flex items-center gap-2"><StatusDot tone="danger" />Stopped</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="success" />Running</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="danger" />Stopped</span>
   </div>
   ```
 
@@ -9078,8 +9165,8 @@ Also accepts the props of: HTMLAttributes.
 
   ```tsx
   <div className="flex flex-col gap-2 text-body-s">
-    <span className="inline-flex items-center gap-2"><StatusDot tone="success" />web-01</span>
-    <span className="inline-flex items-center gap-2"><StatusDot tone="danger" />web-02</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="success" />web-01</span>
+    <span className="inline-flex items-center gap-3"><StatusDot tone="danger" />web-02</span>
   </div>
   ```
 

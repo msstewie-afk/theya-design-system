@@ -434,6 +434,10 @@
       }
     },
     "gray-a": {
+      "gray-a050": {
+        "value": "rgba(249, 249, 254, 0.05)",
+        "comment": "5% white on dark: a tonal strip lighter than hover (dark bg-neutral-subtler, Мария 15.12.2026)."
+      },
       "gray-a100": {
         "value": "rgba(249, 249, 254, 0.1)"
       },
@@ -728,19 +732,19 @@
         "value": "#efb300"
       },
       "yellow-400": {
-        "value": "#c7860d"
+        "value": "#de7c00"
       },
       "yellow-500": {
-        "value": "#b36d00"
+        "value": "#c86f00"
       },
       "yellow-600": {
-        "value": "#8e4e00"
+        "value": "#a65700"
       },
       "yellow-700": {
-        "value": "#582800"
+        "value": "#7b3d00"
       },
       "yellow-800": {
-        "value": "#3b1700"
+        "value": "#552600"
       },
       "yellow-900": {
         "value": "#1e0800"

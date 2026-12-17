@@ -140,7 +140,7 @@ export const de: TheyaMessages = {
   carouselNav: { label: 'Karussell', previous: 'Vorherige Folie', next: 'Nächste Folie', slides: 'Folien', goTo: (n: number) => `Zu Folie ${n}` },
   shortcutsHelp: { title: 'Tastenkürzel', then: 'dann' },
   codeEditing: { copy: 'Code kopieren', label: 'Code-Editor' },
-  chartText: { noData: 'Diagramm ohne Daten', comparison: (n: number, leader: string, value: string) => `Vergleich von ${n} Kategorien; vorn liegt ${leader} mit ${value}`, range: (first: string, last: string, peak: string, peakLabel: string) => `von ${first} bis ${last}, Höchstwert ${peak} bei ${peakLabel}`, trends: (names: string, n: number, parts: string) => `Verlauf über ${n} Punkte: ${parts}` },
+  chartText: { noData: 'Diagramm ohne Daten', comparison: (n: number, leader: string, value: string) => `Vergleich von ${n} Kategorien; vorn liegt ${leader} mit ${value}`, range: (first: string, last: string, peak: string, peakLabel: string) => `von ${first} bis ${last}, Höchstwert ${peak} bei ${peakLabel}`, trends: (names: string, n: number, parts: string) => `Verlauf über ${n} Punkte: ${parts}`, band: (label, from, to) => `${label}: ${from}–${to}`, events: (list) => `Ereignisse: ${list}`, event: (text, at) => `${text} (${at})`, above: (name, threshold, at) => `${name} über ${threshold} bei ${at}` },
   rangeBrush: { label: 'Bereich auswählen', roleDescription: 'Bereichsauswahl', help: 'Pfeiltasten bewegen zwischen Kategorien, Umschalt mit Pfeilen erweitert den Bereich, Escape leert ihn.', cleared: 'Auswahl gelöscht', selected: (from: string, to: string) => `Ausgewählt: ${from} bis ${to}` },
   dataGridText: { badges: 'Labels', unlimited: 'Unbegrenzt', selectAllPage: 'Alle auf dieser Seite auswählen', selectColumn: 'Auswahl', selectRow: (name: string) => `${name} auswählen`, selectRowGeneric: 'Zeile auswählen', actionsColumn: 'Aktionen', rowActions: (name: string) => `Aktionen für ${name}`, rowActionsGeneric: 'Zeilenaktionen', openRow: (name: string) => `Details zu ${name}`, pagination: 'Seiten', previous: 'Zurück', next: 'Weiter', goToPage: (n: number) => `Zu Seite ${n}`, selectAll: 'Alle auswählen', selectedCount: (n: number) => `${n} ausgewählt`, selectionCleared: 'Auswahl aufgehoben', clearSelection: 'Auswahl aufheben', bulkActions: 'Sammelaktionen', moreActions: 'Weitere Aktionen' },
   // TODO(i18n): translate the four pattern namespaces below (English for now).
@@ -459,6 +459,12 @@ export const de: TheyaMessages = {
     sorted: (name, distance) => `Nach Entfernung sortiert. Am nächsten: ${name}, ${distance}.`,
     away: (distance) => `${distance} entfernt`,
     cluster: (n) => `${n} ${plural(n, 'Ort', 'Orte')} hier – zum Vergrößern klicken`,
+  },
+  bulletChart: {
+    value: (value, max) => `${value} von ${max}`,
+    target: (target) => `Ziel ${target}`,
+    projected: (projected) => `Prognose ${projected}`,
+    range: (label) => `im Bereich „${label}“`,
   },
   meter: {
     of: (value, max) => `${value} von ${max}`,
