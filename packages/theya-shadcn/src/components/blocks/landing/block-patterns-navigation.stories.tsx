@@ -29,7 +29,7 @@ const noSideScroll = async () => {
 function Page({ children, ground = 'surface' }: { children: ReactNode; ground?: 'surface' | 'photo' }) {
   return (
     <div className="relative min-h-[40rem] bg-[var(--color-bg-surface-bg-surface)]">
-      {ground === 'photo' && <img src="asset-examples/photos/office-01.webp" alt="" className="absolute inset-0 size-full object-cover" />}
+      {ground === 'photo' && <img src="asset-examples/photos/plates-seafood-dark.webp" alt="" className="absolute inset-0 size-full object-cover" />}
       {children}
       <main id="main" tabIndex={-1} className="relative container-display py-24 outline-none">
         <h1 className={ground === 'photo' ? 'sr-only' : 'm-0 max-w-[40rem] font-heading text-heading-xl text-[var(--color-text-text)] sm:text-heading-2xl'}>Everything you saved, one search away</h1>

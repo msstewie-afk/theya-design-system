@@ -62,7 +62,7 @@ function SignupForm({ button = 'Subscribe', note, onDark, fieldTheme, className 
             <div data-theme={fieldTheme} className="min-w-0 flex-1">
               <TextField id={field} type="email" name="email" autoComplete="email" required placeholder="you@example.com" leftIcon={<Mail />} widthSize="full" heightSize="lg" />
             </div>
-            <Button type="submit" size="lg" rightIcon={<ArrowRight />}>
+            <Button type="submit" size="2xl" rightIcon={<ArrowRight />}>
               {button}
             </Button>
           </div>
