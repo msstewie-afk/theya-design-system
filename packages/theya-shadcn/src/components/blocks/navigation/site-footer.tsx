@@ -7,6 +7,7 @@ import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { TextField } from '../../ui/text-field';
+import { FieldErrorIcon } from '../../ui/field-error-icon';
 import { StatusDot } from '../../ui/status-dot';
 
 export interface FooterColumn {
@@ -70,36 +71,50 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
     // A surface panel, not the footer's tinted ground: the field's border is
     // measured against what it sits on, and on the tinted footer it fell
     // under 3:1 (contrast scan 1.4.11, 23.11). On the surface it holds.
+    // Wide: three rows shared by both sides (CSS subgrid). Row 1 holds the
+    // field's label, row 2 the field and the button, row 3 the error and the
+    // note. The left text ends on the field row, so neither the button nor the
+    // title moves when an error appears or goes away (agent 3, issue #130).
     <section
       aria-labelledby={`${uid}-title`}
-      className="grid gap-6 rounded-[var(--size-border-radius-border-radius-3xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-6 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] @3xl:items-end @3xl:p-8"
+      className="grid gap-6 rounded-[var(--size-border-radius-border-radius-3xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-6 @3xl:grid-cols-[minmax(0,1fr)_minmax(0,28rem)] @3xl:grid-rows-[1fr_auto_auto] @3xl:gap-y-2 @3xl:p-8"
     >
-      <div className="flex flex-col gap-2">
+      <div className="flex flex-col gap-2 @3xl:row-span-2 @3xl:self-end">
         <h2 id={`${uid}-title`} className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">
           {title}
         </h2>
         {description && <p className="m-0 max-w-[36rem] font-body text-body-m text-[var(--color-text-text-subtle)]">{description}</p>}
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 @3xl:row-span-3 @3xl:grid @3xl:grid-rows-subgrid">
         {/* Always in the page, so the thank-you — and an error (WCAG 4.1.3),
             which also shows under the field — is read out when it fills in.
             The key re-mounts the text, so a repeated error is read again. */}
-        <p role="status" className={cn('m-0 font-body text-body-m font-medium text-[var(--color-text-text)]', state !== 'done' && 'sr-only')}>
+        <p role="status" className={cn('m-0 font-body text-body-m font-medium text-[var(--color-text-text)]', state !== 'done' ? 'sr-only' : '@3xl:row-start-2 @3xl:self-center')}>
           <span key={attempt}>{state === 'done' ? success : (error ?? '')}</span>
         </p>
         {state !== 'done' && (
-          <form ref={formRef} onSubmit={submit} className="flex flex-col gap-2">
-            <div className="flex flex-col gap-2 @md:flex-row @md:items-end">
+          <form ref={formRef} onSubmit={submit} className="flex flex-col gap-2 @3xl:row-span-3 @3xl:grid @3xl:grid-rows-subgrid">
+            {/* The label sits above the row and the error under it (not inside
+                TextField), so the button lines up with the input itself. */}
+            <label htmlFor={`${uid}-email`} className="flex items-center gap-1 self-start font-body text-[var(--color-text-text)] @3xl:self-end">
+              Email
+              <span className="leading-none text-[var(--color-text-text-danger)]" aria-hidden="true">
+                *
+              </span>
+            </label>
+            <div className="flex flex-col gap-2 @md:flex-row">
               <div className="min-w-0 flex-1">
                 <TextField
+                  id={`${uid}-email`}
                   name="email"
                   type="email"
                   autoComplete="email"
                   required
-                  label="Email"
                   placeholder="you@company.com"
                   widthSize="full"
-                  error={error}
+                  // true: the red border and aria-invalid; the message is drawn below the row.
+                  error={error ? true : undefined}
+                  aria-describedby={error ? `${uid}-error` : undefined}
                   disabled={state === 'sending'}
                 />
               </div>
@@ -108,7 +123,17 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
                 {action}
               </Button>
             </div>
-            {note && <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{note}</p>}
+            {(error || note) && (
+              <div className="flex flex-col gap-2">
+                {error && (
+                  <div id={`${uid}-error`} className="flex items-start gap-1">
+                    <FieldErrorIcon className="mt-px shrink-0 text-[var(--color-icon-icon-danger)]" />
+                    <span className="font-body text-body-xs font-normal text-[var(--color-text-text-danger)]">{error}</span>
+                  </div>
+                )}
+                {note && <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{note}</p>}
+              </div>
+            )}
           </form>
         )}
       </div>

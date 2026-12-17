@@ -114,5 +114,12 @@ export const NewsletterError: Story = {
     await waitFor(() => expect(canvas.getByRole('status')).toHaveTextContent(message));
     await waitFor(() => expect(field).toHaveFocus());
     await expect(field).toHaveAccessibleDescription(expect.stringContaining(message));
+    // The error goes under the row: the button stays level with the input (issue #130).
+    const button = canvas.getByRole('button', { name: 'Subscribe' }).getBoundingClientRect();
+    const input = field.getBoundingClientRect();
+    if (button.left > input.right) {
+      await expect(Math.abs(button.top - input.top)).toBeLessThanOrEqual(1);
+      await expect(Math.abs(button.bottom - input.bottom)).toBeLessThanOrEqual(1);
+    }
   },
 };
