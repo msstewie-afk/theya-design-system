@@ -115,6 +115,20 @@ export function Autocomplete({
   }, [options, current, disableFilter]);
 
   const listVisible = open && !readOnly && !loading && filtered.length > 0;
+
+  // WCAG 4.1.3: "No results" goes to an always-mounted status next to the
+  // field, set once typing pauses and cleared on every keystroke. Set on the
+  // first keystroke inside the popover, VoiceOver's typing echo spoke over it
+  // and it never changed again, so it was never heard (VoiceOver run
+  // 2026-12-17; the same fix as Command, 2026-10-29).
+  const [settled, setSettled] = useState(false);
+  useEffect(() => {
+    setSettled(false);
+    const timer = window.setTimeout(() => setSettled(true), 500);
+    return () => window.clearTimeout(timer);
+  }, [current]);
+  const panelOpen = open && !readOnly;
+  const statusText = !panelOpen ? '' : loading ? loadingMessage : filtered.length === 0 && settled ? emptyMessage : '';
   const activeOptionId = listVisible && activeIndex >= 0 && activeIndex < filtered.length
     ? `${listId}-${activeIndex}`
     : undefined;
@@ -245,6 +259,9 @@ export function Autocomplete({
               <Xmark width={12} height={12} aria-hidden="true" />
             </button>
           )}
+          {/* Always mounted, outside the popover: a live region that appears
+              together with its text is often not read. */}
+          <span role="status" className="sr-only">{statusText}</span>
         </div>
       </PopoverAnchor>
       <PopoverContent
@@ -284,13 +301,14 @@ export function Autocomplete({
             loading or nothing matches), so the input's aria-controls points
             at something; the message beside it is a status. Named like the
             panel: an unnamed listbox was read as just "list box". */}
+        {/* Visual only: the same text is read from the status next to the field. */}
         {loading ? (
-          <div role="status" className={cn("px-3 py-2 flex items-center gap-2 font-body text-[var(--color-text-text-subtler)]", heightSize === 'sm' ? 'text-body-s' : 'text-body-m')}>
+          <div aria-hidden="true" className={cn("px-3 py-2 flex items-center gap-2 font-body text-[var(--color-text-text-subtler)]", heightSize === 'sm' ? 'text-body-s' : 'text-body-m')}>
             <Spinner className="size-3.5 text-[var(--color-icon-icon-primary)]" />
             {loadingMessage}
           </div>
         ) : filtered.length === 0 ? (
-          <div role="status" className={cn("px-3 py-2 font-body text-[var(--color-text-text-subtler)]", heightSize === 'sm' ? 'text-body-s' : 'text-body-m')}>{emptyMessage}</div>
+          <div aria-hidden="true" className={cn("px-3 py-2 font-body text-[var(--color-text-text-subtler)]", heightSize === 'sm' ? 'text-body-s' : 'text-body-m')}>{emptyMessage}</div>
         ) : null}
         {loading || filtered.length === 0 ? (
           <ul ref={listRef} id={listId} role="listbox" aria-labelledby={ariaLabelledby} aria-label={ariaLabelledby ? undefined : (ariaLabel ?? t.autocomplete.suggestions)} className="m-0 h-0 p-0" />
