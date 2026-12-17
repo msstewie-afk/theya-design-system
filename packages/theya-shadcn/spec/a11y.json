@@ -4850,7 +4850,7 @@
       "name": "DataGrid",
       "title": "Data/DataGrid",
       "axe": {
-        "stories": 7,
+        "stories": 8,
         "themes": [
           "light",
           "dark"

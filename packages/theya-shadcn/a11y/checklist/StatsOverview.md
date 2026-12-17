@@ -51,6 +51,7 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Edits 92 GB**, list item
 - **Archive 64 GB**, list item
 - **Exports 22 GB**, list item
+- **Free 38 GB / 384 GB**, list item
 - **Recent activity**, heading, level 2
 - **Recent account activity**, list
 - "success:" — plain text (no role)
@@ -102,6 +103,7 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Edits 92 GB**, list item
 - **Archive 64 GB**, list item
 - **Exports 22 GB**, list item
+- **Free 38 GB / 384 GB**, list item
 - **Recent activity**, heading, level 2
 - **Recent account activity**, list
 - (no name), list item
@@ -161,6 +163,7 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Edits 92 GB**, list item
 - **Archive 64 GB**, list item
 - **Exports 22 GB**, list item
+- **Free 38 GB / 384 GB**, list item
 - **Recent activity**, heading, level 2
 - **Recent account activity**, list
 - "success:" — plain text (no role)
@@ -220,6 +223,7 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Edits 92 GB**, list item
 - **Archive 64 GB**, list item
 - **Exports 22 GB**, list item
+- **Free 38 GB / 384 GB**, list item
 - **Recent activity**, heading, level 2
 - **Recent account activity**, list
 - "success:" — plain text (no role)

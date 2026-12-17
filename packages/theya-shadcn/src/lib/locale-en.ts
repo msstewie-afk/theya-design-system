@@ -436,7 +436,7 @@ export const en = {
   rating: { value: (value: number, max: number) => `${value} of ${max}` },
   productTour: { next: 'Next', back: 'Back', done: 'Done', skip: 'Skip tour', close: 'Close tour', progress: (step: number, total: number) => `${step} of ${total}` },
   slider: { minimum: (label: string) => `${label} minimum`, maximum: (label: string) => `${label} maximum`, value: (label: string, n: number) => `${label} value ${n}` },
-  usageBar: { label: (summary: string) => `Usage by segment: ${summary}` },
+  usageBar: { label: (summary: string) => `Usage by segment: ${summary}`, free: 'Free', total: (total: string) => `Total ${total}` },
   mapView: {
     origin: 'You are here',
     unavailable: 'The map can’t be shown here. The places are in the list.',

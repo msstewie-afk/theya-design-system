@@ -103,6 +103,12 @@
           "required": false
         },
         {
+          "name": "focusAfterConfirm",
+          "type": "(() => HTMLElement | null)",
+          "required": false,
+          "description": "Where focus goes after a confirmed action, when the opener is about to\ndisappear with it (a revoked key's row). Called at the moment of the\nclick; focus lands there directly when the dialog closes, without a stop\non a surrounding container, so a screen reader doesn't read that container\nover the action's own status message (2.4.3, 4.1.3)."
+        },
+        {
           "name": "onConfirm",
           "type": "(() => void)",
           "required": false

@@ -2666,6 +2666,7 @@ Docs: ./?path=/docs/overlays-confirmdialog--docs
 - `confirmValueMono?`: `boolean`, default `true` — Show the required value in the mono font. Default true: it is usually an identifier.
 - `contentGap?`: `"none" | "md" | "sm"`
 - `description?`: `ReactNode`
+- `focusAfterConfirm?`: `(() => HTMLElement | null)` — Where focus goes after a confirmed action, when the opener is about to
 - `onConfirm?`: `(() => void)`
 - `onOpenChange?`: `((open: boolean) => void)`
 - `open?`: `boolean`

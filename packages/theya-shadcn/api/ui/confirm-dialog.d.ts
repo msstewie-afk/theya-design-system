@@ -14,6 +14,7 @@ export interface ConfirmDialogProps {
     confirmIcon?: ReactNode;
     tone?: 'neutral' | 'danger';
     onConfirm?: () => void;
+    focusAfterConfirm?: () => HTMLElement | null | undefined;
     trigger?: ReactNode;
     open?: boolean;
     onOpenChange?: (open: boolean) => void;
@@ -21,7 +22,7 @@ export interface ConfirmDialogProps {
     showFooterDivider?: boolean;
     contentGap?: 'none' | 'md' | 'sm';
 }
-export declare function ConfirmDialog({ title, titleSize, description, children, confirmValue, confirmValueMono, confirmLabel, cancelLabel, confirmIcon, tone, onConfirm, trigger, open: openProp, onOpenChange, showHeaderDivider, showFooterDivider, contentGap, }: ConfirmDialogProps): import("react").JSX.Element;
+export declare function ConfirmDialog({ title, titleSize, description, children, confirmValue, confirmValueMono, confirmLabel, cancelLabel, confirmIcon, tone, onConfirm, focusAfterConfirm, trigger, open: openProp, onOpenChange, showHeaderDivider, showFooterDivider, contentGap, }: ConfirmDialogProps): import("react").JSX.Element;
 
 // Defaults
 // ConfirmDialog.confirmValueMono = true

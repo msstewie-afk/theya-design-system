@@ -92,6 +92,32 @@ export const WithSelectionAndRowMenu: Story = {
   ),
 };
 
+// Pinned columns are declared out of place on purpose (Gallery after Status,
+// Photos in the middle): the grid moves each to its side in the DOM, so the
+// reading order matches what is seen (1.3.2, 2.4.3). A narrow frame makes the
+// middle scroll between the pinned sides.
+const pinnedColumns: ColumnDef<Gallery, unknown>[] = [
+  tail[0],
+  { ...columns[0], meta: { primary: true, pin: 'left' } },
+  { accessorKey: 'owner', header: 'Owner', cell: ({ row }) => <DataGridCell value={row.original.owner} mono /> },
+  { ...tail[2], meta: { align: 'right', pin: 'right' } },
+  tail[1],
+];
+
+export const PinnedColumns: Story = {
+  render: () => (
+    <div style={{ maxWidth: 560 }}>
+      <DataGrid
+        {...base}
+        columns={pinnedColumns}
+        enableSelection
+        pinSelection
+        rowMenu={{ items: [{ id: 'open', label: 'Open', onSelect: () => {} }] }}
+      />
+    </div>
+  ),
+};
+
 export const PagedColumns: Story = { render: () => <DataGrid {...base} mobileLayout="paged" /> };
 
 export const Loading: Story = { render: () => <DataGrid {...base} data={[]} loading skeletonRows={4} /> };

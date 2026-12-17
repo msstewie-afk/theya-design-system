@@ -131,8 +131,9 @@ export const TestInteractions: Story = {
     await userEvent.click(within(confirm).getByRole('button', { name: 'Revoke' }));
     await waitFor(() => expect(keyNames(canvasElement)).toEqual(['Studio L4 uploads', 'Portfolio website', 'Legacy script']));
     await expect(args.onRevoke).toHaveBeenCalledWith(expect.objectContaining({ name: 'Print lab sync' }));
-    // The row that held the trigger is gone — focus lands on the section, not <body>.
-    await waitFor(() => expect(document.activeElement).toBe(canvasElement.querySelector('section')));
+    // The row that held the trigger is gone: focus goes straight to the next
+    // key's Revoke button, never via the section or <body> (2.4.3).
+    await waitFor(() => expect(document.activeElement).toBe(canvas.getByRole('button', { name: 'Revoke Legacy script' })));
 
     // Undo restores it at its old position.
     const revoked = (await toastByTitle('Key revoked')).closest('[data-sonner-toast]') as HTMLElement;

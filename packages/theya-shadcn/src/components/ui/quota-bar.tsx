@@ -31,7 +31,12 @@ export function QuotaBar({ className, segments, total, showLegend = true, format
   const sum = segments.reduce((acc, s) => acc + s.value, 0);
   const whole = total ?? sum;
   const colorOf = (s: QuotaSegment, i: number) => s.colorVar ?? PALETTE[i % PALETTE.length];
-  const summary = segments.map((s) => `${s.label} ${formatValue(s.value)}`).join(', ');
+  // What is left of a larger total is said in words, not only by the empty
+  // track (1.4.1, 1.4.11): a legend item and part of the bar's name.
+  const free = whole > sum ? whole - sum : 0;
+  const parts = segments.map((s) => `${s.label} ${formatValue(s.value)}`);
+  if (free) parts.push(`${t.usageBar.free} ${formatValue(free)}`, t.usageBar.total(formatValue(whole)));
+  const summary = parts.join(', ');
 
   return (
     <div data-slot="usage-bar" className={cn('flex flex-col gap-3', className)} {...props}>
@@ -56,6 +61,16 @@ export function QuotaBar({ className, segments, total, showLegend = true, format
               <span className="shrink-0 tabular-nums text-[var(--color-text-text)]">{formatValue(s.value)}</span>
             </li>
           ))}
+          {free > 0 && (
+            <li className="flex min-w-0 items-center gap-2 font-body text-body-s">
+              <span aria-hidden="true" className="size-2.5 shrink-0 rounded-[var(--size-border-radius-border-radius-sm)] border border-[var(--color-border-border-primary)] bg-[var(--color-bg-neutral-bg-neutral-subtle)]" />
+              <span className="min-w-0 truncate text-[var(--color-text-text-subtler)]">{t.usageBar.free}</span>
+              <span className="shrink-0 tabular-nums text-[var(--color-text-text)]">
+                {formatValue(free)}
+                <span className="text-[var(--color-text-text-subtler)]"> / {formatValue(whole)}</span>
+              </span>
+            </li>
+          )}
         </ul>
       )}
     </div>
