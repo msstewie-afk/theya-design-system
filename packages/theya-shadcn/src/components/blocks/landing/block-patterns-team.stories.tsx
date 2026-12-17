@@ -163,11 +163,12 @@ export const AvatarRow: Story = {
             ))}
           </ul>
           <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">
-            And four more.{' '}
-            {/* A link inside a sentence is underlined, not told by colour alone (1.4.1). */}
+            And four more. We're hiring an engineer: see the{' '}
+            {/* A link inside a sentence: underlined, not told by colour alone, and at most three words (1.4.1). */}
             <a href="#jobs" className="font-semibold text-[var(--color-text-text-link)] underline underline-offset-2">
-              We're hiring an engineer
+              open roles
             </a>
+            .
           </p>
         </div>
       )}
