@@ -170,7 +170,9 @@ export function DemoProductLogo({ href = '#top' }: { href?: string }) {
       <span className="flex size-8 items-center justify-center rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]">
         <Bookmark aria-hidden className="size-5" />
       </span>
-      Bookmarks
+      {/* Under 360 px the mark stands alone, so logo, actions and the menu button fit a 320 px
+          screen (WCAG 1.4.10); the word stays as the link's name. */}
+      <span className="max-[359px]:sr-only">Bookmarks</span>
     </a>
   );
 }
