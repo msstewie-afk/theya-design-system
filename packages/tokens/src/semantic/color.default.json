@@ -355,13 +355,13 @@
           "value": "{color.gray.gray-050}"
         },
         "bg-neutral-strong": {
-          "value": "{color.graphite.graphite-500}"
+          "value": "{color.gray.gray-500}"
         },
         "bg-neutral-strong-hover": {
-          "value": "{color.graphite.graphite-600}"
+          "value": "{color.gray.gray-600}"
         },
         "bg-neutral-strong-pressed": {
-          "value": "{color.graphite.graphite-700}"
+          "value": "{color.gray.gray-700}"
         }
       },
       "info": {
