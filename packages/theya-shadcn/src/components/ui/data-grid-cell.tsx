@@ -441,12 +441,15 @@ function UsageValue({ value, total, label, header }: { value: number; total: num
   }
   const pct = Math.round(Math.min(100, Math.max(0, total > 0 ? (value / total) * 100 : 0)));
   const tone = pct >= 90 ? 'text-[var(--color-text-text-danger)]' : pct >= 75 ? 'text-[var(--color-text-text-warning,var(--color-text-text))]' : 'text-[var(--color-text-text)]';
-  const spoken = [header ? `${header}: ${pct}%` : `${pct}%`, typeof label === 'string' ? label : null].filter(Boolean).join(', ');
+  // The group's name carries the percentage; the label stays real text, read after it. It is a TruncatedText so text
+  // cut under wider spacing (1.4.12) opens in full on hover and on keyboard focus (#127) — which is why it can no
+  // longer sit in an aria-hidden row: a cut TruncatedText becomes a tab stop.
+  const spoken = header ? `${header}: ${pct}%` : `${pct}%`;
   return (
     <div className="flex w-full max-w-40 flex-col gap-1" role="group" aria-label={spoken}>
-      <div aria-hidden="true" className="flex items-baseline justify-between gap-2">
-        <span className={cn('text-body-m font-medium tabular-nums', tone)}>{pct}%</span>
-        {label && <span className="truncate text-body-m text-[var(--color-text-text-subtler)]">{label}</span>}
+      <div className="flex items-baseline justify-between gap-2">
+        <span aria-hidden="true" className={cn('shrink-0 text-body-m font-medium tabular-nums', tone)}>{pct}%</span>
+        {label && <TruncatedText className="text-body-m text-[var(--color-text-text-subtler)]">{label}</TruncatedText>}
       </div>
       <Progress value={pct} aria-hidden="true" />
     </div>
