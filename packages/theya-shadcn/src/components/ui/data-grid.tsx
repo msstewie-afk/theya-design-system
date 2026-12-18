@@ -554,8 +554,12 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
     const c = cell.getBoundingClientRect();
     if (c.top - ring < b.top + head) box.scrollTop -= b.top + head - (c.top - ring);
     else if (c.bottom + ring > b.bottom) box.scrollTop += c.bottom + ring - b.bottom;
-    if (c.left - ring < b.left + pinnedStart) box.scrollLeft -= b.left + pinnedStart - (c.left - ring);
-    else if (c.right + ring > b.right - pinnedEnd) box.scrollLeft += c.right + ring - (b.right - pinnedEnd);
+    // Sideways the Table's own container scrolls, not this box (unless it is bounded): scrolling the box left a cell
+    // under a pinned column whenever the grid had no maxHeight (#148).
+    const x = (cell.closest('[data-slot="table-container"]') as HTMLElement | null) ?? box;
+    const bx = x.getBoundingClientRect();
+    if (c.left - ring < bx.left + pinnedStart) x.scrollLeft -= bx.left + pinnedStart - (c.left - ring);
+    else if (c.right + ring > bx.right - pinnedEnd) x.scrollLeft += c.right + ring - (bx.right - pinnedEnd);
   };
 
   // ----- editable columns: Enter / Down to the same field below, Shift+Enter / Up above
@@ -590,6 +594,21 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
     const m = metaOf(c as Column<unknown, unknown>);
     return sum + (columnWidth(c.id, m, c.getSize()) ?? PRIMARY_MIN_WIDTH);
   }, 0);
+  // Several pinned columns on one side stack: each sticks at the summed width of the pinned columns between it and its
+  // edge (left: select 0, then the next; right: row menu 0, then the next). With one pinned column per side this is 0,
+  // as before. (#148: with start-0 / end-0 for all, two pinned columns on one side lay on top of each other.)
+  const pinOffsets: Record<string, number> = {};
+  for (const side of ['left', 'right'] as const) {
+    let at = 0;
+    for (const c of side === 'left' ? leafColumns : [...leafColumns].reverse()) {
+      const m = metaOf(c as Column<unknown, unknown>);
+      if (m.pin !== side) continue;
+      pinOffsets[c.id] = at;
+      at += columnWidth(c.id, m, c.getSize()) ?? PRIMARY_MIN_WIDTH;
+    }
+  }
+  const pinStyle = (id: string, meta: DataGridColumnMeta): CSSProperties | undefined =>
+    meta.pin && pinOffsets[id] ? { [meta.pin === 'left' ? 'insetInlineStart' : 'insetInlineEnd']: pinOffsets[id] } : undefined;
   const colCount = leafColumns.length;
   const skeletonCount = skeletonRows ?? pagination.pageSize;
   const firstLoad = loading && data.length === 0;
@@ -682,6 +701,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                     onRowClick={onRowClick}
                     linkComponent={linkComponent}
                     cellClasses={cellClasses}
+                    pinStyle={pagedPhone ? undefined : pinStyle}
                   />
                 ))}
               </ul>
@@ -727,7 +747,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                       <TableHead
                         key={h.id}
                         data-pinned={meta.pin}
-                        style={pagedPhone ? undefined : { width: columnWidth(h.column.id, meta, h.column.getSize()) }}
+                        style={pagedPhone ? undefined : { width: columnWidth(h.column.id, meta, h.column.getSize()), ...pinStyle(h.column.id, meta) }}
                         aria-sort={h.column.getCanSort() ? (sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none') : undefined}
                         className={cn(
                           cellClasses(meta, true),
@@ -793,6 +813,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                   onRowClick={onRowClick}
                   linkComponent={linkComponent}
                   cellClasses={cellClasses}
+                  pinStyle={pagedPhone ? undefined : pinStyle}
                   measure={virtual ? virtualizer.measureElement : undefined}
                   index={virtual ? rows.indexOf(row) : undefined}
                 />
@@ -848,6 +869,7 @@ function GridRow<TData>({
   onRowClick,
   linkComponent,
   cellClasses,
+  pinStyle,
   measure,
   index,
   item = false,
@@ -859,6 +881,7 @@ function GridRow<TData>({
   onRowClick?: (row: TData) => void;
   linkComponent?: ElementType;
   cellClasses: (meta: DataGridColumnMeta, head?: boolean) => string;
+  pinStyle?: (id: string, meta: DataGridColumnMeta) => CSSProperties | undefined;
   measure?: (el: Element | null) => void;
   index?: number;
   /** Render as a phone-stack list item instead of a table row. */
@@ -940,7 +963,7 @@ function GridRow<TData>({
 
     if (cell.column.id === MENU_COLUMN_ID) {
       return (
-        <TableCell key={cell.id} data-column-id={cell.column.id} data-pinned="right" stackAction label={false} className={cn(cellClasses(meta), 'relative z-[1] w-12')}>
+        <TableCell key={cell.id} data-column-id={cell.column.id} data-pinned="right" stackAction label={false} style={pinStyle?.(cell.column.id, meta)} className={cn(cellClasses(meta), 'relative z-[1] w-12')}>
           {menuNode}
         </TableCell>
       );
@@ -953,6 +976,7 @@ function GridRow<TData>({
         key={cell.id}
         data-column-id={cell.column.id}
         data-pinned={meta.pin}
+        style={pinStyle?.(cell.column.id, meta)}
         label={cell.column.id === SELECT_COLUMN_ID ? false : stackLabel}
         className={cn(cellClasses(meta), meta.control && 'relative z-[1]', meta.pin && selected && 'md:bg-[color-mix(in_srgb,var(--color-bg-primary-bg-primary-subtle)_100%,var(--color-bg-surface-bg-surface))]')}
       >
