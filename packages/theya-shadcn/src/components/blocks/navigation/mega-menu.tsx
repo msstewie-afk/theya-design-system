@@ -62,7 +62,8 @@ function panelWidth(s: MegaSection): string {
   return `min(${rem}rem, calc(100vw - 2rem))`;
 }
 
-const groupHeading = 'font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]';
+// Uppercase group headings use the main text colour, darker than the items (Мария 17.12.2026, issue #131).
+const groupHeading = 'font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text)]';
 
 // The current destination's non-color cue, shared by the bar and the drawer: the
 // same tinted fill and medium weight NavigationMenuLink gives `data-active`
