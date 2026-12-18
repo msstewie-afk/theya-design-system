@@ -63,6 +63,9 @@ export interface AccessTokensProps {
   onRevoke?: (key: AccessToken) => void;
 }
 
+// Long enough for VoiceOver to finish the focused button's name first.
+const TOAST_AFTER_FOCUS_MS = 600;
+
 export function AccessTokens({ title = 'API keys', description = 'Keys used to authenticate requests to the API on your behalf.', keys: keysProp, onCreate, onRevoke }: AccessTokensProps) {
   const [keys, setKeys] = useState<AccessToken[]>(keysProp ?? SEEDED_KEYS);
   const [name, setName] = useState('');
@@ -85,30 +88,34 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
     setName('');
   };
 
+  // The next key's Revoke button, else the previous one, else the list heading.
+  const focusAfterRevoke = (key: AccessToken) => {
+    const index = keys.findIndex((k) => k.id === key.id);
+    const neighbour = keys[index + 1] ?? keys[index - 1];
+    return (neighbour && revokeButtons.current.get(neighbour.id)) || keysHeading.current;
+  };
+
   const revokeKey = (key: AccessToken) => {
     const index = keys.findIndex((k) => k.id === key.id);
-    // The next key's Revoke button, else the previous one, else the list heading.
-    const neighbour = keys[index + 1] ?? keys[index - 1];
     setKeys((prev) => prev.filter((k) => k.id !== key.id));
-    // Two frames: after the dialog has closed and tried to restore focus itself.
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        const target = (neighbour && revokeButtons.current.get(neighbour.id)) || keysHeading.current;
-        target?.focus();
-      }),
-    );
     onRevoke?.(key);
-    actionToast({
-      title: 'Key revoked',
-      description: key.name,
-      icon: <Trash width={16} height={16} />,
-      onUndo: () =>
-        setKeys((prev) => {
-          const next = [...prev];
-          next.splice(Math.min(index, next.length), 0, key);
-          return next;
+    // The toast's live region speaks only after focus has settled on the next
+    // key: VoiceOver drops a polite message that a focus move overtakes.
+    window.setTimeout(
+      () =>
+        actionToast({
+          title: 'Key revoked',
+          description: key.name,
+          icon: <Trash width={16} height={16} />,
+          onUndo: () =>
+            setKeys((prev) => {
+              const next = [...prev];
+              next.splice(Math.min(index, next.length), 0, key);
+              return next;
+            }),
         }),
-    });
+      TOAST_AFTER_FOCUS_MS,
+    );
   };
 
   return (
@@ -203,6 +210,7 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
                           leftIcon={<Trash />}
                         />
                       }
+                      focusAfterConfirm={() => focusAfterRevoke(key)}
                       onConfirm={() => revokeKey(key)}
                     />
                   </TableCell>

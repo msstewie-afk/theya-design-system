@@ -38,6 +38,14 @@ export interface ConfirmDialogProps {
   /** Default danger. */
   tone?: 'neutral' | 'danger';
   onConfirm?: () => void;
+  /**
+   * Where focus goes after a confirmed action, when the opener is about to
+   * disappear with it (a revoked key's row). Called at the moment of the
+   * click; focus lands there directly when the dialog closes, without a stop
+   * on a surrounding container, so a screen reader doesn't read that container
+   * over the action's own status message (2.4.3, 4.1.3).
+   */
+  focusAfterConfirm?: () => HTMLElement | null | undefined;
   trigger?: ReactNode;
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
@@ -97,6 +105,7 @@ export function ConfirmDialog({
   confirmIcon,
   tone = 'danger',
   onConfirm,
+  focusAfterConfirm,
   trigger,
   open: openProp,
   onOpenChange,
@@ -111,6 +120,9 @@ export function ConfirmDialog({
   const open = controlled ? openProp : ownOpen;
   const [typed, setTyped] = useState('');
   const { remember, rescue } = useFocusRescue();
+  // Set by a confirm that names its own focus target: Radix's own return to
+  // the (removed) trigger is then skipped.
+  const focusHandled = useRef(false);
 
   const setOpen = (next: boolean) => {
     if (next) remember();
@@ -152,7 +164,12 @@ export function ConfirmDialog({
   return (
     <AlertDialog open={open} onOpenChange={setOpen} titleSize={titleSize} contentGap={contentGap ?? (hasBody && !headerDivider ? 'none' : undefined)}>
       {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
-      <AlertDialogContent>
+      <AlertDialogContent
+        onCloseAutoFocus={(e) => {
+          if (focusHandled.current) e.preventDefault();
+          focusHandled.current = false;
+        }}
+      >
         <AlertDialogHeader showDivider={headerDivider}>
           <AlertDialogTitle size={titleSize}>{title}</AlertDialogTitle>
           {description && <AlertDialogDescription>{description}</AlertDialogDescription>}
@@ -190,7 +207,15 @@ export function ConfirmDialog({
             leftIcon={confirmIcon}
             disabled={!matches}
             onClick={() => {
-              rescue();
+              const target = focusAfterConfirm?.();
+              if (target) {
+                focusHandled.current = true;
+                // After the dialog has released its focus trap.
+                requestAnimationFrame(() => {
+                  if (target.isConnected) target.focus();
+                  else rescue();
+                });
+              } else rescue();
               onConfirm?.();
             }}
           >

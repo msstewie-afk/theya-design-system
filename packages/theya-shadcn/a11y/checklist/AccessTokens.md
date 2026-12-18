@@ -91,9 +91,9 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Created**, column header
 - **Last used**, column header
 - **Revoke**, column header
-- **First key ••••••••••963e Just now Never used Revoke First key**, row
+- **First key ••••••••••5f32 Just now Never used Revoke First key**, row
 - **First key**, cell
-- **••••••••••963e**, cell
+- **••••••••••5f32**, cell
 - **Just now**, cell
 - **Never used**, cell
 - **Revoke First key**, cell
@@ -128,9 +128,9 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Created**, column header
 - **Last used**, column header
 - **Revoke**, column header
-- **Studio L4 uploads ••••••••••0b33 Just now Never used Revoke Studio L4 uploads**, row
+- **Studio L4 uploads ••••••••••ec63 Just now Never used Revoke Studio L4 uploads**, row
 - **Studio L4 uploads**, cell
-- **••••••••••0b33**, cell
+- **••••••••••ec63**, cell
 - **Just now**, cell
 - **Never used**, cell
 - **Revoke Studio L4 uploads**, cell

@@ -20,6 +20,7 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Edited exports 61.3 GB**, list item
 - **Video 38.4 GB**, list item
 - **Previews 12.8 GB**, list item
+- **Free 128.9 GB / 384 GB**, list item
 
 ## Legend Hidden (`status-feedback-quotabar--legend-hidden`)
 

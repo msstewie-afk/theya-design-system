@@ -597,10 +597,10 @@
       "3.2.2": []
     },
     "DataGrid": {
-      "stories": 7,
+      "stories": 8,
       "errors": 0,
       "hovered": 1,
-      "inputs": 1,
+      "inputs": 2,
       "4.1.2": [],
       "2.1.1": [],
       "2.4.3": [],

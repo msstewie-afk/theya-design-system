@@ -457,7 +457,7 @@ export const ru: TheyaMessages = {
   rating: { value: (value, max) => `${value} из ${max}` },
   productTour: { next: 'Далее', back: 'Назад', done: 'Готово', skip: 'Пропустить тур', close: 'Закрыть тур', progress: (step, total) => `${step} из ${total}` },
   slider: { minimum: (label) => `${label}: минимум`, maximum: (label) => `${label}: максимум`, value: (label, n) => `${label}: значение ${n}` },
-  usageBar: { label: (summary) => `Использование по частям: ${summary}` },
+  usageBar: { label: (summary) => `Использование по частям: ${summary}`, free: 'Свободно', total: (total) => `Всего ${total}` },
   mapView: {
     origin: 'Вы здесь',
     unavailable: 'Карту здесь показать не получается. Все места — в списке.',

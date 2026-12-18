@@ -391,7 +391,7 @@ export const zh: TheyaMessages = {
   rating: { value: (value, max) => `${value}/${max}` },
   productTour: { next: '下一步', back: '上一步', done: '完成', skip: '跳过导览', close: '关闭导览', progress: (step, total) => `${step}/${total}` },
   slider: { minimum: (label) => `${label}最小值`, maximum: (label) => `${label}最大值`, value: (label, n) => `${label}第 ${n} 个值` },
-  usageBar: { label: (summary) => `按部分划分的用量：${summary}` },
+  usageBar: { label: (summary) => `按部分划分的用量：${summary}`, free: '可用', total: (total) => `总计 ${total}` },
   mapView: {
     origin: '你在这里',
     unavailable: '此处无法显示地图。地点都在列表中。',
