@@ -106,7 +106,9 @@ const pinnedColumns: ColumnDef<Gallery, unknown>[] = [
 
 export const PinnedColumns: Story = {
   render: () => (
-    <div style={{ maxWidth: 560 }}>
+    // 720: the pins take 450px (select + gallery, photos + menu); at 560 the 110px between them could never show a
+    // 150px column whole, so the owner email was always partly under a pin (#148).
+    <div style={{ maxWidth: 720 }}>
       <DataGrid
         {...base}
         columns={pinnedColumns}
