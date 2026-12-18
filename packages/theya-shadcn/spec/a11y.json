@@ -4861,7 +4861,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 0
+        "playTests": 1
       },
       "reducedMotion": "none",
       "forcedColors": "global",
