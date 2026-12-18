@@ -110,8 +110,8 @@ export const GalleryAndBuy: Story = {
       <section data-scale="display" aria-labelledby={titleId} className="section-display bg-[var(--color-bg-surface-bg-surface)]">
         <div className="container-display grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16">
           <div className="flex flex-col gap-3 sm:flex-row">
-            <button type="button" onClick={() => setZoom(true)} aria-label={`Open photo ${shown + 1} of ${PLATE.images.length} full size`} className={cn('group relative m-0 block flex-1 cursor-zoom-in overflow-hidden border-0 bg-transparent p-0', rounded)}>
-              <img src={PLATE.images[shown].src} alt={PLATE.images[shown].alt} className="aspect-[4/5] w-full object-cover" />
+            <button type="button" onClick={() => setZoom(true)} aria-label={`Open photo ${shown + 1} of ${PLATE.images.length} full size`} className={cn('group relative m-0 block flex-1 cursor-zoom-in self-start overflow-hidden border-0 bg-transparent p-0', rounded)}>
+              <img src={PLATE.images[shown].src} alt={PLATE.images[shown].alt} className="block aspect-[4/5] w-full object-cover" />
               <span aria-hidden className="absolute end-4 top-4 flex size-10 items-center justify-center rounded-full bg-[var(--color-bg-surface-bg-surface)] text-[var(--color-icon-icon)] opacity-90">
                 <Expand className="size-5" />
               </span>
@@ -159,7 +159,7 @@ export const GalleryAndBuy: Story = {
                 <span id={`${titleId}-size`} className="font-body text-body-m text-[var(--color-text-text)]">
                   Size
                 </span>
-                <ToggleGroup type="single" appearance="outlined" size="lg" aria-labelledby={`${titleId}-size`} value={size} onValueChange={(v) => v && setSize(v)}>
+                <ToggleGroup type="single" appearance="outlined" size="md" aria-labelledby={`${titleId}-size`} value={size} onValueChange={(v) => v && setSize(v)}>
                   <ToggleGroupItem value="21">21 cm</ToggleGroupItem>
                   <ToggleGroupItem value="27">27 cm</ToggleGroupItem>
                   <ToggleGroupItem value="31">31 cm</ToggleGroupItem>
@@ -170,7 +170,8 @@ export const GalleryAndBuy: Story = {
             <div className="flex flex-col gap-3">
               <div className="flex flex-wrap items-end gap-3">
                 <NumberField label="Quantity" value={qty} onValueChange={setQty} min={1} max={12} widthSize="sm" />
-                <Button size="2xl" leftIcon={<CartPlus />} className="min-w-[12rem] flex-1" onClick={() => setAdded((n) => n + qty)}>
+                {/* xl = 40px, the height of NumberField and the size toggles. */}
+                <Button size="xl" leftIcon={<CartPlus />} className="min-w-[12rem] flex-1" onClick={() => setAdded((n) => n + qty)}>
                   Add to cart
                 </Button>
               </div>
@@ -299,23 +300,27 @@ export const SpecsAccordion: Story = {
       <Block>
         {(id) => (
           <div className="mx-auto flex max-w-[48rem] flex-col gap-10">
-            <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
-              <img src={photo('still-blue-plates')} alt="" className={cn('aspect-square w-full object-cover sm:w-48', rounded)} />
-              <div className="flex flex-1 flex-col gap-3">
-                <h2 id={id} className="m-0 font-heading text-heading-l text-[var(--color-text-text)]">
-                  Stone plates, set of four
-                </h2>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Price amount={120} compareAt={136} currency="EUR" size="lg" />
-                  {stars(4.9)}
-                </div>
-                <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-3">
+              {/* Wide: the title and price start at the photo's top, the button ends at its bottom. */}
+              <div className="flex flex-col gap-6 sm:flex-row">
+                <img src={photo('still-blue-plates')} alt="" className={cn('aspect-square w-full object-cover sm:w-48', rounded)} />
+                <div className="flex flex-1 flex-col justify-between gap-6">
+                  <div className="flex flex-col gap-1">
+                    <h2 id={id} className="m-0 font-heading text-heading-l text-[var(--color-text-text)]">
+                      Stone plates, set of four
+                    </h2>
+                    <div className="flex flex-wrap items-center gap-3">
+                      <Price amount={120} compareAt={136} currency="EUR" size="lg" />
+                      {stars(4.9)}
+                    </div>
+                  </div>
                   <Button size="xl" leftIcon={<CartPlus />} className="self-start" onClick={() => setAdded((n) => n + 1)}>
                     Add set to cart
                   </Button>
-                  <AddedNote count={added} name="Stone plates, set of four" />
                 </div>
               </div>
+              {/* Under the row, so the button stays on the photo's bottom edge. */}
+              <AddedNote count={added} name="Stone plates, set of four" />
             </div>
             <Accordion type="multiple" defaultValue={['about']}>
               <AccordionItem value="about">
