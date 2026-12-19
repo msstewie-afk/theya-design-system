@@ -482,7 +482,8 @@ export function Combobox(props: ComboboxProps) {
               'aria-[invalid=true]:text-[var(--color-text-text-danger)]',
               'aria-[invalid=true]:placeholder:text-[var(--color-text-text-danger)]',
               heightSize === 'sm' ? 'text-body-s' : 'text-body-m',
-              'px-1 py-0.5',
+              // pt 1px + pb 3px instead of py-0.5: same 24px box, text 1px higher, like TextField (issue #151).
+              'px-1 pt-0.25 pb-0.75',
               readOnly && 'italic cursor-default',
             )}
           />

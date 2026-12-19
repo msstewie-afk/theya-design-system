@@ -28,6 +28,10 @@ export const textFieldVariants = cva(
     // 2026-10-23). The same inset applies to a leading icon and, when there
     // is no trailing control, to the end side.
     'bg-[var(--color-bg-input-bg-input)] shadow-field border border-solid',
+    // pb-0.5: the value and placeholder sit 1px higher in the same box height, so their
+    // x-height lines up with a leading icon (Мария 19.12.2026, issue #151: lowercase sat
+    // ~2px below the icon centre in Geologica, ~3px in Commissioner).
+    'pb-0.5',
     'border-[var(--color-border-border)]',
     'text-[var(--color-text-text)] placeholder:text-[var(--color-text-text-placeholder)]',
     'transition-[background-color,border-color,box-shadow] duration-150 ease-out motion-reduce:transition-none',
