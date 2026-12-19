@@ -2,12 +2,13 @@ import * as React from 'react';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
-import { Check, HelpCircle } from 'iconoir-react';
+import { Check, HelpCircle, StarSolid, Star } from 'iconoir-react';
 import { Chip, ChipRemove } from './chip';
 import { StatusDot } from './status-dot';
 import { TruncatedText } from './truncated-text';
 import { chipGuidelines } from './chip.guidelines';
 import { testOnly } from '../../lib/test-only';
+import { iconLineOffset, iconBox } from '../../test/icon-line';
 
 /**
  * Chip — a compact pill for one value that can be selected and/or removed.
@@ -435,4 +436,37 @@ export const LongLabelCut: Story = {
       </Chip>
     </div>
   ),
+};
+
+/**
+ * A leading icon at every size: sized per size (sm 12px, md 12px, lg 13px) and
+ * its drawing centred on the label's cap middle, within half a pixel.
+ */
+export const IconSizes: Story = {
+  name: 'Icon sizes',
+  args: { interactive: false },
+  parameters: { controls: { exclude: ['size', 'interactive', 'icon', 'children'] } },
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-1">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <span key={size} className="contents">
+          <Chip {...args} size={size} tone="warning" icon={<StarSolid />} data-testid={`star-${size}`}>
+            VIP
+          </Chip>
+          <Chip {...args} size={size} tone="success" icon={<Check />} data-testid={`check-${size}`}>
+            Verified
+          </Chip>
+          <Chip {...args} size={size} icon={<Star />} data-testid={`outline-${size}`}>
+            Featured
+          </Chip>
+        </span>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    for (const el of canvasElement.querySelectorAll('[data-testid]')) {
+      console.log('[icon-line]', el.getAttribute('data-testid'), iconBox(el), iconLineOffset(el));
+      await expect(Math.abs(iconLineOffset(el))).toBeLessThanOrEqual(0.5);
+    }
+  }),
 };

@@ -212,7 +212,14 @@ export function Chip({
         // Guarded selector (matches Button's own pattern): only sizes a
         // *bare* icon (no existing `size-*` class, e.g. ChipRemove's inner
         // Button icon) — a leading icon passed unstyled falls through to this.
-        size === 'lg' ? '[&_svg:not([class*="size-"])]:size-3.5' : '[&_svg:not([class*="size-"])]:size-3',
+        // Icon drawing ≈ the label's cap height, its middle on the cap middle
+        // (issue #166, measured in the "Icon sizes" story): lg 13px (a 14px
+        // icon drew 1px over the 13px label's caps), sm/md 12px; the line box
+        // puts the caps 0.5px (lg 1px) above the box middle, so the leading
+        // icon is raised by that much with a negative top margin.
+        size === 'lg'
+          ? '[&_svg:not([class*="size-"])]:size-[0.8125rem] [&>svg:not([class*="size-"])]:-mt-0.5'
+          : '[&_svg:not([class*="size-"])]:size-3 [&>svg:not([class*="size-"])]:-mt-px',
         size === 'sm'
           ? // 1px more than the shared radius-sm token (2px) — Мария's call
             // specifically for Chip's small size; not changing the shared

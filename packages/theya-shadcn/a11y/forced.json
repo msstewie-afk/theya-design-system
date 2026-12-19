@@ -6,7 +6,7 @@
     "icon-lost",
     "checked-same"
   ],
-  "date": "2026-12-16",
+  "date": "2026-12-19",
   "components": {
     "AccessTokens": {
       "stories": 3,
@@ -99,7 +99,7 @@
       "findings": []
     },
     "Badge": {
-      "stories": 8,
+      "stories": 9,
       "errors": 0,
       "findings": []
     },
@@ -209,7 +209,7 @@
       "findings": []
     },
     "Chip": {
-      "stories": 19,
+      "stories": 20,
       "errors": 0,
       "findings": []
     },
@@ -1139,7 +1139,7 @@
       "findings": []
     },
     "ToneIcon": {
-      "stories": 5,
+      "stories": 6,
       "errors": 0,
       "findings": []
     },

@@ -8,9 +8,11 @@ export interface ToneIconProps extends Omit<React.ComponentProps<'span'>, 'child
     shape?: 'circle' | 'square';
     size?: 'sm' | 'md' | 'lg';
     icon?: ReactNode;
+    surface?: 'default' | 'sunken';
 }
-export declare function ToneIcon({ className, tone, shape, size, icon, ...props }: ToneIconProps): import("react").JSX.Element;
+export declare function ToneIcon({ className, tone, shape, size, icon, surface, ...props }: ToneIconProps): import("react").JSX.Element;
 
 // Defaults
 // ToneIcon.shape = circle
 // ToneIcon.size = md
+// ToneIcon.surface = default
