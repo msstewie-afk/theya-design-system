@@ -303,7 +303,8 @@ function readAllTraits(files) {
     }
   }
   for (const [name, set] of own) {
-    const fix = manual.traits?.[name];
+    // Patterns are keyed "pattern:<Name>" here, but manual.json names them plainly.
+    const fix = manual.traits?.[name] ?? manual.traits?.[name.replace(/^pattern:/, '')];
     for (const t of fix?.add ?? []) set.add(t);
     for (const t of fix?.remove ?? []) set.delete(t);
   }

@@ -1,5 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
+import { resetFocus, tabTo } from '../../test/keyboard';
+import { Button } from './button';
 import { CodeEditor } from './code-editor';
 import { codeEditorGuidelines } from './code-editor.guidelines';
 
@@ -72,5 +75,68 @@ export const Controlled: Story = {
         <p className="text-body-xs text-[var(--color-text-text-subtler)]">{value.length} characters</p>
       </div>
     );
+  },
+};
+
+/**
+ * Keyboard walk (2.1.1, 2.1.2, 2.4.3, 1.4.13): Tab in, type, Tab indents, Escape then Tab leaves to the next control,
+ * Shift+Tab comes back, Clear keeps focus in the editor, Escape dismisses the copy feedback.
+ */
+export const TestKeyboard: Story = {
+  tags: ['!autodocs'],
+  render: () => (
+    <div className="flex flex-col gap-3">
+      <CodeEditor defaultValue="a" filename="notes.txt" clearable copy minHeight="6rem" aria-label="Notes editor" />
+      <Button size="sm" appearance="outlined" tone="neutral">Next control</Button>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const content = canvasElement.querySelector<HTMLElement>('.cm-content')!;
+    const next = c.getByRole('button', { name: 'Next control' });
+
+    resetFocus();
+    await tabTo(content);
+    await userEvent.keyboard('{End}bc');
+    await expect(content).toHaveTextContent('abc');
+
+    // A Tab keypress either indents (the editor swallows it, preventDefault) or is left to the browser, which moves
+    // focus on. CodeMirror reads keyCode (27 / 9), which user-event leaves at 0, so these two keys are real
+    // KeyboardEvents; whether the editor swallowed Tab is the dispatch result.
+    const press = (key: 'Escape' | 'Tab', keyCode: number) => {
+      const ev = new KeyboardEvent('keydown', { key, code: key, bubbles: true, cancelable: true });
+      Object.defineProperty(ev, 'keyCode', { get: () => keyCode });
+      return !content.dispatchEvent(ev); // true = swallowed
+    };
+    await userEvent.keyboard('{Home}');
+    await expect(press('Tab', 9)).toBe(true); // Tab indents inside the editor
+    await expect(content).toHaveFocus();
+    await expect(content.textContent?.startsWith('abc')).toBe(false);
+    press('Escape', 27);
+    await expect(press('Tab', 9)).toBe(false); // Escape, then Tab is the browser's: focus moves on (no trap, 2.1.2)
+
+    // ...and Shift+Tab from the next control comes back into the editor
+    next.focus();
+    await userEvent.tab({ shift: true });
+    await expect(content).toHaveFocus();
+
+    // The header controls come before the content in the tab order, so they are reached from the top of the page.
+    // Copy feedback opens in a tooltip; Escape dismisses it and focus stays on the button (1.4.13)
+    const copy = c.getByRole('button', { name: 'Copy code' });
+    resetFocus();
+    await tabTo(copy);
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(document.querySelector('[role="tooltip"]')).not.toBeNull());
+    await userEvent.keyboard('{Escape}');
+    await waitFor(() => expect(document.querySelector('[role="tooltip"]')).toBeNull());
+    await expect(copy).toHaveFocus();
+
+    // Clear empties the editor and puts focus in it (the button disables itself, focus must not drop to the body)
+    const clear = c.getByRole('button', { name: 'Clear' });
+    resetFocus();
+    await tabTo(clear);
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(content).toHaveFocus());
+    await expect(content.textContent).toBe('');
   },
 };

@@ -35,7 +35,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Search sections**, combo box, expanded
 - **Clear input**, button
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ## Disabled (`selection-autocomplete--disabled`)
@@ -61,7 +60,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Clear input**, button
 - **Pick a section from the list.**, announced at once
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ### Type "zqxjv"
@@ -71,7 +69,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Clear input**, button
 - **Pick a section from the list.**, announced at once
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ## Free text (`selection-autocomplete--free-text`)
@@ -88,7 +85,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Search sections**, combo box, expanded
 - **Clear input**, button
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ### Type "zqxjv"
@@ -97,7 +93,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Search sections**, combo box, expanded
 - **Clear input**, button
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ## Height sizes (m / s) (`selection-autocomplete--height-sizes`)
@@ -126,7 +121,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Clear input**, button
 - **Search sections**, combo box, collapsed
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ### Focus combobox "Search sections", press ArrowDown
@@ -148,7 +142,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Search sections**, combo box, expanded
 - **Clear input**, button
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ## Loading (`selection-autocomplete--loading`)
@@ -162,8 +155,8 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 
 - "Search sections" — plain text (no role)
 - **Search sections**, combo box, expanded
-- **Suggestions**, dialog
 - **Loading…**, polite announcement
+- **Suggestions**, dialog
 - **Suggestions**, list box
 
 ### Type "zqxjv"
@@ -171,8 +164,8 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - "Search sections" — plain text (no role)
 - **Search sections**, combo box, expanded
 - **Clear input**, button
-- **Suggestions**, dialog
 - **Loading…**, polite announcement
+- **Suggestions**, dialog
 - **Suggestions**, list box
 
 ## Read-only (`selection-autocomplete--read-only`)
@@ -205,7 +198,6 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Search sections**, combo box, expanded
 - **Clear input**, button
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box
 
 ## With trailing note (`selection-autocomplete--with-trailing-note`)
@@ -231,5 +223,4 @@ Record the pass in a11y/manual.json (screenReader: reader, browser, date, result
 - **Preset name**, combo box, expanded
 - **Clear input**, button
 - **Suggestions**, dialog
-- **No results.**, polite announcement
 - **Suggestions**, list box

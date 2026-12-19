@@ -169,7 +169,34 @@ export const SCENARIOS: Scenario[] = [
     id: 'countdown', component: 'Countdown', story: 'data-countdown--resend-code', expect: ["Resend code"], listen: 32000,
     act: async () => {},
   },
+  {
+    // 3.3.1 / 4.1.3: a hex it can't read is put back and the message under the fields is an alert.
+    id: 'colorpicker', component: 'ColorPicker', story: 'selection-colorpicker--hex-only', expect: ["Enter a hex color"],
+    act: async (page) => { const f = page.getByRole('textbox', { name: 'Hex' }); await f.focus(); await f.fill(''); await typeText(page, f, 'zz'); await press(page, 'Enter'); },
+  },
+  {
+    id: 'autocomplete', component: 'Autocomplete', story: 'selection-autocomplete--default', expect: ["No results"],
+    act: async (page) => { const f = page.getByRole('combobox', { name: 'Search sections' }); await f.focus(); await typeText(page, f, 'zzqx'); },
+  },
+  {
+    // Geolocation is granted and set for the page, so "Find near me" sorts the list.
+    id: 'mapview', component: 'MapView', story: 'data-mapview--default', expect: ["Sorted by distance"],
+    act: async (page) => {
+      await page.context().grantPermissions(['geolocation']);
+      await page.context().setGeolocation({ latitude: 38.75, longitude: -9.14 });
+      await page.getByRole('button', { name: 'Find near me' }).focus(); await press(page, 'Enter');
+    },
+  },
   // Patterns
+  {
+    // The story's own play has already failed once with "fail@…" (stories always
+    // run their play); submitting again must read the error again.
+    id: 'sitefooter', component: 'SiteFooter', story: 'patterns-navigation-sitefooter--newsletter-error', expect: ["This address bounced before"],
+    act: async (page) => {
+      await page.getByRole('status').filter({ hasText: 'bounced' }).waitFor();
+      await page.getByRole('button', { name: 'Subscribe' }).focus(); await press(page, 'Enter');
+    },
+  },
   {
     id: 'accesstokens', component: 'AccessTokens', story: 'patterns-app-accesstokens--default', expect: ["Key revoked"],
     act: async (page) => { await page.getByRole('button', { name: 'Revoke Portfolio website' }).focus(); await press(page, 'Enter'); await page.getByRole('alertdialog').getByRole('button', { name: 'Revoke' }).focus(); await press(page, 'Enter'); },

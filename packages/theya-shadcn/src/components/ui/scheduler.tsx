@@ -667,11 +667,18 @@ function TimeGrid({
                           width: `calc(${100 / cols}% - 4px)`,
                         }}
                       >
-                        <span className={cn('block font-medium', short ? 'truncate' : 'line-clamp-2')}>
+                        {/* TruncatedText, not a bare truncate: under WCAG text spacing or
+                            200% text the title is cut, and the full text must open on hover
+                            and on the event's own focus (1.4.4 / 1.4.12). pointer-events-none:
+                            in a short event the resize handle covers the line, so hovering
+                            the whole event opens it (on top; the time opens at the bottom). */}
+                        <TruncatedText lines={short ? 1 : 2} className="pointer-events-none font-medium">
                           {event.title}
                           {short && <span className="font-normal"> {fmt.time.format(event.start)}</span>}
-                        </span>
-                        {!short && <TruncatedText>{timeRange(event)}</TruncatedText>}
+                        </TruncatedText>
+                        {/* pointer-events-none for the same reason: at 200% text the time line
+                            can sit under the resize handle or past the event's edge. */}
+                        {!short && <TruncatedText side="bottom" className="pointer-events-none">{timeRange(event)}</TruncatedText>}
                         {draggable && (
                           <span
                             aria-hidden
