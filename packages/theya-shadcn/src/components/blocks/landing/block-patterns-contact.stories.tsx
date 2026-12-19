@@ -2,7 +2,6 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { ArrowRight, ChatBubble, CheckCircle, Mail, MapPin, Phone, Building, HeadsetHelp } from 'iconoir-react';
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
-import { cn } from '../../../lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../ui/accordion';
 import { Button } from '../../ui/button';
 import { Calendar } from '../../ui/calendar';
@@ -13,7 +12,7 @@ import { MapView } from '../../ui/map-view';
 import { TextArea } from '../../ui/textarea';
 import { TextField } from '../../ui/text-field';
 import { DEMO_TEAM } from './demo-data';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { LandingCard } from './landing-cards';
 
 /**
@@ -39,15 +38,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 
 /* Shared pieces ----------------------------------------------------------- */
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 /** A labelled text field: Label above, the field full width. */
 function Input({ label, type = 'text', name, autoComplete, required }: { label: string; type?: string; name: string; autoComplete?: string; required?: boolean }) {

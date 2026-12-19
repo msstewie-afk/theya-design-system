@@ -140,11 +140,14 @@
    values back. Without this, text typed into a white field on primary was
    the cream on-primary color (ash, lime dark; agent 1 gap, 19.12). The
    field's label sits outside the input surface and stays on-primary.
-   Icons laid over a field (TextField's leftIcon, rightIcon) are its
-   siblings, so the field's direct wrapper passes the values on too. */
+   Icons laid over a text field (TextField's leftIcon, rightIcon) are
+   siblings of the <input> / <textarea>, so that wrapper passes the values
+   on too. Only a text-entry element counts: a Checkbox is input-coloured as
+   well, and the "N selected" text beside it on DataGridToolbar's primary bar
+   must stay on-primary (agent 4, issue #160). */
 [data-surface='primary'] :is([data-surface='card'], [class*='bg-[var(--color-bg-input-bg-input)]']),
 [data-surface='primary'] [class*='bg-[var(--color-bg-input-bg-input)]'] *,
-[data-surface='primary'] :has(> [class*='bg-[var(--color-bg-input-bg-input)]']) > * {
+[data-surface='primary'] :has(> :is(input, textarea)[class*='bg-[var(--color-bg-input-bg-input)]']) > * {
   color: var(--theya-own-text);
   --color-text-text: var(--theya-own-text);
   --color-text-text-subtle: var(--theya-own-text-subtle);

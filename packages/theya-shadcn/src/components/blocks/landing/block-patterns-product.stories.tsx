@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { CartPlus, Check, Download, Expand, Laptop, Puzzle, SmartphoneDevice, Terminal, Truck } from 'iconoir-react';
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
 import { cn } from '../../../lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../ui/accordion';
 import { Badge } from '../../ui/badge';
@@ -12,7 +12,7 @@ import { Price } from '../../ui/price';
 import { Rating } from '../../ui/rating';
 import { SwatchPicker } from '../../ui/swatch-picker';
 import { ToggleGroup, ToggleGroupItem } from '../../ui/toggle-group';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 
 /**
  * Product page blocks: the familiar schemes from Muzli (33 product pages,
@@ -36,15 +36,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 };
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 const photo = (name: string) => `asset-examples/photos/${name}.webp`;
 const rounded = 'rounded-[var(--size-border-radius-border-radius-3xl)]';
