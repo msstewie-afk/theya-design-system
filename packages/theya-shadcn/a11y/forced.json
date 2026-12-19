@@ -6,7 +6,7 @@
     "icon-lost",
     "checked-same"
   ],
-  "date": "2026-12-16",
+  "date": "2026-12-19",
   "components": {
     "AccessTokens": {
       "stories": 3,
@@ -234,7 +234,7 @@
       "findings": []
     },
     "Combobox": {
-      "stories": 11,
+      "stories": 13,
       "errors": 0,
       "findings": []
     },
@@ -899,7 +899,7 @@
       "findings": []
     },
     "Select": {
-      "stories": 12,
+      "stories": 13,
       "errors": 0,
       "findings": []
     },
