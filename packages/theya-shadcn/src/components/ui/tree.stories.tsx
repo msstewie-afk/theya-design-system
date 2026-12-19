@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
 import { expect, userEvent, within } from '@storybook/test';
+import { resetFocus, tabTo } from '../../test/keyboard';
 import { Archive, Building, Globe } from 'iconoir-react';
 import { Tree, type TreeNode } from './tree';
 import { treeGuidelines } from './tree.guidelines';
@@ -124,5 +125,60 @@ export const TestInteractions: Story = {
     await userEvent.click(file);
     await expect(file).toHaveAttribute('aria-selected', 'true');
     (document.activeElement as HTMLElement | null)?.blur();
+  },
+};
+
+/**
+ * Keyboard walk (2.1.1, 2.1.2, 2.4.3): Tab enters once (roving tabindex), arrows move, ArrowRight opens then steps in,
+ * ArrowLeft closes / steps out, Home and End, Enter selects, Tab leaves in one step.
+ */
+export const TestKeyboard: Story = {
+  tags: ['!autodocs'],
+  render: (args) => (
+    <div className="flex flex-col gap-3">
+      <Tree {...args} />
+      <button type="button">After the tree</button>
+    </div>
+  ),
+  args: { items: LIBRARY, 'aria-label': 'Photo library' },
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const item = (name: string) => c.getByRole('treeitem', { name });
+    const items = c.getAllByRole('treeitem');
+    // one tab stop
+    await expect(items.filter((i) => i.tabIndex === 0)).toHaveLength(1);
+
+    resetFocus();
+    await tabTo(items.find((i) => i.tabIndex === 0)!);
+    const firstFolder = document.activeElement as HTMLElement;
+    await userEvent.keyboard('{ArrowDown}');
+    await expect(firstFolder).not.toHaveFocus();
+    await userEvent.keyboard('{ArrowUp}');
+    await expect(firstFolder).toHaveFocus();
+
+    // ArrowRight opens a closed folder, a second press steps into its first child
+    await expect(firstFolder).toHaveAttribute('aria-expanded', 'false');
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(firstFolder).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(firstFolder).not.toHaveFocus();
+    // ArrowLeft goes back to the parent, a second press closes it
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(firstFolder).toHaveFocus();
+    await userEvent.keyboard('{ArrowLeft}');
+    await expect(firstFolder).toHaveAttribute('aria-expanded', 'false');
+
+    // Home / End, Enter selects
+    await userEvent.keyboard('{End}');
+    const last = item('Model releases.pdf');
+    await expect(last).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await expect(last).toHaveAttribute('aria-selected', 'true');
+    await userEvent.keyboard('{Home}');
+    await expect(firstFolder).toHaveFocus();
+
+    // Tab leaves the tree in one step (2.1.2)
+    await userEvent.tab();
+    await expect(c.getByRole('button', { name: 'After the tree' })).toHaveFocus();
   },
 };

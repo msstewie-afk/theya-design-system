@@ -337,8 +337,7 @@
       ],
       "counts": {
         "n/a": 131,
-        "verified": 32,
-        "partial": 2
+        "verified": 34
       },
       "patternCounts": {
         "n/a": 55,
@@ -359,9 +358,8 @@
         "a11y-states"
       ],
       "counts": {
-        "verified": 114,
+        "verified": 117,
         "n/a": 47,
-        "partial": 3,
         "deviation": 1
       },
       "patternCounts": {
@@ -382,9 +380,8 @@
         "a11y-auto"
       ],
       "counts": {
-        "verified": 115,
-        "n/a": 47,
-        "untested": 3
+        "verified": 118,
+        "n/a": 47
       },
       "patternCounts": {
         "verified": 58,
@@ -508,9 +505,8 @@
         "a11y-states"
       ],
       "counts": {
-        "verified": 115,
-        "n/a": 47,
-        "untested": 3
+        "verified": 118,
+        "n/a": 47
       },
       "patternCounts": {
         "verified": 58,
@@ -752,9 +748,8 @@
         "a11y-auto"
       ],
       "counts": {
-        "verified": 115,
-        "n/a": 47,
-        "partial": 3
+        "verified": 118,
+        "n/a": 47
       },
       "patternCounts": {
         "verified": 58,
@@ -3706,7 +3701,7 @@
       "name": "CodeEditor",
       "title": "Code/CodeEditor",
       "axe": {
-        "stories": 6,
+        "stories": 7,
         "themes": [
           "light",
           "dark"
@@ -3714,8 +3709,8 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 0,
-        "playTests": 0
+        "tested": 1,
+        "playTests": 1
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -3754,16 +3749,16 @@
         "1.4.10": "verified",
         "1.4.11": "verified",
         "1.4.12": "verified",
-        "1.4.13": "partial",
-        "2.1.1": "partial",
-        "2.1.2": "untested",
+        "1.4.13": "verified",
+        "2.1.1": "verified",
+        "2.1.2": "verified",
         "2.1.4": "n/a",
         "2.2.1": "n/a",
         "2.2.2": "n/a",
         "2.3.1": "library",
         "2.4.1": "product",
         "2.4.2": "product",
-        "2.4.3": "untested",
+        "2.4.3": "verified",
         "2.4.4": "n/a",
         "2.4.5": "product",
         "2.4.6": "verified",
@@ -3777,7 +3772,7 @@
         "2.5.8": "verified",
         "3.1.1": "product",
         "3.1.2": "product",
-        "3.2.1": "partial",
+        "3.2.1": "verified",
         "3.2.2": "n/a",
         "3.2.3": "product",
         "3.2.4": "product",
@@ -5080,7 +5075,7 @@
       "name": "DataGridToolbar",
       "title": "Data/DataGridToolbar",
       "axe": {
-        "stories": 5,
+        "stories": 6,
         "themes": [
           "light",
           "dark"
@@ -5088,8 +5083,8 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 0,
-        "playTests": 1
+        "tested": 1,
+        "playTests": 2
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -5169,16 +5164,16 @@
         "1.4.10": "verified",
         "1.4.11": "deviation",
         "1.4.12": "verified",
-        "1.4.13": "partial",
-        "2.1.1": "partial",
-        "2.1.2": "untested",
+        "1.4.13": "verified",
+        "2.1.1": "verified",
+        "2.1.2": "verified",
         "2.1.4": "n/a",
         "2.2.1": "n/a",
         "2.2.2": "n/a",
         "2.3.1": "library",
         "2.4.1": "product",
         "2.4.2": "product",
-        "2.4.3": "untested",
+        "2.4.3": "verified",
         "2.4.4": "n/a",
         "2.4.5": "product",
         "2.4.6": "verified",
@@ -5192,7 +5187,7 @@
         "2.5.8": "verified",
         "3.1.1": "product",
         "3.1.2": "product",
-        "3.2.1": "partial",
+        "3.2.1": "verified",
         "3.2.2": "verified",
         "3.2.3": "product",
         "3.2.4": "product",
@@ -16229,7 +16224,7 @@
       "name": "Tree",
       "title": "Data/Tree",
       "axe": {
-        "stories": 8,
+        "stories": 9,
         "themes": [
           "light",
           "dark"
@@ -16237,8 +16232,8 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 0,
-        "playTests": 1
+        "tested": 1,
+        "playTests": 2
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
@@ -16274,15 +16269,15 @@
         "1.4.11": "deviation",
         "1.4.12": "verified",
         "1.4.13": "n/a",
-        "2.1.1": "partial",
-        "2.1.2": "untested",
+        "2.1.1": "verified",
+        "2.1.2": "verified",
         "2.1.4": "n/a",
         "2.2.1": "n/a",
         "2.2.2": "n/a",
         "2.3.1": "library",
         "2.4.1": "product",
         "2.4.2": "product",
-        "2.4.3": "untested",
+        "2.4.3": "verified",
         "2.4.4": "n/a",
         "2.4.5": "product",
         "2.4.6": "n/a",
@@ -16296,7 +16291,7 @@
         "2.5.8": "verified",
         "3.1.1": "product",
         "3.1.2": "product",
-        "3.2.1": "partial",
+        "3.2.1": "verified",
         "3.2.2": "n/a",
         "3.2.3": "product",
         "3.2.4": "product",
