@@ -455,6 +455,7 @@ export const ar: TheyaMessages = {
     openFor: (label) => `اختيار لون لـ ${label}`,
     invalidHex: 'أدخل لونًا بصيغة hex: ‏3 أو 6 خانات، 0–9 وA–F.',
     invalidNumber: (min, max) => `أدخل رقمًا من ${min} إلى ${max}.`,
+    fieldError: (field, message) => `${field}: ${message}`,
     area: 'التشبع والسطوع',
     areaValue: (s, v) => `التشبع ${s}%، السطوع ${v}%`,
     changePhoto: 'تغيير الصورة',

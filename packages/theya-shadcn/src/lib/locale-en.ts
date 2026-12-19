@@ -480,6 +480,8 @@ export const en = {
     openFor: (label: string) => `Choose color for ${label}`,
     invalidHex: 'Enter a hex color: 3 or 6 characters, 0–9 and A–F.',
     invalidNumber: (min: number, max: number) => `Enter a number from ${min} to ${max}.`,
+    // Names the field a reverted value came from, so the message says which one (WCAG 3.3.1).
+    fieldError: (field: string, message: string) => `${field}: ${message}`,
     area: 'Saturation and brightness',
     areaValue: (s: number, v: number) => `Saturation ${s}%, brightness ${v}%`,
     changePhoto: 'Change photo',

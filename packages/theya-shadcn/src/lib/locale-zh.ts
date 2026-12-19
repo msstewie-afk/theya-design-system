@@ -435,6 +435,7 @@ export const zh: TheyaMessages = {
     openFor: (label) => `为${label}选择颜色`,
     invalidHex: '请输入十六进制颜色：3 或 6 位，0–9 和 A–F。',
     invalidNumber: (min, max) => `请输入 ${min} 到 ${max} 之间的数字。`,
+    fieldError: (field, message) => `${field}：${message}`,
     area: '饱和度和亮度',
     areaValue: (s, v) => `饱和度 ${s}%，亮度 ${v}%`,
     changePhoto: '更换照片',

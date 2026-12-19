@@ -501,6 +501,7 @@ export const ru: TheyaMessages = {
     openFor: (label) => `Выбрать цвет: ${label}`,
     invalidHex: 'Введите цвет в HEX: 3 или 6 знаков, 0–9 и A–F.',
     invalidNumber: (min, max) => `Введите число от ${min} до ${max}.`,
+    fieldError: (field, message) => `${field}: ${message}`,
     area: 'Насыщенность и яркость',
     areaValue: (s, v) => `Насыщенность ${s}%, яркость ${v}%`,
     changePhoto: 'Сменить фото',

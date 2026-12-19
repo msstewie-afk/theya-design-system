@@ -878,6 +878,7 @@ export declare const en: {
         openFor: (label: string) => string;
         invalidHex: string;
         invalidNumber: (min: number, max: number) => string;
+        fieldError: (field: string, message: string) => string;
         area: string;
         areaValue: (s: number, v: number) => string;
         changePhoto: string;
@@ -1773,6 +1774,7 @@ export declare const enLocale: {
             openFor: (label: string) => string;
             invalidHex: string;
             invalidNumber: (min: number, max: number) => string;
+            fieldError: (field: string, message: string) => string;
             area: string;
             areaValue: (s: number, v: number) => string;
             changePhoto: string;
