@@ -8,7 +8,8 @@
   "whenToUse": [
     "To do something: save, submit, create, delete, start a flow, open a dialog.",
     "One `filled` primary action per area; secondary actions `outlined` or `ghost` next to it.",
-    "Inside cards and toolbars at `md`; page-level actions at the default `xl`."
+    "Inside cards and toolbars at `md`; page-level actions at the default `xl`.",
+    "Height follows `data-density` (one step of the control ramp up in comfortable, down in compact), and so does Chip — a button next to a chip row stays in line."
   ],
   "whenNotToUse": [
     {
@@ -36,6 +37,10 @@
     {
       "part": "Label",
       "description": "a verb, sentence case: “Save changes”, “Delete gallery”."
+    },
+    {
+      "part": "Icon–label gap",
+      "description": "set by the rendered height, not the size name: 4px up to 36px, 8px from 40px. So `xl` has 8 by default, and a comfortable `lg` (40px) gets 8 as well."
     },
     {
       "part": "Left icon",

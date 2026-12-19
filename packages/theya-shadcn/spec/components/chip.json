@@ -269,6 +269,10 @@
       {
         "name": "LongLabelCut",
         "id": "labels-chip--long-label-cut"
+      },
+      {
+        "name": "WithButtonInDensities",
+        "id": "labels-chip--with-button-in-densities"
       }
     ]
   }

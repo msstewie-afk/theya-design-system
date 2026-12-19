@@ -3501,7 +3501,7 @@
       "name": "Chip",
       "title": "Labels/Chip",
       "axe": {
-        "stories": 19,
+        "stories": 20,
         "themes": [
           "light",
           "dark"
@@ -3510,7 +3510,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 3
+        "playTests": 4
       },
       "reducedMotion": "respected",
       "forcedColors": "global",

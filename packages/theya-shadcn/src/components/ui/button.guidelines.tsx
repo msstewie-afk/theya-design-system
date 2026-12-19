@@ -8,6 +8,7 @@ export const buttonGuidelines: ComponentGuidelines = {
     'To do something: save, submit, create, delete, start a flow, open a dialog.',
     <>One <C>filled</C> primary action per area; secondary actions <C>outlined</C> or <C>ghost</C> next to it.</>,
     <>Inside cards and toolbars at <C>md</C>; page-level actions at the default <C>xl</C>.</>,
+    <>Height follows <C>data-density</C> (one step of the control ramp up in comfortable, down in compact), and so does Chip — a button next to a chip row stays in line.</>,
   ],
   whenNotToUse: [
     { text: 'Going to another page or section', instead: 'a link, or Button asChild around an <a>' },
@@ -18,6 +19,7 @@ export const buttonGuidelines: ComponentGuidelines = {
   anatomy: [
     { part: 'Container', description: <>appearance (<C>filled</C>, <C>tonal</C>, <C>outlined</C>, <C>ghost</C>) × tone × size.</> },
     { part: 'Label', description: 'a verb, sentence case: “Save changes”, “Delete gallery”.' },
+    { part: 'Icon–label gap', description: <>set by the rendered height, not the size name: 4px up to 36px, 8px from 40px. So <C>xl</C> has 8 by default, and a comfortable <C>lg</C> (40px) gets 8 as well.</> },
     { part: 'Left icon', optional: true, description: <>via <C>leftIcon</C>; replaced by the Spinner while <C>loading</C>, and by a tick that draws itself while <C>success</C>.</> },
     { part: 'Right icon', optional: true, description: <>via <C>rightIcon</C> — for direction (→) or a menu (⌄). With a chevron or arrow add <C>opticalIcon</C>: the icon moves toward the edge by the air around its drawing, so both sides of the button look equally padded.</> },
     { part: 'Badge', optional: true, description: <>via <C>badge</C> — a count (<C>{'{5}'}</C>, <C>"9+"</C>) or <C>{'{ dot: true }'}</C> pinned to the top-right corner; danger by default.</> },
