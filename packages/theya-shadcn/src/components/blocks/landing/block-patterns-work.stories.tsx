@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { ArrowRight } from 'iconoir-react';
-import { useId, useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious, type CarouselApi } from '../../ui/carousel';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 
 /**
  * Work / portfolio blocks: the familiar schemes from Awwwards Elements 2026
@@ -27,15 +27,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 };
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 const photo = (name: string) => `asset-examples/photos/${name}.webp`;
 const rounded = 'rounded-[var(--size-border-radius-border-radius-3xl)]';

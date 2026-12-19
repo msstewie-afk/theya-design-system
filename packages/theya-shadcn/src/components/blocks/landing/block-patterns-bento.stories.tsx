@@ -1,13 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { Import, Search, Folder, Copy, Lock, Phone } from 'iconoir-react';
-import { useId, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { CountUp } from '../../ui/count-up';
 import { ProgressRing } from '../../ui/progress-ring';
 import { DEMO_FEATURES, DemoFeatureVisual, type DemoFeatureId } from './demo-data';
 import { FeatureShowcase } from './feature-showcase';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { BentoGrid, BentoItem, FeatureCard, LandingCard, StatCard, type LandingCardHue } from './landing-cards';
 
 /**
@@ -31,15 +30,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 };
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 const feature = (id: DemoFeatureId) => DEMO_FEATURES.find((f) => f.id === id)!;
 

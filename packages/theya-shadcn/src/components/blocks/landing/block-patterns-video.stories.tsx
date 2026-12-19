@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { Pause, Play } from 'iconoir-react';
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../ui/dialog';
 import { DeviceFrame } from './device-frame';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 
 /**
  * Video blocks: the familiar schemes from Awwwards Elements 2026 (13 video
@@ -29,15 +29,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 };
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 const film = (tone: string) => ({ src: `asset-examples/video/silk-slow-zoom-${tone}.mp4`, poster: `asset-examples/video/silk-slow-zoom-${tone}-poster.jpg` });
 const rounded = 'rounded-[var(--size-border-radius-border-radius-5xl)]';

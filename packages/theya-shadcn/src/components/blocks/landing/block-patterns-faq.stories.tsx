@@ -1,14 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { ArrowRight, ChatBubble } from 'iconoir-react';
-import { useId, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '../../ui/accordion';
 import { Avatar } from '../../ui/avatar';
 import { AvatarGroup } from '../../ui/avatar-group';
 import { Button } from '../../ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { LandingCard } from './landing-cards';
 import { FaqSection, type FaqItem } from './landing-sections';
 
@@ -35,15 +34,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 
 /* Shared pieces ----------------------------------------------------------- */
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 const ACCOUNT: FaqItem[] = [
   { question: 'Do I need an account to try it?', answer: 'No. Save up to 20 links in the browser first; sign up when you want them on your other devices.' },
