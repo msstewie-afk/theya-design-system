@@ -161,7 +161,8 @@ export function DemoLogos({ count = DEMO_LOGOS.length }: { count?: number }) {
 }
 
 /** The product mark for the landing stories: a link home. */
-export function DemoProductLogo({ href = '#top' }: { href?: string }) {
+/** `name`: the word beside the mark (the site pages call the product Daybook, as its blocks do). */
+export function DemoProductLogo({ href = '#top', name = 'Bookmarks' }: { href?: string; name?: string }) {
   return (
     <a
       href={href}
@@ -172,7 +173,7 @@ export function DemoProductLogo({ href = '#top' }: { href?: string }) {
       </span>
       {/* Under 360 px the mark stands alone, so logo, actions and the menu button fit a 320 px
           screen (WCAG 1.4.10); the word stays as the link's name. */}
-      <span className="max-[359px]:sr-only">Bookmarks</span>
+      <span className="max-[359px]:sr-only">{name}</span>
     </a>
   );
 }
