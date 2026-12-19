@@ -163,11 +163,13 @@ export const MapWithCard: Story = {
 
 type Speed = 'fast' | 'standard' | 'slow' | 'none';
 
+// Four steps that read in every theme without mixing colours: a strong fill,
+// a tint, an outline, a dashed outline. A colour-mix step between primary and
+// its tint failed contrast in ash dark, where primary is cream (agent 4, 19.12).
 const SPEEDS: { id: Speed; label: string; tile: string; text: string }[] = [
   { id: 'fast', label: '1–2 days', tile: 'bg-[var(--color-bg-primary-bg-primary)]', text: 'text-[var(--color-text-text-on-primary)]' },
-  // A step between the two primary tokens: subtle alone sat too close to the neutral "5–7 days".
-  { id: 'standard', label: '3–4 days', tile: 'bg-[color-mix(in_oklab,var(--color-bg-primary-bg-primary)_40%,var(--color-bg-primary-bg-primary-subtle))]', text: 'text-[var(--color-text-text)]' },
-  { id: 'slow', label: '5–7 days', tile: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', text: 'text-[var(--color-text-text)]' },
+  { id: 'standard', label: '3–4 days', tile: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', text: 'text-[var(--color-text-text)]' },
+  { id: 'slow', label: '5–7 days', tile: 'border border-solid border-[var(--color-border-border-primary)] bg-transparent', text: 'text-[var(--color-text-text)]' },
   { id: 'none', label: 'Not yet', tile: 'border border-dashed border-[var(--color-border-border)] bg-transparent', text: 'text-[var(--color-text-text-subtle)]' },
 ];
 
