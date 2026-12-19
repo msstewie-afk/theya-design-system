@@ -3,41 +3,51 @@
 # Default (selection-autocomplete--default)
 - text: Search sections
 - combobox "Search sections"
+- status
 
 # Disabled (selection-autocomplete--disabled)
 - text: Search sections
 - combobox "Search sections" [disabled]
+- status
 
 # Error (selection-autocomplete--error-state)
 - text: Section
 - combobox "Section" [invalid]: Printz
 - button "Clear input"
+- status
 - alert: Pick a section from the list.
 
 # Free text (selection-autocomplete--free-text)
 - text: Search sections
 - combobox "Search sections": zzz
 - button "Clear input"
+- status
 
 # Height sizes (m / s) (selection-autocomplete--height-sizes)
 - text: Search sections
 - combobox "Search sections"
+- status
 - text: Search sections
 - combobox "Search sections"
+- status
 
 # Loading (selection-autocomplete--loading)
 - text: Search sections
 - combobox "Search sections"
+- status
 
 # Read-only (selection-autocomplete--read-only)
 - text: Search sections
 - combobox "Search sections": Prints
+- status
 
 # Test: interactions (selection-autocomplete--test-interactions)
 - text: Search sections
 - combobox "Search sections": Presets
 - button "Clear input"
+- status
 
 # With trailing note (selection-autocomplete--with-trailing-note)
 - text: Preset name
 - combobox "Preset name"
+- status

@@ -127,6 +127,10 @@
       {
         "name": "TestInteractions",
         "id": "data-tree--test-interactions"
+      },
+      {
+        "name": "TestKeyboard",
+        "id": "data-tree--test-keyboard"
       }
     ]
   }

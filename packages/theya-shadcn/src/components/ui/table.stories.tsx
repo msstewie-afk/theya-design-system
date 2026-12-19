@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from './table';
+import { TruncatedText } from './truncated-text';
 import { DataGridCell } from './data-grid-cell';
 import type { BadgeTone } from './badge';
 import { tableGuidelines } from './table.guidelines';
@@ -308,22 +309,24 @@ export const ScrollWithKeys: Story = {
   },
 };
 
-/** Header labels truncate when a fixed table layout gives the column a bounded width. Keep the complete label in `title` so pointer users can reveal it. */
+/** Header labels truncate when a fixed table layout gives the column a bounded width. Wrap the cut text in TruncatedText: the full label opens on hover and on keyboard focus, which a `title` can't do. */
 export const ShortenedHeading: Story = {
   name: 'Shortened heading',
   render: () => (
     <Table className="table-fixed">
       <TableHeader>
         <TableRow>
-          <TableHead scope="col" className="w-40 truncate" title="Client portal address and default download license">
-            Client portal address and default download license
+          <TableHead scope="col" className="w-40">
+            <TruncatedText>Client portal address and default download license</TruncatedText>
           </TableHead>
           <TableHead scope="col">Status</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow>
-          <TableCell className="truncate font-mono">selene-weddings.aether.photo</TableCell>
+          <TableCell className="font-mono">
+            <TruncatedText>selene-weddings.aether.photo</TruncatedText>
+          </TableCell>
           <TableCell>Active</TableCell>
         </TableRow>
       </TableBody>
