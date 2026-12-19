@@ -1,5 +1,29 @@
 # @theya/shadcn
 
+## 0.13.0
+
+### Minor Changes
+
+- 89eb183: Landing block patterns, batch 6: Patterns: Landing/Blocks/Blog (cards and filter chips, featured post and a list, text list, heading left), Newsletter (band with one field, picture and form, small bar), Video (poster and play, video library in a dialog, video in a device with a pause button) and Navigation (mega menu with a promo card, floating pill, mobile menu sheet).
+- f8f5aec: Landing block patterns, batch 7: work (captioned grid, large carousel), maps (map with a list, map with an info card, regions shaded with a legend) and product page (gallery and buy box, product grid, details accordion, download options).
+- eac068a: Landing: three whole site pages built from the block patterns (Patterns: Landing/Site pages): a product landing, an About page and a shop product page. DemoProductLogo takes a `name`.
+
+### Patch Changes
+
+- 9110cbc: ConfirmDialog: new `focusAfterConfirm` prop — focus goes straight to the given element after a confirmed action, with no stop on a surrounding container. AccessTokens uses it, so after a revoke focus lands on the next key's Revoke button and the "Key revoked" toast is announced after the focus move (VoiceOver no longer drops it). QuotaBar: a free remainder of a larger `total` is now text — a "Free … / …" legend item and part of the bar's accessible name, in all five locales (1.4.1, 1.4.11). DataGrid: PinnedColumns story (left and right pins) for checking the reading order.
+
+  Checkbox: unchecked boxes in a table header (select all in DataGrid) take the border-secondary edge — the border-default edge was 2.60:1 on the header fill (1.4.11); now 4.06:1 in light, unchanged in dark.
+
+- 35cf295: SiteHeader fits a 320px screen: the demo logo shows only its mark under 360px (WCAG 1.4.10). The FAQ section has keyboard play tests for its chat and accordion forms.
+- 5d25df1: BulletChart with `ranges`: the value bar and the projection get a 2px surface ring, so they border the surface (4.3:1+) instead of the zones, which were under 3:1 in dark (1.88:1 on "poor").
+- c9ad811: DataGrid header: the select-all checkbox (selectAll="header") lines up with the row checkboxes — no second inset in the header, and the phone "Select all" row pulls its box in like the rows. Header cells are top-aligned with a 28px first-line band, so a wrapped title keeps its first line and sort chevron on the other headers' line.
+- e2b5b79: Fix: the primary-surface field rule no longer recolours text beside a Checkbox (DataGridToolbar "N selected" on its primary bar); only icons laid over a text input or textarea get the theme's own colours.
+- 9ea3d11: SiteFooter newsletter: the Subscribe button stays level with the email field when an error shows; the label sits above the row, the error and the note under it, and the title on the left starts level with the label, so nothing moves when an error appears.
+- 675445e: On a primary SectionPanel, fields and cards get the theme's own text, icon and border colors back (typed text was cream on a white field in ash and lime dark). FeatureCard's icon square is tinted on the outlined card, where a white square disappeared.
+- 9c431c6: DataGrid: several pinned columns on one side no longer lie on top of each other — each sticks at the width of the pinned columns between it and its edge. Keyboard focus now scrolls the Table's own container sideways, so a focused cell clears the pinned columns (2.4.11); before, it scrolled the outer box, which only scrolls when the grid has a max height.
+- 834abb1: TextField (and Combobox's input): the value and placeholder sit 1px higher in the same box height, so lowercase text lines up with a leading icon.
+- 9f3875a: DataGridCell: the usage label is a TruncatedText — when it is cut (e.g. under wider text spacing, 1.4.12) the full text opens on hover and on keyboard focus. The cell group's name now carries only the percentage; the label is read as text after it.
+
 ## 0.12.0
 
 ### Minor Changes
