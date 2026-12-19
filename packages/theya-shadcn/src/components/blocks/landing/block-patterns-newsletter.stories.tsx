@@ -32,7 +32,7 @@ const inset = 'mx-[var(--display-gutter)] overflow-hidden rounded-[var(--size-bo
  * The email form: a labelled field and a button in one row (stacked on a
  * phone). After sending, a short note takes its place and is read out.
  */
-function SignupForm({ button = 'Subscribe', note, onDark, fieldTheme, className }: { button?: string; note?: ReactNode; onDark?: boolean; fieldTheme?: 'light' | 'dark'; className?: string }) {
+function SignupForm({ button = 'Subscribe', note, onDark, className }: { button?: string; note?: ReactNode; onDark?: boolean; className?: string }) {
   const [sent, setSent] = useState<string>();
   const field = useId();
   const submit = (e: FormEvent<HTMLFormElement>) => {
@@ -57,9 +57,7 @@ function SignupForm({ button = 'Subscribe', note, onDark, fieldTheme, className 
             Email
           </label>
           <div className="flex flex-col gap-3 sm:flex-row">
-            {/* On a coloured band the panel re-maps the text tokens to on-primary; a theme island
-                (data-theme) gives the field its own ink back, or its text would be cream on white (ash). */}
-            <div data-theme={fieldTheme} className="min-w-0 flex-1">
+            <div className="min-w-0 flex-1">
               <TextField id={field} type="email" name="email" autoComplete="email" required placeholder="you@example.com" leftIcon={<Mail />} widthSize="full" heightSize="lg" />
             </div>
             <Button type="submit" size="2xl" rightIcon={<ArrowRight />}>
@@ -91,12 +89,12 @@ const sendIt: Story['play'] = async ({ canvasElement }) => {
  */
 export const Band: Story = {
   name: '1 · Band with one field',
-  render: (_args, { globals }) => (
+  render: () => (
     <div className="bg-[var(--color-bg-surface-bg-surface)] py-[calc(var(--display-gutter)*1.5)]">
       <SectionPanel tone="primary" aria-labelledby="nl-band" className={inset}>
         <div className="container-display-narrow flex flex-col items-center gap-8 text-center">
           <SectionHead align="center" title={<span id="nl-band">One good read, every Friday</span>} description="The best article our readers saved this week, with a note on why. Nothing else." />
-          <SignupForm note="No spam, unsubscribe in one click." fieldTheme={globals.theme === 'dark' ? 'dark' : 'light'} className="max-w-[32rem] text-start" />
+          <SignupForm note="No spam, unsubscribe in one click." className="max-w-[32rem] text-start" />
         </div>
       </SectionPanel>
     </div>
