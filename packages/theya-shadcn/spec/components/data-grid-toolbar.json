@@ -160,6 +160,10 @@
       {
         "name": "TestInteractions",
         "id": "data-datagridtoolbar--test-interactions"
+      },
+      {
+        "name": "TestKeyboard",
+        "id": "data-datagridtoolbar--test-keyboard"
       }
     ]
   }

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { useState } from 'react';
-import { expect, userEvent, within } from '@storybook/test';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
+import { resetFocus, tabTo } from '../../test/keyboard';
 import type { ColumnDef, RowSelectionState } from '@tanstack/react-table';
 import { Archive, Refresh, Search, Trash } from 'iconoir-react';
 import { DataGrid } from './data-grid';
@@ -114,5 +115,43 @@ export const TestInteractions: Story = {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('checkbox', { name: /select all/i }));
     await expect(canvas.getByText('5 selected')).toBeInTheDocument();
+  },
+};
+
+/**
+ * Keyboard walk (2.1.1, 2.1.2, 2.4.3): Tab to a row checkbox, Space ticks it and focus stays; the bulk actions are one
+ * tab stop (toolbar, arrows between actions); clearing the selection puts focus on the select-all checkbox; Shift+Tab
+ * walks back out without a trap.
+ */
+export const TestKeyboard: Story = {
+  tags: ['!autodocs'],
+  render: () => <Grid />,
+  play: async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const row = c.getByRole('checkbox', { name: /golden hour/i });
+
+    resetFocus();
+    await tabTo(row);
+    await userEvent.keyboard(' ');
+    await expect(row).toHaveAttribute('aria-checked', 'true');
+    await expect(row).toHaveFocus();
+    await expect(await c.findByText('1 selected')).toBeInTheDocument();
+
+    // Bulk actions: one tab stop, arrows move between them
+    const toolbar = c.getByRole('toolbar', { name: /bulk actions/i });
+    const first = within(toolbar).getByRole('button', { name: 'Republish' });
+    await tabTo(first, { shift: true });
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(within(toolbar).getByRole('button', { name: 'Archive' })).toHaveFocus();
+
+    // Clear selection: focus lands on the select-all checkbox, not on the body
+    const clear = c.getByRole('button', { name: /clear selection/i });
+    await tabTo(clear);
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(c.queryByText('1 selected')).toBeNull());
+    await waitFor(() => expect(document.activeElement).toBe(c.getByRole('checkbox', { name: /select all/i })));
+
+    // Walk back out to the filter field without getting stuck
+    await tabTo(c.getByRole('textbox', { name: 'Filter galleries' }), { shift: true });
   },
 };

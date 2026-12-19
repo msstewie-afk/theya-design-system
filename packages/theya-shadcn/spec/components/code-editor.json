@@ -179,6 +179,10 @@
       {
         "name": "Controlled",
         "id": "code-codeeditor--controlled"
+      },
+      {
+        "name": "TestKeyboard",
+        "id": "code-codeeditor--test-keyboard"
       }
     ]
   }
