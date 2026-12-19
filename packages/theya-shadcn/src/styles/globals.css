@@ -732,9 +732,24 @@
    Display) defaults to old-style ones, and "10 weeks" / "115 kcal" bob along
    the line. Geologica's figures are lining already, so this is a no-op there.
    A numeric utility on the same element (tabular-nums) still wins. */
+/* The heading face's width (font-stretch): a theme's own, narrower on
+   phones if it sets one (lime: 130%, 110% under 640px). */
+:root,
+[data-brand] {
+  --theya-heading-stretch: var(--theme-heading-stretch, normal);
+}
+@media (max-width: 639.98px) {
+  :root,
+  [data-brand] {
+    --theya-heading-stretch: var(--theme-heading-stretch-mobile, var(--theme-heading-stretch, normal));
+  }
+}
 @layer base {
   .font-heading {
     font-variant-numeric: lining-nums;
+    /* A theme with a variable-width heading face sets its width here
+       (iris: Anybody 75%, lime: Anybody 130%); others stay normal. */
+    font-stretch: var(--theya-heading-stretch, normal);
   }
 }
 
@@ -806,6 +821,7 @@
   letter-spacing: var(--tw-tracking, var(--typography-eyebrow-eyebrow-m-letter-spacing));
   font-weight: var(--tw-font-weight, var(--typography-eyebrow-eyebrow-m-weight));
   text-transform: uppercase;
+  font-stretch: var(--theya-heading-stretch, normal);
   font-variant-numeric: lining-nums;
 }
 @utility text-eyebrow-s {
@@ -815,5 +831,6 @@
   letter-spacing: var(--tw-tracking, var(--typography-eyebrow-eyebrow-s-letter-spacing));
   font-weight: var(--tw-font-weight, var(--typography-eyebrow-eyebrow-s-weight));
   text-transform: uppercase;
+  font-stretch: var(--theya-heading-stretch, normal);
   font-variant-numeric: lining-nums;
 }

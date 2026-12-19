@@ -1,5 +1,5 @@
 {
-  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, near-black green dark mode; Manrope, pill buttons, softer radii",
+  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, near-black green dark mode; Manrope, pill buttons, softer radii; headings Anybody expanded (width 130%), weight by size: 800 large, 700 middle, 600 small, Cyrillic from Unbounded (Maria 19.12)",
   "primary": "#9fe870",
   "onPrimary": "#163300",
   "neutral": {
@@ -7,6 +7,22 @@
     "chroma": 0.1
   },
   "font": "Manrope",
+  "headingFont": "Anybody Expanded",
+  "headingStretch": "130%",
+  "headingStretchMobile": "90%",
+  "typography": {
+    "heading-heading-3xl-weight": "800",
+    "heading-heading-2xl-weight": "800",
+    "heading-heading-xl-weight": "800",
+    "heading-heading-l-weight": "700",
+    "heading-heading-m-weight": "700",
+    "heading-heading-s-weight": "600",
+    "heading-heading-xs-weight": "600",
+    "heading-heading-2xs-weight": "600",
+    "heading-heading-3xs-weight": "600",
+    "display-display-s-weight": "800"
+  },
+  "displayTitleWeight": 800,
   "radius": {
     "scale": 1.5,
     "button": "max",
