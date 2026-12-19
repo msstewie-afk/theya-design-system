@@ -1,14 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { ArrowRight, Check } from 'iconoir-react';
-import { useId, useState, type ReactNode } from 'react';
+import { useState } from 'react';
 import { cn } from '../../../lib/utils';
 import { Badge } from '../../ui/badge';
 import { Button } from '../../ui/button';
 import { Card } from '../../ui/card';
 import { Slider } from '../../ui/slider';
 import { PlanComparison, type ComparedFeature, type ComparedPlan } from '../commerce/plan-comparison';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { FaqSection } from './landing-sections';
 import { PricingSection, type PricingPlan } from './pricing-section';
 
@@ -80,15 +80,6 @@ const ENTERPRISE: PricingPlan = {
 
 const FOOTNOTE = 'Prices in US dollars, without VAT. Cancel anytime.';
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 function Included({ items, className }: { items: string[]; className?: string }) {
   return (

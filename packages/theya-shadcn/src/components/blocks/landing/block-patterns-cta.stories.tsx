@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { ArrowRight, ChatBubble, Flash } from 'iconoir-react';
-import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { useState, type FormEvent, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
 import { EmptyStateIcon } from '../../ui/empty-state';
@@ -10,7 +10,7 @@ import { SuccessCheck } from '../../ui/success-check';
 import { TextField } from '../../ui/text-field';
 import { BookmarksPreview } from './demo-data';
 import { DeviceFrame } from './device-frame';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { LandingCard } from './landing-cards';
 import { CtaBand } from './landing-sections';
 import { SectionPanel } from './section-panel';
@@ -40,15 +40,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 
 /* Shared pieces ----------------------------------------------------------- */
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 /** The page the panels sit on, with the page's margin round them. */
 function Page({ children }: { children: ReactNode }) {

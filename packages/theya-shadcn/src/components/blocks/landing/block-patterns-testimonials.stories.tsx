@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { ArrowRight } from 'iconoir-react';
-import { useId, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Avatar } from '../../ui/avatar';
 import { AvatarGroup } from '../../ui/avatar-group';
@@ -9,7 +8,7 @@ import { Button } from '../../ui/button';
 import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious } from '../../ui/carousel';
 import { Rating } from '../../ui/rating';
 import { DEMO_LOGOS, DemoLogos } from './demo-data';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { LandingCard, StoryCard } from './landing-cards';
 import { TestimonialCase } from './landing-sections';
 import { LogoStrip } from './logo-strip';
@@ -91,15 +90,6 @@ function ReviewCard({ review, className }: { review: Review; className?: string 
   );
 }
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className, label, fit }: { children: (titleId: string) => ReactNode; className?: string; label?: string; fit?: boolean }) {
-  const id = useId();
-  return (
-    <section data-scale="display" data-fit={fit ? 'screen' : undefined} aria-labelledby={label ? undefined : `${id}-title`} aria-label={label} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 /* 1 · Wall of cards -------------------------------------------------------- */
 

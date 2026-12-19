@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { ArrowUpRight } from 'iconoir-react';
-import { useId, useState, type ReactNode } from 'react';
+import { useId, useState } from 'react';
 import { cn } from '../../../lib/utils';
 import { Badge } from '../../ui/badge';
 import { Button } from '../../ui/button';
 import { MapView, type MapPoint } from '../../ui/map-view';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 
 /**
  * Map blocks: the familiar schemes from Awwwards Elements 2026 (41 map
@@ -33,15 +33,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 };
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className }: { children: (titleId: string) => ReactNode; className?: string }) {
-  const id = useId();
-  return (
-    <section data-scale="display" aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 const SHOPS: MapPoint[] = [
   { id: 'baixa', name: 'Pantry · Baixa', address: 'Rua dos Fanqueiros 140', lng: -9.1364, lat: 38.7112 },

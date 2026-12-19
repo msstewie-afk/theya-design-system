@@ -1,10 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { Eye, Leaf, Lock, ShareIos } from 'iconoir-react';
-import { useId, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { DEMO_TEAM } from './demo-data';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { FeatureCard } from './landing-cards';
 
 /**
@@ -28,15 +27,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 };
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className, fit }: { children: (titleId: string) => ReactNode; className?: string; fit?: boolean }) {
-  const id = useId();
-  return (
-    <section data-scale="display" data-fit={fit ? 'screen' : undefined} aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 const photo = (name: string) => `asset-examples/photos/${name}.webp`;
 const rounded = 'rounded-[var(--size-border-radius-border-radius-5xl)]';

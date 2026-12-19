@@ -1,14 +1,13 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { ArrowRight, Search } from 'iconoir-react';
-import { useId, useMemo, useState, type ReactNode } from 'react';
-import { cn } from '../../../lib/utils';
+import { useMemo, useState } from 'react';
 import { Button } from '../../ui/button';
 import { Chip } from '../../ui/chip';
 import { EmptyState } from '../../ui/empty-state';
 import { TextField } from '../../ui/text-field';
 import { DEMO_TEAM } from './demo-data';
-import { SectionHead } from './feature-shared';
+import { Block, SectionHead } from './feature-shared';
 import { LandingCard } from './landing-cards';
 import { TeamGrid } from './team-grid';
 
@@ -32,15 +31,6 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
   await expect(document.documentElement.scrollWidth).toBeLessThanOrEqual(window.innerWidth);
 };
 
-/** A display-scale section with its heading as the label. */
-function Block({ children, className, fit }: { children: (titleId: string) => ReactNode; className?: string; fit?: boolean }) {
-  const id = useId();
-  return (
-    <section data-scale="display" data-fit={fit ? 'screen' : undefined} aria-labelledby={`${id}-title`} className={cn('section-display bg-[var(--color-bg-surface-bg-surface)]', className)}>
-      <div className="container-display">{children(`${id}-title`)}</div>
-    </section>
-  );
-}
 
 /* 1 · Portrait grid ---------------------------------------------------------- */
 
