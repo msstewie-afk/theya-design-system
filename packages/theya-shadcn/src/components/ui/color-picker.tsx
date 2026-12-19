@@ -613,15 +613,17 @@ export function ColorPicker({
 
   // A typed value that can't be read is still put back (the field shows the
   // last good value), but no longer silently (WCAG 3.3.1): a message under
-  // the fields says what was expected, until the next value is accepted.
-  const [inputError, setInputError] = useState<string | null>(null);
+  // the fields says which field it was and what was expected, until the next
+  // value is accepted. Only that field is described by it: R, G and B share
+  // the same range, so a message linked to every field identified none.
+  const [inputError, setInputError] = useState<{ field: string; message: string } | null>(null);
   const errorId = useId();
-  const checked = (message: string, commit: (draft: string) => boolean) => (draft: string) => {
+  const checked = (field: string, message: string, commit: (draft: string) => boolean) => (draft: string) => {
     const ok = commit(draft);
-    setInputError(ok ? null : message);
+    setInputError(ok ? null : { field, message });
     return ok;
   };
-  const describedBy = inputError ? errorId : undefined;
+  const describedBy = (field: string) => (inputError?.field === field ? errorId : undefined);
 
   // A number out of range is clamped silently; a draft with no digit in it
   // ("abc") is not a number and gets the message (WCAG 3.3.1).
@@ -639,8 +641,8 @@ export function ColorPicker({
         className="col-span-3"
         inputClassName="font-code uppercase"
         value={isEmpty ? '' : opaque.toUpperCase()}
-        describedBy={describedBy}
-        onCommit={checked(t.colorPicker.invalidHex, (d) => {
+        describedBy={describedBy(t.colorPicker.hex)}
+        onCommit={checked(t.colorPicker.hex, t.colorPicker.invalidHex, (d) => {
           const parsed = parseHex(d);
           if (!parsed) return false;
           setRgba({ ...parsed, a: alpha && d.replace('#', '').length > 6 ? parsed.a : hsvaRef.current.a });
@@ -654,8 +656,8 @@ export function ColorPicker({
           label={t.colorPicker.channels[ch]}
           caption={t.colorPicker.captions[ch]}
           value={isEmpty ? '' : String(rgba[ch])}
-          describedBy={describedBy}
-          onCommit={checked(t.colorPicker.invalidNumber(0, 255), (d) => {
+          describedBy={describedBy(t.colorPicker.channels[ch])}
+          onCommit={checked(t.colorPicker.channels[ch], t.colorPicker.invalidNumber(0, 255), (d) => {
             const n = intIn(0, 255)(d);
             if (n === null) return false;
             setRgba({ ...rgba, [ch]: n });
@@ -670,8 +672,8 @@ export function ColorPicker({
           label={t.colorPicker.channels[ch]}
           caption={t.colorPicker.captions[ch]}
           value={isEmpty ? '' : String(hsl[ch])}
-          describedBy={describedBy}
-          onCommit={checked(t.colorPicker.invalidNumber(0, ch === 'h' ? 360 : 100), (d) => {
+          describedBy={describedBy(t.colorPicker.channels[ch])}
+          onCommit={checked(t.colorPicker.channels[ch], t.colorPicker.invalidNumber(0, ch === 'h' ? 360 : 100), (d) => {
             const n = intIn(0, ch === 'h' ? 360 : 100)(d);
             if (n === null) return false;
             const next = { ...hsl, [ch]: n };
@@ -725,8 +727,8 @@ export function ColorPicker({
           <DraftInput
             label={t.colorPicker.opacityPercent}
             value={isEmpty ? '' : `${Math.round(hsva.a * 100)}%`}
-            describedBy={describedBy}
-            onCommit={checked(t.colorPicker.invalidNumber(0, 100), (d) => {
+            describedBy={describedBy(t.colorPicker.opacityPercent)}
+            onCommit={checked(t.colorPicker.opacityPercent, t.colorPicker.invalidNumber(0, 100), (d) => {
               const n = intIn(0, 100)(d);
               if (n === null) return false;
               set({ a: n / 100 }, true);
@@ -736,7 +738,7 @@ export function ColorPicker({
           />
         </div>
       )}
-      <FieldError id={errorId}>{inputError}</FieldError>
+      <FieldError id={errorId}>{inputError && t.colorPicker.fieldError(inputError.field, inputError.message)}</FieldError>
     </div>
   );
 

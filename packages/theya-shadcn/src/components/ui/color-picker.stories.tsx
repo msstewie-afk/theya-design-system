@@ -127,6 +127,15 @@ export const WithAlpha: Story = {
     await userEvent.clear(opacityField);
     await userEvent.type(opacityField, '180{Enter}');
     await expect(opacityField).toHaveValue('100%');
+    // 3.3.1: a value with no digit is put back, and the message names that field
+    // and describes only it (R, G and B share one range).
+    const red = canvas.getByRole('textbox', { name: 'Red' });
+    await userEvent.clear(red);
+    await userEvent.type(red, 'abc{Enter}');
+    await expect(red).toHaveValue('59');
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Red: Enter a number from 0 to 255.');
+    await expect(red).toHaveAccessibleDescription('Red: Enter a number from 0 to 255.');
+    await expect(canvas.getByRole('textbox', { name: 'Green' })).not.toHaveAccessibleDescription(/Enter a number/);
   }),
 };
 
@@ -231,8 +240,8 @@ export const HexOnly: Story = {
     await userEvent.clear(hex);
     await userEvent.type(hex, 'zz{Enter}');
     await expect(hex).toHaveValue(before);
-    await expect(canvas.getByRole('alert')).toHaveTextContent('Enter a hex color: 3 or 6 characters, 0–9 and A–F.');
-    await expect(hex).toHaveAccessibleDescription('Enter a hex color: 3 or 6 characters, 0–9 and A–F.');
+    await expect(canvas.getByRole('alert')).toHaveTextContent('Hex: Enter a hex color: 3 or 6 characters, 0–9 and A–F.');
+    await expect(hex).toHaveAccessibleDescription('Hex: Enter a hex color: 3 or 6 characters, 0–9 and A–F.');
     // A valid color clears it.
     await userEvent.clear(hex);
     await userEvent.type(hex, '2f62d1{Enter}');

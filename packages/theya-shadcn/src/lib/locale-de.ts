@@ -487,6 +487,7 @@ export const de: TheyaMessages = {
     openFor: (label) => `Farbe wählen: ${label}`,
     invalidHex: 'Geben Sie eine Hex-Farbe ein: 3 oder 6 Zeichen, 0–9 und A–F.',
     invalidNumber: (min, max) => `Geben Sie eine Zahl von ${min} bis ${max} ein.`,
+    fieldError: (field, message) => `${field}: ${message}`,
     area: 'Sättigung und Helligkeit',
     areaValue: (s, v) => `Sättigung ${s} %, Helligkeit ${v} %`,
     changePhoto: 'Foto ändern',
