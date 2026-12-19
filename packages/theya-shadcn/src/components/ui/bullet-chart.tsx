@@ -15,7 +15,8 @@ import { useTheyaI18n } from '../../lib/i18n';
  *  - track: the whole scale (`max`, e.g. last month's total) — quiet fill with
  *    a border-border outline, so its end reads at 3:1;
  *  - value bar: `value` to date, in the tone colour (icon-* tokens, 3:1+ against
- *    both the surface and the track in light and dark);
+ *    the surface and the track in light and dark; on ranges it is ringed in the
+ *    surface colour, because the zones are not 3:1 apart from it);
  *  - projection: a lighter, dash-outlined extension to `projected` — not
  *    colour-only: the outline and the figures row carry it;
  *  - target tick: a text-coloured line with a surface ring, so it reads on the
@@ -123,6 +124,10 @@ export function BulletChart({
   const tickH = size === 'sm' ? 'h-4' : 'h-5';
   // With ranges the value bar is half-height inside the zones (Few's layout); otherwise it fills the track.
   const valueH = zones.length ? 'inset-y-1/4' : 'inset-y-0';
+  // On ranges the zones are too close to the tone in dark (1.88:1 on 'poor', issue #122), so the
+  // value bar and the projection get a 2px surface ring: they then border the surface (the same
+  // 4.3:1+ pair as without ranges), not the zones.
+  const onZones = zones.length ? 'shadow-[0_0_0_2px_var(--color-bg-surface-bg-surface)]' : '';
   const shown = (figures ?? []).slice(0, 3);
 
   return (
@@ -154,7 +159,7 @@ export function BulletChart({
           <div
             aria-hidden="true"
             data-slot="bullet-chart-projection"
-            className={cn('absolute', valueH, 'rounded-e-[var(--size-border-radius-border-radius-sm)] border border-dashed', TONE_BORDER[tone], 'forced-colors:border-[Highlight]')}
+            className={cn('absolute', valueH, onZones, 'rounded-e-[var(--size-border-radius-border-radius-sm)] border border-dashed', TONE_BORDER[tone], 'forced-colors:border-[Highlight]')}
             style={{ insetInlineStart: `${pct(value)}%`, width: `${pct(projected) - pct(value)}%` }}
           >
             <div className={cn('h-full w-full opacity-30 forced-colors:hidden', TONE_FILL[tone])} />
@@ -167,6 +172,7 @@ export function BulletChart({
           className={cn(
             'absolute start-0 rounded-[var(--size-border-radius-border-radius-sm)] transition-[width] duration-slow ease-enter motion-reduce:transition-none',
             valueH,
+            onZones,
             TONE_FILL[tone],
             'forced-colors:forced-color-adjust-none forced-colors:bg-[Highlight]',
           )}

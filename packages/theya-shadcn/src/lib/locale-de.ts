@@ -443,7 +443,7 @@ export const de: TheyaMessages = {
   rating: { value: (value, max) => `${value} von ${max}` },
   productTour: { next: 'Weiter', back: 'Zurück', done: 'Fertig', skip: 'Tour überspringen', close: 'Tour schließen', progress: (step, total) => `${step} von ${total}` },
   slider: { minimum: (label) => `${label} – Minimum`, maximum: (label) => `${label} – Maximum`, value: (label, n) => `${label} – Wert ${n}` },
-  usageBar: { label: (summary) => `Nutzung nach Bereichen: ${summary}` },
+  usageBar: { label: (summary) => `Nutzung nach Bereichen: ${summary}`, free: 'Frei', total: (total) => `Gesamt ${total}` },
   mapView: {
     origin: 'Sie sind hier',
     unavailable: 'Die Karte kann hier nicht angezeigt werden. Die Orte stehen in der Liste.',

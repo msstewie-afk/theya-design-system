@@ -266,7 +266,8 @@ function SortGlyph({ state }: { state: 'asc' | 'desc' | 'none' }) {
 /** A column header: muted text, or a sort button when the column sorts. */
 export function DataGridColumnHeader<TData, TValue>({ column, title, className }: { column: Column<TData, TValue>; title: ReactNode; className?: string }) {
   const numeric = metaOf(column as Column<unknown, unknown>).align === 'right';
-  if (!column.getCanSort()) return <span className={cn('text-[var(--color-text-text-subtle)]', className)}>{title}</span>;
+  // py-1.5 puts the first line where a sort button's first line sits (6 + 16 + 6 = its 28px).
+  if (!column.getCanSort()) return <span className={cn('inline-block py-1.5 text-[var(--color-text-text-subtle)]', className)}>{title}</span>;
   const sorted = column.getIsSorted();
   const icon = <SortGlyph state={sorted || 'none'} />;
   return (
@@ -275,7 +276,8 @@ export function DataGridColumnHeader<TData, TValue>({ column, title, className }
       onClick={column.getToggleSortingHandler()}
       className={cn(
         // min-h, not h: on a narrow column the title wraps rather than overflowing.
-        'group/sort -mx-2 inline-flex min-h-7 max-w-full items-center gap-1 text-start rounded-[var(--size-border-radius-border-radius-sm)] px-2 font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)] transition-colors duration-standard ease-enter motion-reduce:transition-none hover:text-[var(--color-text-text)] focus-visible:outline-none focus-visible:focus-ring',
+        // items-start + py-1.5: a wrapped title keeps its chevron on the first line (16px glyph = 16px line).
+        'group/sort -mx-2 inline-flex min-h-7 max-w-full items-start gap-1 py-1.5 text-start rounded-[var(--size-border-radius-border-radius-sm)] px-2 font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)] transition-colors duration-standard ease-enter motion-reduce:transition-none hover:text-[var(--color-text-text)] focus-visible:outline-none focus-visible:focus-ring',
         numeric && 'flex-row-reverse',
         className,
       )}
@@ -645,7 +647,9 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
             className="w-full font-body text-body-m [--dt-row-h:auto] [--dt-row-h-2:auto] [&_[data-kind]]:h-auto [&_[data-kind]]:min-h-0 [&_[data-kind]]:px-0"
           >
             {enableSelection && selectAll === 'header' && !firstLoad && !empty && (
-              <div className="flex items-center gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-4 py-3 [&>div]:px-0">
+              // The box sits where the row boxes sit (rows pull theirs in with -ms-2), so the "Select all"
+              // label lines up with the row titles (issue #112).
+              <div className="flex items-center gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-4 py-3 [&>div]:-ms-2">
                 <HeaderSelectAll table={table} tooltip={latest.current.selectAllTooltip} label={t.dataGridText.selectAllPage} />
                 <span aria-hidden="true" className="text-body-m">{t.dataGridText.selectAll}</span>
               </div>
@@ -731,12 +735,17 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                         aria-sort={h.column.getCanSort() ? (sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none') : undefined}
                         className={cn(
                           cellClasses(meta, true),
-                          'font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]',
+                          // Top-aligned: when a title wraps, its first line and chevron stay on the
+                          // other headers' line (Мария 16.12.2026, issue #112).
+                          'align-top font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]',
                           meta.pin && 'md:bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
                         )}
                       >
                         {typeof h.column.columnDef.header === 'string' && h.column.getCanSort() ? (
                           <DataGridColumnHeader column={h.column} title={h.column.columnDef.header} />
+                        ) : typeof h.column.columnDef.header === 'string' ? (
+                          // Same first-line position as a sort button (py-1.5 of its 28px).
+                          <span className="inline-block py-1.5">{content}</span>
                         ) : (
                           content
                         )}
@@ -829,7 +838,9 @@ function HeaderSelectAll<TData>({ table, tooltip, label }: { table: TanstackTabl
   const box = (
     <Checkbox checked={all ? true : some ? 'indeterminate' : false} onCheckedChange={(c) => table.toggleAllPageRowsSelected(c === true)} aria-label={label} />
   );
-  const cell = <div className="flex h-full items-center px-4">{box}</div>;
+  // The th already has px-4: no second inset here (issue #112: the header box sat 16–20px
+  // right of the row boxes). min-h-7 centres it on the first header line, like the titles.
+  const cell = <div className="flex min-h-7 items-center">{box}</div>;
   if (!tooltip) return cell;
   // Stays open while hovered; Escape closes it without moving the pointer (1.4.13).
   return (
