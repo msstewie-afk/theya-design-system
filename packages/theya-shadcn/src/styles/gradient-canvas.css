@@ -31,7 +31,7 @@
 
 /* The theme's own values, captured where the theme is set, so a card on
    the canvas can restore them. */
-:where(:root, [data-theme], [data-brand]):not([data-canvas='gradient'] *) {
+:where(:root, [data-theme], [data-brand]):not([data-canvas='gradient'] *, [data-surface='primary'] *) {
   --theya-own-text: var(--color-text-text);
   --theya-own-text-subtle: var(--color-text-text-subtle);
   --theya-own-text-subtler: var(--color-text-text-subtler);
@@ -131,6 +131,28 @@
   --color-focus-focus-ring: var(--theya-own-focus-ring);
   --color-bg-neutral-bg-neutral-subtle: var(--theya-own-neutral-subtle);
   --color-icon-icon-primary: var(--theya-own-icon-primary);
+}
+
+/* The same on the flat primary fill (SectionPanel tone="primary", which
+   remaps text, icon and border tokens to their on-primary values): a card
+   (data-surface="card") and every input surface — anything painted with
+   --color-bg-input-bg-input, and what is inside it — get the theme's own
+   values back. Without this, text typed into a white field on primary was
+   the cream on-primary color (ash, lime dark; agent 1 gap, 19.12). The
+   field's label sits outside the input surface and stays on-primary.
+   Icons laid over a field (TextField's leftIcon, rightIcon) are its
+   siblings, so the field's direct wrapper passes the values on too. */
+[data-surface='primary'] :is([data-surface='card'], [class*='bg-[var(--color-bg-input-bg-input)]']),
+[data-surface='primary'] [class*='bg-[var(--color-bg-input-bg-input)]'] *,
+[data-surface='primary'] :has(> [class*='bg-[var(--color-bg-input-bg-input)]']) > * {
+  color: var(--theya-own-text);
+  --color-text-text: var(--theya-own-text);
+  --color-text-text-subtle: var(--theya-own-text-subtle);
+  --color-text-text-subtler: var(--theya-own-text-subtler);
+  --color-icon-icon: var(--theya-own-icon);
+  --color-icon-icon-subtle: var(--theya-own-icon-subtle);
+  --color-border-border-subtle: var(--theya-own-border-subtle);
+  --color-border-border-subtler: var(--theya-own-border-subtler);
 }
 
 /* White cards on the canvas: no gray border, a tinted soft shadow, the

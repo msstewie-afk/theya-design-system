@@ -390,6 +390,10 @@
       {
         "name": "EmptyState",
         "id": "data-datagrid--empty-state"
+      },
+      {
+        "name": "HeaderSelectAllWrappedTitles",
+        "id": "data-datagrid--header-select-all-wrapped-titles"
       }
     ]
   }

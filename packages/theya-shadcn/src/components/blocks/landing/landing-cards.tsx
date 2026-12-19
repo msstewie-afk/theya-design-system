@@ -193,7 +193,11 @@ export function FeatureCard({ icon, title, description, href, linkLabel: label, 
       {icon && (
         <span
           aria-hidden
-          className="flex size-12 items-center justify-center rounded-[var(--size-border-radius-border-radius-xl)] bg-[var(--color-bg-surface-bg-surface)] text-[var(--color-icon-icon-primary)] [&_svg]:size-6"
+          className={cn(
+            'flex size-12 items-center justify-center rounded-[var(--size-border-radius-border-radius-xl)] text-[var(--color-icon-icon-primary)] [&_svg]:size-6',
+            // A white square vanished on the outlined card, which is white too: there it is tinted.
+            (props.surface ?? 'outlined') === 'outlined' ? 'bg-[var(--color-bg-primary-bg-primary-subtle)]' : 'bg-[var(--color-bg-surface-bg-surface)]',
+          )}
         >
           {icon}
         </span>
