@@ -78,7 +78,7 @@ interface ToneTokens {
 const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
   neutral: {
     filledBg: 'bg-[var(--color-bg-secondary-bg-secondary-strong)]',
-    filledText: 'text-[var(--color-text-text-on-dark)]',
+    filledText: 'text-[var(--color-text-text-on-secondary)]',
     outlinedBg: 'bg-[var(--color-bg-secondary-bg-secondary-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-strong)]',
     outlinedText: 'text-[var(--color-text-text-subtler)]',
@@ -97,7 +97,7 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
   },
   info: {
     filledBg: 'bg-[var(--color-bg-info-bg-info)]',
-    filledText: 'text-[var(--color-text-text-on-dark)]',
+    filledText: 'text-[var(--color-text-text-on-info)]',
     outlinedBg: 'bg-[var(--color-bg-info-bg-info-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-info)]',
     outlinedText: 'text-[var(--color-text-text-link-on-tonal)]',
@@ -107,7 +107,7 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     // dark ink on the lighter status green passed at 5.2:1 but read as the odd
     // one out). Dark: the status green with dark ink, 5.2:1 (white was 3.45).
     filledBg: 'bg-[var(--color-bg-success-bg-success)] [[data-theme=dark]_&]:bg-[var(--color-bg-success-bg-success-status)]',
-    filledText: 'text-[var(--color-text-text-on-dark)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledText: 'text-[var(--color-text-text-on-success)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
     // Outlined — extrapolated, not fetched
     outlinedBg: 'bg-[var(--color-bg-success-bg-success-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-success)]',
@@ -129,7 +129,7 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     filledBg: 'bg-[var(--color-bg-danger-bg-danger-status)]',
     // Dark: the status red is light enough to read as a dot on dark
     // surfaces (4.3:1), so the count on it is dark ink (5.5:1), not white.
-    filledText: 'text-[var(--color-text-text-on-dark)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledText: 'text-[var(--color-text-text-on-danger)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
     outlinedBg: 'bg-[var(--color-bg-danger-bg-danger-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-danger)]',
     outlinedText: 'text-[var(--color-text-text-danger)]',
