@@ -1,5 +1,5 @@
 {
-  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, light bright status fills with dark text (success mint, warning warm yellow, danger coral, info sky blue) and a cool blue-grey secondary (Maria 20.12), near-black green dark mode; Manrope, pill buttons, softer radii",
+  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, light bright status fills with dark text (success mint, warning warm yellow, danger coral, info sky blue) a cool blue-grey secondary and a light neutral fill (Maria 20.12), near-black green dark mode; Manrope, pill buttons, softer radii",
   "primary": "#9fe870",
   "onPrimary": "#163300",
   "neutral": {
@@ -126,7 +126,12 @@
       "bg-secondary-bg-secondary-subtler-pressed": "#e1e7ee",
       "border-border-secondary": "#738295",
       "text-text-on-secondary": "#19273a",
-      "icon-icon-on-secondary": "#19273a"
+      "icon-icon-on-secondary": "#19273a",
+      "bg-neutral-bg-neutral-strong": "#d0d6cf",
+      "bg-neutral-bg-neutral-strong-hover": "#c0c6bf",
+      "bg-neutral-bg-neutral-strong-pressed": "#b0b6af",
+      "text-text-on-neutral": "#1f231e",
+      "icon-icon-on-neutral": "#1f231e"
     }
   },
   "dark": {
@@ -248,7 +253,12 @@
       "bg-secondary-bg-secondary-subtler-pressed": "#33383f",
       "border-border-secondary": "#bacce5",
       "text-text-on-secondary": "#19273a",
-      "icon-icon-on-secondary": "#19273a"
+      "icon-icon-on-secondary": "#19273a",
+      "bg-neutral-bg-neutral-strong": "#d0d6cf",
+      "bg-neutral-bg-neutral-strong-hover": "#c0c6bf",
+      "bg-neutral-bg-neutral-strong-pressed": "#b0b6af",
+      "text-text-on-neutral": "#1f231e",
+      "icon-icon-on-neutral": "#1f231e"
     }
   },
   "accept": [
