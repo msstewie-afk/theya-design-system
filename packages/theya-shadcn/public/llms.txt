@@ -1,6 +1,6 @@
 # Theya
 
-> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v0.13.0, 165 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
+> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v0.13.0, 167 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
 
 Rules for building UI with Theya:
 
@@ -39,10 +39,12 @@ Full text of every component: [llms-full.txt](llms-full.txt). Machine-readable r
 - [AreaChart](./?path=/docs/charts-areachart--docs): One quantity over time where volume matters: gallery views, downloads, storage used.
 - [BarChart](./?path=/docs/charts-barchart--docs): One value compared across categories: storage per studio, exports per day, photos per album.
 - [BulletChart](./?path=/docs/charts-bulletchart--docs) (beta): How much now, against a target and against last period: month to date against last month, sales against quota.
+- [DivergingBarChart](./?path=/docs/charts-divergingbarchart--docs) (beta): Two measures that pull in opposite directions, per period: new orders and cancellations, sign-ups and churn, deposits and withdrawals.
 - [DonutChart](./?path=/docs/charts-donutchart--docs): Parts of one whole, up to 7: storage by file type, plan mix, downloads by source.
 - [LineChart](./?path=/docs/charts-linechart--docs): Several trends over the same time, up to five: downloads against views, this week against last.
 - [RangeBrush](./?path=/docs/charts-rangebrush--docs) (beta): Selecting a range along an ordered X axis to zoom or filter: "show views from Aug 3 to Aug 6".
 - [Sparkline](./?path=/docs/charts-sparkline--docs): The shape of a series next to its number: in a Stat card, a table cell, a list row.
+- [StatusStrip](./?path=/docs/charts-statusstrip--docs) (beta): Many equal runs or periods with a pass / fail result: automation runs, backups, uptime by hour.
 
 ## Code
 

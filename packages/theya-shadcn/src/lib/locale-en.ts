@@ -453,6 +453,16 @@ export const en = {
     away: (distance: string) => `${distance} away`,
     cluster: (n: number) => `${n} ${plural(n, 'place', 'places')} here — click to zoom in`,
   },
+  divergingBarChart: {
+    period: 'Period',
+    summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => `${up} ${upTotal} and ${down} ${downTotal} over ${n} periods`,
+  },
+  statusStrip: {
+    ok: 'OK',
+    failed: (n: number) => `${n} failed`,
+    none: 'No runs',
+    summary: (failed: number, total: number) => (failed ? `${failed} of ${total} with failures` : `All ${total} OK`),
+  },
   bulletChart: {
     value: (value: string, max: string) => `${value} of ${max}`,
     target: (target: string) => `target ${target}`,

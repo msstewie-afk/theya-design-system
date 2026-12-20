@@ -460,6 +460,16 @@ export const de: TheyaMessages = {
     away: (distance) => `${distance} entfernt`,
     cluster: (n) => `${n} ${plural(n, 'Ort', 'Orte')} hier – zum Vergrößern klicken`,
   },
+  divergingBarChart: {
+    period: 'Zeitraum',
+    summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => `${up} ${upTotal} und ${down} ${downTotal} in ${n} Zeiträumen`,
+  },
+  statusStrip: {
+    ok: 'OK',
+    failed: (n: number) => `${n} fehlgeschlagen`,
+    none: 'Keine Läufe',
+    summary: (failed: number, total: number) => (failed ? `${failed} von ${total} mit Fehlern` : `Alle ${total} OK`),
+  },
   bulletChart: {
     value: (value, max) => `${value} von ${max}`,
     target: (target) => `Ziel ${target}`,

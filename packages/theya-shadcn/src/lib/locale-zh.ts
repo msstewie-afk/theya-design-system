@@ -408,6 +408,16 @@ export const zh: TheyaMessages = {
     away: (distance) => `距你 ${distance}`,
     cluster: (n) => `此处有 ${n} 个地点 — 点击放大`,
   },
+  divergingBarChart: {
+    period: '时段',
+    summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => `${n} 个时段内，${up} ${upTotal}，${down} ${downTotal}`,
+  },
+  statusStrip: {
+    ok: '正常',
+    failed: (n: number) => `${n} 次失败`,
+    none: '无运行',
+    summary: (failed: number, total: number) => (failed ? `${total} 个中有 ${failed} 个失败` : `全部 ${total} 个正常`),
+  },
   bulletChart: {
     value: (value, max) => `${value} / ${max}`,
     target: (target) => `目标 ${target}`,
