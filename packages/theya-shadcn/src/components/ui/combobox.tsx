@@ -46,6 +46,13 @@ interface ComboboxCommonProps {
   autoComplete?: string;
   /** Matches TextField's own heightSize: 'md' (40px, body-m) or 'sm' (32px, body-s) — the dropdown's own text size follows it too. */
   heightSize?: 'md' | 'sm';
+  /**
+   * `full` (default) fills its container. `fit`: single mode only — as wide as
+   * the longest option label (or the placeholder) plus the field chrome, so the
+   * width tells what goes in (issue #172). Every label is laid out invisibly in
+   * the input's grid cell: no measuring, no jump as the value changes.
+   */
+  widthSize?: 'full' | 'fit';
   placeholder?: string;
   emptyMessage?: ReactNode;
   loading?: boolean;
@@ -111,6 +118,7 @@ export function Combobox(props: ComboboxProps) {
     options,
     placeholder = t.combobox.placeholder,
     heightSize = 'md',
+    widthSize = 'full',
     emptyMessage = t.common.noResults,
     loading = false,
     loadingMessage = t.common.loading,
@@ -137,6 +145,7 @@ export function Combobox(props: ComboboxProps) {
     'aria-describedby': ariaDescribedby,
   } = props;
   const multiple = props.multiple === true;
+  const fit = widthSize === 'fit' && !multiple;
   const isInvalid = ariaInvalid === true || ariaInvalid === 'true';
 
   const isControlled = props.value !== undefined;
@@ -319,13 +328,69 @@ export function Combobox(props: ComboboxProps) {
     }
   };
 
+  const inputEl = (
+    <input
+      ref={inputRef}
+      id={id}
+      autoComplete={autoComplete}
+      role="combobox"
+      aria-expanded={open}
+      aria-controls={listId}
+      aria-autocomplete="list"
+      // Tells assistive tech which option the arrow keys highlighted —
+      // focus stays in the input, so without this the highlight was
+      // visual only and screen readers announced nothing on ArrowDown.
+      aria-activedescendant={open && !loading && items[activeIndex] ? `${listId}-${activeIndex}` : undefined}
+      aria-label={ariaLabel}
+      aria-labelledby={ariaLabelledby}
+      aria-invalid={ariaInvalid}
+      aria-describedby={ariaDescribedby}
+      tabIndex={readOnly ? -1 : 0}
+      disabled={disabled}
+      readOnly={readOnly}
+      placeholder={multiple ? (selectedMultipleOptions.length === 0 ? placeholder : undefined) : placeholder}
+      value={query}
+      onFocus={() => {
+        if (readOnly || disabled) return;
+        setOpen(true);
+        // Opening via focus/click (not typing) should show the full
+        // option list, not filter it down to the currently displayed
+        // label — query otherwise still holds that label from the
+        // sync effect above, collapsing the list to near-one match.
+        if (!multiple) setQuery('');
+      }}
+      onChange={(e) => {
+        const next = e.target.value;
+        setQuery(next);
+        setActiveIndex(0);
+        if (!open) setOpen(true);
+        if (!multiple && allowCreate) notifySingle(next);
+      }}
+      onKeyDown={handleKeyDown}
+      className={cn(
+        fit ? 'col-start-1 row-start-1 w-full min-w-0' : collapse && selectedMultipleOptions.length > 0 ? (typing ? 'min-w-20' : 'min-w-6') : 'min-w-[4rem]',
+        'flex-1 bg-transparent outline-none',
+        'font-body text-[var(--color-text-text)] placeholder:text-[var(--color-text-text-placeholder)]',
+        // Value AND placeholder both go danger when invalid, matching
+        // the wrapper's own border/bg.
+        'aria-[invalid=true]:text-[var(--color-text-text-danger)]',
+        'aria-[invalid=true]:placeholder:text-[var(--color-text-text-danger)]',
+        heightSize === 'sm' ? 'text-body-s' : 'text-body-m',
+        // Same 24px box as py-0.5, text --field-text-raise higher (default 1px), like TextField (issue #151).
+        'px-1 pt-[calc(2px-var(--field-text-raise,1px))] pb-[calc(2px+var(--field-text-raise,1px))]',
+        readOnly && 'italic cursor-default',
+      )}
+    />
+  );
+
   return (
     <Popover open={open && !readOnly && !disabled} onOpenChange={setOpen}>
       <PopoverAnchor asChild>
         <div
           ref={fieldRef}
           className={cn(
-            'relative flex w-full items-center gap-1',
+            'relative flex items-center gap-1',
+            fit ? 'w-fit max-w-full' : 'w-full',
             collapse ? 'flex-nowrap' : 'flex-wrap',
             // 32px / 40px, matches TextField. sm: 2px vertical padding so a row of
             // 24px chips (+ border) stays 32px instead of growing to 34px.
@@ -435,58 +500,25 @@ export function Combobox(props: ComboboxProps) {
               <TooltipContent>{hiddenLabels}</TooltipContent>
             </Tooltip>
           )}
-          <input
-            ref={inputRef}
-            id={id}
-            autoComplete={autoComplete}
-            role="combobox"
-            aria-expanded={open}
-            aria-controls={listId}
-            aria-autocomplete="list"
-            // Tells assistive tech which option the arrow keys highlighted —
-            // focus stays in the input, so without this the highlight was
-            // visual only and screen readers announced nothing on ArrowDown.
-            aria-activedescendant={open && !loading && items[activeIndex] ? `${listId}-${activeIndex}` : undefined}
-            aria-label={ariaLabel}
-            aria-labelledby={ariaLabelledby}
-            aria-invalid={ariaInvalid}
-            aria-describedby={ariaDescribedby}
-            tabIndex={readOnly ? -1 : 0}
-            disabled={disabled}
-            readOnly={readOnly}
-            placeholder={multiple ? (selectedMultipleOptions.length === 0 ? placeholder : undefined) : placeholder}
-            value={query}
-            onFocus={() => {
-              if (readOnly || disabled) return;
-              setOpen(true);
-              // Opening via focus/click (not typing) should show the full
-              // option list, not filter it down to the currently displayed
-              // label — query otherwise still holds that label from the
-              // sync effect above, collapsing the list to near-one match.
-              if (!multiple) setQuery('');
-            }}
-            onChange={(e) => {
-              const next = e.target.value;
-              setQuery(next);
-              setActiveIndex(0);
-              if (!open) setOpen(true);
-              if (!multiple && allowCreate) notifySingle(next);
-            }}
-            onKeyDown={handleKeyDown}
-            className={cn(
-              collapse && selectedMultipleOptions.length > 0 ? (typing ? 'min-w-20' : 'min-w-6') : 'min-w-[4rem]',
-              'flex-1 bg-transparent outline-none',
-              'font-body text-[var(--color-text-text)] placeholder:text-[var(--color-text-text-placeholder)]',
-              // Value AND placeholder both go danger when invalid, matching
-              // the wrapper's own border/bg.
-              'aria-[invalid=true]:text-[var(--color-text-text-danger)]',
-              'aria-[invalid=true]:placeholder:text-[var(--color-text-text-danger)]',
-              heightSize === 'sm' ? 'text-body-s' : 'text-body-m',
-              // Same 24px box as py-0.5, text --field-text-raise higher (default 1px), like TextField (issue #151).
-              'px-1 pt-[calc(2px-var(--field-text-raise,1px))] pb-[calc(2px+var(--field-text-raise,1px))]',
-              readOnly && 'italic cursor-default',
-            )}
-          />
+          {fit ? (
+            // Fit width: every option label (and the placeholder) sits invisibly in
+            // the input's own grid cell, so the cell — and the field — is as wide
+            // as the longest one; same font and px-1 as the input.
+            <span className="grid min-w-0 flex-1">
+              {[placeholder, ...options.map((o) => o.label)].map((label, n) => (
+                <span
+                  key={n}
+                  aria-hidden="true"
+                  className={cn('invisible col-start-1 row-start-1 h-0 overflow-hidden whitespace-nowrap px-1 font-body', heightSize === 'sm' ? 'text-body-s' : 'text-body-m')}
+                >
+                  {label}
+                </span>
+              ))}
+              {inputEl}
+            </span>
+          ) : (
+            inputEl
+          )}
           {(showClearControl || showChevronControl) && (
             <div
               className={cn(

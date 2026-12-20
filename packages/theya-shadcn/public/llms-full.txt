@@ -2461,6 +2461,7 @@ Docs: ./?path=/docs/selection-combobox--docs
 - `showChevron?`: `boolean` — Shows the chevron button that opens the list. Hidden when `readOnly`. Default `true`.
 - `showClear?`: `boolean`
 - `value?`: `string | string[]`
+- `widthSize?`: `"full" | "fit"` — `full` (default) fills its container. `fit`: single mode only — as wide as
 
 **Do / Don’t**
 
@@ -8459,7 +8460,8 @@ Docs: ./?path=/docs/selection-select--docs
 **SelectTrigger props**
 
 - `error?`: `boolean` — Turns the trigger danger-styled (border + bg together, matching TextField's own error variant). Stays danger while the popup is open too — see the InvalidOpen story for why that needs its own rule.
-- `widthSize?`: `"md" | "lg" | "sm" | "xl" | "full"`, default `md`
+- `fitOptions?`: `ReactNode[]` — With `widthSize="fit"`: the option labels (and the placeholder, if any).
+- `widthSize?`: `"md" | "lg" | "sm" | "xl" | "full" | "fit"`, default `md`
 
 **SelectItem props**
 

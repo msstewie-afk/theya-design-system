@@ -26,6 +26,8 @@ const WIDTH_CLASSES = {
   md: 'w-[var(--size-width-width-control-xl)] max-w-full', // 224px
   lg: 'w-[var(--size-width-width-control-2xl)] max-w-full', // 348px
   xl: 'w-[var(--size-width-width-control-3xl)] max-w-full', // 500px
+  // As wide as the longest of `fitOptions` + padding + chevron (issue #172).
+  fit: 'w-fit max-w-full',
 } as const;
 
 const SelectSizeContext = createContext<'md' | 'sm' | 'lg'>('md');
@@ -54,11 +56,18 @@ function Select({ heightSize = 'md', children, ...props }: React.ComponentProps<
 
 export interface SelectTriggerProps extends React.ComponentProps<typeof SelectPrimitive.Trigger> {
   widthSize?: keyof typeof WIDTH_CLASSES;
+  /**
+   * With `widthSize="fit"`: the option labels (and the placeholder, if any).
+   * Each is laid out invisibly in the value's grid cell, so the trigger is as
+   * wide as the longest — no measuring, no jump when the value changes.
+   */
+  fitOptions?: React.ReactNode[];
   /** Turns the trigger danger-styled (border + bg together, matching TextField's own error variant). Stays danger while the popup is open too — see the InvalidOpen story for why that needs its own rule. */
   error?: boolean;
 }
 
-function SelectTrigger({ className, widthSize = 'md', error, children, ...props }: SelectTriggerProps) {
+function SelectTrigger({ className, widthSize = 'md', fitOptions, error, children, ...props }: SelectTriggerProps) {
+  const fit = widthSize === 'fit' && !!fitOptions?.length;
   const heightSize = useContext(SelectSizeContext);
   return (
     <SelectPrimitive.Trigger
@@ -118,7 +127,21 @@ function SelectTrigger({ className, widthSize = 'md', error, children, ...props 
       {...props}
     >
       {/* Radix wraps the mirrored ItemText content in its own unstyled <span> (pointer-events:none) — a flex item with default min-width:auto, so it refuses to shrink below its content's width and blocks every min-w-0/truncate set deeper inside it. [&>span] reaches that specific wrapper to force it to actually shrink. */}
-      <span className="flex min-w-0 flex-1 items-center overflow-hidden text-start [&>span]:flex [&>span]:min-w-0 [&>span]:flex-1 [&>span]:overflow-hidden">{children}</span>
+      <span
+        className={cn(
+          'min-w-0 flex-1 items-center overflow-hidden text-start [&>span]:flex [&>span]:min-w-0 [&>span]:flex-1 [&>span]:overflow-hidden',
+          // Fit: value and the invisible option labels share one grid cell.
+          fit ? 'grid [&>span]:col-start-1 [&>span]:row-start-1' : 'flex',
+        )}
+      >
+        {children}
+        {fit &&
+          fitOptions!.map((label, k) => (
+            <span key={k} aria-hidden="true" className="invisible h-0 whitespace-nowrap">
+              {label}
+            </span>
+          ))}
+      </span>
       <SelectPrimitive.Icon asChild>
         <NavArrowDown aria-hidden="true" />
       </SelectPrimitive.Icon>

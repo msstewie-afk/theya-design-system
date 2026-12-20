@@ -234,7 +234,7 @@
       "findings": []
     },
     "Combobox": {
-      "stories": 11,
+      "stories": 13,
       "errors": 0,
       "findings": []
     },
@@ -899,7 +899,7 @@
       "findings": []
     },
     "Select": {
-      "stories": 12,
+      "stories": 13,
       "errors": 0,
       "findings": []
     },
