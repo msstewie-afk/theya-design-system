@@ -108,7 +108,8 @@
     ],
     "AccessTokens": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard \"Key revoked\"." },
-      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-14", "result": "fail", "notes": "Automated run 2026-12-14 on main 150ea20: after Revoke the toast \"Key revoked\" is published, and 3 ms later focus moves (first to the page wrapper \"API keys…\", 36 ms later to the next key's Revoke). VoiceOver speaks the focus move and drops the toast. Sent to agent 9." }
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-14", "result": "fail", "notes": "Automated run 2026-12-14 on main 150ea20: after Revoke the toast \"Key revoked\" is published, and 3 ms later focus moves (first to the page wrapper \"API keys…\", 36 ms later to the next key's Revoke). VoiceOver speaks the focus move and drops the toast. Sent to agent 9." },
+      { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-12-20", "result": "pass", "notes": "Automated run after #93 (a11y/voiceover, 2026-12-20 11:14): accesstokens. Revoke opens the alert dialog, which is read in full (5577 ms); after Revoke focus goes straight to the next key's Revoke (7230 ms) and the toast \"Key revoked Portfolio website Undo\" is spoken (7939 ms). Fixes the 14.12 fail (toast dropped)." }
     ],
     "Cart": [
       { "at": "VoiceOver (Guidepup)", "browser": "Playwright WebKit", "date": "2026-10-28", "result": "pass", "notes": "Automated run (a11y/voiceover): heard promo code: \"Enter a promo code\", \"isn't a valid code\"." },
