@@ -7,7 +7,9 @@
   "category": "Navigation",
   "whenToUse": [
     "App navigation with several sections people switch between all day.",
-    "Grouped destinations, counts and per-item actions; collapses to an icon rail."
+    "Grouped destinations, counts and per-item actions; collapses to an icon rail.",
+    "`size=\"lg\"` on product admin screens: 17px labels, 24px icons, 48px rows, a filled current item.",
+    "Inside a page (a client’s Overview / Services / Domains…), the same sections and items in a `SectionNav`: no provider, never collapsed, not tied to the rail’s cookie."
   ],
   "whenNotToUse": [
     {
@@ -65,6 +67,17 @@
           "type": "boolean",
           "required": false,
           "description": "Dark, inverse-color rail regardless of the page's own theme — sets\n`data-theme=\"dark\"` locally on the rail (and its mobile slide-over), so\nit reuses the existing dark token set rather than a bespoke inverse\npalette. Default false."
+        },
+        {
+          "name": "size",
+          "type": "SidebarSize",
+          "values": [
+            "md",
+            "lg"
+          ],
+          "required": false,
+          "default": "md",
+          "description": "`lg`: 17px labels, 24px icons, 48px rows, filled active item (issue #170). Default `md`."
         }
       ]
     },
@@ -86,6 +99,22 @@
     {
       "name": "SidebarBrand",
       "props": []
+    },
+    {
+      "name": "SectionNav",
+      "description": "A section nav inside a page — a client page's Overview / Services /\nDomains… (issue #170). The same SidebarSection / SidebarItem parts, but\nstandalone: no SidebarProvider needed, never collapsed, not tied to the\napp rail's `theya-rail-collapsed` cookie, even when the page sits inside\na WorkspaceLayout whose rail is collapsed.",
+      "props": [
+        {
+          "name": "size",
+          "type": "SidebarSize",
+          "values": [
+            "md",
+            "lg"
+          ],
+          "required": false,
+          "default": "md"
+        }
+      ]
     },
     {
       "name": "SidebarNav",
@@ -188,6 +217,14 @@
       {
         "name": "TestInteractions",
         "id": "navigation-sidebar--test-interactions"
+      },
+      {
+        "name": "Large",
+        "id": "navigation-sidebar--large"
+      },
+      {
+        "name": "SectionNavInPage",
+        "id": "navigation-sidebar--section-nav-in-page"
       }
     ]
   }

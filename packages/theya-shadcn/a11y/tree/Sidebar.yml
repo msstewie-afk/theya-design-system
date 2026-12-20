@@ -38,6 +38,40 @@
   - button "Support"
 - paragraph: Main content area.
 
+# Large (admin rail) (navigation-sidebar--large)
+- complementary:
+  - text: Aether
+  - button "Collapse sidebar" [expanded]
+  - navigation "Main":
+    - text: Manage
+    - button "Dashboard"
+    - button "Galleries 128"
+    - button "Licenses 3"
+    - button "Credentials !"
+    - button "More actions for Credentials"
+    - text: Clients
+    - button "Add client"
+    - button "Rhea Okafor"
+    - button "More actions for Rhea Okafor"
+  - button "Settings"
+  - button "Support"
+- paragraph: Main content area.
+
+# SectionNav (in a page) (navigation-sidebar--section-nav-in-page)
+- navigation "Client sections":
+  - text: Client
+  - button "Overview"
+  - button "Services 4"
+  - button "Domains 12"
+  - text: Billing
+  - button "Invoices 2"
+  - button "Settings"
+- navigation "Client sections, large":
+  - text: Client
+  - button "Overview"
+  - button "Services 4"
+  - button "Domains 12"
+
 # Test: interactions (navigation-sidebar--test-interactions)
 - complementary:
   - text: Aether

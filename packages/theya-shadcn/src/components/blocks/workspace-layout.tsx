@@ -3,7 +3,7 @@
 import { useState, useEffect, Fragment } from 'react';
 import type { ReactNode, MouseEvent } from 'react';
 import { Bell, Lifebelt, Dashboard, MediaImageList, Archive, Copyright, CreditCard, Group, Settings } from 'iconoir-react';
-import { SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarCollapse, SidebarNav, SidebarSection, SidebarItem, SidebarFooter } from '../ui/sidebar';
+import { type SidebarSize, SidebarProvider, Sidebar, SidebarHeader, SidebarBrand, SidebarCollapse, SidebarNav, SidebarSection, SidebarItem, SidebarFooter } from '../ui/sidebar';
 import { Topbar, TopbarMenu, TopbarSearch, TopbarSpacer, TopbarAction } from '../ui/topbar';
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '../ui/breadcrumb';
 import { Avatar, AvatarFallback } from '../ui/avatar';
@@ -63,6 +63,8 @@ export interface WorkspaceLayoutProps {
   onOpenHelp?: () => void;
   onSearch?: () => void;
   defaultCollapsed?: boolean;
+  /** Rail size: `lg` for product admin screens — 17px labels, 24px icons, 48px rows, filled active item (issue #170). Default `md`. */
+  sidebarSize?: SidebarSize;
   children: ReactNode;
 }
 
@@ -124,6 +126,7 @@ export function WorkspaceLayout({
   unreadNotifications = false,
   onOpenHelp,
   defaultCollapsed,
+  sidebarSize,
   children,
 }: WorkspaceLayoutProps) {
   const userInitials = user.initials ?? initialsFor(user.name);
@@ -142,7 +145,7 @@ export function WorkspaceLayout({
         Skip to main content
       </a>
       <div className="grid min-h-svh grid-cols-[1fr] md:grid-cols-[var(--rail-w)_1fr]">
-        <Sidebar>
+        <Sidebar size={sidebarSize}>
           <SidebarHeader>
             <SidebarBrand>{brand}</SidebarBrand>
             <SidebarCollapse />

@@ -8612,6 +8612,8 @@ Docs: ./?path=/docs/navigation-sidebar--docs
 
 - App navigation with several sections people switch between all day.
 - Grouped destinations, counts and per-item actions; collapses to an icon rail.
+- `size="lg"` on product admin screens: 17px labels, 24px icons, 48px rows, a filled current item.
+- Inside a page (a client’s Overview / Services / Domains…), the same sections and items in a `SectionNav`: no provider, never collapsed, not tied to the rail’s cookie.
 
 **When not to use**
 
@@ -8628,10 +8630,15 @@ Docs: ./?path=/docs/navigation-sidebar--docs
 **Sidebar props**
 
 - `inverse?`: `boolean` — Dark, inverse-color rail regardless of the page's own theme — sets
+- `size?`: `"md" | "lg"`, default `md` — `lg`: 17px labels, 24px icons, 48px rows, filled active item (issue #170). Default `md`.
 
 **SidebarProvider props**
 
 - `defaultCollapsed?`: `boolean`, default `false`
+
+**SectionNav props**
+
+- `size?`: `"md" | "lg"`, default `md`
 
 **SidebarSection props**
 
