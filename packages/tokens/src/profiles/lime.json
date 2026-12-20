@@ -1,12 +1,13 @@
 {
-  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, near-black green dark mode; Manrope, pill buttons, softer radii; headings Anybody expanded (width 130%), weight by size: 800 large, 700 middle, 600 small, Cyrillic from Unbounded (Maria 19.12)",
+  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, near-black green dark mode; pill buttons, softer radii; headings Anybody expanded (width 130%), weight by size: 800 large, 700 middle, 600 small, Cyrillic from Unbounded (Maria 19.12); body Anybody at regular width, Cyrillic from Manrope (Maria 20.12)",
   "primary": "#9fe870",
   "onPrimary": "#163300",
   "neutral": {
     "hue": 140,
     "chroma": 0.1
   },
-  "font": "Manrope",
+  "font": "Anybody",
+  "fontCyrillic": "Manrope",
   "headingFont": "Anybody Expanded",
   "headingStretch": "130%",
   "headingStretchMobile": "90%",
