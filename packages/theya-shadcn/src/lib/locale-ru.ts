@@ -474,6 +474,16 @@ export const ru: TheyaMessages = {
     away: (distance) => `${distance} от вас`,
     cluster: (n) => `${n} ${plural(n, 'место', 'места', 'мест')} здесь — нажмите, чтобы приблизить`,
   },
+  divergingBarChart: {
+    period: 'Период',
+    summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => `${up}: ${upTotal}, ${down}: ${downTotal} за ${n} периодов`,
+  },
+  statusStrip: {
+    ok: 'ОК',
+    failed: (n: number) => `ошибок: ${n}`,
+    none: 'Нет запусков',
+    summary: (failed: number, total: number) => (failed ? `С ошибками ${failed} из ${total}` : `Все ${total} без ошибок`),
+  },
   bulletChart: {
     value: (value, max) => `${value} из ${max}`,
     target: (target) => `цель ${target}`,

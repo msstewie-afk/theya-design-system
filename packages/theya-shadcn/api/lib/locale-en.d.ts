@@ -836,6 +836,16 @@ export declare const en: {
         away: (distance: string) => string;
         cluster: (n: number) => string;
     };
+    divergingBarChart: {
+        period: string;
+        summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => string;
+    };
+    statusStrip: {
+        ok: string;
+        failed: (n: number) => string;
+        none: string;
+        summary: (failed: number, total: number) => string;
+    };
     bulletChart: {
         value: (value: string, max: string) => string;
         target: (target: string) => string;
@@ -1733,6 +1743,16 @@ export declare const enLocale: {
             sorted: (name: string, distance: string) => string;
             away: (distance: string) => string;
             cluster: (n: number) => string;
+        };
+        divergingBarChart: {
+            period: string;
+            summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => string;
+        };
+        statusStrip: {
+            ok: string;
+            failed: (n: number) => string;
+            none: string;
+            summary: (failed: number, total: number) => string;
         };
         bulletChart: {
             value: (value: string, max: string) => string;

@@ -343,6 +343,11 @@
       "errors": 0,
       "findings": []
     },
+    "DivergingBarChart": {
+      "stories": 3,
+      "errors": 0,
+      "findings": []
+    },
     "DonutChart": {
       "stories": 7,
       "errors": 0,
@@ -544,7 +549,7 @@
       "findings": []
     },
     "LineChart": {
-      "stories": 8,
+      "stories": 9,
       "errors": 0,
       "findings": []
     },
@@ -995,6 +1000,11 @@
     },
     "StatusDot": {
       "stories": 5,
+      "errors": 0,
+      "findings": []
+    },
+    "StatusStrip": {
+      "stories": 2,
       "errors": 0,
       "findings": []
     },

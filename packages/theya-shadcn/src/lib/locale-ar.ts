@@ -428,6 +428,16 @@ export const ar: TheyaMessages = {
     away: (distance) => `على بُعد ${distance}`,
     cluster: (n) => `${plural(n, { one: 'مكان واحد', two: 'مكانان', few: 'أماكن', many: 'مكانًا' })} هنا — انقر للتكبير`,
   },
+  divergingBarChart: {
+    period: 'الفترة',
+    summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => `${up} ${upTotal} و${down} ${downTotal} خلال ${n} فترات`,
+  },
+  statusStrip: {
+    ok: 'سليم',
+    failed: (n: number) => `${n} فشل`,
+    none: 'لا تشغيلات',
+    summary: (failed: number, total: number) => (failed ? `${failed} من ${total} بها أخطاء` : `جميع ${total} سليمة`),
+  },
   bulletChart: {
     value: (value, max) => `${value} من ${max}`,
     target: (target) => `الهدف ${target}`,

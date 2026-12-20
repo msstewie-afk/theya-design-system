@@ -124,3 +124,22 @@ export const EndLabelsNoAxis: Story = {
     ariaLabel: 'New orders rising to 48 a day; 3 cancellations on the last day.',
   },
 };
+
+/**
+ * A reference series (issue #173): the previous period as a second series with
+ * `tone="neutral"` — drawn in the quiet text colour and, with `seriesPatterns`
+ * (default), dashed; the legend and tooltip repeat the dash.
+ */
+export const ReferenceSeries: Story = {
+  name: 'Reference series (last month, dashed)',
+  args: {
+    data: Array.from({ length: 12 }, (_, i) => ({ label: `${i * 2 + 1}`, now: Math.round(40 + i * 18 + (i % 3) * 6), last: Math.round(35 + i * 16 + ((i + 1) % 4) * 5) })),
+    series: [
+      { key: 'now', name: 'Revenue this month', tone: 'primary' },
+      { key: 'last', name: 'Last month', tone: 'neutral' },
+    ],
+    yStep: 50,
+    unit: '€',
+    ariaLabel: 'Revenue to date runs ahead of last month from day 5',
+  },
+};
