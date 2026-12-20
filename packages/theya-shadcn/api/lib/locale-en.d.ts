@@ -254,6 +254,8 @@ export declare const en: {
         clearSelection: string;
         bulkActions: string;
         moreActions: string;
+        rowsPerPage: string;
+        range: (from: number, to: number, total: number) => string;
     };
     activityHistory: {
         title: string;
@@ -1149,6 +1151,8 @@ export declare const enLocale: {
             clearSelection: string;
             bulkActions: string;
             moreActions: string;
+            rowsPerPage: string;
+            range: (from: number, to: number, total: number) => string;
         };
         activityHistory: {
             title: string;

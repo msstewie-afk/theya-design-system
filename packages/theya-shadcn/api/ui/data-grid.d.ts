@@ -62,6 +62,9 @@ export interface DataGridProps<TData> {
     hideHeader?: boolean;
     hideFooter?: boolean;
     pageSize?: number;
+    pageSizeOptions?: number[];
+    columnSizing?: 'fixed' | 'content';
+    density?: 'compact' | 'default' | 'comfortable';
     stickyHeader?: boolean;
     maxHeight?: number | string;
     fillViewport?: boolean;

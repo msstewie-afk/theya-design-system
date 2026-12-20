@@ -6,7 +6,7 @@
     "icon-lost",
     "checked-same"
   ],
-  "date": "2026-12-16",
+  "date": "2026-12-20",
   "components": {
     "AccessTokens": {
       "stories": 3,
@@ -284,7 +284,7 @@
       "findings": []
     },
     "DataGrid": {
-      "stories": 7,
+      "stories": 13,
       "errors": 0,
       "findings": []
     },
@@ -294,7 +294,7 @@
       "findings": []
     },
     "DataGridToolbar": {
-      "stories": 5,
+      "stories": 6,
       "errors": 0,
       "findings": []
     },
