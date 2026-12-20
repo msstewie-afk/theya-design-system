@@ -2086,7 +2086,7 @@
       "name": "Badge",
       "title": "Labels/Badge",
       "axe": {
-        "stories": 8,
+        "stories": 9,
         "themes": [
           "light",
           "dark"
@@ -2095,7 +2095,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 0
+        "playTests": 1
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -2167,7 +2167,7 @@
         "4.1.3": "n/a"
       },
       "forcedRun": {
-        "stories": 8,
+        "stories": 9,
         "errors": 0,
         "findings": []
       }
@@ -3498,7 +3498,7 @@
       "name": "Chip",
       "title": "Labels/Chip",
       "axe": {
-        "stories": 19,
+        "stories": 20,
         "themes": [
           "light",
           "dark"
@@ -3507,7 +3507,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 3
+        "playTests": 4
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
@@ -3580,7 +3580,7 @@
         "4.1.3": "n/a"
       },
       "forcedRun": {
-        "stories": 19,
+        "stories": 20,
         "errors": 0,
         "findings": []
       }
@@ -6316,7 +6316,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 0
+        "playTests": 1
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -15866,7 +15866,7 @@
       "name": "ToneIcon",
       "title": "Labels/ToneIcon",
       "axe": {
-        "stories": 5,
+        "stories": 6,
         "themes": [
           "light",
           "dark"
@@ -15942,7 +15942,7 @@
         "4.1.3": "n/a"
       },
       "forcedRun": {
-        "stories": 5,
+        "stories": 6,
         "errors": 0,
         "findings": []
       }

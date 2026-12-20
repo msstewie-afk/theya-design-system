@@ -4034,7 +4034,7 @@ Docs: ./?path=/docs/files-dropzone--docs
 
 ## EmptyState
 
-`import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@theya/shadcn/ui/empty-state';`
+`import { EmptyState, EmptyStateText, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@theya/shadcn/ui/empty-state';`
 
 Status: stable · Category: Status & Feedback
 Docs: ./?path=/docs/status-feedback-emptystate--docs
@@ -10604,6 +10604,7 @@ Docs: ./?path=/docs/labels-toneicon--docs
 - `icon?`: `ReactNode` — Overrides the tone's default icon.
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "lg" | "sm"`, default `md`
+- `surface?`: `"default" | "sunken"`, default `default` — `sunken`: for a sunken / neutral-subtle background — surface-coloured square, the tone in the icon.
 
 Also accepts the props of: HTMLAttributes.
 

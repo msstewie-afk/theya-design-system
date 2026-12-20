@@ -341,7 +341,7 @@
       "advisory": []
     },
     "Badge": {
-      "stories": 8,
+      "stories": 9,
       "errors": 0,
       "2.5.3": [],
       "2.4.7": [],
@@ -783,7 +783,7 @@
       ]
     },
     "Chip": {
-      "stories": 19,
+      "stories": 20,
       "errors": 0,
       "2.5.3": [],
       "2.4.7": [],
@@ -4611,7 +4611,7 @@
       "advisory": []
     },
     "ToneIcon": {
-      "stories": 5,
+      "stories": 6,
       "errors": 0,
       "2.5.3": [],
       "2.4.7": [],

@@ -146,6 +146,10 @@
       {
         "name": "Filled",
         "id": "labels-badge--filled"
+      },
+      {
+        "name": "IconSizes",
+        "id": "labels-badge--icon-sizes"
       }
     ]
   }

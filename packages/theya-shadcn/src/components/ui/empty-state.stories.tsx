@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { MediaImageList, Search, Box, Plus } from 'iconoir-react';
-import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from './empty-state';
+import { expect } from '@storybook/test';
+import { EmptyState, EmptyStateIcon, EmptyStateText, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from './empty-state';
+import { testOnly } from '../../lib/test-only';
 import { Button } from './button';
 import { emptyStateGuidelines } from './empty-state.guidelines';
 
@@ -56,7 +58,16 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The all-in-one zero state: decorative icon chip, heading, supporting copy, and a primary action. Edit the title/description in the Controls panel. */
-export const Default: Story = {};
+/** icon · (title + description) · action: 12 / 4 / 12. */
+export const Default: Story = {
+  play: testOnly(async ({ canvasElement }) => {
+    const r = (slot: string) => canvasElement.querySelector(`[data-slot=${slot}]`)!.getBoundingClientRect();
+    const icon = r('empty-state-icon'), title = r('empty-state-title'), desc = r('empty-state-description'), actions = r('empty-state-actions');
+    await expect(Math.round(title.top - icon.bottom)).toBe(12);
+    await expect(Math.round(desc.top - title.bottom)).toBe(4);
+    await expect(Math.round(actions.top - desc.bottom)).toBe(12);
+  }),
+};
 
 /**
  * The alternate content shown when an active filter has no results —
@@ -134,10 +145,12 @@ export const BuiltFromPieces: Story = {
       <EmptyStateIcon>
         <Box />
       </EmptyStateIcon>
-      <EmptyStateTitle as="h2">No exports yet</EmptyStateTitle>
-      <EmptyStateDescription>
-        Exports for <span className="font-mono">selene-weddings.aether.photo</span> will appear here after the first export.
-      </EmptyStateDescription>
+      <EmptyStateText>
+        <EmptyStateTitle as="h2">No exports yet</EmptyStateTitle>
+        <EmptyStateDescription>
+          Exports for <span className="font-mono">selene-weddings.aether.photo</span> will appear here after the first export.
+        </EmptyStateDescription>
+      </EmptyStateText>
       <EmptyStateActions>
         <Button appearance="filled" tone="primary">
           Start export

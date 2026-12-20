@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { Check, GitBranch } from 'iconoir-react';
+import { expect } from '@storybook/test';
+import { Check, GitBranch, StarSolid, Star } from 'iconoir-react';
 import { Badge } from './badge';
 import { StatusDot } from './status-dot';
 import { badgeGuidelines } from './badge.guidelines';
+import { testOnly } from '../../lib/test-only';
+import { iconLineOffset, iconBox } from '../../test/icon-line';
 
 /**
  * Badge — a small, non-interactive status pill. Tones map to the subtle
@@ -33,7 +36,7 @@ const meta = {
     size: {
       control: 'select',
       options: ['sm', 'md'],
-      description: 'sm is the original size; md matches Chip\'s own size="lg" height/icon (h-8, 16px icons) but with text-body-m (14px) type.',
+      description: 'sm is the original size; md matches Chip\'s own size="lg" height (h-8), with 14px icons and text-body-m type.',
     },
     asChild: { control: false, description: 'Renders the child element instead of a span, merging props.' },
     children: { control: 'text', description: 'Badge content.' },
@@ -79,7 +82,7 @@ export const Variants: Story = {
 
 /**
  * sm (default, original) vs md — md matches Chip's own size="lg" height
- * and icon size (h-8, 16px icons), but sets text-body-m (14px) type,
+ * (h-8) with 14px icons, but sets text-body-m type,
  * one step up from Chip's own text-body-s.
  */
 export const Sizes: Story = {
@@ -172,4 +175,39 @@ export const Filled: Story = {
       ))}
     </div>
   ),
+};
+
+/**
+ * A leading icon at every size: sized per size (sm 12px, md 14px) and its
+ * drawing centred on the label's cap middle, within half a pixel.
+ */
+export const IconSizes: Story = {
+  name: 'Icon sizes',
+  parameters: { controls: { exclude: ['size', 'children'] } },
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-3">
+      {(['sm', 'md'] as const).map((size) => (
+        <span key={size} className="contents">
+          <Badge {...args} size={size} tone="warning" data-testid={`star-${size}`}>
+            <StarSolid aria-hidden="true" />
+            VIP
+          </Badge>
+          <Badge {...args} size={size} tone="success" data-testid={`check-${size}`}>
+            <Check aria-hidden="true" />
+            Verified
+          </Badge>
+          <Badge {...args} size={size} data-testid={`outline-${size}`}>
+            <Star aria-hidden="true" />
+            Featured
+          </Badge>
+        </span>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    for (const el of canvasElement.querySelectorAll('[data-testid]')) {
+      console.log('[icon-line]', el.getAttribute('data-testid'), iconBox(el), iconLineOffset(el));
+      await expect(Math.abs(iconLineOffset(el))).toBeLessThanOrEqual(0.5);
+    }
+  }),
 };
