@@ -4,6 +4,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { Check, HelpCircle, StarSolid, Star } from 'iconoir-react';
 import { Chip, ChipRemove } from './chip';
+import { Button } from './button';
 import { StatusDot } from './status-dot';
 import { TruncatedText } from './truncated-text';
 import { chipGuidelines } from './chip.guidelines';
@@ -467,6 +468,41 @@ export const IconSizes: Story = {
     for (const el of canvasElement.querySelectorAll('[data-testid]')) {
       console.log('[icon-line]', el.getAttribute('data-testid'), iconBox(el), iconLineOffset(el));
       await expect(Math.abs(iconLineOffset(el))).toBeLessThanOrEqual(0.5);
+    }
+  }),
+};
+
+/**
+ * Chip and Button both follow `data-density` (issue #165): in every density the
+ * md button and the lg chips share one height, so a filter row with an action
+ * stays in line.
+ */
+export const WithButtonInDensities: Story = {
+  name: 'Next to a button, every density',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(['compact', 'default', 'comfortable'] as const).map((density) => (
+        <div key={density} data-density={density} data-testid={density} className="flex flex-wrap items-center gap-2">
+          <span className="w-28 font-body text-body-s text-[var(--color-text-text-subtler)]">{density}</span>
+          <Chip size="lg" defaultPressed>All</Chip>
+          <Chip size="lg">Active</Chip>
+          <Chip size="lg">Suspended</Chip>
+          <Button size="md" appearance="outlined" tone="secondary">
+            Export
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const expected = { compact: 28, default: 32, comfortable: 36 } as const;
+    for (const density of ['compact', 'default', 'comfortable'] as const) {
+      const row = canvasElement.querySelector<HTMLElement>(`[data-testid=${density}]`)!;
+      const chip = row.querySelector<HTMLElement>('[data-slot=chip]') ?? (row.children[1] as HTMLElement);
+      const button = row.querySelector<HTMLElement>('button[data-slot=button]') ?? (row.lastElementChild as HTMLElement);
+      await expect(Math.round(chip.getBoundingClientRect().height)).toBe(expected[density]);
+      await expect(Math.round(button.getBoundingClientRect().height)).toBe(expected[density]);
     }
   }),
 };

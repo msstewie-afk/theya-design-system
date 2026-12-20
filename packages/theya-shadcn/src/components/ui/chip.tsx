@@ -225,10 +225,14 @@ export function Chip({
             // specifically for Chip's small size; not changing the shared
             // token since that would also shift every other radius-sm
             // consumer (Checkbox, etc.) library-wide.
-            'h-6 rounded-[3px] pe-2'
+            // Heights follow data-density like Button (issue #165), pegged to
+            // control-lg (32 default / 36 comfortable / 28 compact): lg = it,
+            // md = −6, sm = −8, floored at 26 / 24 so compact chips keep a
+            // 24px target (WCAG 2.5.8).
+            'h-[max(1.5rem,calc(var(--size-size-control-size-control-lg)_-_0.5rem))] rounded-[3px] pe-2'
           : size === 'lg'
-            ? 'h-8 rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
-            : 'h-[26px] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
+            ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
+            : 'h-[max(1.625rem,calc(var(--size-size-control-size-control-lg)_-_0.375rem))] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
         pill && 'rounded-full ps-2.5 pe-2.5',
         look === 'filled' ? SOLID_TONE_CLASS[tone] : TONE_CLASS[tone],
         bordered && BORDER_TONE_CLASS[tone],

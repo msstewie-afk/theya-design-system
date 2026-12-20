@@ -1356,6 +1356,7 @@ Docs: ./?path=/docs/actions-button--docs
 - To do something: save, submit, create, delete, start a flow, open a dialog.
 - One `filled` primary action per area; secondary actions `outlined` or `ghost` next to it.
 - Inside cards and toolbars at `md`; page-level actions at the default `xl`.
+- Height follows `data-density` (one step of the control ramp up in comfortable, down in compact), and so does Chip — a button next to a chip row stays in line.
 
 **When not to use**
 
@@ -1368,6 +1369,7 @@ Docs: ./?path=/docs/actions-button--docs
 
 - Container: appearance (`filled`, `tonal`, `outlined`, `ghost`) × tone × size.
 - Label: a verb, sentence case: “Save changes”, “Delete gallery”.
+- Icon–label gap: set by the rendered height, not the size name: 4px up to 36px, 8px from 40px. So `xl` has 8 by default, and a comfortable `lg` (40px) gets 8 as well.
 - Left icon (optional): via `leftIcon`; replaced by the Spinner while `loading`, and by a tick that draws itself while `success`.
 - Right icon (optional): via `rightIcon` — for direction (→) or a menu (⌄). With a chevron or arrow add `opticalIcon`: the icon moves toward the edge by the air around its drawing, so both sides of the button look equally padded.
 - Badge (optional): via `badge` — a count (`{5}`, `"9+"`) or `{ dot: true }` pinned to the top-right corner; danger by default.
