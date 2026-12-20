@@ -281,9 +281,8 @@
       ],
       "counts": {
         "deviation": 49,
-        "verified": 81,
+        "verified": 82,
         "n/a": 35,
-        "fails": 1,
         "untested": 1
       },
       "patternCounts": {
@@ -304,8 +303,7 @@
         "a11y-auto"
       ],
       "counts": {
-        "verified": 166,
-        "fails": 1
+        "verified": 167
       },
       "patternCounts": {
         "verified": 67,
@@ -932,13 +930,12 @@
         "screenReader"
       ],
       "counts": {
-        "n/a": 133,
-        "verified": 34
+        "n/a": 132,
+        "verified": 35
       },
       "patternCounts": {
-        "untested": 1,
-        "n/a": 50,
-        "verified": 17
+        "verified": 18,
+        "n/a": 50
       }
     }
   ],
@@ -2096,7 +2093,7 @@
       "name": "Badge",
       "title": "Labels/Badge",
       "axe": {
-        "stories": 8,
+        "stories": 9,
         "themes": [
           "light",
           "dark"
@@ -2105,7 +2102,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 0
+        "playTests": 1
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -3508,7 +3505,7 @@
       "name": "Chip",
       "title": "Labels/Chip",
       "axe": {
-        "stories": 19,
+        "stories": 21,
         "themes": [
           "light",
           "dark"
@@ -3517,7 +3514,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 3
+        "playTests": 5
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
@@ -3590,7 +3587,7 @@
         "4.1.3": "n/a"
       },
       "forcedRun": {
-        "stories": 19,
+        "stories": 20,
         "errors": 0,
         "findings": []
       }
@@ -4004,7 +4001,7 @@
       "name": "Combobox",
       "title": "Selection/Combobox",
       "axe": {
-        "stories": 12,
+        "stories": 13,
         "themes": [
           "light",
           "dark"
@@ -4013,7 +4010,7 @@
       },
       "keyboard": {
         "tested": 4,
-        "playTests": 4
+        "playTests": 5
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -4847,7 +4844,7 @@
       "name": "DataGrid",
       "title": "Data/DataGrid",
       "axe": {
-        "stories": 9,
+        "stories": 13,
         "themes": [
           "light",
           "dark"
@@ -4856,7 +4853,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 1
+        "playTests": 4
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -4885,6 +4882,7 @@
         "labelled",
         "links",
         "overlay",
+        "status",
         "sticky",
         "textInput",
         "validation"
@@ -4944,10 +4942,10 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "n/a"
+        "4.1.3": "verified"
       },
       "forcedRun": {
-        "stories": 7,
+        "stories": 13,
         "errors": 0,
         "findings": []
       }
@@ -5006,7 +5004,7 @@
         "1.4.5": "product",
         "1.4.10": "verified",
         "1.4.11": "verified",
-        "1.4.12": "fails",
+        "1.4.12": "verified",
         "1.4.13": "verified",
         "2.1.1": "verified",
         "2.1.2": "verified",
@@ -5202,7 +5200,7 @@
         "4.1.3": "verified"
       },
       "forcedRun": {
-        "stories": 5,
+        "stories": 6,
         "errors": 0,
         "findings": []
       }
@@ -6411,7 +6409,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 0
+        "playTests": 1
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -11761,7 +11759,7 @@
         "1.4.4": "verified",
         "1.4.5": "product",
         "1.4.10": "verified",
-        "1.4.11": "fails",
+        "1.4.11": "verified",
         "1.4.12": "verified",
         "1.4.13": "n/a",
         "2.1.1": "n/a",
@@ -12849,7 +12847,7 @@
       "name": "Select",
       "title": "Selection/Select",
       "axe": {
-        "stories": 12,
+        "stories": 13,
         "themes": [
           "light",
           "dark"
@@ -12865,7 +12863,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 3
+        "playTests": 4
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
@@ -13051,7 +13049,7 @@
       "name": "Sidebar",
       "title": "Navigation/Sidebar",
       "axe": {
-        "stories": 4,
+        "stories": 6,
         "themes": [
           "light",
           "dark"
@@ -13060,7 +13058,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 1
+        "playTests": 3
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
@@ -13137,7 +13135,7 @@
         "4.1.3": "n/a"
       },
       "forcedRun": {
-        "stories": 4,
+        "stories": 6,
         "errors": 0,
         "findings": []
       }
@@ -15955,7 +15953,7 @@
       "name": "ToggleGroup",
       "title": "Actions/ToggleGroup",
       "axe": {
-        "stories": 4,
+        "stories": 5,
         "themes": [
           "light",
           "dark"
@@ -15963,8 +15961,8 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 1,
-        "playTests": 2
+        "tested": 2,
+        "playTests": 3
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -16039,7 +16037,7 @@
         "4.1.3": "n/a"
       },
       "forcedRun": {
-        "stories": 4,
+        "stories": 5,
         "errors": 0,
         "findings": []
       }
@@ -16048,7 +16046,7 @@
       "name": "ToneIcon",
       "title": "Labels/ToneIcon",
       "axe": {
-        "stories": 5,
+        "stories": 6,
         "themes": [
           "light",
           "dark"
@@ -16816,6 +16814,13 @@
           "date": "2026-12-14",
           "result": "fail",
           "notes": "Automated run 2026-12-14 on main 150ea20: after Revoke the toast \"Key revoked\" is published, and 3 ms later focus moves (first to the page wrapper \"API keys…\", 36 ms later to the next key's Revoke). VoiceOver speaks the focus move and drops the toast. Sent to agent 9."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-20",
+          "result": "pass",
+          "notes": "Automated run after #93 (a11y/voiceover, 2026-12-20 11:14): accesstokens. Revoke opens the alert dialog, which is read in full (5577 ms); after Revoke focus goes straight to the next key's Revoke (7230 ms) and the toast \"Key revoked Portfolio website Undo\" is spoken (7939 ms). Fixes the 14.12 fail (toast dropped)."
         }
       ],
       "deviations": [],
@@ -16884,7 +16889,7 @@
         "3.3.7": "product",
         "3.3.8": "n/a",
         "4.1.2": "verified",
-        "4.1.3": "untested"
+        "4.1.3": "verified"
       },
       "forcedRun": {
         "stories": 3,
