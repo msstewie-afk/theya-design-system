@@ -45,6 +45,10 @@
         "value": "{color.white}",
         "comment": "Icon on a filled secondary surface; pairs with text-on-secondary."
       },
+      "icon-on-neutral": {
+        "value": "{color.white}",
+        "comment": "Icon on the strong neutral fill; pairs with text-on-neutral."
+      },
       "icon-success-on-dark": {
         "value": "{color.green.green-200}"
       },
@@ -121,6 +125,10 @@
       "text-on-secondary": {
         "value": "{color.white}",
         "comment": "Text on a filled secondary surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
+      },
+      "text-on-neutral": {
+        "value": "{color.white}",
+        "comment": "Text on the strong neutral fill (filled neutral Button, Badge). White by default; a theme with light fills (lime) sets it dark. Maria, 20.12.2026."
       },
       "text-subtle": {
         "value": "{color.slate.slate-030}"
