@@ -7,6 +7,7 @@ import { cn } from '../../lib/utils';
 import { decorativeChildren } from '../../lib/decorative-icon';
 import { isIconOnlyContent } from '../../lib/icon-only';
 import { toggleVariants } from './toggle';
+import { chipShapeClass } from './chip';
 import { reserveBoldWidth } from '../../lib/reserve-bold';
 
 /**
@@ -33,17 +34,32 @@ import { reserveBoldWidth } from '../../lib/reserve-bold';
  * intrinsic size - `toggleVariants`' own `min-w-[...]` per size is
  * only a floor (keeps icon-only items square), not a target width.
  */
-const ToggleGroupContext = createContext<Omit<VariantProps<typeof toggleVariants>, 'iconOnly'>>({
+type ToggleSize = VariantProps<typeof toggleVariants>['size'];
+/**
+ * `chip` (issue #167): items look exactly like a neutral Chip of the same
+ * size — own corners, 4px apart, solid when selected — so a single choice
+ * reads as one row with the Chips next to it, while keeping ToggleGroup's
+ * semantics (type="single": radio group, arrow keys, one tab stop).
+ */
+export type ToggleGroupAppearance = VariantProps<typeof toggleVariants>['appearance'] | 'chip';
+
+const ToggleGroupContext = createContext<{ appearance?: ToggleGroupAppearance; size?: ToggleSize }>({
   size: 'md',
   appearance: 'ghost',
 });
 
-export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root> &
-  Omit<VariantProps<typeof toggleVariants>, 'iconOnly'>;
+export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root> & {
+  appearance?: ToggleGroupAppearance;
+  size?: ToggleSize;
+};
 
 function ToggleGroup({ className, appearance = 'ghost', size, children, ...props }: ToggleGroupProps) {
   return (
-    <ToggleGroupPrimitive.Root className={cn('flex w-fit items-center rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-md))]', className)} data-appearance={appearance} {...props}>
+    <ToggleGroupPrimitive.Root
+      className={cn('flex w-fit items-center', appearance === 'chip' ? 'flex-wrap gap-1' : 'rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-md))]', className)}
+      data-appearance={appearance}
+      {...props}
+    >
       <ToggleGroupContext.Provider value={{ appearance, size }}>{children}</ToggleGroupContext.Provider>
     </ToggleGroupPrimitive.Root>
   );
@@ -54,9 +70,9 @@ function ToggleGroup({ className, appearance = 'ghost', size, children, ...props
 // Toggle's width and label inset (toggleVariants' px-2 / px-3 / px-4 + 1px).
 const OUTLINED_ITEM_PX = { sm: 'px-[calc(0.5rem+1px)]', md: 'px-[calc(0.75rem+1px)]', lg: 'px-[calc(1rem+1px)]' } as const;
 
-export interface ToggleGroupItemProps
-  extends React.ComponentProps<typeof ToggleGroupPrimitive.Item>,
-    Omit<VariantProps<typeof toggleVariants>, 'iconOnly'> {
+export interface ToggleGroupItemProps extends React.ComponentProps<typeof ToggleGroupPrimitive.Item> {
+  appearance?: ToggleGroupAppearance;
+  size?: ToggleSize;
   /** Square, icon-only item. Detected automatically when the only child is an icon; pass it to override. */
   iconOnly?: boolean;
 }
@@ -69,6 +85,35 @@ function ToggleGroupItem({ className, children, appearance, size, iconOnly, ...p
   const resolvedAppearance = appearance ?? context.appearance;
   const resolvedSize = size ?? context.size;
   const square = iconOnly ?? isIconOnlyContent(children);
+
+  if (resolvedAppearance === 'chip') {
+    // Neutral Chip, tonal at rest, solid when on — Chip's own classes for
+    // these states (chip.tsx TONE_CLASS / SOLID_TONE_CLASS / HOVER_CLASS),
+    // keyed on Radix's data-state instead of Chip's own pressed state.
+    return (
+      <ToggleGroupPrimitive.Item
+        data-slot="toggle-group-item"
+        data-appearance="chip"
+        className={cn(
+          'relative inline-flex shrink-0 cursor-pointer items-center gap-1 border border-solid border-transparent ps-2',
+          'font-body text-body-xs font-medium whitespace-nowrap outline-none focus-visible:focus-ring',
+          'transition-[background-color,border-color,color] duration-standard ease-enter motion-reduce:transition-none',
+          '[&_svg]:pointer-events-none [&_svg]:shrink-0',
+          chipShapeClass(resolvedSize ?? 'md'),
+          'shadow-control hover:shadow-control-hover',
+          'data-[state=off]:bg-[var(--color-bg-neutral-bg-neutral-subtle)] data-[state=off]:text-[var(--color-text-text-subtle)]',
+          'data-[state=off]:hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]',
+          'data-[state=on]:bg-[var(--color-bg-neutral-bg-neutral-strong)] data-[state=on]:text-[var(--color-text-text-on-dark)] data-[state=on]:shadow-control-pressed',
+          'data-[state=on]:hover:bg-[var(--color-bg-neutral-bg-neutral-strong-hover)]',
+          'disabled:pointer-events-none disabled:opacity-50',
+          className,
+        )}
+        {...props}
+      >
+        {decorativeChildren(children, props.asChild)}
+      </ToggleGroupPrimitive.Item>
+    );
+  }
 
   return (
     <ToggleGroupPrimitive.Item

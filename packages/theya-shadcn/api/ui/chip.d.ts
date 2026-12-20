@@ -7,6 +7,7 @@ export type ChipTone = StatusTone;
 export type ChipAppearance = 'tonal' | 'filled';
 export type ChipSize = 'sm' | 'md' | 'lg';
 export declare const SOLID_TONE_CLASS: Record<ChipTone, string>;
+export declare function chipShapeClass(size: ChipSize, pill?: boolean): string;
 export interface ChipProps extends Omit<React.ComponentProps<'span'>, 'onClick' | 'onKeyDown'> {
     tone?: ChipTone;
     appearance?: ChipAppearance;

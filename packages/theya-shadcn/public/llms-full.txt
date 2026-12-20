@@ -10533,17 +10533,17 @@ Docs: ./?path=/docs/actions-togglegroup--docs
 
 **Anatomy**
 
-- Group: `type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars).
+- Group: `type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars, `chip` for a single choice inside a row of Chips — looks like Chip, stays a radio group).
 - Items: sized to their content, not stretched to equal widths.
 
 **ToggleGroup props**
 
-- `appearance?`: `"tonal" | "outlined" | "ghost" | null`, default `ghost`
+- `appearance?`: `ToggleGroupAppearance`, default `ghost`
 - `size?`: `"md" | "lg" | "sm" | null`
 
 **ToggleGroupItem props**
 
-- `appearance?`: `"tonal" | "outlined" | "ghost" | null`
+- `appearance?`: `ToggleGroupAppearance`
 - `iconOnly?`: `boolean` — Square, icon-only item. Detected automatically when the only child is an icon; pass it to override.
 - `size?`: `"md" | "lg" | "sm" | null`
 
