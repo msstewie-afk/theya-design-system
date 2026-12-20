@@ -36,11 +36,11 @@ const TONE_CLASS: Record<TooltipTone, { surface: string; arrow: string }> = {
     arrow: 'fill-[var(--color-bg-surface-bg-surface-overlay-dark)]',
   },
   success: {
-    surface: 'bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-dark)]',
+    surface: 'bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-success)]',
     arrow: 'fill-[var(--color-bg-success-bg-success)]',
   },
   danger: {
-    surface: 'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-icon-icon-on-dark)]',
+    surface: 'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-icon-icon-on-danger)]',
     arrow: 'fill-[var(--color-bg-danger-bg-danger)]',
   },
 };

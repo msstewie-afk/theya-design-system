@@ -68,7 +68,7 @@ const BORDER_TONE_CLASS: Record<ChipTone, string> = {
 // `appearance="tonal"` (tonal) chip — Мария's call: a selected tonal chip
 // should read as solid, not stay in its tinted state.
 export const SOLID_TONE_CLASS: Record<ChipTone, string> = {
-  neutral: 'border-transparent bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-dark)]',
+  neutral: 'border-transparent bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-neutral)]',
   primary: 'border-transparent bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]',
   // Was a hand-picked hex (#448018) matching Button's OLD workaround for a
   // raw-token contrast failure (4.37:1 with white text, under WCAG AA's
@@ -78,13 +78,14 @@ export const SOLID_TONE_CLASS: Record<ChipTone, string> = {
   // hardcoded hex, which is also a different, duller green than the rest of
   // the palette (Мария: "без токенов, и это наверное наследие Solid, другой
   // зеленый тон"). Fixed to the real token, mirroring Button 1:1.
-  success: 'border-transparent bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-dark)]',
+  success: 'border-transparent bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-success)]',
   // Warning fill is light in light theme but a punchy dark-orange primitive
   // in dark theme — text-on-dark clears contrast at every state and matches
   // every other solid tone here; mirrors Button's own fix (2026-09-26).
-  warning: 'border-transparent bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-warning)] [[data-theme=dark]_&]:text-[var(--color-text-text-on-dark)]',
-  danger: 'border-transparent bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-dark)]',
-  info: 'border-transparent bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-dark)]',
+  // text-on-warning: dark ink in light theme, white in dark (#188).
+  warning: 'border-transparent bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-on-warning)]',
+  danger: 'border-transparent bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-danger)]',
+  info: 'border-transparent bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-info)]',
 };
 
 // Hover shades, one set per "look" (subtle/solid), lifted directly from

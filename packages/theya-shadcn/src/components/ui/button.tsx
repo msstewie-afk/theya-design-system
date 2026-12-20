@@ -283,7 +283,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-info-bg-info)] [--btn-hover:var(--color-bg-info-bg-info-hover)]',
-          'bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-info)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-info-bg-info-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-info-bg-info-pressed)]',
         ],
@@ -301,7 +301,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-success-bg-success)] [--btn-hover:var(--color-bg-success-bg-success-hover)]',
-          'bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-success)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-success-bg-success-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-success-bg-success-pressed)]',
         ],
@@ -329,8 +329,8 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-warning-bg-warning)] [--btn-hover:var(--color-bg-warning-bg-warning-hover)]',
-          'bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-warning)]',
-          '[[data-theme=dark]_&]:text-[var(--color-text-text-on-dark)]',
+          // text-on-warning: dark ink in light theme, white in dark (#188).
+          'bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-on-warning)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-warning-bg-warning-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-warning-bg-warning-pressed)]',
         ],
@@ -341,7 +341,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-danger-bg-danger)] [--btn-hover:var(--color-bg-danger-bg-danger-hover)]',
-          'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-danger)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-danger-bg-danger-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-danger-bg-danger-pressed)]',
         ],
@@ -358,7 +358,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-neutral-bg-neutral-strong)] [--btn-hover:var(--color-bg-neutral-bg-neutral-strong-hover)]',
-          'bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-neutral)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-neutral-bg-neutral-strong-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-neutral-bg-neutral-strong-pressed)]',
         ],
@@ -372,7 +372,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-secondary-bg-secondary-strong)] [--btn-hover:var(--color-bg-secondary-bg-secondary-strong-hover)]',
-          'bg-[var(--color-bg-secondary-bg-secondary-strong)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-secondary-bg-secondary-strong)] text-[var(--color-text-text-on-secondary)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-secondary-bg-secondary-strong-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-secondary-bg-secondary-strong-pressed)]',
         ],

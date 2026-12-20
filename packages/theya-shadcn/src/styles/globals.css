@@ -343,7 +343,7 @@
     --accent-foreground: var(--color-text-text-link);
 
     --destructive: var(--color-bg-danger-bg-danger);
-    --destructive-foreground: var(--color-text-text-on-dark);
+    --destructive-foreground: var(--color-text-text-on-danger);
 
     --border: var(--color-border-border);
     --input: var(--color-bg-input-bg-input);
@@ -432,7 +432,7 @@
     --accent-foreground: var(--color-text-text-link-on-dark);
 
     --destructive: var(--color-bg-danger-bg-danger);
-    --destructive-foreground: var(--color-text-text-on-dark);
+    --destructive-foreground: var(--color-text-text-on-danger);
 
     --border: var(--color-border-border);
     --input: var(--color-bg-input-bg-input);
