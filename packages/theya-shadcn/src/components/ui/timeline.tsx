@@ -59,7 +59,8 @@ const TONE_ICON: Record<TimelineTone, string> = {
   // Light ink is icon-on-light, not icon-warning: icon-warning is now the
   // lighter yellow-600 (2.9:1 on this yellow-300 fill), meant for icons on
   // white/tonal surfaces, not for ink on a solid status fill.
-  warning: 'bg-[var(--color-bg-warning-bg-warning-status)] text-[var(--color-icon-icon-on-light)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-warning)]',
+  // icon-on-warning: dark ink in light theme, white in dark (#188).
+  warning: 'bg-[var(--color-bg-warning-bg-warning-status)] text-[var(--color-icon-icon-on-warning)]',
   danger: 'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-icon-icon-on-danger)] [[data-theme=dark]_&]:bg-[var(--color-bg-danger-bg-danger-status)]',
   info: 'bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-info)]',
   primary: 'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)] [[data-theme=dark]_&]:bg-[var(--color-bg-primary-bg-primary-status)]',

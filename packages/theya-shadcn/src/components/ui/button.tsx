@@ -325,8 +325,8 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-warning-bg-warning)] [--btn-hover:var(--color-bg-warning-bg-warning-hover)]',
-          'bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-warning)]',
-          '[[data-theme=dark]_&]:text-[var(--color-text-text-on-warning)]',
+          // text-on-warning: dark ink in light theme, white in dark (#188).
+          'bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-on-warning)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-warning-bg-warning-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-warning-bg-warning-pressed)]',
         ],

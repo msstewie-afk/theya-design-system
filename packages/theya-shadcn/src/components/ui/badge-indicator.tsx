@@ -118,7 +118,7 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     // Outlined — extrapolated, not fetched
     filledBg: 'bg-[var(--color-bg-warning-bg-warning-status)]',
     // Dark: the status orange takes dark ink too (5.2:1; white was 3.45:1).
-    filledText: 'text-[var(--color-text-text-warning)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledText: 'text-[var(--color-text-text-on-warning)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
     outlinedBg: 'bg-[var(--color-bg-warning-bg-warning-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-warning)]',
     // on-tonal: the plain warning text was ~3.6:1 on the translucent tint in dark (needs 4.5).
