@@ -12960,7 +12960,7 @@
       "name": "Sidebar",
       "title": "Navigation/Sidebar",
       "axe": {
-        "stories": 4,
+        "stories": 6,
         "themes": [
           "light",
           "dark"
@@ -12969,7 +12969,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 1
+        "playTests": 3
       },
       "reducedMotion": "respected",
       "forcedColors": "global",
@@ -13046,7 +13046,7 @@
         "4.1.3": "n/a"
       },
       "forcedRun": {
-        "stories": 4,
+        "stories": 6,
         "errors": 0,
         "findings": []
       }
