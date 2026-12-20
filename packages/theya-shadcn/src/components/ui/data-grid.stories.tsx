@@ -167,3 +167,155 @@ export const HeaderSelectAllWrappedTitles: Story = {
     await expect(Math.max(...firstLines) - Math.min(...firstLines)).toBeLessThanOrEqual(1);
   }),
 };
+
+// ---------------------------------------------------------------------------
+// Lumendesk notes (issue #164): a hosting clients list.
+// ---------------------------------------------------------------------------
+
+interface Client {
+  id: string;
+  name: string;
+  email: string;
+  plan: string;
+  state: 'Active' | 'Overdue' | 'Closed';
+  overdue?: string;
+  domains: number;
+}
+
+const CLIENTS: Client[] = Array.from({ length: 23 }, (_, i) => {
+  const names = ['Helios Studio', 'Eos Portraits', 'Othrys Lodge', 'Selene Weddings', 'Kallisto Print', 'Nyx Records', 'Astraea Legal'];
+  const state = (['Active', 'Overdue', 'Active', 'Closed', 'Active', 'Overdue', 'Active'] as const)[i % 7];
+  return {
+    id: `c${i + 1}`,
+    name: `${names[i % 7]}${i >= 7 ? ` ${Math.floor(i / 7) + 1}` : ''}`,
+    email: `billing@${names[i % 7].toLowerCase().replace(/ /g, '-')}.example`,
+    plan: i % 3 === 0 ? 'Business, yearly' : 'Starter',
+    state,
+    overdue: state === 'Overdue' ? `Overdue ${(i % 5) * 7 + 2} d` : undefined,
+    domains: (i * 7) % 12,
+  };
+});
+
+const clientColumns: ColumnDef<Client, unknown>[] = [
+  {
+    accessorKey: 'name',
+    header: 'Client',
+    meta: { primary: true },
+    cell: ({ row }) => <DataGridCell kind="primary" value={row.original.name} secondary={row.original.email} secondaryMono />,
+  },
+  { accessorKey: 'plan', header: 'Plan', cell: ({ row }) => <DataGridCell value={row.original.plan} /> },
+  {
+    accessorKey: 'state',
+    header: 'State',
+    meta: { kind: 'badge' },
+    cell: ({ row }) => (
+      <DataGridCell kind="badge" tone={row.original.state === 'Active' ? 'success' : row.original.state === 'Overdue' ? 'danger' : 'neutral'} label={row.original.overdue ?? row.original.state} />
+    ),
+  },
+  {
+    accessorKey: 'domains',
+    header: 'Domains',
+    meta: { align: 'right' },
+    cell: ({ row }) => <DataGridCell value={<span className="tabular-nums">{row.original.domains}</span>} />,
+  },
+];
+
+const clientBase = {
+  columns: clientColumns,
+  data: CLIENTS,
+  getRowId: (c: Client) => c.id,
+  getRowLabel: (c: Client) => c.name,
+  ariaLabel: 'Clients',
+  columnSizing: 'content' as const,
+  pageSize: 5,
+  pageSizeOptions: [5, 10, 25],
+  rowMenu: { items: [{ id: 'open', label: 'Open client', onSelect: () => {} }, { id: 'invoice', label: 'Send invoice', onSelect: () => {} }] },
+};
+
+/** Middle of an element's first text line (or of the element when it has no text). */
+function firstLineMiddle(el: Element): number {
+  const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) => (n.textContent?.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP) });
+  const text = walker.nextNode();
+  if (!text) {
+    const r = el.getBoundingClientRect();
+    return r.top + r.height / 2;
+  }
+  const range = document.createRange();
+  range.selectNodeContents(text);
+  const rect = range.getClientRects()[0];
+  return rect.top + rect.height / 2;
+}
+
+/**
+ * Two-line rows with single-line cells: the plan, the badge, the count, the
+ * checkbox and the row menu all sit on the client name's line, not in the
+ * middle of the row. Badges are md (the row's 15px text). Columns are as wide
+ * as their content ("Overdue 23 d" never wraps); the client column takes the
+ * rest. "Rows per page" and the range share the pager's line.
+ */
+export const ClientsFirstLineAligned: Story = {
+  name: 'Clients: first-line alignment, content columns, rows per page',
+  render: () => <DataGrid {...clientBase} enableSelection />,
+  play: testOnly(async ({ canvasElement }) => {
+    // Footer: rows per page and the range (any width).
+    await expect(canvasElement.textContent).toContain('Rows per page');
+    await expect(canvasElement.textContent).toContain('1–5 of 23');
+    // Below 640px rows are stacked cards: no row line to align to.
+    if (window.innerWidth < 640) return;
+    const row = canvasElement.querySelector('tbody tr')!;
+    const cells = Array.from(row.querySelectorAll<HTMLElement>('[data-kind]'));
+    const primary = cells.find((c) => c.dataset.kind === 'primary')!;
+    const line = firstLineMiddle(primary.querySelector('[data-stack]')!);
+    for (const kind of ['text', 'badge', 'selector']) {
+      const cell = cells.find((c) => c.dataset.kind === kind)!;
+      const target = kind === 'selector' ? cell.querySelector('button')! : kind === 'badge' ? cell.querySelector('[data-slot=badge], span')! : cell;
+      const mid = kind === 'text' ? firstLineMiddle(cell) : target.getBoundingClientRect().top + target.getBoundingClientRect().height / 2;
+      await expect(Math.abs(mid - line)).toBeLessThanOrEqual(1);
+    }
+    // Checkbox column: 20px each side of the box.
+    const box = cells.find((c) => c.dataset.kind === 'selector')!;
+    const td = box.closest('td')!.getBoundingClientRect();
+    const b = box.querySelector('button')!.getBoundingClientRect();
+    await expect(Math.round(b.left - td.left)).toBe(20);
+    await expect(Math.round(td.right - b.right)).toBe(20);
+    // Content columns: badge labels never wrap.
+    for (const badge of canvasElement.querySelectorAll<HTMLElement>('[data-kind=badge]')) {
+      await expect(badge.getBoundingClientRect().height).toBeLessThanOrEqual(64);
+      await expect(badge.scrollWidth).toBeLessThanOrEqual(badge.clientWidth + 1);
+    }
+  }),
+};
+
+/** The same list without selection: the first column starts at the frame's 16px. */
+export const ClientsWithoutSelection: Story = {
+  name: 'Clients: without selection',
+  render: () => <DataGrid {...clientBase} />,
+};
+
+/** One page only: the pager hides, rows per page and the range stay. */
+export const ClientsOnePage: Story = {
+  name: 'Clients: one page, rows per page stays',
+  render: () => <DataGrid {...clientBase} data={CLIENTS.slice(0, 4)} />,
+  play: testOnly(async ({ canvasElement }) => {
+    await expect(canvasElement.querySelector('nav')).toBeNull();
+    await expect(canvasElement.textContent).toContain('1–4 of 4');
+  }),
+};
+
+/** `density` per grid: a compact and an airy list on one page, the page itself at default. */
+export const DensityPerGrid: Story = {
+  name: 'Density per grid',
+  render: () => (
+    <div className="flex flex-col gap-8">
+      <DataGrid {...clientBase} density="compact" ariaLabel="Clients, compact" pageSizeOptions={undefined} />
+      <DataGrid {...clientBase} density="comfortable" ariaLabel="Clients, comfortable" pageSizeOptions={undefined} />
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    if (window.innerWidth < 640) return; // stacked cards on a phone
+    const [compact, airy] = Array.from(canvasElement.querySelectorAll('tbody')).map((b) => b.querySelector('tr')!.getBoundingClientRect().height);
+    // Two-line rows: 48 compact, 64 comfortable.
+    await expect(Math.round(compact)).toBe(48);
+    await expect(Math.round(airy)).toBe(64);
+  }),
+};

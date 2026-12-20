@@ -21,6 +21,29 @@
     --table-stack-pad-y: calc(0.75rem + round(nearest, 4px * var(--size-density-density-space-delta, 0), 2px));
   }
 
+  /* Row geometry for DataGridCell (issue #164). Every cell of a row is the
+     row's height (--dt-cell-h) and starts at the row's first text line
+     (--dt-pt), so a single-line value, a badge or the checkbox sits on the
+     primary cell's title line instead of centring in a two-line row.
+     A row is two lines tall when any cell is ([data-lines='2']); when one of
+     them is a title + description stack ([data-stack='2']), the first line
+     starts where that centred stack's title does. */
+  [data-slot='table'] {
+    --dt-line: var(--typography-body-m-line-height, 20px);
+    --dt-line-2: var(--typography-body-s-line-height, 16px);
+  }
+  [data-slot='table'] > tbody > tr {
+    --dt-cell-h: var(--dt-row-h);
+    --dt-pt: calc((var(--dt-row-h) - var(--dt-line)) / 2);
+  }
+  [data-slot='table'] > tbody > tr:has([data-lines='2']) {
+    --dt-cell-h: var(--dt-row-h-2);
+    --dt-pt: calc((var(--dt-row-h-2) - var(--dt-line)) / 2);
+  }
+  [data-slot='table'] > tbody > tr:has([data-stack='2']) {
+    --dt-pt: calc((var(--dt-row-h-2) - var(--dt-line) - 2px - var(--dt-line-2)) / 2);
+  }
+
   /* !important only where a part's own utility classes (TableCell's padding and corner radius, text-end on a numeric cell,
      a DataTableCell's fixed row height)
      would otherwise win: utilities sit in a later layer. Display is left
@@ -51,6 +74,7 @@
     }
 
     [data-slot='table'][data-mobile='stack'] > tbody > tr {
+      --dt-pt: 0px;
       position: relative;
       display: flex;
       flex-direction: column;

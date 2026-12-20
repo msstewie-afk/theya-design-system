@@ -2998,7 +2998,9 @@ Docs: ./?path=/docs/data-datagrid--docs
 - `ariaLabel?`: `string`
 - `className?`: `string`
 - `columnFilters?`: `ColumnFiltersState` — Controlled filters; set `manualFiltering` when the server filters.
+- `columnSizing?`: `"content" | "fixed"` — `fixed` (default): table-fixed, every column its `size` (150 by default).
 - `columnsPerPage?`: `number`
+- `density?`: `"default" | "compact" | "comfortable"` — Row height and spacing for this grid only — sets `data-density` on it, like the page-wide attribute (issue #164).
 - `embedded?`: `boolean`
 - `embeddedBottomRounded?`: `boolean`
 - `emptyMessage?`: `ReactNode`
@@ -3030,6 +3032,7 @@ Docs: ./?path=/docs/data-datagrid--docs
 - `overscan?`: `number`
 - `pageCount?`: `number`
 - `pageSize?`: `number` — Default 10.
+- `pageSizeOptions?`: `number[]` — Page sizes to offer in the footer: a "Rows per page" select and the
 - `pagination?`: `PaginationState` — Controlled paging; with `manualPagination` pass `pageCount` or `rowCount` from the server.
 - `pinSelection?`: `boolean`
 - `rowCount?`: `number`
