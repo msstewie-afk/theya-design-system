@@ -4,9 +4,16 @@
 import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
 import type { VariantProps } from 'class-variance-authority';
 import { toggleVariants } from './toggle';
-export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root> & Omit<VariantProps<typeof toggleVariants>, 'iconOnly'>;
+type ToggleSize = VariantProps<typeof toggleVariants>['size'];
+export type ToggleGroupAppearance = VariantProps<typeof toggleVariants>['appearance'] | 'chip';
+export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root> & {
+    appearance?: ToggleGroupAppearance;
+    size?: ToggleSize;
+};
 declare function ToggleGroup({ className, appearance, size, children, ...props }: ToggleGroupProps): import("react").JSX.Element;
-export interface ToggleGroupItemProps extends React.ComponentProps<typeof ToggleGroupPrimitive.Item>, Omit<VariantProps<typeof toggleVariants>, 'iconOnly'> {
+export interface ToggleGroupItemProps extends React.ComponentProps<typeof ToggleGroupPrimitive.Item> {
+    appearance?: ToggleGroupAppearance;
+    size?: ToggleSize;
     iconOnly?: boolean;
 }
 declare function ToggleGroupItem({ className, children, appearance, size, iconOnly, ...props }: ToggleGroupItemProps): import("react").JSX.Element;

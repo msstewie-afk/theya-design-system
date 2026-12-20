@@ -6,7 +6,7 @@
     "icon-lost",
     "checked-same"
   ],
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "components": {
     "AccessTokens": {
       "stories": 3,
@@ -99,7 +99,7 @@
       "findings": []
     },
     "Badge": {
-      "stories": 9,
+      "stories": 8,
       "errors": 0,
       "findings": []
     },
@@ -234,7 +234,7 @@
       "findings": []
     },
     "Combobox": {
-      "stories": 13,
+      "stories": 11,
       "errors": 0,
       "findings": []
     },
@@ -899,7 +899,7 @@
       "findings": []
     },
     "Select": {
-      "stories": 13,
+      "stories": 12,
       "errors": 0,
       "findings": []
     },
@@ -1134,12 +1134,12 @@
       "findings": []
     },
     "ToggleGroup": {
-      "stories": 4,
+      "stories": 5,
       "errors": 0,
       "findings": []
     },
     "ToneIcon": {
-      "stories": 6,
+      "stories": 5,
       "errors": 0,
       "findings": []
     },

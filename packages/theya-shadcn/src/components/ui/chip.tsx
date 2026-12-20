@@ -109,6 +109,38 @@ const HOVER_CLASS: Record<'tonal' | 'filled', Record<ChipTone, string>> = {
   },
 };
 
+/**
+ * Chip's frame for a size: height (follows data-density), radius, side
+ * padding, type size and bare-icon size. Shared with ToggleGroup's
+ * appearance="chip" items (issue #167) so they cannot drift from Chip.
+ */
+export function chipShapeClass(size: ChipSize, pill = false): string {
+  return cn(
+    // Icon drawing ≈ the label's cap height, its middle on the cap middle
+    // (issue #166, measured in the "Icon sizes" story): lg 13px (a 14px
+    // icon drew 1px over the 13px label's caps), sm/md 12px; the line box
+    // puts the caps 0.5px (lg 1px) above the box middle, so the leading
+    // icon is raised by that much with a negative top margin.
+    size === 'lg'
+      ? '[&_svg:not([class*="size-"])]:size-[0.8125rem] [&>svg:not([class*="size-"])]:-mt-0.5'
+      : '[&_svg:not([class*="size-"])]:size-3 [&>svg:not([class*="size-"])]:-mt-px',
+    size === 'sm'
+      ? // 1px more than the shared radius-sm token (2px) — Мария's call
+        // specifically for Chip's small size; not changing the shared
+        // token since that would also shift every other radius-sm
+        // consumer (Checkbox, etc.) library-wide.
+        // Heights follow data-density like Button (issue #165), pegged to
+        // control-lg (32 default / 36 comfortable / 28 compact): lg = it,
+        // md = −6, sm = −8, floored at 26 / 24 so compact chips keep a
+        // 24px target (WCAG 2.5.8).
+        'h-[max(1.5rem,calc(var(--size-size-control-size-control-lg)_-_0.5rem))] rounded-[3px] pe-2'
+      : size === 'lg'
+        ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
+        : 'h-[max(1.625rem,calc(var(--size-size-control-size-control-lg)_-_0.375rem))] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
+    pill && 'rounded-full ps-2.5 pe-2.5'
+  );
+}
+
 /** Marks a consumer-provided leading icon as decorative, same rule Button's own `decorativeIcon` uses. */
 function decorativeIcon(node: ReactNode): ReactNode {
   if (!isValidElement(node)) return node;
@@ -212,28 +244,7 @@ export function Chip({
         // Guarded selector (matches Button's own pattern): only sizes a
         // *bare* icon (no existing `size-*` class, e.g. ChipRemove's inner
         // Button icon) — a leading icon passed unstyled falls through to this.
-        // Icon drawing ≈ the label's cap height, its middle on the cap middle
-        // (issue #166, measured in the "Icon sizes" story): lg 13px (a 14px
-        // icon drew 1px over the 13px label's caps), sm/md 12px; the line box
-        // puts the caps 0.5px (lg 1px) above the box middle, so the leading
-        // icon is raised by that much with a negative top margin.
-        size === 'lg'
-          ? '[&_svg:not([class*="size-"])]:size-[0.8125rem] [&>svg:not([class*="size-"])]:-mt-0.5'
-          : '[&_svg:not([class*="size-"])]:size-3 [&>svg:not([class*="size-"])]:-mt-px',
-        size === 'sm'
-          ? // 1px more than the shared radius-sm token (2px) — Мария's call
-            // specifically for Chip's small size; not changing the shared
-            // token since that would also shift every other radius-sm
-            // consumer (Checkbox, etc.) library-wide.
-            // Heights follow data-density like Button (issue #165), pegged to
-            // control-lg (32 default / 36 comfortable / 28 compact): lg = it,
-            // md = −6, sm = −8, floored at 26 / 24 so compact chips keep a
-            // 24px target (WCAG 2.5.8).
-            'h-[max(1.5rem,calc(var(--size-size-control-size-control-lg)_-_0.5rem))] rounded-[3px] pe-2'
-          : size === 'lg'
-            ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
-            : 'h-[max(1.625rem,calc(var(--size-size-control-size-control-lg)_-_0.375rem))] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
-        pill && 'rounded-full ps-2.5 pe-2.5',
+        chipShapeClass(size, pill),
         look === 'filled' ? SOLID_TONE_CLASS[tone] : TONE_CLASS[tone],
         bordered && BORDER_TONE_CLASS[tone],
         isPressable &&
