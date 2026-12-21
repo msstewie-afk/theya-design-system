@@ -20,10 +20,10 @@ const MEMBERS = [
   { id: '1', name: 'Mira Petrova', role: 'Founder, chandler', photo: `${P}/portrait-01.webp`, bio: 'Pours every scent first.', href: '#mira' },
   { id: '2', name: 'Ivo Stanev', role: 'Workshops', photo: `${P}/portrait-02.webp`, href: '#ivo' },
   { id: '3', name: 'Lena Koleva', role: 'Packaging and gifts', photo: `${P}/portrait-03.webp`, href: '#lena' },
-  { id: '4', name: 'Dan Ilov', role: 'Orders and delivery', href: '#dan' },
+  { id: '4', name: 'Dan Ilov', role: 'Orders and delivery', photo: `${P}/portrait-06.webp`, href: '#dan' },
 ];
 
-/** Four people, the last without a portrait (initials). Each card is one link. */
+/** Four people, each with a portrait (a card without a photo reads as a bug: Maria 20.12). Each card is one link. */
 export const Default: Story = {
   args: {
     eyebrow: 'The workshop',

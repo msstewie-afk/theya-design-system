@@ -233,3 +233,20 @@
   width: stretch;
 }
 
+
+/* A big heading that should not be set wide: a long paragraph-size line, a
+   title in a narrow column or on a card. A theme with an extended heading
+   face (lime) sets it at its small-heading width; elsewhere it is a no-op. */
+@utility heading-stretch-small {
+  font-stretch: var(--theme-heading-stretch-small, var(--theya-heading-stretch, normal));
+}
+
+/* The opposite: a mid-size heading that should keep the theme's full width
+   (lime's big carousel captions, Maria 21.12), not the small-heading width
+   its size would get. */
+@utility heading-stretch-wide {
+  font-stretch: var(--theme-heading-stretch, normal);
+  @media (max-width: 639.98px) {
+    font-stretch: var(--theme-heading-stretch-mobile, var(--theme-heading-stretch, normal));
+  }
+}

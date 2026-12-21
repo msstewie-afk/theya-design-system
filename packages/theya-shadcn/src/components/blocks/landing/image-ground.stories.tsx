@@ -27,7 +27,7 @@ type Story = StoryObj<typeof ImageGround>;
 function Copy() {
   return (
     <div className="container-display flex flex-col gap-6">
-      <h2 className="m-0 max-w-[16ch] text-heading-3xl">Plan the week in one place</h2>
+      <h2 className="m-0 max-w-[16ch] font-heading text-heading-3xl">Plan the week in one place</h2>
       <p className="m-0 max-w-[48ch] text-body-l">One list for the tasks, one for the notes, and the week laid out on a single screen.</p>
       <Button size="xl" className="self-start">
         Start free
@@ -111,7 +111,7 @@ export const ObjectOnEdgeField: Story = {
     // A white studio field: light in the dark site theme too, so dark text.
     <SectionPanel contentTheme="light" shape="bleed" image={args.src} imageGround={args}>
       <div className="container-display flex flex-col gap-6">
-        <h2 className="m-0 max-w-[12ch] text-heading-3xl">
+        <h2 className="m-0 max-w-[12ch] font-heading text-heading-3xl">
           {/* Keep "in" with its phrase: no preposition left hanging at a line end. */}
           Plan the week <span className="whitespace-nowrap">in one place</span>
         </h2>

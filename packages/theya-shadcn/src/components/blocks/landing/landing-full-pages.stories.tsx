@@ -309,10 +309,10 @@ export const Presentational: Story = {
           eyebrow="The workshop"
           title="Four of us, one table"
           members={[
-            { id: 'm', name: 'Mira Holm', role: 'Shades' },
-            { id: 'j', name: 'Jon Eik', role: 'Wiring and repairs' },
-            { id: 's', name: 'Sara Lind', role: 'Bases and turning' },
-            { id: 'k', name: 'Kai Berg', role: 'Orders' },
+            { id: 'm', name: 'Mira Holm', role: 'Shades', photo: 'asset-examples/photos/team-05.webp' },
+            { id: 'j', name: 'Jon Eik', role: 'Wiring and repairs', photo: 'asset-examples/photos/team-06.webp' },
+            { id: 's', name: 'Sara Lind', role: 'Bases and turning', photo: 'asset-examples/photos/team-09.webp' },
+            { id: 'k', name: 'Kai Berg', role: 'Orders', photo: 'asset-examples/photos/team-08.webp' },
           ]}
         />
       </main>

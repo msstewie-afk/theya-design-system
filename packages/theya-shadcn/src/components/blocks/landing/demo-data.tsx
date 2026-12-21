@@ -345,7 +345,7 @@ export const DEMO_FEATURES = [
   },
   {
     id: 'duplicates',
-    title: 'One copy of everything',
+    title: 'No more duplicates',
     description: 'The same link saved twice is spotted and merged, with its tags and notes.',
     label: 'Three duplicates found: two to keep and one to merge.',
     Visual: DuplicatesVisual,

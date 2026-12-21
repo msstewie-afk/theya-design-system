@@ -94,7 +94,7 @@ export const Media: Story = {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
         <MediaCard media={<DemoFeatureVisual id="import" />} eyebrow="Import" title="Bring everything over" description="Chrome, Firefox, Safari and Edge at once." href="#import" hover="lift" />
         <MediaCard media={<DemoFeatureVisual id="folders" />} mediaPosition="bottom" eyebrow="Folders" title="Folders that sort themselves" href="#folders" hover="lift" />
-        <MediaCard media={<DemoFeatureVisual id="duplicates" />} eyebrow="Duplicates" title="One copy of everything" description="Merged with their tags and notes." href="#duplicates" hover="lift" />
+        <MediaCard media={<DemoFeatureVisual id="duplicates" />} eyebrow="Duplicates" title="No more duplicates" description="Merged with their tags and notes." href="#duplicates" hover="lift" />
       </div>
     </Section>
   ),

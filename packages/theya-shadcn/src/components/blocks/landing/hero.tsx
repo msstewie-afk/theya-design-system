@@ -155,6 +155,10 @@ export function Hero({
         data-slot="hero-title"
         className={cn(
           'm-0 text-balance text-[var(--color-text-text)]',
+          // A title with a subtitle is a product name (Bookmarks, Mealwise):
+          // a wide theme face sets it at its small-heading width, or one long
+          // word runs into the media (lime, Maria 20.12).
+          subtitle && 'heading-stretch-small',
           titleSize === 'display'
             ? // The display scale with the theme's display face and weight (a
               // profile's displayFont), or Theya's display serif.
