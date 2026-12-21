@@ -801,6 +801,9 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                           // Top-aligned: when a title wraps, its first line and chevron stay on the
                           // other headers' line (Мария 16.12.2026, issue #112).
                           'align-top font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]',
+                          // 4px less under the titles: header title → first row's text equals one
+                          // row's text → the next (agent 9's measure, #164 point 2: 30.5 vs 26.5).
+                          'pb-1.5',
                           meta.pin && 'md:bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
                         )}
                       >

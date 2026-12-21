@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, useId } from 'react';
+import { forwardRef, useId, useRef } from 'react';
 import { useMissingNameWarning } from '../../lib/a11y-dev';
 import type { ComponentPropsWithoutRef, ElementRef, ReactNode } from 'react';
 import * as RadioGroupPrimitive from '@radix-ui/react-radio-group';
@@ -12,13 +12,40 @@ import { cn } from '../../lib/utils';
  * Vertical list by default with a 12px gap between options (same rhythm as
  * CheckboxGroup md); `orientation="horizontal"` lays them out in a row.
  * Pass `className` to override (e.g. `gap-0` for rows with their own padding).
+ *
+ * Keyboard (#203):
+ * - `orientation` is layout only. It isn't passed to Radix, which would then
+ *   ignore Up/Down in a row; per the APG radio group all four arrows move
+ *   between options, whatever the layout.
+ * - An arrow press always selects the option it moves to. After a programmatic
+ *   `.focus()` on the checked radio, Radix moved focus on the first arrow but
+ *   didn't check the option (a form saved the wrong payment method). The group
+ *   remembers the last arrow press and checks the radio that receives focus
+ *   right after it.
  */
-export const RadioGroup = forwardRef<ElementRef<typeof RadioGroupPrimitive.Root>, ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>>(function RadioGroup({ className, orientation, ...props }, ref) {
+const ARROWS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']);
+
+export const RadioGroup = forwardRef<ElementRef<typeof RadioGroupPrimitive.Root>, ComponentPropsWithoutRef<typeof RadioGroupPrimitive.Root>>(function RadioGroup(
+  { className, orientation, onKeyDownCapture, onFocusCapture, ...props },
+  ref,
+) {
+  const lastArrow = useRef(0);
   return (
     <RadioGroupPrimitive.Root
       ref={ref}
-      orientation={orientation}
       className={cn('flex', orientation === 'horizontal' ? 'flex-row flex-wrap gap-x-6 gap-y-3' : 'flex-col gap-3', className)}
+      onKeyDownCapture={(e) => {
+        if (ARROWS.has(e.key)) lastArrow.current = performance.now();
+        onKeyDownCapture?.(e);
+      }}
+      onFocusCapture={(e) => {
+        const radio = e.target as HTMLElement;
+        if (radio.getAttribute('role') === 'radio' && radio.getAttribute('aria-checked') !== 'true' && performance.now() - lastArrow.current < 300) {
+          lastArrow.current = 0;
+          radio.click();
+        }
+        onFocusCapture?.(e);
+      }}
       {...props}
     />
   );

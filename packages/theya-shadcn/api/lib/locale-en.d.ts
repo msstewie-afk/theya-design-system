@@ -80,6 +80,7 @@ export declare const en: {
         open: string;
         options: string;
         more: (n: number, labels: string) => string;
+        noMatch: string;
     };
     command: {
         title: string;
@@ -988,6 +989,7 @@ export declare const enLocale: {
             open: string;
             options: string;
             more: (n: number, labels: string) => string;
+            noMatch: string;
         };
         command: {
             title: string;
