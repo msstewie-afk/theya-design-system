@@ -8,7 +8,9 @@ interface SidebarContextValue {
     setCollapsed: (v: boolean | ((p: boolean) => boolean)) => void;
     mobileOpen: boolean;
     setMobileOpen: (v: boolean) => void;
+    size?: SidebarSize;
 }
+export type SidebarSize = 'md' | 'lg';
 export declare function useSidebar(): SidebarContextValue;
 export declare function SidebarProvider({ defaultCollapsed, children }: {
     defaultCollapsed?: boolean;
@@ -16,11 +18,16 @@ export declare function SidebarProvider({ defaultCollapsed, children }: {
 }): import("react").JSX.Element;
 export interface SidebarProps extends React.ComponentProps<'aside'> {
     inverse?: boolean;
+    size?: SidebarSize;
 }
-export declare function Sidebar({ inverse, className, children, ...props }: SidebarProps): import("react").JSX.Element;
+export declare function Sidebar({ inverse, size, className, children, ...props }: SidebarProps): import("react").JSX.Element;
 export declare function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 export declare function SidebarBrand({ className, children, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 export declare const SidebarCollapse: import("react").ForwardRefExoticComponent<Omit<import("react").DetailedHTMLProps<import("react").ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>, "ref"> & import("react").RefAttributes<HTMLButtonElement>>;
+export declare function SectionNav({ size, className, ...props }: React.ComponentProps<'nav'> & {
+    size?: SidebarSize;
+    'aria-label': string;
+}): import("react").JSX.Element;
 export declare function SidebarNav({ className, 'aria-label': ariaLabel, ...props }: React.ComponentProps<'nav'>): import("react").JSX.Element;
 export declare function SidebarSection({ label, action, className, children, ...props }: React.ComponentProps<'div'> & {
     label?: string;
@@ -38,5 +45,7 @@ export declare function SidebarItem({ icon, badge, badgeTone, actions, actionsLa
 export declare function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 
 // Defaults
+// SectionNav.size = md
+// Sidebar.size = md
 // SidebarItem.badgeTone = neutral
 // SidebarProvider.defaultCollapsed = false

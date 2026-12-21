@@ -30,8 +30,8 @@
         "comment": "Icon on a filled success surface; pairs with text-on-success."
       },
       "icon-on-warning": {
-        "value": "{color.white}",
-        "comment": "Icon on a filled warning surface; pairs with text-on-warning."
+        "value": "{color.slate.slate-800}",
+        "comment": "Icon on a filled warning surface; pairs with text-on-warning. Dark in light theme: the amber fill takes dark ink, white is ~3:1 (Maria, 20.12.2026)."
       },
       "icon-on-danger": {
         "value": "{color.white}",
@@ -111,8 +111,8 @@
         "comment": "Text on a filled success surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
       },
       "text-on-warning": {
-        "value": "{color.white}",
-        "comment": "Text on a filled warning surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
+        "value": "{color.yellow.yellow-900}",
+        "comment": "Text on a filled warning surface (filled Button, Badge, Alert, Toast). Dark in light theme — the amber fill takes dark ink, as text-warning did before (white is ~3:1); white in dark theme. Maria, 20.12.2026."
       },
       "text-on-danger": {
         "value": "{color.white}",

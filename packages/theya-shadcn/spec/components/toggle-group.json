@@ -26,7 +26,7 @@
   "anatomy": [
     {
       "part": "Group",
-      "description": "`type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars)."
+      "description": "`type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars, `chip` for a single choice inside a row of Chips — looks like Chip, stays a radio group)."
     },
     {
       "part": "Items",
@@ -56,7 +56,7 @@
       "props": [
         {
           "name": "appearance",
-          "type": "\"tonal\" | \"outlined\" | \"ghost\" | null",
+          "type": "ToggleGroupAppearance",
           "required": false,
           "default": "ghost"
         },
@@ -72,7 +72,7 @@
       "props": [
         {
           "name": "appearance",
-          "type": "\"tonal\" | \"outlined\" | \"ghost\" | null",
+          "type": "ToggleGroupAppearance",
           "required": false
         },
         {
@@ -117,6 +117,10 @@
       {
         "name": "Text",
         "id": "actions-togglegroup--text"
+      },
+      {
+        "name": "ChipAppearance",
+        "id": "actions-togglegroup--chip-appearance"
       }
     ]
   }

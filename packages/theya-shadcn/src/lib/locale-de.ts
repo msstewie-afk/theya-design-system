@@ -142,7 +142,7 @@ export const de: TheyaMessages = {
   codeEditing: { copy: 'Code kopieren', label: 'Code-Editor' },
   chartText: { noData: 'Diagramm ohne Daten', comparison: (n: number, leader: string, value: string) => `Vergleich von ${n} Kategorien; vorn liegt ${leader} mit ${value}`, range: (first: string, last: string, peak: string, peakLabel: string) => `von ${first} bis ${last}, Höchstwert ${peak} bei ${peakLabel}`, trends: (names: string, n: number, parts: string) => `Verlauf über ${n} Punkte: ${parts}`, band: (label, from, to) => `${label}: ${from}–${to}`, events: (list) => `Ereignisse: ${list}`, event: (text, at) => `${text} (${at})`, above: (name, threshold, at) => `${name} über ${threshold} bei ${at}` },
   rangeBrush: { label: 'Bereich auswählen', roleDescription: 'Bereichsauswahl', help: 'Pfeiltasten bewegen zwischen Kategorien, Umschalt mit Pfeilen erweitert den Bereich, Escape leert ihn.', cleared: 'Auswahl gelöscht', selected: (from: string, to: string) => `Ausgewählt: ${from} bis ${to}` },
-  dataGridText: { badges: 'Labels', unlimited: 'Unbegrenzt', selectAllPage: 'Alle auf dieser Seite auswählen', selectColumn: 'Auswahl', selectRow: (name: string) => `${name} auswählen`, selectRowGeneric: 'Zeile auswählen', actionsColumn: 'Aktionen', rowActions: (name: string) => `Aktionen für ${name}`, rowActionsGeneric: 'Zeilenaktionen', openRow: (name: string) => `Details zu ${name}`, pagination: 'Seiten', previous: 'Zurück', next: 'Weiter', goToPage: (n: number) => `Zu Seite ${n}`, selectAll: 'Alle auswählen', selectedCount: (n: number) => `${n} ausgewählt`, selectionCleared: 'Auswahl aufgehoben', clearSelection: 'Auswahl aufheben', bulkActions: 'Sammelaktionen', moreActions: 'Weitere Aktionen' },
+  dataGridText: { badges: 'Labels', unlimited: 'Unbegrenzt', selectAllPage: 'Alle auf dieser Seite auswählen', selectColumn: 'Auswahl', selectRow: (name: string) => `${name} auswählen`, selectRowGeneric: 'Zeile auswählen', actionsColumn: 'Aktionen', rowActions: (name: string) => `Aktionen für ${name}`, rowActionsGeneric: 'Zeilenaktionen', openRow: (name: string) => `Details zu ${name}`, pagination: 'Seiten', previous: 'Zurück', next: 'Weiter', goToPage: (n: number) => `Zu Seite ${n}`, selectAll: 'Alle auswählen', selectedCount: (n: number) => `${n} ausgewählt`, selectionCleared: 'Auswahl aufgehoben', clearSelection: 'Auswahl aufheben', bulkActions: 'Sammelaktionen', moreActions: 'Weitere Aktionen', rowsPerPage: 'Zeilen pro Seite', range: (from: number, to: number, total: number) => `${from}–${to} von ${total}` },
   // TODO(i18n): translate the four pattern namespaces below (English for now).
   activityHistory: { title: 'Audit log', description: 'Every action taken on this account. Filter by category or date, or search by actor, action or target.', search: 'Search events by actor, action or target', searchPlaceholder: 'Search events', category: 'Category', allCategories: 'All categories', date: 'Date', anyDate: 'Any date', clear: 'Clear filters', when: 'When', event: 'Event', actor: 'Actor', ip: 'Source IP', noMatches: 'No events match your filters', noMatchesHint: 'Try a different search, category or date range.', empty: 'No activity yet', emptyHint: 'Actions taken on this account will appear here.', loading: 'Loading events…', count: (n: number) => (n === 1 ? 'event' : 'events'), countFiltered: (n: number) => (n === 1 ? 'event matches your filters' : 'events match your filters') },
   teamMemberList: { title: 'Team members', description: 'Invite teammates and manage their access to this account.', owner: 'Owner', never: 'Never', justNow: 'Just now', minutesAgo: (n: number) => `${n}m ago`, hoursAgo: (n: number) => `${n}h ago`, daysAgo: (n: number) => `${n}d ago`, errorEmpty: 'Enter an email address.', errorMember: 'This person is already a member.', errorInvited: 'This email already has a pending invite.', inviteTitle: 'Invite a teammate', inviteDescription: 'They will get an email invitation to join this account.', emailLabel: 'Email address', roleLabel: 'Role', sendInvite: 'Send invite', inviteSent: 'Invite sent', membersTitle: 'Members', membersCount: (n: number) => `${n} ${n === 1 ? 'person has' : 'people have'} access to this account.`, name: 'Name', lastActive: 'Last active', role: 'Role', you: 'You', roleFor: (name: string) => `Role for ${name}`, roleUpdated: 'Role updated', roleIsNow: (name: string, role: string) => `${name} is now ${role}`, remove: 'Remove', removeMember: (name: string) => `Remove ${name}`, removeTitle: (name: string) => `Remove ${name}?`, removeDescription: 'They will immediately lose access to this account. You can undo this for a short time after.', memberRemoved: 'Member removed', noLongerHasAccess: (name: string) => `${name} no longer has access`, pendingTitle: 'Pending invites', pendingDescription: "Invitations that haven't been accepted yet.", noInvites: 'No pending invites', noInvitesDescription: "Everyone you've invited has already joined.", invitedAgo: (when: string) => `Invited ${when}`, resend: 'Resend', resendFor: (email: string) => `Resend invite to ${email}`, inviteResent: 'Invite resent', revoke: 'Revoke', revokeFor: (email: string) => `Revoke invite for ${email}`, revokeTitle: 'Revoke this invite?', revokeDescription: (email: string) => `${email} will no longer be able to accept this invitation.`, inviteRevoked: 'Invite revoked' },
@@ -460,6 +460,16 @@ export const de: TheyaMessages = {
     away: (distance) => `${distance} entfernt`,
     cluster: (n) => `${n} ${plural(n, 'Ort', 'Orte')} hier – zum Vergrößern klicken`,
   },
+  divergingBarChart: {
+    period: 'Zeitraum',
+    summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => `${up} ${upTotal} und ${down} ${downTotal} in ${n} Zeiträumen`,
+  },
+  statusStrip: {
+    ok: 'OK',
+    failed: (n: number) => `${n} fehlgeschlagen`,
+    none: 'Keine Läufe',
+    summary: (failed: number, total: number) => (failed ? `${failed} von ${total} mit Fehlern` : `Alle ${total} OK`),
+  },
   bulletChart: {
     value: (value, max) => `${value} von ${max}`,
     target: (target) => `Ziel ${target}`,
@@ -487,6 +497,7 @@ export const de: TheyaMessages = {
     openFor: (label) => `Farbe wählen: ${label}`,
     invalidHex: 'Geben Sie eine Hex-Farbe ein: 3 oder 6 Zeichen, 0–9 und A–F.',
     invalidNumber: (min, max) => `Geben Sie eine Zahl von ${min} bis ${max} ein.`,
+    fieldError: (field, message) => `${field}: ${message}`,
     area: 'Sättigung und Helligkeit',
     areaValue: (s, v) => `Sättigung ${s} %, Helligkeit ${v} %`,
     changePhoto: 'Foto ändern',

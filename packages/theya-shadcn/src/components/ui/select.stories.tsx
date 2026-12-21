@@ -476,3 +476,47 @@ export const WithDescription: Story = {
     </Field>
   ),
 };
+
+const PERIODS = ['Today', 'Last 7 days', 'Last 30 days', 'This quarter', 'Since the account was created'];
+
+/**
+ * `widthSize="fit"` + `fitOptions`: the trigger is as wide as the longest option
+ * (plus padding and chevron), so the field's width says what goes in it. The
+ * labels are laid out invisibly behind the value — the width never jumps.
+ * Pass the placeholder too when there is one.
+ */
+export const FitWidth: Story = {
+  name: 'Fit width',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-3">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <Field key={size}>
+          <Label htmlFor={`fit-${size}`}>Period ({size})</Label>
+          <Select heightSize={size} defaultValue={size === 'lg' ? PERIODS[4] : PERIODS[1]}>
+            <SelectTrigger widthSize="fit" fitOptions={PERIODS} id={`fit-${size}`} data-testid={`fit-${size}`}>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {PERIODS.map((p) => (
+                <SelectItem key={p} value={p}>
+                  {p}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    for (const size of ['sm', 'md', 'lg']) {
+      const trigger = canvasElement.querySelector<HTMLElement>(`[data-testid=fit-${size}]`)!;
+      const cell = trigger.firstElementChild as HTMLElement;
+      const [value, ...sizers] = Array.from(cell.children) as HTMLElement[];
+      // The cell holds the longest option, and the shown value is not clipped.
+      await expect(cell.clientWidth).toBeGreaterThanOrEqual(Math.max(...sizers.map((s) => s.scrollWidth)));
+      await expect(value.scrollWidth).toBeLessThanOrEqual(value.clientWidth);
+    }
+  }),
+};

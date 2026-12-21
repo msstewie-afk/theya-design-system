@@ -108,3 +108,31 @@ export const OwnGlyph: Story = {
     </span>
   ),
 };
+
+/**
+ * `surface="sunken"` on a neutral-subtle strip (a dashboard counters row): the tonal square
+ * would vanish there, so the square takes the surface colour and the tone moves to the icon.
+ */
+export const OnSunkenSurface: Story = {
+  name: 'On a sunken surface',
+  parameters: { controls: { exclude: ['tone', 'surface'] } },
+  render: () => (
+    <div className="flex flex-wrap gap-6 rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-neutral-bg-neutral-subtle)] p-4 font-body text-body-m text-[var(--color-text-text)]">
+      {(
+        [
+          ['primary', 'Orders 4'],
+          ['success', 'Paid 128'],
+          ['warning', 'Overdue 3'],
+          ['danger', 'Failed 1'],
+          ['info', 'Tickets 7'],
+          ['neutral', 'Drafts 2'],
+        ] as const
+      ).map(([tone, label]) => (
+        <span key={tone} className="inline-flex items-center gap-2">
+          <ToneIcon tone={tone} shape="square" surface="sunken" />
+          {label}
+        </span>
+      ))}
+    </div>
+  ),
+};

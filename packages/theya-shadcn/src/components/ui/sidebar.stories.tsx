@@ -13,11 +13,14 @@ import {
   SidebarSection,
   SidebarItem,
   SidebarFooter,
+  SectionNav,
+  type SidebarSize,
 } from './sidebar';
 import { TruncatedText } from './truncated-text';
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator } from './dropdown-menu';
 import { Avatar, AvatarFallback } from './avatar';
 import { sidebarGuidelines } from './sidebar.guidelines';
+import { testOnly } from '../../lib/test-only';
 import { TopbarMenu } from './topbar';
 
 const meta: Meta<typeof Sidebar> = {
@@ -42,12 +45,12 @@ const meta: Meta<typeof Sidebar> = {
 export default meta;
 type Story = StoryObj<typeof Sidebar>;
 
-function DemoLayout({ inverse }: { inverse?: boolean }) {
+function DemoLayout({ inverse, size }: { inverse?: boolean; size?: SidebarSize }) {
   const [active, setActive] = useState('galleries');
   return (
     <SidebarProvider>
       <div className="flex h-[560px] border border-solid border-[var(--color-border-border-subtle)] rounded-[var(--size-border-radius-border-radius-2xl)] overflow-hidden" style={{ width: '100%', maxWidth: 760 }}>
-        <Sidebar inverse={inverse} className="!h-full">
+        <Sidebar inverse={inverse} size={size} className="!h-full">
           <SidebarHeader>
             <SidebarBrand>Aether</SidebarBrand>
             <SidebarCollapse />
@@ -235,4 +238,73 @@ export const TestInteractions: Story = {
     await userEvent.keyboard('{Enter}');
     await waitFor(() => expect(canvas.getByRole('button', { name: 'Collapse sidebar' })).toHaveFocus());
   },
+};
+
+/**
+ * `size="lg"` for product admin rails: 17px labels, 24px icons, 48px rows and a
+ * filled current item (issue #170). Same parts, same collapse; collapsed items
+ * are 40px squares.
+ */
+export const Large: Story = {
+  name: 'Large (admin rail)',
+  render: () => <DemoLayout size="lg" />,
+  play: testOnly(async ({ canvasElement }) => {
+    if (window.innerWidth < 768) return; // the rail is a drawer on a phone
+    const current = canvasElement.querySelector<HTMLElement>('aside [aria-current=page]')!;
+    await expect(Math.round(current.getBoundingClientRect().height)).toBe(48);
+    await expect(getComputedStyle(current).fontSize).toBe('17px');
+    await expect(Math.round(current.querySelector('svg')!.getBoundingClientRect().width)).toBe(24);
+  }),
+};
+
+/**
+ * `SectionNav`: the same sections and items as an in-page nav — a client page's
+ * Overview / Services / Domains… No SidebarProvider, never collapsed, and not
+ * tied to the rail's `theya-rail-collapsed` cookie (issue #170). Here it sits
+ * inside a collapsed rail's provider and still shows its labels.
+ */
+export const SectionNavInPage: Story = {
+  name: 'SectionNav (in a page)',
+  render: () => {
+    const [active, setActive] = useState('overview');
+    const item = (id: string, label: string, icon: React.ReactNode, badge?: string) => (
+      <SidebarItem icon={icon} badge={badge} active={active === id} onClick={() => setActive(id)}>
+        {label}
+      </SidebarItem>
+    );
+    return (
+      <SidebarProvider defaultCollapsed>
+        <div className="flex gap-8">
+          <SectionNav aria-label="Client sections" className="w-56">
+            <SidebarSection label="Client">
+              {item('overview', 'Overview', <HomeSimple />)}
+              {item('services', 'Services', <MediaImage />, '4')}
+              {item('domains', 'Domains', <ShieldCheck />, '12')}
+            </SidebarSection>
+            <SidebarSection label="Billing">
+              {item('invoices', 'Invoices', <Key />, '2')}
+              {item('settings', 'Settings', <Settings />)}
+            </SidebarSection>
+          </SectionNav>
+          <SectionNav aria-label="Client sections, large" size="lg" className="w-64">
+            <SidebarSection label="Client">
+              {item('overview', 'Overview', <HomeSimple />)}
+              {item('services', 'Services', <MediaImage />, '4')}
+              {item('domains', 'Domains', <ShieldCheck />, '12')}
+            </SidebarSection>
+          </SectionNav>
+        </div>
+      </SidebarProvider>
+    );
+  },
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const nav = canvas.getByRole('navigation', { name: 'Client sections' });
+    // Labels visible although the surrounding provider is collapsed.
+    const domains = within(nav).getByRole('button', { name: /Domains/ });
+    await expect(domains.querySelector('.sr-only')).toBeNull();
+    await userEvent.click(domains);
+    await waitFor(() => expect(domains).toHaveAttribute('aria-current', 'page'));
+    await expect(document.cookie.includes('theya-rail-collapsed=1')).toBe(false);
+  }),
 };

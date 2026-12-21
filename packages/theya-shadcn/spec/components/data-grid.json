@@ -89,9 +89,30 @@
           "description": "Controlled filters; set `manualFiltering` when the server filters."
         },
         {
+          "name": "columnSizing",
+          "type": "\"content\" | \"fixed\"",
+          "values": [
+            "content",
+            "fixed"
+          ],
+          "required": false,
+          "description": "`fixed` (default): table-fixed, every column its `size` (150 by default).\n`content`: each column as wide as its content, no wrapping; the primary\ncolumn takes the rest and truncates (issue #164)."
+        },
+        {
           "name": "columnsPerPage",
           "type": "number",
           "required": false
+        },
+        {
+          "name": "density",
+          "type": "\"default\" | \"compact\" | \"comfortable\"",
+          "values": [
+            "default",
+            "compact",
+            "comfortable"
+          ],
+          "required": false,
+          "description": "Row height and spacing for this grid only — sets `data-density` on it, like the page-wide attribute (issue #164)."
         },
         {
           "name": "embedded",
@@ -261,6 +282,12 @@
           "description": "Default 10."
         },
         {
+          "name": "pageSizeOptions",
+          "type": "number[]",
+          "required": false,
+          "description": "Page sizes to offer in the footer: a \"Rows per page\" select and the\n\"x–y of n\" range sit on the pager's line, and stay when there is only\none page (the pager itself then hides). Issue #164."
+        },
+        {
           "name": "pagination",
           "type": "PaginationState",
           "required": false,
@@ -394,6 +421,22 @@
       {
         "name": "HeaderSelectAllWrappedTitles",
         "id": "data-datagrid--header-select-all-wrapped-titles"
+      },
+      {
+        "name": "ClientsFirstLineAligned",
+        "id": "data-datagrid--clients-first-line-aligned"
+      },
+      {
+        "name": "ClientsWithoutSelection",
+        "id": "data-datagrid--clients-without-selection"
+      },
+      {
+        "name": "ClientsOnePage",
+        "id": "data-datagrid--clients-one-page"
+      },
+      {
+        "name": "DensityPerGrid",
+        "id": "data-datagrid--density-per-grid"
       }
     ]
   }

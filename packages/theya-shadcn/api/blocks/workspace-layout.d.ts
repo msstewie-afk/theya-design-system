@@ -2,6 +2,7 @@
 // import from "@theya/shadcn/blocks/workspace-layout"
 
 import type { ReactNode } from 'react';
+import { type SidebarSize } from '../ui/sidebar';
 export interface WorkspaceLayoutNavItem {
     label: string;
     href?: string;
@@ -35,6 +36,7 @@ export interface WorkspaceLayoutProps {
     onOpenHelp?: () => void;
     onSearch?: () => void;
     defaultCollapsed?: boolean;
+    sidebarSize?: SidebarSize;
     children: ReactNode;
 }
-export declare function WorkspaceLayout({ brand, nav, breadcrumbs, showBreadcrumbs, actions, user, searchPlaceholder, onSearch, onOpenNotifications, unreadNotifications, onOpenHelp, defaultCollapsed, children, }: WorkspaceLayoutProps): import("react").JSX.Element;
+export declare function WorkspaceLayout({ brand, nav, breadcrumbs, showBreadcrumbs, actions, user, searchPlaceholder, onSearch, onOpenNotifications, unreadNotifications, onOpenHelp, defaultCollapsed, sidebarSize, children, }: WorkspaceLayoutProps): import("react").JSX.Element;

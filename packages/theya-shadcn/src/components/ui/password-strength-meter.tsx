@@ -121,7 +121,7 @@ export function PasswordStrengthMeter({ value, rules: rulesProp, className }: Pa
               className={cn(
                 'flex items-center justify-center size-4 rounded-full shrink-0',
                 c.met
-                  ? 'bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-dark)]'
+                  ? 'bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-success)]'
                   : 'bg-[var(--color-bg-neutral-bg-neutral-subtle)] text-[var(--color-icon-icon-subtle)]',
               )}
               aria-hidden="true"

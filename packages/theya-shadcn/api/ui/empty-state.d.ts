@@ -16,6 +16,7 @@ export interface EmptyStateProps extends Omit<React.ComponentProps<'div'>, 'titl
     height?: 'container' | CSSProperties['height'];
 }
 export declare function EmptyState({ className, icon, title, description, action, titleAs, filtered, filteredIcon, filteredTitle, filteredDescription, filteredAction, height, style, children, ...props }: EmptyStateProps): import("react").JSX.Element;
+export declare function EmptyStateText({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 export declare function EmptyStateIcon({ className, ...props }: React.ComponentProps<'div'>): import("react").JSX.Element;
 export interface EmptyStateTitleProps extends React.ComponentProps<'p'> {
     as?: ElementType;

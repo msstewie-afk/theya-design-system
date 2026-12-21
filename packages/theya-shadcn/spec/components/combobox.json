@@ -238,6 +238,16 @@
           "name": "value",
           "type": "string | string[]",
           "required": false
+        },
+        {
+          "name": "widthSize",
+          "type": "\"full\" | \"fit\"",
+          "values": [
+            "full",
+            "fit"
+          ],
+          "required": false,
+          "description": "`full` (default) fills its container. `fit`: single mode only — as wide as\nthe longest option label (or the placeholder) plus the field chrome, so the\nwidth tells what goes in (issue #172). Every label is laid out invisibly in\nthe input's grid cell: no measuring, no jump as the value changes."
         }
       ]
     }
@@ -294,6 +304,10 @@
       {
         "name": "Playground",
         "id": "selection-combobox--playground"
+      },
+      {
+        "name": "FitWidth",
+        "id": "selection-combobox--fit-width"
       }
     ]
   }

@@ -1356,6 +1356,7 @@ Docs: ./?path=/docs/actions-button--docs
 - To do something: save, submit, create, delete, start a flow, open a dialog.
 - One `filled` primary action per area; secondary actions `outlined` or `ghost` next to it.
 - Inside cards and toolbars at `md`; page-level actions at the default `xl`.
+- Height follows `data-density` (one step of the control ramp up in comfortable, down in compact), and so does Chip — a button next to a chip row stays in line.
 
 **When not to use**
 
@@ -1368,6 +1369,7 @@ Docs: ./?path=/docs/actions-button--docs
 
 - Container: appearance (`filled`, `tonal`, `outlined`, `ghost`) × tone × size.
 - Label: a verb, sentence case: “Save changes”, “Delete gallery”.
+- Icon–label gap: set by the rendered height, not the size name: 4px up to 36px, 8px from 40px. So `xl` has 8 by default, and a comfortable `lg` (40px) gets 8 as well.
 - Left icon (optional): via `leftIcon`; replaced by the Spinner while `loading`, and by a tick that draws itself while `success`.
 - Right icon (optional): via `rightIcon` — for direction (→) or a menu (⌄). With a chevron or arrow add `opticalIcon`: the icon moves toward the edge by the air around its drawing, so both sides of the button look equally padded.
 - Badge (optional): via `badge` — a count (`{5}`, `"9+"`) or `{ dot: true }` pinned to the top-right corner; danger by default.
@@ -2461,6 +2463,7 @@ Docs: ./?path=/docs/selection-combobox--docs
 - `showChevron?`: `boolean` — Shows the chevron button that opens the list. Hidden when `readOnly`. Default `true`.
 - `showClear?`: `boolean`
 - `value?`: `string | string[]`
+- `widthSize?`: `"full" | "fit"` — `full` (default) fills its container. `fit`: single mode only — as wide as
 
 **Do / Don’t**
 
@@ -2995,7 +2998,9 @@ Docs: ./?path=/docs/data-datagrid--docs
 - `ariaLabel?`: `string`
 - `className?`: `string`
 - `columnFilters?`: `ColumnFiltersState` — Controlled filters; set `manualFiltering` when the server filters.
+- `columnSizing?`: `"content" | "fixed"` — `fixed` (default): table-fixed, every column its `size` (150 by default).
 - `columnsPerPage?`: `number`
+- `density?`: `"default" | "compact" | "comfortable"` — Row height and spacing for this grid only — sets `data-density` on it, like the page-wide attribute (issue #164).
 - `embedded?`: `boolean`
 - `embeddedBottomRounded?`: `boolean`
 - `emptyMessage?`: `ReactNode`
@@ -3027,6 +3032,7 @@ Docs: ./?path=/docs/data-datagrid--docs
 - `overscan?`: `number`
 - `pageCount?`: `number`
 - `pageSize?`: `number` — Default 10.
+- `pageSizeOptions?`: `number[]` — Page sizes to offer in the footer: a "Rows per page" select and the
 - `pagination?`: `PaginationState` — Controlled paging; with `manualPagination` pass `pageCount` or `rowCount` from the server.
 - `pinSelection?`: `boolean`
 - `rowCount?`: `number`
@@ -3691,6 +3697,68 @@ Also accepts the props of: HTMLAttributes.
 - Expanders are buttons that say how many lines they reveal.
 - The view switch is a named toggle group. Unified is the default: split needs width and reads poorly on narrow screens.
 
+## DivergingBarChart
+
+`import { DivergingBarChart } from '@theya/shadcn/ui/diverging-bar-chart';`
+
+Status: beta · Category: Charts
+Docs: ./?path=/docs/charts-divergingbarchart--docs
+
+**When to use**
+
+- Two measures that pull in opposite directions, per period: new orders and cancellations, sign-ups and churn, deposits and withdrawals.
+- When the comparison per period matters more than the totals.
+
+**When not to use**
+
+- Several measures in the same direction → use BarChart
+- A trend over many points → use LineChart
+- One value against a target → use BulletChart
+
+**Anatomy**
+
+- Zero line: through the middle; up bars grow above it, down bars below.
+- Bars: one scale for both sides; chart series 1 up, series 2 down. Pass`down`values as positive numbers.
+- Value labels (optional): at each bar’s end, up to`labelLimit`periods (14).
+- Legend: colour and direction (↑ / ↓) for each measure.
+- Table: visually hidden: every period and both values, captioned with`ariaLabel`or a built summary.
+
+**DivergingBarChart props**
+
+- `data`: `DivergingBarChartDatum[]`
+- `downName`: `string` — The measure below the line ("Cancellations"). Values are positive; they are drawn downward.
+- `upName`: `string` — The measure above the line ("New orders").
+- `ariaLabel?`: `string` — The takeaway ("Cancellations stayed under 10% of new orders"). Without it a summary is built.
+- `className?`: `string`
+- `format?`: `((v: number) => string)`
+- `height?`: `number`, default `200` — Height of the drawing, both halves. Default 200.
+- `labelLimit?`: `number`, default `14` — Value labels at bar ends up to this many periods. Default 14.
+
+**Do / Don’t**
+
+- Do: Opposite measures on one zero line, one scale.
+
+  ```tsx
+  <div className="w-72">
+    <DivergingBarChart data={WEEK} upName="New orders" downName="Cancellations" height={160} />
+  </div>
+  ```
+
+- Don’t: Two measures in different units on one scale.
+
+  ```tsx
+  <div className="w-72">
+    <DivergingBarChart data={WEEK.map((d) => ({ ...d, down: d.down * 10 }))} upName="Orders" downName="Revenue, €" height={160} />
+  </div>
+  ```
+
+
+**Accessibility**
+
+- The drawing is hidden from assistive tech; a hidden table carries every value.
+- Direction (above / below the line) and the legend tell the measures apart, not colour alone.
+- Bars use chart series colours, 3:1 or more against the page and cards.
+
 ## DonutChart
 
 `import { DonutChart } from '@theya/shadcn/ui/donut-chart';`
@@ -4034,7 +4102,7 @@ Docs: ./?path=/docs/files-dropzone--docs
 
 ## EmptyState
 
-`import { EmptyState, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@theya/shadcn/ui/empty-state';`
+`import { EmptyState, EmptyStateText, EmptyStateIcon, EmptyStateTitle, EmptyStateDescription, EmptyStateActions } from '@theya/shadcn/ui/empty-state';`
 
 Status: stable · Category: Status & Feedback
 Docs: ./?path=/docs/status-feedback-emptystate--docs
@@ -8459,7 +8527,8 @@ Docs: ./?path=/docs/selection-select--docs
 **SelectTrigger props**
 
 - `error?`: `boolean` — Turns the trigger danger-styled (border + bg together, matching TextField's own error variant). Stays danger while the popup is open too — see the InvalidOpen story for why that needs its own rule.
-- `widthSize?`: `"md" | "lg" | "sm" | "xl" | "full"`, default `md`
+- `fitOptions?`: `ReactNode[]` — With `widthSize="fit"`: the option labels (and the placeholder, if any).
+- `widthSize?`: `"md" | "lg" | "sm" | "xl" | "full" | "fit"`, default `md`
 
 **SelectItem props**
 
@@ -8612,6 +8681,8 @@ Docs: ./?path=/docs/navigation-sidebar--docs
 
 - App navigation with several sections people switch between all day.
 - Grouped destinations, counts and per-item actions; collapses to an icon rail.
+- `size="lg"` on product admin screens: 17px labels, 24px icons, 48px rows, a filled current item.
+- Inside a page (a client’s Overview / Services / Domains…), the same sections and items in a `SectionNav`: no provider, never collapsed, not tied to the rail’s cookie.
 
 **When not to use**
 
@@ -8628,10 +8699,15 @@ Docs: ./?path=/docs/navigation-sidebar--docs
 **Sidebar props**
 
 - `inverse?`: `boolean` — Dark, inverse-color rail regardless of the page's own theme — sets
+- `size?`: `"md" | "lg"`, default `md` — `lg`: 17px labels, 24px icons, 48px rows, filled active item (issue #170). Default `md`.
 
 **SidebarProvider props**
 
 - `defaultCollapsed?`: `boolean`, default `false`
+
+**SectionNav props**
+
+- `size?`: `"md" | "lg"`, default `md`
 
 **SidebarSection props**
 
@@ -9176,6 +9252,60 @@ Also accepts the props of: HTMLAttributes.
 
 - The dot is presentational — the text label carries the status.
 - On a forced-dark surface (Terminal header, dark toast) use `inverse` so the dot keeps its contrast.
+
+## StatusStrip
+
+`import { StatusStrip } from '@theya/shadcn/ui/status-strip';`
+
+Status: beta · Category: Charts
+Docs: ./?path=/docs/charts-statusstrip--docs
+
+**When to use**
+
+- Many equal runs or periods with a pass / fail result: automation runs, backups, uptime by hour.
+- When where the failures fall matters, not only how many.
+
+**When not to use**
+
+- A value that rises and falls → use Sparkline or LineChart
+- A few named checks → use a list with StatusDot
+
+**Anatomy**
+
+- Cells: equal width (16px or more);`ok` quiet, `failed` filled with its count, `none`outlined.
+- Range (optional): the first and last labels under the strip (`showRange`).
+
+**StatusStrip props**
+
+- `ariaLabel`: `string` — What the strip is ("Backups, last 24 hours").
+- `cells`: `StatusStripCell[]`
+- `className?`: `string`
+- `height?`: `number`, default `28` — Cell height. Default 28.
+- `showRange?`: `boolean`, default `true` — First and last labels under the strip. Default true.
+
+**Do / Don’t**
+
+- Do: Failures stand out by fill and carry their count.
+
+  ```tsx
+  <div className="w-72">
+    <StatusStrip cells={HOURS} ariaLabel="Backups, last 24 hours" />
+  </div>
+  ```
+
+- Don’t: Two or three runs: say it in a sentence instead.
+
+  ```tsx
+  <div className="w-72">
+    <StatusStrip cells={HOURS.slice(0, 2)} ariaLabel="Backups" />
+  </div>
+  ```
+
+
+**Accessibility**
+
+- A list: each cell is read as “label, OK” or “label, 3 failed”; the list’s name adds the summary.
+- Failed cells show their count, so failure is not colour alone; the fill is 3:1 or more against the page and the ok cells.
 
 ## Stepper
 
@@ -10531,17 +10661,17 @@ Docs: ./?path=/docs/actions-togglegroup--docs
 
 **Anatomy**
 
-- Group: `type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars).
+- Group: `type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars, `chip` for a single choice inside a row of Chips — looks like Chip, stays a radio group).
 - Items: sized to their content, not stretched to equal widths.
 
 **ToggleGroup props**
 
-- `appearance?`: `"tonal" | "outlined" | "ghost" | null`, default `ghost`
+- `appearance?`: `ToggleGroupAppearance`, default `ghost`
 - `size?`: `"md" | "lg" | "sm" | null`
 
 **ToggleGroupItem props**
 
-- `appearance?`: `"tonal" | "outlined" | "ghost" | null`
+- `appearance?`: `ToggleGroupAppearance`
 - `iconOnly?`: `boolean` — Square, icon-only item. Detected automatically when the only child is an icon; pass it to override.
 - `size?`: `"md" | "lg" | "sm" | null`
 
@@ -10604,6 +10734,7 @@ Docs: ./?path=/docs/labels-toneicon--docs
 - `icon?`: `ReactNode` — Overrides the tone's default icon.
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "lg" | "sm"`, default `md`
+- `surface?`: `"default" | "sunken"`, default `default` — `sunken`: for a sunken / neutral-subtle background — surface-coloured square, the tone in the icon.
 
 Also accepts the props of: HTMLAttributes.
 
