@@ -49,6 +49,14 @@
       "text-text-link-on-tonal": "#163300",
       "icon-icon-primary": "#163300",
       "border-border-primary": "#163300"
+    },
+    "componentVars": {
+      "--switch-thumb-on": "#4d7b2d",
+      "--switch-thumb-on-warning": "#a65700",
+      "--switch-thumb-on-danger": "#9f4135",
+      "--switch-check": "#fff",
+      "--switch-check-warning": "#fff",
+      "--switch-thumb-off": "#576577"
     }
   },
   "dark": {
@@ -69,6 +77,16 @@
       "icon-icon-primary": "#9fe870",
       "border-border-primary": "#9fe870",
       "border-border-subtler": "#373a37"
+    },
+    "componentVars": {
+      "--switch-thumb-on": "#4d7b2d",
+      "--switch-thumb-on-warning": "#a65700",
+      "--switch-thumb-on-danger": "#9f4135",
+      "--switch-check": "#fff",
+      "--switch-check-warning": "#fff",
+      "--switch-track-off": "#576577",
+      "--switch-track-off-hover": "#657386",
+      "--switch-thumb-off": "#bacce5"
     }
   },
   "accept": [
