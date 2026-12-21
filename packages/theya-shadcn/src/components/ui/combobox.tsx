@@ -146,7 +146,13 @@ export function Combobox(props: ComboboxProps) {
   } = props;
   const multiple = props.multiple === true;
   const fit = widthSize === 'fit' && !multiple;
-  const isInvalid = ariaInvalid === true || ariaInvalid === 'true';
+  // Single mode, leaving the field with typed text that isn't the value (#203):
+  // one matching option → it is selected; none or several → the text stays and
+  // the field says to choose from the list. Before, the text silently went
+  // back to the old value ("Ger" + Tab left "Bulgaria"). Escape still reverts.
+  const [unmatched, setUnmatched] = useState(false);
+  const isInvalid = ariaInvalid === true || ariaInvalid === 'true' || unmatched;
+  const unmatchedId = useId();
 
   const isControlled = props.value !== undefined;
   const [internalSingle, setInternalSingle] = useState((!multiple ? (props as ComboboxSingleProps).defaultValue : undefined) ?? '');
@@ -190,10 +196,10 @@ export function Combobox(props: ComboboxProps) {
   // editing (closed) — mirrors it, but never fights the user's own
   // in-progress typing while the popup is open.
   useEffect(() => {
-    if (open) return;
+    if (open || unmatched) return;
     setQuery(multiple ? '' : committedText);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentSingle, open, multiple]);
+  }, [currentSingle, open, multiple, unmatched]);
 
   const collapse = multiple && !readOnly;
   const clearVisible = showClearControl && (currentSingle !== '' || currentMultiple.length > 0);
@@ -267,6 +273,7 @@ export function Combobox(props: ComboboxProps) {
   const items: ComboboxOption[] = showCreateRow ? [{ value: trimmedQuery, label: trimmedQuery }, ...filtered] : filtered;
 
   const commitSingle = (option: ComboboxOption) => {
+    setUnmatched(false);
     notifySingle(option.value);
     setQuery(option.label);
     setOpen(false);
@@ -312,6 +319,7 @@ export function Combobox(props: ComboboxProps) {
       }
     } else if (e.key === 'Escape') {
       setOpen(false);
+      setUnmatched(false);
       if (!multiple) setQuery(committedText);
     } else if (
       multiple &&
@@ -326,6 +334,23 @@ export function Combobox(props: ComboboxProps) {
     } else if (multiple && e.key === 'Backspace' && query === '' && currentMultiple.length > 0) {
       removeChipAt(currentMultiple.length - 1);
     }
+  };
+
+  // The popup closing by Tab or an outside click (not Escape, not a pick).
+  const handleOpenChange = (next: boolean) => {
+    if (!next && !multiple && !allowCreate) {
+      const q = query.trim();
+      if (q && q !== committedText) {
+        const hits = options.filter((o) => !o.disabled && filter(o, q));
+        const pick = hits.find((o) => o.label.toLowerCase() === q.toLowerCase()) ?? (hits.length === 1 ? hits[0] : undefined);
+        if (pick) {
+          notifySingle(pick.value);
+          setQuery(pick.label);
+          setUnmatched(false);
+        } else setUnmatched(true);
+      }
+    }
+    setOpen(next);
   };
 
   const inputEl = (
@@ -343,8 +368,8 @@ export function Combobox(props: ComboboxProps) {
       aria-activedescendant={open && !loading && items[activeIndex] ? `${listId}-${activeIndex}` : undefined}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
-      aria-invalid={ariaInvalid}
-      aria-describedby={ariaDescribedby}
+      aria-invalid={unmatched ? true : ariaInvalid}
+      aria-describedby={[ariaDescribedby, unmatched ? unmatchedId : undefined].filter(Boolean).join(' ') || undefined}
       tabIndex={readOnly ? -1 : 0}
       disabled={disabled}
       readOnly={readOnly}
@@ -362,6 +387,7 @@ export function Combobox(props: ComboboxProps) {
       onChange={(e) => {
         const next = e.target.value;
         setQuery(next);
+        setUnmatched(false);
         setActiveIndex(0);
         if (!open) setOpen(true);
         if (!multiple && allowCreate) notifySingle(next);
@@ -384,7 +410,8 @@ export function Combobox(props: ComboboxProps) {
   );
 
   return (
-    <Popover open={open && !readOnly && !disabled} onOpenChange={setOpen}>
+    <>
+    <Popover open={open && !readOnly && !disabled} onOpenChange={handleOpenChange}>
       <PopoverAnchor asChild>
         <div
           ref={fieldRef}
@@ -691,5 +718,11 @@ export function Combobox(props: ComboboxProps) {
         )}
       </PopoverContent>
     </Popover>
+    {unmatched && (
+      <p id={unmatchedId} role="alert" className="mt-1.5 font-body text-body-s text-[var(--color-text-text-danger)]">
+        {t.combobox.noMatch}
+      </p>
+    )}
+    </>
   );
 }

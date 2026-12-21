@@ -67,6 +67,7 @@ export const de: TheyaMessages = {
     open: 'Optionen öffnen',
     options: 'Optionen',
     more: (n, labels) => `${n} weitere: ${labels}`,
+    noMatch: 'Wählen Sie eine Option aus der Liste',
   },
   command: {
     title: 'Befehlspalette',
