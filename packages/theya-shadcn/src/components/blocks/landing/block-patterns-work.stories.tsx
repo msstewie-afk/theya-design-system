@@ -54,7 +54,8 @@ const PROJECTS: Project[] = [
 function ProjectCaption({ project, large }: { project: Project; large?: boolean }) {
   return (
     <div className="flex flex-col gap-1">
-      <h3 className={cn('m-0 font-heading text-balance text-[var(--color-text-text)]', large ? 'text-heading-l' : 'text-heading-xs')}>
+      {/* Small captions at the regular width; the carousel's large ones keep a wide face's full width (lime, Maria 21.12). */}
+      <h3 className={cn('m-0 font-heading text-balance text-[var(--color-text-text)]', large ? 'text-heading-l heading-stretch-wide' : 'text-heading-xs')}>
         <a href={`#${project.id}`} className="text-inherit no-underline after:absolute after:inset-0 hover:underline focus-visible:underline">
           {project.title}
         </a>

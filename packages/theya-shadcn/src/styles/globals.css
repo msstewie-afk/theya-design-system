@@ -744,6 +744,32 @@
     --theya-heading-stretch: var(--theme-heading-stretch-mobile, var(--theme-heading-stretch, normal));
   }
 }
+/* Small headings and eyebrows at the theme's small-heading width (lime: an
+   extended face on the big titles only, regular on card titles, wordmarks
+   and eyebrows — Maria 20.12). Set on the element itself, so it wins over
+   the page-level width above. */
+:where(.text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs, .text-eyebrow-m, .text-eyebrow-s) {
+  --theya-heading-stretch: var(--theme-heading-stretch-small, var(--theme-heading-stretch, normal));
+}
+
+/* A theme without a second title face (plainAccent, lime): HeroAccent's
+   serif line, serif titles and serif quotes are upright, at the title's own
+   size and weight. The fallbacks are today's values, so other themes keep
+   their serif italic. */
+@layer utilities {
+  .italic:is(.font-display-serif, [data-slot='hero-accent']) {
+    font-style: var(--theme-serif-style, italic);
+  }
+  [data-slot='hero-accent'][data-variant='serif'] {
+    font-size: var(--theme-serif-scale, 1.12em);
+    font-weight: var(--theme-serif-weight, 400);
+    line-height: var(--theme-serif-leading, 0.82);
+  }
+  [data-slot='hero-accent'][data-variant='serif'].block {
+    line-height: var(--theme-serif-leading, 1.05);
+  }
+}
+
 @layer base {
   .font-heading {
     font-variant-numeric: lining-nums;

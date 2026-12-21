@@ -345,7 +345,7 @@ export const DEMO_FEATURES = [
   },
   {
     id: 'duplicates',
-    title: 'One copy of everything',
+    title: 'No more duplicates',
     description: 'The same link saved twice is spotted and merged, with its tags and notes.',
     label: 'Three duplicates found: two to keep and one to merge.',
     Visual: DuplicatesVisual,
@@ -411,3 +411,28 @@ export function DemoMiniLink({ index = 0 }: { index?: number }) {
 // Demo surfaces for cards in examples (Maria, 3.11): no photos on cards, least of all in
 // motion. Cards take a soft tonal fill (lib/tonal-fills); a picture slot takes one of the
 // blue silk pictures in /asset-examples/silk (Maria, 7.11); the dark theme swaps in their -dark copies.
+
+/** Lime's films (Maria's stills, set in slow motion by scripts/lime-films.py), one per silk tone. */
+const LIME_FILM: Record<string, string> = {
+  '': 'architectural-folds',
+  blue: 'liquid-chrome',
+  violet: 'fluted-glass',
+  teal: 'digital-mesh',
+  orange: 'motion-blur',
+  lime: 'parametric-waves',
+  slate: 'ribbed-metal',
+};
+
+/**
+ * The demo film for a theme: the silk slow zoom in a tone ('' is the cream
+ * original), or in lime its own film for that slot (Maria 21.12: the silk
+ * suits neither lime's colour nor its mood).
+ */
+export function demoFilm(brand: unknown, tone = ''): { src: string; poster: string } {
+  if (brand === 'lime') {
+    const name = LIME_FILM[tone] ?? LIME_FILM[''];
+    return { src: `asset-examples/video/lime/${name}.mp4`, poster: `asset-examples/video/lime/${name}-poster.jpg` };
+  }
+  const base = `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
+  return { src: `${base}.mp4`, poster: `${base}-poster.jpg` };
+}

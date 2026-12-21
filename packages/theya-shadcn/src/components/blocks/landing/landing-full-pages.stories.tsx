@@ -14,6 +14,7 @@ import { MediaStage } from './media-stage';
 import { HorizontalScroll, ScrollHighlight } from './scroll-effects';
 import { TeamGrid } from './team-grid';
 import { Wordmark } from './wordmark';
+import { demoFilm } from './demo-data';
 
 /**
  * The two whole pages of the Awwwards 2026 atlas (ld-02; project doc
@@ -225,7 +226,7 @@ const LAMPS = [
  */
 export const Presentational: Story = {
   name: 'Presentational · Halden',
-  render: () => (
+  render: (_args, { globals }) => (
     <div data-theme="dark" className="bg-[var(--color-bg-surface-bg-surface-sunken)] text-[var(--color-text-text)] [color-scheme:dark]">
       <a href="#halden-main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-10">
         Skip to content
@@ -261,7 +262,7 @@ export const Presentational: Story = {
 
         <section aria-label="The workshop" id="halden-workshop">
           <MediaStage
-            video={{ src: 'asset-examples/video/silk-slow-zoom.mp4', poster: 'asset-examples/video/silk-slow-zoom-poster.jpg' }}
+            video={demoFilm(globals.brand)}
             caption="Every shade is cut, pleated and glued at one table."
           />
         </section>
@@ -309,10 +310,10 @@ export const Presentational: Story = {
           eyebrow="The workshop"
           title="Four of us, one table"
           members={[
-            { id: 'm', name: 'Mira Holm', role: 'Shades' },
-            { id: 'j', name: 'Jon Eik', role: 'Wiring and repairs' },
-            { id: 's', name: 'Sara Lind', role: 'Bases and turning' },
-            { id: 'k', name: 'Kai Berg', role: 'Orders' },
+            { id: 'm', name: 'Mira Holm', role: 'Shades', photo: 'asset-examples/photos/team-05.webp' },
+            { id: 'j', name: 'Jon Eik', role: 'Wiring and repairs', photo: 'asset-examples/photos/team-06.webp' },
+            { id: 's', name: 'Sara Lind', role: 'Bases and turning', photo: 'asset-examples/photos/team-09.webp' },
+            { id: 'k', name: 'Kai Berg', role: 'Orders', photo: 'asset-examples/photos/team-08.webp' },
           ]}
         />
       </main>

@@ -99,7 +99,7 @@ export const SplitPhoto: Story = {
     <Block>
       {(id) => (
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-          <img src="asset-examples/photos/office-05.webp" alt="" className={cn('aspect-[4/3] w-full object-cover', rounded)} />
+          <img src="asset-examples/photos/books-reader.webp" alt="" className={cn('aspect-[4/3] w-full object-cover object-[85%_50%]', rounded)} />
           <div className="flex flex-col gap-8">
             <SectionHead title={<span id={id}>Small on purpose</span>} description="We grow by word of mouth and keep the team small, so the people who build Daybook still answer its email." />
             <dl className="m-0 grid grid-cols-3 gap-6 border-t border-solid border-x-0 border-b-0 border-[var(--color-border-border-subtle)] pt-8">

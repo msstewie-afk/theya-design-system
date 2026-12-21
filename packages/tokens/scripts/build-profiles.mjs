@@ -19,6 +19,8 @@
  *      "font"?: "Manrope",              // replaces Theya's typeface (must be in fonts/fonts.css)
  *      "headingFont"?: "Playfair Display",   // headings, display and eyebrow (a stack in HEADING_STACKS)
  *      "headingStretch"?: "75%",              // font-stretch of the heading face (variable width axis)
+ *      "headingStretchSmall"?: "100%",        // font-stretch of heading-l and smaller, eyebrows
+ *      "plainAccent"?: true,                  // no serif/italic accent: HeroAccent and serif titles use the heading face, upright
  *      "shadow"?: { "hue"?: 60, "chroma"?: 1 },  // re-hue the light shadow tint (hue default: neutral.hue)
  *      "typography"?: { "display-display-s-letter-spacing": "0.4px" },  // typography tokens, after the fonts
  *      "radius"?: { "scale": 1.5, "button": "max", "field": "3xl" },
@@ -437,11 +439,19 @@ for (const profile of profiles) {
       const tinted = [...builtLight].filter(([, v]) => String(v).includes('rgba(61, 72, 143, '));
       if (!tinted.length) problems.push(`${profile.name}: shadow set, but no tinted shadow token found`);
       if (mode === 'light') {
-        const { hue = profile.neutral?.hue, chroma = 1 } = profile.shadow;
+        // `opacity` multiplies every alpha and `lightness` sets the tint's
+        // OKLCH L (lime, Maria 20.12: "much more transparent, with a lime
+        // tint" — its slate shadows read dark and dirty next to the lime).
+        const { hue = profile.neutral?.hue, chroma = 1, opacity = 1, lightness } = profile.shadow;
         if (!Number.isFinite(hue)) problems.push(`${profile.name}: shadow needs a hue (or neutral.hue)`);
-        const [L, C] = hexToOklch('#3d488f');
+        if (!(opacity > 0 && opacity <= 1)) problems.push(`${profile.name}: shadow.opacity must be in (0, 1]`);
+        const [L0, C] = hexToOklch('#3d488f');
+        const L = lightness ?? L0;
         const [r, g, b] = hexToRgb(oklchToHex([L, C * chroma, hue])).map((v) => Math.round(v * 255));
-        for (const [token, value] of tinted) out.set(token, value.replace(TINT, `rgba(${r}, ${g}, ${b}, `));
+        const ALPHA = /rgba\(61, 72, 143, ([\d.]+)\)/g;
+        for (const [token, value] of tinted) {
+          out.set(token, String(value).replace(ALPHA, (_, a) => `rgba(${r}, ${g}, ${b}, ${+(Number(a) * opacity).toFixed(3)})`));
+        }
       } else {
         for (const [token] of tinted) out.set(token, builtDark.get(token));
       }
@@ -588,6 +598,24 @@ for (const profile of profiles) {
     if (!/^\d{2,3}%$/.test(profile.headingStretch)) problems.push(`${profile.name}: headingStretch must be a percentage like "75%"`);
     else shared.set('--theme-heading-stretch', profile.headingStretch);
   }
+  // `headingStretchSmall`: the width of the small headings (heading-l and
+  // down, eyebrows). Maria 20.12: lime's extended face reads well only on
+  // big titles; card titles, wordmarks and eyebrows stay at regular width.
+  if (profile.headingStretchSmall) {
+    if (!/^\d{2,3}%$/.test(profile.headingStretchSmall)) problems.push(`${profile.name}: headingStretchSmall must be a percentage like "100%"`);
+    else shared.set('--theme-heading-stretch-small', profile.headingStretchSmall);
+  }
+  // `plainAccent`: no second face in titles. HeroAccent's serif line, serif
+  // titles and serif quotes take the heading face, upright, at the title's
+  // size and weight (Maria 20.12, lime: "no italic").
+  if (profile.plainAccent) {
+    const stack = HEADING_STACKS[profile.headingFont] ?? 'var(--font-heading)';
+    shared.set('--font-display-serif', stack);
+    shared.set('--theme-serif-style', 'normal');
+    shared.set('--theme-serif-scale', '1em');
+    shared.set('--theme-serif-leading', '1.05');
+    shared.set('--theme-serif-weight', String(profile.displayTitleWeight ?? 700));
+  }
   // `headingStretchMobile`: the width under 640px. A wide face (lime 130%)
   // pushed the header and long words past a 360px screen.
   if (profile.headingStretchMobile) {
@@ -677,7 +705,8 @@ for (const profile of profiles) {
   // Serif italic (Maria 12.12): each theme's own face for HeroAccent's serif
   // line. The fonts ship Latin only, so Cyrillic falls through to EB
   // Garamond, Theya's shared serif (and the base theme's face).
-  if (profile.serifFont) {
+  // plainAccent wins: no second face at all.
+  if (profile.serifFont && !profile.plainAccent) {
     const SERIF_FONTS = ['Instrument Serif', 'Newsreader', 'Fraunces', 'DM Serif Display', 'Cormorant Garamond', 'Crimson Pro', 'Literata', 'EB Garamond'];
     if (!SERIF_FONTS.includes(profile.serifFont)) problems.push(`${profile.name}: serifFont must be one of ${SERIF_FONTS.join(', ')} (and in fonts/fonts.css)`);
     else shared.set('--font-display-serif', `'${profile.serifFont}', 'EB Garamond', ui-serif, Georgia, serif`);
