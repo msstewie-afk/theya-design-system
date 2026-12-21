@@ -22,7 +22,8 @@ import { cn } from '../../lib/utils';
 //     --switch-thumb-on          on thumb, primary    (white)
 //     --switch-thumb-on-warning  on thumb, warning    (yellow-700 light / white dark)
 //     --switch-thumb-on-danger   on thumb, danger     (white)
-//     --switch-check             check, primary/danger (icon-on-light)
+//     --switch-check             check, primary       (icon-on-light)
+//     --switch-check-danger      check, danger        (icon-on-light)
 //     --switch-check-warning     check, warning       (white light / icon-on-light dark)
 //   Lime sets them to coloured thumbs with white checks (#197).
 // In light themes the white thumb on the amber track is 1.89:1, so the
@@ -93,7 +94,7 @@ const THUMB_ON: Record<'primary' | 'warning' | 'danger', string> = {
 const CHECK: Record<'primary' | 'warning' | 'danger', string> = {
   primary: 'text-[var(--switch-check,var(--color-icon-icon-on-light))]',
   warning: 'text-[var(--switch-check-warning,var(--color-icon-icon-on-dark))] [[data-theme=dark]_&]:text-[var(--switch-check-warning,var(--color-icon-icon-on-light))]',
-  danger: 'text-[var(--switch-check,var(--color-icon-icon-on-light))]',
+  danger: 'text-[var(--switch-check-danger,var(--color-icon-icon-on-light))]',
 };
 
 export interface SwitchProps
