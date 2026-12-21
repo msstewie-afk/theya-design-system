@@ -44,14 +44,15 @@ export const MissionPhoto: Story = {
       {(id) => (
         <div className="flex flex-col gap-12">
           <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
-            <h2 id={id} className="m-0 font-heading text-heading-3xl text-balance text-[var(--color-text-text)]">
+            {/* Half a row wide: a wide theme face sets it at its small-heading width (lime), or it runs to six lines. */}
+            <h2 id={id} className="m-0 font-heading text-heading-3xl text-balance text-[var(--color-text-text)] heading-stretch-small">
               We help people keep what they read
             </h2>
             <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">
               Daybook is a small, independent company. No investors to please, no ads to sell: the people who pay for it are the people we build it for.
             </p>
           </div>
-          <img src={photo('office-01')} alt="Four of the team around one screen in the studio" className={cn('h-[clamp(14rem,40svh,40rem)] w-full object-cover object-[50%_35%]', rounded)} />
+          <img src={photo('books-reader')} alt="Open books, an e-reader and a cup of coffee on a wooden table" className={cn('h-[clamp(14rem,40svh,40rem)] w-full object-cover object-[50%_40%]', rounded)} />
         </div>
       )}
     </Block>
