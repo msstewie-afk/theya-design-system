@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useId,
   useMemo,
   useRef,
   useState,
@@ -69,6 +70,7 @@ import {
 } from './context-menu';
 import { DataGridCell, DataGridCellMenuTrigger, type DataGridCellKind } from './data-grid-cell';
 import { Spinner } from './spinner';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from './select';
 import { SELECT_COLUMN_ID } from './data-grid-toolbar';
 import { useMediaQuery } from './use-media-query';
 
@@ -134,6 +136,20 @@ export interface DataGridProps<TData> {
   hideFooter?: boolean;
   /** Default 10. */
   pageSize?: number;
+  /**
+   * Page sizes to offer in the footer: a "Rows per page" select and the
+   * "x–y of n" range sit on the pager's line, and stay when there is only
+   * one page (the pager itself then hides). Issue #164.
+   */
+  pageSizeOptions?: number[];
+  /**
+   * `fixed` (default): table-fixed, every column its `size` (150 by default).
+   * `content`: each column as wide as its content, no wrapping; the primary
+   * column takes the rest and truncates (issue #164).
+   */
+  columnSizing?: 'fixed' | 'content';
+  /** Row height and spacing for this grid only — sets `data-density` on it, like the page-wide attribute (issue #164). */
+  density?: 'compact' | 'default' | 'comfortable';
   /** Default true. */
   stickyHeader?: boolean;
   maxHeight?: number | string;
@@ -181,9 +197,12 @@ const MENU_COLUMN_ID = '__menu';
 
 const PRIMARY_MIN_WIDTH = 200;
 
+const isSystemColumn = (id: string) => id === SELECT_COLUMN_ID || id === MENU_COLUMN_ID;
+
 /** Fixed layout: the checkbox and menu columns are narrow, the primary column takes the rest. */
 function columnWidth(id: string, meta: DataGridColumnMeta, size: number): number | undefined {
-  if (id === SELECT_COLUMN_ID) return 44;
+  // 20 + 16px box + 20 (issue #164).
+  if (id === SELECT_COLUMN_ID) return 56;
   if (id === MENU_COLUMN_ID) return 56;
   if (meta.primary) return undefined;
   return size;
@@ -363,6 +382,9 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
     hideHeader = false,
     hideFooter = false,
     pageSize = 10,
+    pageSizeOptions,
+    columnSizing = 'fixed',
+    density,
     stickyHeader = true,
     maxHeight,
     fillViewport = false,
@@ -421,7 +443,8 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
       out.push({
         id: SELECT_COLUMN_ID,
         enableSorting: false,
-        meta: { control: true, kind: 'selector', pin: pinSelection ? 'left' : undefined } satisfies DataGridColumnMeta,
+        // px-5: 20px each side of the box, like the row cells (issue #164).
+        meta: { control: true, kind: 'selector', pin: pinSelection ? 'left' : undefined, headClassName: 'px-5' } satisfies DataGridColumnMeta,
         header: ({ table }) =>
           selectAll === 'header' ? (
             <HeaderSelectAll table={table} tooltip={latest.current.selectAllTooltip} label={t.dataGridText.selectAllPage} />
@@ -491,6 +514,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
   const asList = phone && layout === 'stack';
   // Paged on a phone: the page's columns share the width equally.
   const pagedPhone = phone && layout === 'paged';
+  const byContent = columnSizing === 'content';
 
   // ----- scrolling container and heights
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -627,6 +651,11 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
       meta.pin === 'right' && 'md:sticky md:end-0 md:z-[2]',
       // A pinned cell is opaque, so it draws the row's divider itself.
       meta.primary && !pagedPhone && 'min-w-48',
+      // Content sizing: other columns shrink to their content and don't wrap;
+      // the primary one takes what is left (w-full) and truncates (max-w-0).
+      // A header never narrower than its title (its span may shrink inside the sort button), and the
+      // checkbox / menu columns keep their 56px against the primary column's w-full.
+      byContent && (meta.primary ? 'md:w-full md:max-w-0' : meta.kind === 'selector' || meta.kind === 'menu' ? 'md:w-px md:min-w-14' : cn('md:w-px md:whitespace-nowrap', head && 'md:[&>*]:min-w-max md:[&>*]:max-w-none')),
       head ? meta.headClassName : meta.cellClassName,
     );
 
@@ -637,6 +666,24 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
 
   const pagesTotal = table.getPageCount();
   const showPager = paged && !loading && pagesTotal > 1;
+  const showPageSize = paged && !loading && !!pageSizeOptions?.length && rows.length > 0;
+  const rowTotal = table.getRowCount();
+  const footer =
+    showPager || showPageSize ? (
+      <div ref={footerRef} className={cn('flex flex-wrap items-center gap-x-6 gap-y-2', showPageSize ? 'justify-between' : 'justify-center')}>
+        {showPageSize && (
+          <PageSize
+            value={pagination.pageSize}
+            options={pageSizeOptions!}
+            onChange={(n) => setPagination({ pageIndex: 0, pageSize: n })}
+            from={pagination.pageIndex * pagination.pageSize + 1}
+            to={Math.min(rowTotal, (pagination.pageIndex + 1) * pagination.pageSize)}
+            total={rowTotal}
+          />
+        )}
+        {showPager && <Pager page={pagination.pageIndex} count={pagesTotal} onPage={(p) => table.setPageIndex(p)} gridLabel={ariaLabel} />}
+      </div>
+    ) : null;
 
   const emptyContent = emptyState ? (
     emptyState(table)
@@ -648,7 +695,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
     const listColumns = leafColumns.filter((c) => c.id !== SELECT_COLUMN_ID && c.id !== MENU_COLUMN_ID && !metaOf(c as Column<unknown, unknown>).hideBelow);
     const primaryColumn = listColumns.find((c) => metaOf(c as Column<unknown, unknown>).primary) ?? listColumns[0];
     return (
-      <div className={cn('flex flex-col gap-3', className)} style={tableStyle}>
+      <div data-density={density} className={cn('flex flex-col gap-3', className)} style={tableStyle}>
         {toolbar?.(table)}
         <div
           ref={scrollRef}
@@ -712,17 +759,13 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
             )}
           </div>
         </div>
-        {showPager && (
-          <div ref={footerRef} className="flex justify-center">
-            <Pager page={pagination.pageIndex} count={pagesTotal} onPage={(p) => table.setPageIndex(p)} />
-          </div>
-        )}
+        {footer}
       </div>
     );
   }
 
   return (
-    <div className={cn('flex flex-col gap-3', className)} style={tableStyle}>
+    <div data-density={density} className={cn('flex flex-col gap-3', className)} style={tableStyle}>
       {toolbar?.(table)}
       <div
         ref={scrollRef}
@@ -737,7 +780,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
         )}
         style={bounded ? { maxHeight: bodyMax } : undefined}
       >
-        <Table mobileLayout={layout} columnsPerPage={columnsPerPage} className={cn('w-full md:table-fixed md:min-w-[var(--data-grid-min-width)]', pagedPhone && 'table-fixed')} style={{ ['--data-grid-min-width' as string]: `${minTableWidth}px` }}>
+        <Table mobileLayout={layout} columnsPerPage={columnsPerPage} className={cn('w-full', !byContent && 'md:table-fixed md:min-w-[var(--data-grid-min-width)]', pagedPhone && 'table-fixed')} style={{ ['--data-grid-min-width' as string]: `${minTableWidth}px` }}>
           {ariaLabel && <TableCaption className="sr-only">{ariaLabel}</TableCaption>}
           {!hideHeader && (
             <TableHeader className={cn(stickyHeader && bounded && 'sticky top-0 z-[3]')}>
@@ -751,7 +794,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                       <TableHead
                         key={h.id}
                         data-pinned={meta.pin}
-                        style={pagedPhone ? undefined : { width: columnWidth(h.column.id, meta, h.column.getSize()), ...pinStyle(h.column.id, meta) }}
+                        style={pagedPhone ? undefined : { width: byContent && !isSystemColumn(h.column.id) ? undefined : columnWidth(h.column.id, meta, h.column.getSize()), ...pinStyle(h.column.id, meta) }}
                         aria-sort={h.column.getCanSort() ? (sorted === 'asc' ? 'ascending' : sorted === 'desc' ? 'descending' : 'none') : undefined}
                         className={cn(
                           cellClasses(meta, true),
@@ -844,11 +887,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
           </TableBody>
         </Table>
       </div>
-      {showPager && (
-        <div ref={footerRef} className="flex justify-center">
-          <Pager page={pagination.pageIndex} count={pagesTotal} onPage={(p) => table.setPageIndex(p)} />
-        </div>
-      )}
+      {footer}
     </div>
   );
 }
@@ -1126,11 +1165,40 @@ function GridRow<TData>({
   );
 }
 
-function Pager({ page, count, onPage }: { page: number; count: number; onPage: (p: number) => void }) {
+/** "Rows per page" select and the "x–y of n" range, on the pager's line (issue #164). */
+function PageSize({ value, options, onChange, from, to, total }: { value: number; options: number[]; onChange: (n: number) => void; from: number; to: number; total: number }) {
+  const { t } = useTheyaI18n();
+  const id = useId();
+  return (
+    <div className="flex items-center gap-4 font-body text-body-m text-[var(--color-text-text-subtle)]">
+      <span className="flex items-center gap-2">
+        <span id={id}>{t.dataGridText.rowsPerPage}</span>
+        <Select value={String(value)} onValueChange={(v) => onChange(Number(v))} heightSize="sm">
+          <SelectTrigger widthSize="sm" aria-labelledby={id} className="w-auto min-w-16">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {options.map((n) => (
+              <SelectItem key={n} value={String(n)}>
+                {n}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </span>
+      <span aria-live="polite" className="tabular-nums">
+        {t.dataGridText.range(from, to, total)}
+      </span>
+    </div>
+  );
+}
+
+function Pager({ page, count, onPage, gridLabel }: { page: number; count: number; onPage: (p: number) => void; gridLabel?: string }) {
   const { t } = useTheyaI18n();
   const item = 'inline-flex h-8 min-w-8 items-center justify-center gap-1 rounded-[var(--size-border-radius-md,8px)] px-2 text-body-m outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-focus-focus-ring)] disabled:opacity-50 hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]';
   return (
-    <nav aria-label={t.dataGridText.pagination}>
+    // The grid's name in the landmark's: two grids on a page give two distinct navigations (landmark-unique).
+    <nav aria-label={gridLabel ? `${t.dataGridText.pagination}: ${gridLabel}` : t.dataGridText.pagination}>
       <ul className="flex items-center gap-1">
         <li>
           <button type="button" className={item} disabled={page === 0} onClick={() => onPage(page - 1)}>

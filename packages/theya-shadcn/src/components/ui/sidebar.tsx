@@ -24,7 +24,11 @@ interface SidebarContextValue {
   setCollapsed: (v: boolean | ((p: boolean) => boolean)) => void;
   mobileOpen: boolean;
   setMobileOpen: (v: boolean) => void;
+  /** `lg` (issue #170): 17px labels, 24px icons, 48px rows, a filled active item — for product admin rails. */
+  size?: SidebarSize;
 }
+
+export type SidebarSize = 'md' | 'lg';
 
 const SidebarContext = createContext<SidebarContextValue | null>(null);
 
@@ -32,6 +36,13 @@ export function useSidebar() {
   const ctx = useContext(SidebarContext);
   if (!ctx) throw new Error('useSidebar must be used within <SidebarProvider>');
   return ctx;
+}
+
+// Items read the context through this: outside any provider (a SectionNav, or
+// SidebarItem used on its own) they are simply expanded, md, with nothing to close.
+const STANDALONE: SidebarContextValue = { collapsed: false, setCollapsed: () => {}, mobileOpen: false, setMobileOpen: () => {}, size: 'md' };
+function useItemContext() {
+  return useContext(SidebarContext) ?? STANDALONE;
 }
 
 export function SidebarProvider({ defaultCollapsed = false, children }: { defaultCollapsed?: boolean; children: ReactNode }) {
@@ -87,11 +98,13 @@ export interface SidebarProps extends React.ComponentProps<'aside'> {
    * palette. Default false.
    */
   inverse?: boolean;
+  /** `lg`: 17px labels, 24px icons, 48px rows, filled active item (issue #170). Default `md`. */
+  size?: SidebarSize;
 }
 
-export function Sidebar({ inverse, className, children, ...props }: SidebarProps) {
+export function Sidebar({ inverse, size = 'md', className, children, ...props }: SidebarProps) {
   const { t } = useTheyaI18n();
-  const ctx = useSidebar();
+  const ctx = { ...useSidebar(), size };
   const { mobileOpen, setMobileOpen } = ctx;
   return (
     <>
@@ -106,7 +119,7 @@ export function Sidebar({ inverse, className, children, ...props }: SidebarProps
         )}
         {...props}
       >
-        {children}
+        <SidebarContext.Provider value={ctx}>{children}</SidebarContext.Provider>
       </aside>
 
       {/* From the end side: TopbarMenu, which opens it, sits in the top end corner. */}
@@ -224,6 +237,21 @@ export const SidebarCollapse = forwardRef<HTMLButtonElement, React.ComponentProp
   );
 });
 
+/**
+ * A section nav inside a page — a client page's Overview / Services /
+ * Domains… (issue #170). The same SidebarSection / SidebarItem parts, but
+ * standalone: no SidebarProvider needed, never collapsed, not tied to the
+ * app rail's `theya-rail-collapsed` cookie, even when the page sits inside
+ * a WorkspaceLayout whose rail is collapsed.
+ */
+export function SectionNav({ size = 'md', className, ...props }: React.ComponentProps<'nav'> & { size?: SidebarSize; 'aria-label': string }) {
+  return (
+    <SidebarContext.Provider value={{ ...STANDALONE, size }}>
+      <nav className={cn('flex flex-col', className)} {...props} />
+    </SidebarContext.Provider>
+  );
+}
+
 export function SidebarNav({ className, 'aria-label': ariaLabel, ...props }: React.ComponentProps<'nav'>) {
   const { t } = useTheyaI18n();
   if (ariaLabel === undefined) ariaLabel = t.sidebar.main;
@@ -237,7 +265,7 @@ export function SidebarSection({
   children,
   ...props
 }: React.ComponentProps<'div'> & { label?: string; action?: ReactNode }) {
-  const { collapsed } = useSidebar();
+  const { collapsed } = useItemContext();
   return (
     <div className={className} {...props}>
       {label && !collapsed && (
@@ -284,7 +312,8 @@ export interface SidebarItemProps extends React.ComponentProps<'a'> {
 
 export function SidebarItem({ icon, badge, badgeTone = 'neutral', actions, actionsLabel, active, className, children, onClick, ...props }: SidebarItemProps) {
   const { t } = useTheyaI18n();
-  const { collapsed, setMobileOpen } = useSidebar();
+  const { collapsed, setMobileOpen, size = 'md' } = useItemContext();
+  const lg = size === 'lg';
   // An <a> with no href isn't focusable and has no link role, so onClick-only
   // items were unreachable from the keyboard. Without href it's a button.
   const Comp = (props.href != null ? 'a' : 'button') as 'a';
@@ -297,17 +326,25 @@ export function SidebarItem({ icon, badge, badgeTone = 'neutral', actions, actio
         onClick?.(e);
       }}
       className={cn(
-        'relative flex w-full items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)] px-3 py-2 text-start',
-        'font-body text-body-m font-medium text-[var(--color-text-text-subtler)] whitespace-nowrap cursor-pointer',
+        'relative flex w-full items-center rounded-[var(--size-border-radius-border-radius-md)] px-3 text-start',
+        lg ? 'min-h-12 gap-3 py-3 text-body-l' : 'gap-2 py-2 text-body-m',
+        'font-body font-medium text-[var(--color-text-text-subtler)] whitespace-nowrap cursor-pointer',
         'transition-colors duration-standard ease-enter motion-reduce:transition-none',
         'hover:bg-[var(--color-bg-neutral-bg-neutral-subtle)] hover:text-[var(--color-text-text)]',
         'focus-visible:outline-none focus-visible:focus-ring',
-        active && 'bg-[var(--color-bg-primary-bg-primary-subtle)] text-[var(--color-text-text-link-on-tonal)]',
+        // lg: the current item is filled (issue #170); md keeps the tint.
+        active &&
+          (lg
+            ? 'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)] hover:bg-[var(--color-bg-primary-bg-primary-hover)] hover:text-[var(--color-text-text-on-primary)]'
+            : 'bg-[var(--color-bg-primary-bg-primary-subtle)] text-[var(--color-text-text-link-on-tonal)]'),
         // The current item is told apart by more than color (WCAG 1.4.1): a
         // semibold label and a 2px bar at the start edge, in the text color.
-        active && "font-semibold before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-current before:content-['']",
-        '[&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:opacity-90',
-        collapsed && 'mx-auto size-[1.875rem] justify-center p-0',
+        // lg's filled item already differs in lightness, not only hue: no bar there.
+        active && 'font-semibold',
+        active && !lg && "before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-current before:content-['']",
+        lg ? '[&>svg]:size-6' : '[&>svg]:size-4',
+        '[&>svg]:shrink-0 [&>svg]:opacity-90',
+        collapsed && (lg ? 'mx-auto size-10 min-h-0 justify-center p-0' : 'mx-auto size-[1.875rem] justify-center p-0'),
         className,
       )}
       {...props}

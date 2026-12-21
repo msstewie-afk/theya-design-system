@@ -129,9 +129,9 @@ export function StatusTracker({
                     aria-hidden="true"
                     className={cn(
                       'grid size-6 shrink-0 place-items-center rounded-full border-2 border-solid [&_svg]:size-3.5',
-                      status === 'done' && 'border-[var(--color-bg-success-bg-success)] bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-dark)]',
+                      status === 'done' && 'border-[var(--color-bg-success-bg-success)] bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-success)]',
                       status === 'current' && 'border-[var(--color-border-border-primary)]',
-                      status === 'failed' && 'border-[var(--color-bg-danger-bg-danger)] bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-icon-icon-on-dark)]',
+                      status === 'failed' && 'border-[var(--color-bg-danger-bg-danger)] bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-icon-icon-on-danger)]',
                       status === 'upcoming' && 'border-[var(--color-border-border)]',
                     )}
                   >

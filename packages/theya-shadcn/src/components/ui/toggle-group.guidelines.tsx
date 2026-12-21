@@ -11,7 +11,7 @@ export const toggleGroupGuidelines: ComponentGuidelines = {
     { text: 'More than 5 options', instead: 'Select' },
   ],
   anatomy: [
-    { part: 'Group', description: <><C>type</C> single/multiple, <C>appearance</C> (<C>outlined</C> for a visible segmented control, <C>ghost</C> for toolbars).</> },
+    { part: 'Group', description: <><C>type</C> single/multiple, <C>appearance</C> (<C>outlined</C> for a visible segmented control, <C>ghost</C> for toolbars, <C>chip</C> for a single choice inside a row of Chips — looks like Chip, stays a radio group).</> },
     { part: 'Items', description: 'sized to their content, not stretched to equal widths.' },
   ],
   doDont: [

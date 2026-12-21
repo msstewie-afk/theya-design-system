@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { AlignLeft, AlignCenter, AlignRight, Bold, Italic, Underline } from 'iconoir-react';
 import { ToggleGroup, ToggleGroupItem } from './toggle-group';
+import { Chip } from './chip';
 import { toggleGroupGuidelines } from './toggle-group.guidelines';
 import { testOnly } from '../../lib/test-only';
 
@@ -120,4 +121,61 @@ export const Text: Story = {
       <ToggleGroupItem value="month">Month</ToggleGroupItem>
     </ToggleGroup>
   ),
+};
+
+/**
+ * `appearance="chip"`: a single choice that sits in a row of Chips (a client
+ * list's status next to combinable condition chips). Items match a neutral
+ * Chip of the same size — height, radius, solid when selected — but stay a
+ * radio group: one tab stop, arrow keys move, one value at a time.
+ */
+export const ChipAppearance: Story = {
+  name: 'Chip appearance, in a chip row',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(['md', 'lg'] as const).map((size) => (
+        <div key={size} className="flex flex-wrap items-center gap-1" data-testid={`row-${size}`}>
+          <ToggleGroup type="single" appearance="chip" size={size} defaultValue="active" aria-label={`Client status (${size})`}>
+            <ToggleGroupItem value="active">Active</ToggleGroupItem>
+            <ToggleGroupItem value="inactive">Inactive</ToggleGroupItem>
+            <ToggleGroupItem value="closed">Closed</ToggleGroupItem>
+          </ToggleGroup>
+          <span aria-hidden="true" className="mx-1 h-4 w-px bg-[var(--color-border-border)]" />
+          <Chip size={size}>Overdue</Chip>
+          <Chip size={size} defaultPressed>
+            Has domains
+          </Chip>
+        </div>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    for (const size of ['md', 'lg']) {
+      const row = canvasElement.querySelector<HTMLElement>(`[data-testid=row-${size}]`)!;
+      const items = row.querySelectorAll<HTMLElement>('[data-slot=toggle-group-item]');
+      const chips = Array.from(row.children).filter((el) => el.tagName === 'SPAN' && el.textContent) as HTMLElement[];
+      const pressedChip = chips.find((c) => c.hasAttribute('data-pressed'))!;
+      const restChip = chips.find((c) => !c.hasAttribute('data-pressed'))!;
+      const on = items[0];
+      const off = items[1];
+      // Same height and corners as a Chip of the same size…
+      await expect(on.getBoundingClientRect().height).toBe(restChip.getBoundingClientRect().height);
+      await expect(getComputedStyle(off).borderTopLeftRadius).toBe(getComputedStyle(restChip).borderTopLeftRadius);
+      // …same fill at rest and when selected.
+      await expect(getComputedStyle(off).backgroundColor).toBe(getComputedStyle(restChip).backgroundColor);
+      await expect(getComputedStyle(on).backgroundColor).toBe(getComputedStyle(pressedChip).backgroundColor);
+      await expect(getComputedStyle(on).color).toBe(getComputedStyle(pressedChip).color);
+      // Radio semantics kept.
+      await expect(on.getAttribute('role')).toBe('radio');
+      await expect(on.getAttribute('aria-checked')).toBe('true');
+    }
+    const row = canvasElement.querySelector<HTMLElement>('[data-testid=row-md]')!;
+    const items = row.querySelectorAll<HTMLElement>('[data-slot=toggle-group-item]');
+    items[0].focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(items[1]).toHaveFocus();
+    await userEvent.keyboard(' ');
+    await waitFor(() => expect(items[1].getAttribute('aria-checked')).toBe('true'));
+  }),
 };

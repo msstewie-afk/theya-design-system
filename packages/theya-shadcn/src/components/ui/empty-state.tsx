@@ -65,12 +65,19 @@ export function EmptyState({
       {...props}
     >
       {resolvedIcon && <EmptyStateIcon>{resolvedIcon}</EmptyStateIcon>}
-      <EmptyStateTitle as={titleAs}>{resolvedTitle}</EmptyStateTitle>
-      {resolvedDescription && <EmptyStateDescription>{resolvedDescription}</EmptyStateDescription>}
+      <EmptyStateText>
+        <EmptyStateTitle as={titleAs}>{resolvedTitle}</EmptyStateTitle>
+        {resolvedDescription && <EmptyStateDescription>{resolvedDescription}</EmptyStateDescription>}
+      </EmptyStateText>
       {resolvedAction && <EmptyStateActions>{resolvedAction}</EmptyStateActions>}
       {children}
     </div>
   );
+}
+
+/** Title + description as one block: 4px inside, the root's 12px gap around it (issue #169). */
+export function EmptyStateText({ className, ...props }: React.ComponentProps<'div'>) {
+  return <div data-slot="empty-state-text" className={cn('flex flex-col items-center gap-1', className)} {...props} />;
 }
 
 export function EmptyStateIcon({ className, ...props }: React.ComponentProps<'div'>) {
@@ -105,5 +112,5 @@ export function EmptyStateDescription({ className, ...props }: React.ComponentPr
 }
 
 export function EmptyStateActions({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div data-slot="empty-state-actions" className={cn('mt-1 flex w-full min-w-0 flex-wrap items-center justify-center gap-2', className)} {...props} />;
+  return <div data-slot="empty-state-actions" className={cn('flex w-full min-w-0 flex-wrap items-center justify-center gap-2', className)} {...props} />;
 }

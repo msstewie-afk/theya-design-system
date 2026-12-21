@@ -1048,6 +1048,28 @@
       "spec": "spec/components/diff-viewer.json"
     },
     {
+      "name": "DivergingBarChart",
+      "file": "ui/diverging-bar-chart",
+      "category": "Charts",
+      "status": "beta",
+      "summary": "Two measures that pull in opposite directions, per period: new orders and cancellations, sign-ups and churn, deposits and withdrawals.",
+      "instead": [
+        {
+          "when": "Several measures in the same direction",
+          "use": "BarChart"
+        },
+        {
+          "when": "A trend over many points",
+          "use": "LineChart"
+        },
+        {
+          "when": "One value against a target",
+          "use": "BulletChart"
+        }
+      ],
+      "spec": "spec/components/diverging-bar-chart.json"
+    },
+    {
       "name": "DonutChart",
       "file": "ui/donut-chart",
       "category": "Charts",
@@ -2759,6 +2781,24 @@
         }
       ],
       "spec": "spec/components/status-dot.json"
+    },
+    {
+      "name": "StatusStrip",
+      "file": "ui/status-strip",
+      "category": "Charts",
+      "status": "beta",
+      "summary": "Many equal runs or periods with a pass / fail result: automation runs, backups, uptime by hour.",
+      "instead": [
+        {
+          "when": "A value that rises and falls",
+          "use": "Sparkline or LineChart"
+        },
+        {
+          "when": "A few named checks",
+          "use": "a list with StatusDot"
+        }
+      ],
+      "spec": "spec/components/status-strip.json"
     },
     {
       "name": "Stepper",

@@ -6,7 +6,12 @@ const BOX = 'w-60 rounded-[var(--size-border-radius-border-radius-lg)] border bo
 
 export const sidebarGuidelines: ComponentGuidelines = {
   status: 'stable',
-  whenToUse: ['App navigation with several sections people switch between all day.', 'Grouped destinations, counts and per-item actions; collapses to an icon rail.'],
+  whenToUse: [
+    'App navigation with several sections people switch between all day.',
+    'Grouped destinations, counts and per-item actions; collapses to an icon rail.',
+    <><C>size="lg"</C> on product admin screens: 17px labels, 24px icons, 48px rows, a filled current item.</>,
+    <>Inside a page (a client’s Overview / Services / Domains…), the same sections and items in a <C>SectionNav</C>: no provider, never collapsed, not tied to the rail’s cookie.</>,
+  ],
   whenNotToUse: [
     { text: 'Two to four sections', instead: 'Tabs or NavigationMenu' },
     { text: 'Content filters', instead: 'Filter or FacetedList' },
