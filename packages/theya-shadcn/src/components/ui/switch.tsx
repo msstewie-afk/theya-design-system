@@ -81,6 +81,13 @@ const switchVariants = cva(
   },
 );
 
+// Thumb edge when on: the ink that belongs on that tone's fill (see Thumb).
+const THUMB_EDGE: Record<'primary' | 'warning' | 'danger', string> = {
+  primary: 'data-[state=checked]:inset-ring-[color:var(--color-icon-icon-on-primary)]',
+  warning: 'data-[state=checked]:inset-ring-[color:var(--color-icon-icon-on-warning)]',
+  danger: 'data-[state=checked]:inset-ring-[color:var(--color-icon-icon-on-danger)]',
+};
+
 export interface SwitchProps
   extends ComponentPropsWithoutRef<typeof SwitchPrimitive.Root>,
     VariantProps<typeof switchVariants> {
@@ -134,10 +141,12 @@ export const Switch = forwardRef<ElementRef<typeof SwitchPrimitive.Root>, Switch
             'group-enabled/switch:group-active/switch:w-[20px]',
             'data-[state=checked]:group-enabled/switch:group-active/switch:translate-x-[13px] rtl:data-[state=checked]:group-enabled/switch:group-active/switch:-translate-x-[13px]',
             'transition-[translate,width] duration-moderate ease-spring motion-reduce:transition-none',
-            // Primary tone: the white thumb on a pale primary fill (Lime #9fe870: 1.47:1)
-            // gets an edge in the on-primary colour: white, invisible on the white thumb,
-            // in most themes; forest green in Lime, in both themes.
-            tone === 'primary' && 'data-[state=checked]:inset-ring data-[state=checked]:inset-ring-[var(--color-text-text-on-primary)]',
+            // The white thumb gets an edge in the track's own ink (on-<fill>): white,
+            // so invisible, where the fills are dark; dark where a theme makes them
+            // pale (Lime: primary #9fe870 1.47:1, secondary-strong #bacce5 1.63:1
+            // against white — #197). Off track = secondary-strong; on = the tone.
+            'inset-ring inset-ring-[color:var(--color-icon-icon-on-secondary)]',
+            THUMB_EDGE[tone ?? 'primary'],
           )}
         >
           {checkIcon && (
