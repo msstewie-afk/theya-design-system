@@ -4844,7 +4844,7 @@
       "name": "DataGrid",
       "title": "Data/DataGrid",
       "axe": {
-        "stories": 13,
+        "stories": 14,
         "themes": [
           "light",
           "dark"
@@ -4853,7 +4853,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 4
+        "playTests": 5
       },
       "reducedMotion": "none",
       "forcedColors": "global",
