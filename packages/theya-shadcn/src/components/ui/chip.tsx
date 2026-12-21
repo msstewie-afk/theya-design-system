@@ -68,7 +68,7 @@ const BORDER_TONE_CLASS: Record<ChipTone, string> = {
 // `appearance="tonal"` (tonal) chip — Мария's call: a selected tonal chip
 // should read as solid, not stay in its tinted state.
 export const SOLID_TONE_CLASS: Record<ChipTone, string> = {
-  neutral: 'border-transparent bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-dark)]',
+  neutral: 'border-transparent bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-neutral)]',
   primary: 'border-transparent bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]',
   // Was a hand-picked hex (#448018) matching Button's OLD workaround for a
   // raw-token contrast failure (4.37:1 with white text, under WCAG AA's
@@ -78,13 +78,14 @@ export const SOLID_TONE_CLASS: Record<ChipTone, string> = {
   // hardcoded hex, which is also a different, duller green than the rest of
   // the palette (Мария: "без токенов, и это наверное наследие Solid, другой
   // зеленый тон"). Fixed to the real token, mirroring Button 1:1.
-  success: 'border-transparent bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-dark)]',
+  success: 'border-transparent bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-success)]',
   // Warning fill is light in light theme but a punchy dark-orange primitive
   // in dark theme — text-on-dark clears contrast at every state and matches
   // every other solid tone here; mirrors Button's own fix (2026-09-26).
-  warning: 'border-transparent bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-warning)] [[data-theme=dark]_&]:text-[var(--color-text-text-on-dark)]',
-  danger: 'border-transparent bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-dark)]',
-  info: 'border-transparent bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-dark)]',
+  // text-on-warning: dark ink in light theme, white in dark (#188).
+  warning: 'border-transparent bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-on-warning)]',
+  danger: 'border-transparent bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-danger)]',
+  info: 'border-transparent bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-info)]',
 };
 
 // Hover shades, one set per "look" (subtle/solid), lifted directly from
@@ -108,6 +109,38 @@ const HOVER_CLASS: Record<'tonal' | 'filled', Record<ChipTone, string>> = {
     info: 'hover:bg-[var(--color-bg-info-bg-info-hover)]',
   },
 };
+
+/**
+ * Chip's frame for a size: height (follows data-density), radius, side
+ * padding, type size and bare-icon size. Shared with ToggleGroup's
+ * appearance="chip" items (issue #167) so they cannot drift from Chip.
+ */
+export function chipShapeClass(size: ChipSize, pill = false): string {
+  return cn(
+    // Icon drawing ≈ the label's cap height, its middle on the cap middle
+    // (issue #166, measured in the "Icon sizes" story): lg 13px (a 14px
+    // icon drew 1px over the 13px label's caps), sm/md 12px; the line box
+    // puts the caps 0.5px (lg 1px) above the box middle, so the leading
+    // icon is raised by that much with a negative top margin.
+    size === 'lg'
+      ? '[&_svg:not([class*="size-"])]:size-[0.8125rem] [&>svg:not([class*="size-"])]:-mt-0.5'
+      : '[&_svg:not([class*="size-"])]:size-3 [&>svg:not([class*="size-"])]:-mt-px',
+    size === 'sm'
+      ? // 1px more than the shared radius-sm token (2px) — Мария's call
+        // specifically for Chip's small size; not changing the shared
+        // token since that would also shift every other radius-sm
+        // consumer (Checkbox, etc.) library-wide.
+        // Heights follow data-density like Button (issue #165), pegged to
+        // control-lg (32 default / 36 comfortable / 28 compact): lg = it,
+        // md = −6, sm = −8, floored at 26 / 24 so compact chips keep a
+        // 24px target (WCAG 2.5.8).
+        'h-[max(1.5rem,calc(var(--size-size-control-size-control-lg)_-_0.5rem))] rounded-[3px] pe-2'
+      : size === 'lg'
+        ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
+        : 'h-[max(1.625rem,calc(var(--size-size-control-size-control-lg)_-_0.375rem))] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
+    pill && 'rounded-full ps-2.5 pe-2.5'
+  );
+}
 
 /** Marks a consumer-provided leading icon as decorative, same rule Button's own `decorativeIcon` uses. */
 function decorativeIcon(node: ReactNode): ReactNode {
@@ -212,17 +245,7 @@ export function Chip({
         // Guarded selector (matches Button's own pattern): only sizes a
         // *bare* icon (no existing `size-*` class, e.g. ChipRemove's inner
         // Button icon) — a leading icon passed unstyled falls through to this.
-        size === 'lg' ? '[&_svg:not([class*="size-"])]:size-3.5' : '[&_svg:not([class*="size-"])]:size-3',
-        size === 'sm'
-          ? // 1px more than the shared radius-sm token (2px) — Мария's call
-            // specifically for Chip's small size; not changing the shared
-            // token since that would also shift every other radius-sm
-            // consumer (Checkbox, etc.) library-wide.
-            'h-6 rounded-[3px] pe-2'
-          : size === 'lg'
-            ? 'h-8 rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
-            : 'h-[26px] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
-        pill && 'rounded-full ps-2.5 pe-2.5',
+        chipShapeClass(size, pill),
         look === 'filled' ? SOLID_TONE_CLASS[tone] : TONE_CLASS[tone],
         bordered && BORDER_TONE_CLASS[tone],
         isPressable &&

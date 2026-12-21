@@ -92,6 +92,17 @@
           ],
           "required": false,
           "default": "md"
+        },
+        {
+          "name": "surface",
+          "type": "\"default\" | \"sunken\"",
+          "values": [
+            "default",
+            "sunken"
+          ],
+          "required": false,
+          "default": "default",
+          "description": "`sunken`: for a sunken / neutral-subtle background — surface-coloured square, the tone in the icon."
         }
       ]
     }
@@ -122,6 +133,10 @@
       {
         "name": "OwnGlyph",
         "id": "labels-toneicon--own-glyph"
+      },
+      {
+        "name": "OnSunkenSurface",
+        "id": "labels-toneicon--on-sunken-surface"
       }
     ]
   }

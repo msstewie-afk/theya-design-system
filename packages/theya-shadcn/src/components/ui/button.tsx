@@ -193,11 +193,15 @@ export const buttonVariants = cva(
       // padding: the round ends eat into the label's room. The theme sets
       // --theme-button-pill-pad (a fraction of the control height, Dusk/
       // Lagoon/Ochre/Lime 0.125: +4px at 32px, +5px at 40px).
+      // Icon–label gap follows the rendered height, not the size name
+      // (issue #165): 4px up to 36px, 8px from 40px — clamp(4, h − 32, 8).
+      // Default density is unchanged (sm–lg 4, xl–2xl 8); in comfortable a
+      // 40/44px button gets 8 like any other button of that height.
       size: {
         sm: [
           'h-[var(--size-size-control-size-control-md)]', // 28px
           '[--btn-radius:var(--size-border-radius-border-radius-lg)] [--btn-radius-pressed:var(--size-border-radius-border-radius-xl)]',
-          'px-[calc(var(--size-padding-padding-xs)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-md))] gap-[var(--size-size4)]',
+          'px-[calc(var(--size-padding-padding-xs)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-md))] gap-[clamp(var(--size-size4),calc(var(--size-size-control-size-control-md)_-_2rem),var(--size-size8))]',
           '[font-family:var(--typography-button-s-font)] [font-weight:var(--typography-button-s-weight)]',
           '[font-size:var(--typography-button-s-size)]',
           '[line-height:var(--typography-button-s-line-height)]',
@@ -207,7 +211,7 @@ export const buttonVariants = cva(
         md: [
           'h-[var(--size-size-control-size-control-lg)]', // 32px
           '[--btn-radius:var(--size-border-radius-border-radius-lg)] [--btn-radius-pressed:var(--size-border-radius-border-radius-xl)]',
-          'px-[calc(var(--size-padding-padding-md)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-lg))] gap-[var(--size-size4)]',
+          'px-[calc(var(--size-padding-padding-md)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-lg))] gap-[clamp(var(--size-size4),calc(var(--size-size-control-size-control-lg)_-_2rem),var(--size-size8))]',
           '[font-family:var(--typography-button-m-font)] [font-weight:var(--typography-button-m-weight)]',
           '[font-size:var(--typography-button-m-size)]',
           '[line-height:var(--typography-button-m-line-height)]',
@@ -216,7 +220,7 @@ export const buttonVariants = cva(
         ],
         lg: [
           'h-[var(--size-size-control-size-control-xl)]', // 36px — now a real control-size token (was raw --size-size36)
-          'px-[calc(var(--size-padding-padding-md)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-xl))] gap-[var(--size-size4)]',
+          'px-[calc(var(--size-padding-padding-md)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-xl))] gap-[clamp(var(--size-size4),calc(var(--size-size-control-size-control-xl)_-_2rem),var(--size-size8))]',
           '[font-family:var(--typography-button-m-font)] [font-weight:var(--typography-button-m-weight)]',
           '[font-size:var(--typography-button-m-size)]',
           '[line-height:var(--typography-button-m-line-height)]',
@@ -225,7 +229,7 @@ export const buttonVariants = cva(
         ],
         xl: [
           'h-[var(--size-size-control-size-control-2xl)]', // 40px — matches TextField/Select/Filter's default row height
-          'px-[calc(var(--size-padding-padding-lg)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-2xl))] gap-[var(--size-size8)]',
+          'px-[calc(var(--size-padding-padding-lg)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-2xl))] gap-[clamp(var(--size-size4),calc(var(--size-size-control-size-control-2xl)_-_2rem),var(--size-size8))]',
           '[font-family:var(--typography-button-m-font)] [font-weight:var(--typography-button-m-weight)]',
           '[font-size:var(--typography-button-m-size)]',
           '[line-height:var(--typography-button-m-line-height)]',
@@ -234,7 +238,7 @@ export const buttonVariants = cva(
         ],
         '2xl': [
           'h-[var(--size-size-control-size-control-4xl)]', // 48px — now a real control-size token (was hardcoded 44px)
-          'px-[calc(var(--size-padding-padding-lg)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-4xl))] gap-[var(--size-size8)]',
+          'px-[calc(var(--size-padding-padding-lg)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-4xl))] gap-[clamp(var(--size-size4),calc(var(--size-size-control-size-control-4xl)_-_2rem),var(--size-size8))]',
           '[font-family:var(--typography-button-l-font)] [font-weight:var(--typography-button-l-weight)]',
           '[font-size:var(--typography-button-l-size)]',
           '[line-height:var(--typography-button-l-line-height)]',
@@ -279,7 +283,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-info-bg-info)] [--btn-hover:var(--color-bg-info-bg-info-hover)]',
-          'bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-info)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-info-bg-info-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-info-bg-info-pressed)]',
         ],
@@ -297,7 +301,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-success-bg-success)] [--btn-hover:var(--color-bg-success-bg-success-hover)]',
-          'bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-success)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-success-bg-success-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-success-bg-success-pressed)]',
         ],
@@ -325,8 +329,8 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-warning-bg-warning)] [--btn-hover:var(--color-bg-warning-bg-warning-hover)]',
-          'bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-warning)]',
-          '[[data-theme=dark]_&]:text-[var(--color-text-text-on-dark)]',
+          // text-on-warning: dark ink in light theme, white in dark (#188).
+          'bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-on-warning)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-warning-bg-warning-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-warning-bg-warning-pressed)]',
         ],
@@ -337,7 +341,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-danger-bg-danger)] [--btn-hover:var(--color-bg-danger-bg-danger-hover)]',
-          'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-danger)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-danger-bg-danger-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-danger-bg-danger-pressed)]',
         ],
@@ -354,7 +358,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-neutral-bg-neutral-strong)] [--btn-hover:var(--color-bg-neutral-bg-neutral-strong-hover)]',
-          'bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-neutral-bg-neutral-strong)] text-[var(--color-text-text-on-neutral)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-neutral-bg-neutral-strong-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-neutral-bg-neutral-strong-pressed)]',
         ],
@@ -368,7 +372,7 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-secondary-bg-secondary-strong)] [--btn-hover:var(--color-bg-secondary-bg-secondary-strong-hover)]',
-          'bg-[var(--color-bg-secondary-bg-secondary-strong)] text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-secondary-bg-secondary-strong)] text-[var(--color-text-text-on-secondary)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-secondary-bg-secondary-strong-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-secondary-bg-secondary-strong-pressed)]',
         ],

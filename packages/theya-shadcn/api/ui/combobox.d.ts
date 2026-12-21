@@ -12,6 +12,7 @@ interface ComboboxCommonProps {
     options: ComboboxOption[];
     autoComplete?: string;
     heightSize?: 'md' | 'sm';
+    widthSize?: 'full' | 'fit';
     placeholder?: string;
     emptyMessage?: ReactNode;
     loading?: boolean;

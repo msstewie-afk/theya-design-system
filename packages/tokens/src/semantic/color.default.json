@@ -25,6 +25,30 @@
       "icon-on-dark": {
         "value": "{color.white}"
       },
+      "icon-on-success": {
+        "value": "{color.white}",
+        "comment": "Icon on a filled success surface; pairs with text-on-success."
+      },
+      "icon-on-warning": {
+        "value": "{color.slate.slate-800}",
+        "comment": "Icon on a filled warning surface; pairs with text-on-warning. Dark in light theme: the amber fill takes dark ink, white is ~3:1 (Maria, 20.12.2026)."
+      },
+      "icon-on-danger": {
+        "value": "{color.white}",
+        "comment": "Icon on a filled danger surface; pairs with text-on-danger."
+      },
+      "icon-on-info": {
+        "value": "{color.white}",
+        "comment": "Icon on a filled info surface; pairs with text-on-info."
+      },
+      "icon-on-secondary": {
+        "value": "{color.white}",
+        "comment": "Icon on a filled secondary surface; pairs with text-on-secondary."
+      },
+      "icon-on-neutral": {
+        "value": "{color.white}",
+        "comment": "Icon on the strong neutral fill; pairs with text-on-neutral."
+      },
       "icon-success-on-dark": {
         "value": "{color.green.green-100}"
       },
@@ -81,6 +105,30 @@
       },
       "text-on-dark": {
         "value": "{color.white}"
+      },
+      "text-on-success": {
+        "value": "{color.white}",
+        "comment": "Text on a filled success surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
+      },
+      "text-on-warning": {
+        "value": "{color.yellow.yellow-900}",
+        "comment": "Text on a filled warning surface (filled Button, Badge, Alert, Toast). Dark in light theme — the amber fill takes dark ink, as text-warning did before (white is ~3:1); white in dark theme. Maria, 20.12.2026."
+      },
+      "text-on-danger": {
+        "value": "{color.white}",
+        "comment": "Text on a filled danger surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
+      },
+      "text-on-info": {
+        "value": "{color.white}",
+        "comment": "Text on a filled info surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
+      },
+      "text-on-secondary": {
+        "value": "{color.white}",
+        "comment": "Text on a filled secondary surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
+      },
+      "text-on-neutral": {
+        "value": "{color.white}",
+        "comment": "Text on the strong neutral fill (filled neutral Button, Badge). White by default; a theme with light fills (lime) sets it dark. Maria, 20.12.2026."
       },
       "text-subtle": {
         "value": "{color.slate.slate-600}"

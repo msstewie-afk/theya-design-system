@@ -10,6 +10,7 @@ declare const WIDTH_CLASSES: {
     readonly md: "w-[var(--size-width-width-control-xl)] max-w-full";
     readonly lg: "w-[var(--size-width-width-control-2xl)] max-w-full";
     readonly xl: "w-[var(--size-width-width-control-3xl)] max-w-full";
+    readonly fit: "w-fit max-w-full";
 };
 declare const SelectGroup: import("react").ForwardRefExoticComponent<SelectPrimitive.SelectGroupProps & import("react").RefAttributes<HTMLDivElement>>;
 declare function SelectValue({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Value>): import("react").JSX.Element;
@@ -18,9 +19,10 @@ declare function Select({ heightSize, children, ...props }: React.ComponentProps
 }): import("react").JSX.Element;
 export interface SelectTriggerProps extends React.ComponentProps<typeof SelectPrimitive.Trigger> {
     widthSize?: keyof typeof WIDTH_CLASSES;
+    fitOptions?: React.ReactNode[];
     error?: boolean;
 }
-declare function SelectTrigger({ className, widthSize, error, children, ...props }: SelectTriggerProps): import("react").JSX.Element;
+declare function SelectTrigger({ className, widthSize, fitOptions, error, children, ...props }: SelectTriggerProps): import("react").JSX.Element;
 declare function SelectContent({ className, children, position, sideOffset, ...props }: React.ComponentProps<typeof SelectPrimitive.Content>): import("react").JSX.Element;
 declare function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>): import("react").JSX.Element;
 export interface SelectItemProps extends React.ComponentProps<typeof SelectPrimitive.Item> {

@@ -433,3 +433,40 @@ export const Playground: StoryObj<PlaygroundArgs> = {
     </Field>
   ),
 };
+
+const COUNTRIES = [
+  { value: 'bg', label: 'Bulgaria' },
+  { value: 'ge', label: 'Georgia' },
+  { value: 'de', label: 'Germany' },
+  { value: 'gb', label: 'United Kingdom' },
+  { value: 'ba', label: 'Bosnia and Herzegovina' },
+];
+
+/**
+ * `widthSize="fit"` (single mode): the field is as wide as the longest option
+ * label or the placeholder, plus the field chrome. The labels sit invisibly in
+ * the input's grid cell, so the width does not change as the value does.
+ */
+export const FitWidth: Story = {
+  name: 'Fit width',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(['md', 'sm'] as const).map((size) => (
+        <Field key={size}>
+          <Label htmlFor={`fit-country-${size}`}>Country ({size})</Label>
+          <Combobox options={COUNTRIES} placeholder="Country" heightSize={size} widthSize="fit" defaultValue="ba" id={`fit-country-${size}`} />
+        </Field>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    for (const size of ['md', 'sm']) {
+      const input = canvasElement.querySelector<HTMLInputElement>(`#fit-country-${size}`)!;
+      await expect(input.value).toBe('Bosnia and Herzegovina');
+      // The longest label fits: the input does not scroll its text.
+      await expect(input.scrollWidth).toBeLessThanOrEqual(input.clientWidth);
+      await expect(input.closest('[class*="w-fit"]')!.getBoundingClientRect().width).toBeLessThan(320);
+    }
+  }),
+};

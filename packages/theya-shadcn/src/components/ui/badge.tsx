@@ -17,7 +17,7 @@ export type BadgeAppearance = 'tonal' | 'filled';
 
 /**
  * 'sm' (default) is the original, only size Badge had. 'md' matches
- * Chip's own `size="lg"` step for height and icon (h-8, size-4), but
+ * Chip's own `size="lg"` step for height (h-8) with 14px icons, but
  * uses text-body-m (14px) instead of Chip's text-body-s (12px) —
  * Мария's call, a bigger type step for Badge's own bigger size. Named
  * 'md' here, not 'lg', since Badge only has two sizes and 'md' reads
@@ -35,13 +35,16 @@ const TONAL_CLASS: Record<BadgeTone, string> = {
   info: 'bg-[var(--color-bg-info-bg-info-subtle)] text-[var(--color-text-text-info-on-tonal)] border-transparent',
 };
 
-// h-8 / size-4 icon copied 1:1 from Chip's size="lg" (see chip.tsx);
+// h-8 height copied from Chip's size="lg" (see chip.tsx);
 // text bumped to text-body-m (14px) rather than Chip's own text-body-s
 // (12px) — Мария's call, Badge's md reads the same height as Chip's lg
 // but with the larger of the two type steps.
+// Icons (issue #166): drawing ≈ the label's cap height — sm 12px, md 14px (a
+// 16px icon drew ~2px over the 15px label's caps); -mt-px raises the icon
+// 0.5px so its middle sits on the caps' middle, not the line box's.
 const SIZE_CLASS: Record<BadgeSize, string> = {
-  sm: 'h-[1.3125rem] gap-1 px-2 text-body-xs [&_svg]:size-3',
-  md: 'h-8 gap-2 px-3 text-body-m [&_svg]:size-4',
+  sm: 'h-[1.3125rem] gap-1 px-2 text-body-xs [&_svg]:size-3 [&>svg]:-mt-px',
+  md: 'h-8 gap-2 px-3 text-body-m [&_svg]:size-3.5 [&>svg]:-mt-px',
 };
 
 export interface BadgeProps extends React.ComponentProps<'span'> {

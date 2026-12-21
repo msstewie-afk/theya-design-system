@@ -299,7 +299,18 @@ const TIGHT_KINDS = new Set<DataGridCellKind>(['text', 'mono', 'primary', 'statu
 const EDITABLE_KINDS = new Set<DataGridCellKind>(['input', 'textarea', 'number', 'select', 'combobox', 'autocomplete', 'tags', 'date-range', 'switch', 'slider']);
 const OVERFLOW_VISIBLE = new Set<DataGridCellKind>(['custom', ...EDITABLE_KINDS, 'selector', 'menu']);
 
-/** The box every kind sits in: one row tall, content centred. Heights come from variables DataGrid declares. */
+// Kinds whose content is one object (a checkbox, a badge, a field, a button)
+// centre it on the row's first text line, so in a two-line row it sits on the
+// primary cell's title line, not in the middle (issue #164).
+const LINE_CENTRED = new Set<DataGridCellKind>(['status', 'badge', 'usage', 'sparkline', 'selector', 'menu', ...EDITABLE_KINDS]);
+
+/**
+ * The box every kind sits in. Inside a table every cell is the row's height and
+ * starts at the row's first text line: table.css sets --dt-cell-h (the row's
+ * height) and --dt-pt (where its first line starts) per row. `custom` keeps
+ * the old centring — its content is unknown. On its own (no grid variables) a
+ * cell is as tall as its content.
+ */
 function CellBox({
   kind,
   lines,
@@ -314,14 +325,17 @@ function CellBox({
   children: ReactNode;
 }) {
   // Only a grid declares the row variables; a cell on its own is as tall as its content.
-  const height = lines === 2 ? 'var(--dt-row-h-2)' : 'var(--dt-row-h)';
+  // In a table the row's own height (table.css: --dt-cell-h, the same for every cell of the row).
+  const height = lines === 2 ? 'var(--dt-cell-h, var(--dt-row-h-2))' : 'var(--dt-cell-h, var(--dt-row-h))';
   return (
     <div
       data-kind={kind}
       data-lines={lines}
       className={cn(
-        'relative flex min-w-0 items-center',
-        kind === 'menu' ? 'px-2' : 'px-4',
+        'relative flex min-w-0',
+        kind === 'custom' ? 'items-center' : 'items-start py-[var(--dt-pt,0px)]',
+        // Checkbox column: 20px each side of the box (issue #164).
+        kind === 'menu' ? 'px-2' : kind === 'selector' ? 'px-5' : 'px-4',
         !OVERFLOW_VISIBLE.has(kind) && !grow && 'overflow-hidden',
         // Min height lives in classes so the 44px touch floor on small screens can override it.
         lines === 2 ? 'min-h-[var(--dt-row-h-2)]' : 'min-h-[var(--dt-row-h)]',
@@ -345,7 +359,8 @@ function boxLines(p: DataGridCellProps): 1 | 2 {
 function TextStack({ value, mono, muted, strong, secondary, secondaryMono, below }: { value: ReactNode; mono?: boolean; muted?: boolean; strong?: boolean; secondary?: ReactNode; secondaryMono?: boolean; below?: ReactNode }) {
   return (
     // 2 px between title and description (Maria's half step), 4 px before extra lines.
-    <div className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
+    // data-stack: a title + description row; table.css starts that row's first line higher (issue #164).
+    <div data-stack={secondary ? 2 : 1} className="flex min-w-0 flex-1 flex-col justify-center gap-0.5">
       <TruncatedText className={cn('text-body-m', strong && 'font-medium', mono && 'font-mono', muted ? 'text-[var(--color-text-text-subtler)]' : 'text-[var(--color-text-text)]')}>{value}</TruncatedText>
       {secondary && (
         <TruncatedText className={cn('text-body-s font-normal text-[var(--color-text-text-subtler)]', secondaryMono && 'font-mono')}>{secondary}</TruncatedText>
@@ -354,6 +369,12 @@ function TextStack({ value, mono, muted, strong, secondary, secondaryMono, below
     </div>
   );
 }
+
+// A compact two-line row (48px) has 5px above its title line: a 32px md badge
+// centred on that line would cross the row's edge, so a default-size badge
+// takes sm's geometry in compact density.
+const COMPACT_BADGE =
+  '[[data-density=compact]_&]:h-[1.3125rem] [[data-density=compact]_&]:gap-1 [[data-density=compact]_&]:px-2 [[data-density=compact]_&]:text-body-xs [[data-density=compact]_&_svg]:size-3';
 
 const BADGE_RANK: Record<string, number> = { danger: 0, warning: 1, info: 2, neutral: 3, primary: 3, secondary: 4, success: 5 };
 
@@ -390,35 +411,36 @@ function BadgeList({ badges, size, collapsedLabel }: { badges: BadgeCellBadge[];
     return () => ro.disconnect();
   }, [sorted.length]);
 
-  const sz = size ?? 'sm';
+  const sz = size ?? 'md';
+  const compact = size ? undefined : COMPACT_BADGE;
   const hidden = sorted.length - fit;
   return (
     <div ref={box} className="relative flex min-w-0 flex-1 items-center gap-1 overflow-hidden">
       <div ref={twin} aria-hidden="true" className="invisible absolute flex gap-1 whitespace-nowrap">
         {sorted.map((b, i) => (
-          <Badge key={i} size={sz} tone={b.tone}>
+          <Badge key={i} size={sz} tone={b.tone} className={compact}>
             {b.label}
           </Badge>
         ))}
         {sorted.slice(1).map((_, k) => (
-          <Badge key={`more-${k}`} size={sz} tone={sorted[sorted.length - (k + 1)]?.tone}>
+          <Badge key={`more-${k}`} size={sz} tone={sorted[sorted.length - (k + 1)]?.tone} className={compact}>
             {t.common.more(k + 1)}
           </Badge>
         ))}
       </div>
       {fit === 0 ? (
-        <Badge size={sz} tone={sorted[0]?.tone}>
+        <Badge size={sz} tone={sorted[0]?.tone} className={compact}>
           {sorted.length} {collapsedLabel ?? t.dataGridText.badges}
         </Badge>
       ) : (
         <>
           {sorted.slice(0, fit).map((b, i) => (
-            <Badge key={i} size={sz} tone={b.tone} className="shrink-0">
+            <Badge key={i} size={sz} tone={b.tone} className={cn('shrink-0', compact)}>
               {b.label}
             </Badge>
           ))}
           {hidden > 0 && (
-            <Badge size={sz} tone={sorted[fit]?.tone} className="shrink-0">
+            <Badge size={sz} tone={sorted[fit]?.tone} className={cn('shrink-0', compact)}>
               {t.common.more(hidden)}
             </Badge>
           )}
@@ -567,16 +589,27 @@ export function DataGridCell(props: DataGridCellProps) {
   }
 
   const p = props as DataGridCellValueProps;
+  const grow = p.grow || kind === 'textarea' || ('invalid' in p && Boolean(p.invalid) && Boolean(p.errorMessage));
   return (
-    <CellBox kind={kind} lines={lines} grow={p.grow || kind === 'textarea' || ('invalid' in p && Boolean(p.invalid) && Boolean(p.errorMessage))}>
-      <CellContent {...p} />
+    <CellBox kind={kind} lines={lines} grow={grow}>
+      {LINE_CENTRED.has(kind) && !grow ? (
+        // One text line tall; taller content (a 32px badge or field) overflows it evenly, centred on the line.
+        <div className="flex h-[var(--dt-line,auto)] min-w-0 flex-1 items-center">
+          <CellContent {...p} />
+        </div>
+      ) : (
+        <CellContent {...p} />
+      )}
     </CellBox>
   );
 }
 
 function reveal(on?: boolean) {
   return on
-    ? 'md:opacity-0 md:group-hover/row:opacity-100 md:focus-within:opacity-100 md:has-[[data-state=open]]:opacity-100 md:group-has-[[data-state=open]]/row:opacity-100'
+    ? // Keyboard focus only (has-[:focus-visible]): after a mouse-opened menu
+      // closes, Radix puts focus back on the trigger, and focus-within kept it
+      // shown until the next click (issue #164).
+      'md:opacity-0 md:group-hover/row:opacity-100 md:has-[:focus-visible]:opacity-100 md:has-[[data-state=open]]:opacity-100 md:group-has-[[data-state=open]]/row:opacity-100'
     : undefined;
 }
 
@@ -617,7 +650,8 @@ function CellContent(p: DataGridCellValueProps) {
       const q = p as BadgeCellProps;
       if (q.badges) return <BadgeList badges={q.badges} size={q.size} collapsedLabel={q.collapsedLabel} />;
       return (
-        <Badge size={q.size ?? 'sm'} tone={q.tone}>
+        // md by default: the badge's 15px label matches the row text (issue #164).
+        <Badge size={q.size ?? 'md'} tone={q.tone} className={q.size ? undefined : COMPACT_BADGE}>
           {q.label}
         </Badge>
       );

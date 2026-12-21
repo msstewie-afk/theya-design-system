@@ -6,7 +6,7 @@
     "icon-lost",
     "checked-same"
   ],
-  "date": "2026-12-16",
+  "date": "2026-12-20",
   "components": {
     "AccessTokens": {
       "stories": 3,
@@ -209,7 +209,7 @@
       "findings": []
     },
     "Chip": {
-      "stories": 19,
+      "stories": 20,
       "errors": 0,
       "findings": []
     },
@@ -284,7 +284,7 @@
       "findings": []
     },
     "DataGrid": {
-      "stories": 7,
+      "stories": 13,
       "errors": 0,
       "findings": []
     },
@@ -294,7 +294,7 @@
       "findings": []
     },
     "DataGridToolbar": {
-      "stories": 5,
+      "stories": 6,
       "errors": 0,
       "findings": []
     },
@@ -340,6 +340,11 @@
     },
     "DiffViewer": {
       "stories": 11,
+      "errors": 0,
+      "findings": []
+    },
+    "DivergingBarChart": {
+      "stories": 3,
       "errors": 0,
       "findings": []
     },
@@ -544,7 +549,7 @@
       "findings": []
     },
     "LineChart": {
-      "stories": 8,
+      "stories": 9,
       "errors": 0,
       "findings": []
     },
@@ -914,7 +919,7 @@
       "findings": []
     },
     "Sidebar": {
-      "stories": 4,
+      "stories": 6,
       "errors": 0,
       "findings": []
     },
@@ -995,6 +1000,11 @@
     },
     "StatusDot": {
       "stories": 5,
+      "errors": 0,
+      "findings": []
+    },
+    "StatusStrip": {
+      "stories": 2,
       "errors": 0,
       "findings": []
     },
@@ -1134,7 +1144,7 @@
       "findings": []
     },
     "ToggleGroup": {
-      "stories": 4,
+      "stories": 5,
       "errors": 0,
       "findings": []
     },

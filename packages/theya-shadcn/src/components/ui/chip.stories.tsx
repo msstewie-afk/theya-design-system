@@ -2,12 +2,14 @@ import * as React from 'react';
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
-import { Check, HelpCircle } from 'iconoir-react';
+import { Check, HelpCircle, StarSolid, Star } from 'iconoir-react';
 import { Chip, ChipRemove } from './chip';
+import { Button } from './button';
 import { StatusDot } from './status-dot';
 import { TruncatedText } from './truncated-text';
 import { chipGuidelines } from './chip.guidelines';
 import { testOnly } from '../../lib/test-only';
+import { iconLineOffset, iconBox } from '../../test/icon-line';
 
 /**
  * Chip — a compact pill for one value that can be selected and/or removed.
@@ -435,4 +437,72 @@ export const LongLabelCut: Story = {
       </Chip>
     </div>
   ),
+};
+
+/**
+ * A leading icon at every size: sized per size (sm 12px, md 12px, lg 13px) and
+ * its drawing centred on the label's cap middle, within half a pixel.
+ */
+export const IconSizes: Story = {
+  name: 'Icon sizes',
+  args: { interactive: false },
+  parameters: { controls: { exclude: ['size', 'interactive', 'icon', 'children'] } },
+  render: (args) => (
+    <div className="flex flex-wrap items-center gap-1">
+      {(['sm', 'md', 'lg'] as const).map((size) => (
+        <span key={size} className="contents">
+          <Chip {...args} size={size} tone="warning" icon={<StarSolid />} data-testid={`star-${size}`}>
+            VIP
+          </Chip>
+          <Chip {...args} size={size} tone="success" icon={<Check />} data-testid={`check-${size}`}>
+            Verified
+          </Chip>
+          <Chip {...args} size={size} icon={<Star />} data-testid={`outline-${size}`}>
+            Featured
+          </Chip>
+        </span>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    for (const el of canvasElement.querySelectorAll('[data-testid]')) {
+      console.log('[icon-line]', el.getAttribute('data-testid'), iconBox(el), iconLineOffset(el));
+      await expect(Math.abs(iconLineOffset(el))).toBeLessThanOrEqual(0.5);
+    }
+  }),
+};
+
+/**
+ * Chip and Button both follow `data-density` (issue #165): in every density the
+ * md button and the lg chips share one height, so a filter row with an action
+ * stays in line.
+ */
+export const WithButtonInDensities: Story = {
+  name: 'Next to a button, every density',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-col gap-4">
+      {(['compact', 'default', 'comfortable'] as const).map((density) => (
+        <div key={density} data-density={density} data-testid={density} className="flex flex-wrap items-center gap-2">
+          <span className="w-28 font-body text-body-s text-[var(--color-text-text-subtler)]">{density}</span>
+          <Chip size="lg" defaultPressed>All</Chip>
+          <Chip size="lg">Active</Chip>
+          <Chip size="lg">Suspended</Chip>
+          <Button size="md" appearance="outlined" tone="secondary">
+            Export
+          </Button>
+        </div>
+      ))}
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const expected = { compact: 28, default: 32, comfortable: 36 } as const;
+    for (const density of ['compact', 'default', 'comfortable'] as const) {
+      const row = canvasElement.querySelector<HTMLElement>(`[data-testid=${density}]`)!;
+      const chip = row.querySelector<HTMLElement>('[data-slot=chip]') ?? (row.children[1] as HTMLElement);
+      const button = row.querySelector<HTMLElement>('button[data-slot=button]') ?? (row.lastElementChild as HTMLElement);
+      await expect(Math.round(chip.getBoundingClientRect().height)).toBe(expected[density]);
+      await expect(Math.round(button.getBoundingClientRect().height)).toBe(expected[density]);
+    }
+  }),
 };

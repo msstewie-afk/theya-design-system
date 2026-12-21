@@ -225,11 +225,13 @@ export const Checkbox = forwardRef<ElementRef<typeof CheckboxPrimitive.Root>, Ch
           )}
         >
           {resolvedChecked === 'indeterminate' ? (
-            <Minus width={iconSize} height={iconSize} aria-hidden="true" />
+            // strokeWidth 2.25 (Iconoir default 1.5 ≈ 1px at 16px read too thin on the filled box, issue #168).
+            <Minus width={iconSize} height={iconSize} strokeWidth={2.25} aria-hidden="true" />
           ) : (
             <Check
               width={iconSize}
               height={iconSize}
+              strokeWidth={2.25}
               aria-hidden="true"
               className={cn(
                 // Iconoir's tick path ("M5 13L9 17L19 7") is ~19.8 units long: a 20-unit dash

@@ -254,6 +254,8 @@ export declare const en: {
         clearSelection: string;
         bulkActions: string;
         moreActions: string;
+        rowsPerPage: string;
+        range: (from: number, to: number, total: number) => string;
     };
     activityHistory: {
         title: string;
@@ -834,6 +836,16 @@ export declare const en: {
         away: (distance: string) => string;
         cluster: (n: number) => string;
     };
+    divergingBarChart: {
+        period: string;
+        summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => string;
+    };
+    statusStrip: {
+        ok: string;
+        failed: (n: number) => string;
+        none: string;
+        summary: (failed: number, total: number) => string;
+    };
     bulletChart: {
         value: (value: string, max: string) => string;
         target: (target: string) => string;
@@ -878,6 +890,7 @@ export declare const en: {
         openFor: (label: string) => string;
         invalidHex: string;
         invalidNumber: (min: number, max: number) => string;
+        fieldError: (field: string, message: string) => string;
         area: string;
         areaValue: (s: number, v: number) => string;
         changePhoto: string;
@@ -1149,6 +1162,8 @@ export declare const enLocale: {
             clearSelection: string;
             bulkActions: string;
             moreActions: string;
+            rowsPerPage: string;
+            range: (from: number, to: number, total: number) => string;
         };
         activityHistory: {
             title: string;
@@ -1729,6 +1744,16 @@ export declare const enLocale: {
             away: (distance: string) => string;
             cluster: (n: number) => string;
         };
+        divergingBarChart: {
+            period: string;
+            summary: (up: string, upTotal: string, down: string, downTotal: string, n: number) => string;
+        };
+        statusStrip: {
+            ok: string;
+            failed: (n: number) => string;
+            none: string;
+            summary: (failed: number, total: number) => string;
+        };
         bulletChart: {
             value: (value: string, max: string) => string;
             target: (target: string) => string;
@@ -1773,6 +1798,7 @@ export declare const enLocale: {
             openFor: (label: string) => string;
             invalidHex: string;
             invalidNumber: (min: number, max: number) => string;
+            fieldError: (field: string, message: string) => string;
             area: string;
             areaValue: (s: number, v: number) => string;
             changePhoto: string;

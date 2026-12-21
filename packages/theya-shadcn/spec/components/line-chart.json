@@ -205,6 +205,10 @@
       {
         "name": "EndLabelsNoAxis",
         "id": "charts-linechart--end-labels-no-axis"
+      },
+      {
+        "name": "ReferenceSeries",
+        "id": "charts-linechart--reference-series"
       }
     ]
   }
