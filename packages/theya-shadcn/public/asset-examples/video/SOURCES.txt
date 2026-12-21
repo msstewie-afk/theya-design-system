@@ -1,3 +1,4 @@
 silk-slow-zoom.mp4, silk-slow-zoom-poster.jpg — made in-repo with ffmpeg (a slow zoom) from backgrounds/cream-silk-ribbons.webp; see backgrounds/SOURCES.txt for the picture's source.
 silk-slow-zoom-{slate,teal}.mp4 and -poster.jpg — the same film recolored per theme with scripts/recolor-silk-film.py (LAB: shading kept, hue and chroma set).
 silk-slow-zoom-{blue,violet,lime,orange}.mp4 and -poster.jpg — the same slow zoom rendered from backgrounds/silk-ribbons-<tone>.webp with scripts/silk-film-from-still.py.
+lime/<name>.mp4 and -poster.jpg — Maria's lime stills (asset-examples/lime) set in slow motion (zoom, drift or a small turn; 6 s, 30 fps, 1280x548) by scripts/lime-films.py, 21.12.2026.

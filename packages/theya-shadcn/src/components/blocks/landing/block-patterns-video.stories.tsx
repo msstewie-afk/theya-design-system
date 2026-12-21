@@ -7,6 +7,7 @@ import { Button } from '../../ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '../../ui/dialog';
 import { DeviceFrame } from './device-frame';
 import { Block, SectionHead } from './feature-shared';
+import { demoFilm } from './demo-data';
 
 /**
  * Video blocks: the familiar schemes from Awwwards Elements 2026 (13 video
@@ -30,7 +31,8 @@ const oneSection: Story['play'] = async ({ canvasElement }) => {
 };
 
 
-const film = (tone: string) => ({ src: `asset-examples/video/silk-slow-zoom-${tone}.mp4`, poster: `asset-examples/video/silk-slow-zoom-${tone}-poster.jpg` });
+// The silk film in a tone, or lime's own film in lime (demoFilm).
+const film = (tone: string, brand?: unknown) => demoFilm(brand, tone);
 const rounded = 'rounded-[var(--size-border-radius-border-radius-5xl)]';
 
 /** The round play mark on a poster: a real button, named with the film and its length. */
@@ -50,9 +52,9 @@ function PlayMark({ size = 'lg' }: { size?: 'md' | 'lg' }) {
  */
 export const PosterAndPlay: Story = {
   name: '1 · Poster and play',
-  render: function Render() {
+  render: function Render(_args, { globals }) {
     const [playing, setPlaying] = useState(false);
-    const { src, poster } = film('blue');
+    const { src, poster } = film('blue', globals.brand);
     return (
       <Block>
         {(id) => (
@@ -102,7 +104,7 @@ const LIBRARY = [
  */
 export const Library: Story = {
   name: '2 · Video library',
-  render: function Render() {
+  render: function Render(_args, { globals }) {
     const [open, setOpen] = useState<(typeof LIBRARY)[number]>();
     // The dialog opens without a Trigger, so it hands focus back to the card that opened it.
     const opener = useRef<HTMLButtonElement | null>(null);
@@ -116,7 +118,7 @@ export const Library: Story = {
                 <li key={v.id}>
                   <button type="button" onClick={(e) => ((opener.current = e.currentTarget), setOpen(v))} className="group flex w-full cursor-pointer flex-col gap-3 border-0 bg-transparent p-0 text-start">
                     <span className={cn('relative grid aspect-video w-full place-items-center overflow-hidden', 'rounded-[var(--size-border-radius-border-radius-3xl)]')}>
-                      <img src={film(v.tone).poster} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
+                      <img src={film(v.tone, globals.brand).poster} alt="" loading="lazy" className="absolute inset-0 size-full object-cover" />
                       <span className="relative">
                         <PlayMark size="md" />
                       </span>
@@ -134,7 +136,7 @@ export const Library: Story = {
                   <DialogDescription>{open?.length}</DialogDescription>
                 </DialogHeader>
                 {open && (
-                  <video src={film(open.tone).src} poster={film(open.tone).poster} controls playsInline className="aspect-video w-full rounded-[var(--size-border-radius-border-radius-xl)] object-cover" />
+                  <video src={film(open.tone, globals.brand).src} poster={film(open.tone, globals.brand).poster} controls playsInline className="aspect-video w-full rounded-[var(--size-border-radius-border-radius-xl)] object-cover" />
                 )}
               </DialogContent>
             </Dialog>
@@ -164,7 +166,7 @@ export const Library: Story = {
  */
 export const InADevice: Story = {
   name: '3 · Video in a device',
-  render: function Render() {
+  render: function Render(_args, { globals }) {
     const ref = useRef<HTMLVideoElement>(null);
     const [playing, setPlaying] = useState(false);
     useEffect(() => {
@@ -180,7 +182,7 @@ export const InADevice: Story = {
         setPlaying(false);
       }
     };
-    const { src, poster } = film('violet');
+    const { src, poster } = film('violet', globals.brand);
     return (
       <Block>
         {(id) => (

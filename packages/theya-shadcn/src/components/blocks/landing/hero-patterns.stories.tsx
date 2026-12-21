@@ -15,7 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { MegaMenu } from '../navigation/mega-menu';
 import { AmbientBlobs } from './ambient-blobs';
-import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoProductLogo } from './demo-data';
+import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoProductLogo, demoFilm } from './demo-data';
 import { DeviceFrame } from './device-frame';
 import { Hero, HeroAccent } from './hero';
 import { ImageGround, type ImageGroundStep } from './image-ground';
@@ -622,7 +622,8 @@ export const BigType: Story = {
     // The cream film suits ochre and ash; the other themes get a light
     // recolor in their own tone (scripts/recolor-silk-film.py).
     const tone = FILM_TONE[String(globals.brand ?? '')];
-    const film = `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
+    // Lime has its own film (demoFilm); the path without the extension, as below.
+    const film = globals.brand === 'lime' ? demoFilm('lime', 'lime').src.replace(/\.mp4$/, '') : `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
     // ?v=2: the tone files were replaced under the same names; skip stale caches.
     return (
     <Page>

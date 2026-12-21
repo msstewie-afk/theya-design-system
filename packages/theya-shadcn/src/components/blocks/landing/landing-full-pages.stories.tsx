@@ -14,6 +14,7 @@ import { MediaStage } from './media-stage';
 import { HorizontalScroll, ScrollHighlight } from './scroll-effects';
 import { TeamGrid } from './team-grid';
 import { Wordmark } from './wordmark';
+import { demoFilm } from './demo-data';
 
 /**
  * The two whole pages of the Awwwards 2026 atlas (ld-02; project doc
@@ -225,7 +226,7 @@ const LAMPS = [
  */
 export const Presentational: Story = {
   name: 'Presentational · Halden',
-  render: () => (
+  render: (_args, { globals }) => (
     <div data-theme="dark" className="bg-[var(--color-bg-surface-bg-surface-sunken)] text-[var(--color-text-text)] [color-scheme:dark]">
       <a href="#halden-main" className="sr-only focus:not-sr-only focus:absolute focus:start-4 focus:top-4 focus:z-10">
         Skip to content
@@ -261,7 +262,7 @@ export const Presentational: Story = {
 
         <section aria-label="The workshop" id="halden-workshop">
           <MediaStage
-            video={{ src: 'asset-examples/video/silk-slow-zoom.mp4', poster: 'asset-examples/video/silk-slow-zoom-poster.jpg' }}
+            video={demoFilm(globals.brand)}
             caption="Every shade is cut, pleated and glued at one table."
           />
         </section>
