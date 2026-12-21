@@ -456,6 +456,14 @@ for (const profile of profiles) {
     // sample mark). Emitted as --<profile>-<name>; `own.contrast` lists their
     // text pairs [fg, bg, floor], each a var name or a Theya color token.
     for (const [key, value] of Object.entries(profile[mode]?.vars ?? {})) out.set(`--${profile.name}-${key}`, String(value).toLowerCase());
+    // Component variables (`componentVars`): a component's own local custom
+    // properties, read with today's look as the fallback (agent 2's Switch,
+    // #205/#210: --switch-thumb-on, --switch-track-off, …). Emitted as named,
+    // on the brand selector; not tokens and not in the contract.
+    for (const [key, value] of Object.entries(profile[mode]?.componentVars ?? {})) {
+      if (!/^--(switch)-[a-z-]+$/.test(key)) problems.push(`${profile.name} (${mode}): componentVars key ${key} — a known component's --<component>-<name>`);
+      else out.set(key, String(value).toLowerCase());
+    }
     for (const [fgKey, bgKey, floor] of profile.vars?.contrast ?? []) {
       const pick = (k) => out.get(`--${profile.name}-${k}`) ?? resolve(out.get(`--color-${k}`) ?? built.get(`--color-${k}`));
       const [fg, bg] = [pick(fgKey), pick(bgKey)];

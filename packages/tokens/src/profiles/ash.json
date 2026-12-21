@@ -98,6 +98,10 @@
       "bar-hint": "#bdac97",
       "band": "#2b2620",
       "sample": "#ff9e8a"
+    },
+    "componentVars": {
+      "--switch-thumb-on": "#736e69",
+      "--switch-check": "#fff"
     }
   },
   "vars": {
