@@ -437,6 +437,10 @@
       {
         "name": "DensityPerGrid",
         "id": "data-datagrid--density-per-grid"
+      },
+      {
+        "name": "ControlledPagination",
+        "id": "data-datagrid--controlled-pagination"
       }
     ]
   }
