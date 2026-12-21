@@ -122,6 +122,7 @@
   /* ---------- Headings ---------- */
   .prose :where(h1, h2, h3, h4, h5, h6):not(:where(.not-prose, .not-prose *)) {
     font-family: var(--font-heading);
+    font-stretch: var(--theya-heading-stretch, normal);
     color: var(--color-text-text);
     letter-spacing: 0;
     text-wrap: balance;

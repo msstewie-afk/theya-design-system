@@ -18,6 +18,7 @@
  *      "accept"?: ["light: bg-primary-bg-primary on bg-surface-bg-surface-base", "primary hue vs success"],
  *      "font"?: "Manrope",              // replaces Theya's typeface (must be in fonts/fonts.css)
  *      "headingFont"?: "Playfair Display",   // headings, display and eyebrow (a stack in HEADING_STACKS)
+ *      "headingStretch"?: "75%",              // font-stretch of the heading face (variable width axis)
  *      "shadow"?: { "hue"?: 60, "chroma"?: 1 },  // re-hue the light shadow tint (hue default: neutral.hue)
  *      "typography"?: { "display-display-s-letter-spacing": "0.4px" },  // typography tokens, after the fonts
  *      "radius"?: { "scale": 1.5, "button": "max", "field": "3xl" },
@@ -336,11 +337,15 @@ const PAIRS = [
 
 /** Heading typefaces a theme can name in `headingFont`, with their fallbacks. */
 // Weight range of each heading face as loaded in fonts/fonts.css.
-const HEADING_WEIGHTS = { 'EB Garamond': [400, 800], 'Playfair Display': [400, 900], 'Bona Nova': [400, 700] };
+// Anybody's Cyrillic partners are loaded at 600 (Fira, iris) and 600–800 (Unbounded, lime): Maria 19.12.
+const HEADING_WEIGHTS = { 'EB Garamond': [400, 800], 'Playfair Display': [400, 900], 'Bona Nova': [400, 700], 'Anybody Condensed': [600, 600], 'Anybody Expanded': [600, 800] };
 const HEADING_STACKS = {
   'EB Garamond': "'EB Garamond', ui-serif, Georgia, 'Times New Roman', serif",
   'Playfair Display': "'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif",
   'Bona Nova': "'Bona Nova', ui-serif, Georgia, 'Times New Roman', serif",
+  // Anybody has no Cyrillic: the next face in the stack sets it, at a width close to Anybody's.
+  'Anybody Condensed': "'Anybody', 'Fira Sans Extra Condensed', ui-sans-serif, system-ui, sans-serif",
+  'Anybody Expanded': "'Anybody', 'Unbounded', ui-sans-serif, system-ui, sans-serif",
 };
 
 const exported = [];
@@ -566,6 +571,20 @@ for (const profile of profiles) {
         }
       }
     }
+  }
+  // `headingStretch`: the width of the heading face, for a variable face with
+  // a width axis (Anybody: "75%" condensed, "130%" expanded). Emitted as
+  // --theme-heading-stretch; .font-heading, the eyebrow and prose headings
+  // read it (default normal).
+  if (profile.headingStretch) {
+    if (!/^\d{2,3}%$/.test(profile.headingStretch)) problems.push(`${profile.name}: headingStretch must be a percentage like "75%"`);
+    else shared.set('--theme-heading-stretch', profile.headingStretch);
+  }
+  // `headingStretchMobile`: the width under 640px. A wide face (lime 130%)
+  // pushed the header and long words past a 360px screen.
+  if (profile.headingStretchMobile) {
+    if (!/^\d{2,3}%$/.test(profile.headingStretchMobile)) problems.push(`${profile.name}: headingStretchMobile must be a percentage like "110%"`);
+    else shared.set('--theme-heading-stretch-mobile', profile.headingStretchMobile);
   }
   // `typography`: a theme's own values for typography tokens, keyed by the
   // name after --typography- ("display-display-s-letter-spacing": "0.4px").
