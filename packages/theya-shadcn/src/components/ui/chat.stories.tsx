@@ -60,15 +60,18 @@ const nowLabel = () => new Date().toLocaleTimeString([], { hour: 'numeric', minu
  * only; keep the messages in state and append on PromptArea's `onSubmit`.
  */
 export const Default: Story = {
-  render: function ChatDemo() {
+  render: function ChatDemo(_args, context) {
+    // parameters.demoTime: a fixed clock for tests, so a visual snapshot
+    // doesn't carry the wall-clock time of the run (#216).
+    const clock = (context?.parameters?.demoTime as string | undefined) ?? null;
     const [messages, setMessages] = useState<DemoMessage[]>(SEED);
     const send = (text: string) => {
       const id = Date.now();
-      setMessages((m) => [...m, { id, variant: 'sent', text, time: nowLabel() }]);
+      setMessages((m) => [...m, { id, variant: 'sent', text, time: clock ?? nowLabel() }]);
       window.setTimeout(() => {
         setMessages((m) => [
           ...m,
-          { id: id + 1, variant: 'received', text: 'This is a demo reply — connect onSubmit to your backend for real answers.', time: nowLabel() },
+          { id: id + 1, variant: 'received', text: 'This is a demo reply — connect onSubmit to your backend for real answers.', time: clock ?? nowLabel() },
         ]);
       }, 600);
     };
@@ -148,6 +151,7 @@ export const TestInteractions: Story = {
   ...Default,
   name: 'Test: interactions',
   tags: ['!autodocs'],
+  parameters: { demoTime: '9:35 AM' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const log = canvas.getByRole('log');
@@ -159,5 +163,9 @@ export const TestInteractions: Story = {
     await userEvent.keyboard('Can I add a second photographer?{Enter}');
     await expect(await within(log).findByText('Can I add a second photographer?')).toBeVisible();
     await expect(canvas.getByRole('textbox')).toHaveValue('');
+    // Wait for the canned reply (600 ms timer): the visual snapshot is taken
+    // after play, and used to race it — reply on screen in some runs, not in
+    // others (#216).
+    await expect(await within(log).findByText(/This is a demo reply/)).toBeVisible();
   },
 };
