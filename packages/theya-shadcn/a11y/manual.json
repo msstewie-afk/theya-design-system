@@ -1407,8 +1407,8 @@
       "1.4.12": {"result": "pass", "date": "2026-12-01", "by": "agent 3 (a11y)", "note": "Checked in Playwright 01.12 with the criterion's spacing on Ranges and types: the field trigger cuts \"Watermarked\" and the full name opens on keyboard focus of the trigger and on hover. A field name comes from the consumer's schema, i.e. data, so ellipsis + tooltip is Мария's 2026-11-01 rule."}
     },
     "Radio": {
-      "2.4.6": {"result": "pass", "date": "2026-12-01", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-22: The diff only adds a shadow class (radio.tsx:55). There is still no built-in text, and the missing-name dev warning is still in place (:40)."},
-      "1.3.2": {"result": "pass", "date": "2026-12-01", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-26: The diff only adds shadow-track to the circle's classes (radio.tsx:55). The DOM order is unchanged: circle, then label text, then description (:91-104)."}
+      "2.4.6": {"result": "pass", "date": "2026-12-22", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-12-01: The diff adds no text or label. It only changes RadioGroup's keyboard handling (radio.tsx:26-52). Radio still has no built-in text (label and description come from props, :55-56, :126-131), and the missing-name dev warning is still in place (radio.tsx:67)."},
+      "1.3.2": {"result": "pass", "date": "2026-12-22", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-12-01: The diff only changes RadioGroup (radio.tsx:26-52): it stops passing orientation to Radix and adds keydown/focus capture handlers. The Radio item markup is untouched, and the DOM order is still circle, then label text, then description (radio.tsx:116-133)."}
     },
     "RangeField": {
       "1.3.5": {"result": "n/a", "date": "2026-12-01", "by": "Claude (audit)", "note": "Re-checked against the changes since 2026-10-22: The diff only recolours the aria-hidden histogram bars (range-field.tsx:114-116). The fields are still two numeric NumberFields (:146-175), and no personal-data field was added."},
