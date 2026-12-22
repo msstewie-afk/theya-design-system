@@ -57,7 +57,7 @@ export function StatusStrip({ cells, ariaLabel, height = 28, showRange = true, c
                 'relative flex min-w-4 flex-1 items-center justify-center rounded-[var(--size-border-radius-border-radius-sm)] font-body text-body-xs font-semibold tabular-nums',
                 c.status === 'ok' && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)] forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
                 c.status === 'failed' &&
-                  'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-dark)] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none',
+                  'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-text-text-on-danger)] forced-colors:bg-[Highlight] forced-colors:text-[HighlightText] forced-colors:forced-color-adjust-none',
                 c.status === 'none' && 'border border-dashed border-[var(--color-border-border)]',
               )}
               style={{ height }}
