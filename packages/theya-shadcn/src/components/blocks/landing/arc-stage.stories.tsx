@@ -17,24 +17,15 @@ const meta: Meta<typeof ArcStage> = {
 export default meta;
 type Story = StoryObj<typeof ArcStage>;
 
-/** A drawn plate standing in for a cut-out photo: a white plate with a rim, food in the stage's colors. */
-function Plate({ name, food }: { name: string; food: string[] }) {
-  return (
-    <svg viewBox="0 0 200 200" role="img" aria-label={name} className="size-full drop-shadow-[0_8px_12px_rgb(120_40_0_/_0.35)]">
-      <circle cx="100" cy="100" r="96" fill="#ffffff" />
-      <circle cx="100" cy="100" r="86" fill="none" stroke="#d9b36a" strokeWidth="2" />
-      <circle cx="100" cy="100" r="64" fill="#f6f1ea" />
-      {food.map((c, i) => (
-        <ellipse key={i} cx={78 + (i % 2) * 40} cy={80 + Math.floor(i / 2) * 36} rx="26" ry="20" fill={c} transform={`rotate(${i * 35} 100 100)`} />
-      ))}
-    </svg>
-  );
+/** A PlateCovery plate: a cut-out top-down photo with transparency (Maria 22.12). */
+function Plate({ name, src }: { name: string; src: string }) {
+  return <img src={`asset-examples/photos/${src}.webp`} alt={name} className="size-full object-contain drop-shadow-[0_8px_12px_rgb(40_30_10_/_0.25)]" />;
 }
 
 const STAGES = [
-  { id: 'gentle', label: 'Gentle', note: 'Weeks 1–2: soft, low-fibre food in small portions.', plate: <Plate name="Oat porridge with banana" food={['#f3dcb2', '#f7e7a1']} /> },
-  { id: 'expanding', label: 'Expanding', note: 'Weeks 3–6: new foods one at a time.', plate: <Plate name="White fish with mashed potato" food={['#f4efe4', '#efd9a6', '#cfe3b5']} /> },
-  { id: 'normal', label: 'Back to normal', note: 'From week 7: everyday meals, fibre back step by step.', plate: <Plate name="Salmon, rice and greens" food={['#f29a76', '#f6f1e6', '#8fbf6a', '#b9d98f']} /> },
+  { id: 'gentle', label: 'Gentle', note: 'Weeks 1–2: soft, low-fibre food in small portions.', plate: <Plate name="Chicken meatballs, mashed potato and carrots" src="plate-cutout-meatballs" /> },
+  { id: 'expanding', label: 'Expanding', note: 'Weeks 3–6: new foods one at a time.', plate: <Plate name="Chicken in a creamy sauce, rice and broccoli" src="plate-cutout-chicken-rice" /> },
+  { id: 'normal', label: 'Back to normal', note: 'From week 7: everyday meals, fibre back step by step.', plate: <Plate name="Salmon with tomatoes and spinach" src="plate-cutout-salmon" /> },
 ];
 
 /**
@@ -75,11 +66,11 @@ export const WithStageChips: Story = {
   },
   play: async ({ canvasElement }) => {
     const c = within(canvasElement);
-    await expect(c.getByRole('img', { name: 'Oat porridge with banana' })).toBeVisible();
+    await expect(c.getByRole('img', { name: 'Chicken meatballs, mashed potato and carrots' })).toBeVisible();
     await userEvent.click(c.getByRole('tab', { name: 'Back to normal' }));
     // Only the shown plate is exposed.
-    await waitFor(() => expect(c.getByRole('img', { name: 'Salmon, rice and greens' })).toBeInTheDocument());
-    await expect(c.queryByRole('img', { name: 'Oat porridge with banana' })).toBeNull();
+    await waitFor(() => expect(c.getByRole('img', { name: 'Salmon with tomatoes and spinach' })).toBeInTheDocument());
+    await expect(c.queryByRole('img', { name: 'Chicken meatballs, mashed potato and carrots' })).toBeNull();
   },
 };
 
