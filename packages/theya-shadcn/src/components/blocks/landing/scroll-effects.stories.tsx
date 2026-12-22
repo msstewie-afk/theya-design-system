@@ -58,7 +58,7 @@ export const Deck: Story = {
           <LandingCard key={f.id} surface="tonal" hue={HUES[i]} className="grid items-center gap-8 p-8 lg:grid-cols-2 lg:p-16">
             <div className="flex flex-col gap-4">
               <p className="m-0 font-body text-body-s font-medium tabular-nums">{String(i + 1).padStart(2, '0')} / 05</p>
-              <h3 className="m-0 font-heading text-heading-2xl">{f.title}</h3>
+              <h3 className="m-0 font-heading text-heading-2xl heading-stretch-small">{f.title}</h3>
               <p className="m-0 font-body text-body-l">{f.description}</p>
             </div>
             <div className="max-lg:hidden">{'Visual' in f ? <DemoFeatureVisual id={f.id} /> : <BookmarksPreview floating={false} />}</div>

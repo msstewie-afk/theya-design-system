@@ -1,11 +1,13 @@
 {
-  "description": "Iris: violet primary, indigo links, cool near-neutral grays, blue-black dark mode; Onest, sharp radii (fields 2px)",
+  "description": "Iris: violet primary, indigo links, cool near-neutral grays, blue-black dark mode; Onest, sharp radii (fields 2px); headings Anybody 600 condensed (width 75%), Cyrillic from Fira Sans Extra Condensed (Maria 19.12)",
   "primary": "#743de4",
   "neutral": {
     "hue": 262,
     "chroma": 0.18
   },
   "font": "Onest",
+  "headingFont": "Anybody Condensed",
+  "headingStretch": "75%",
   "radius": {
     "anchor": {
       "lg": 2

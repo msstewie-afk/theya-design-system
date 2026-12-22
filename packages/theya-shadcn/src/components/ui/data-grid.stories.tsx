@@ -1,10 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react';
-import { expect, waitFor } from '@storybook/test';
+import { expect, userEvent, waitFor, within } from '@storybook/test';
+import { useEffect, useRef, useState } from 'react';
 import { testOnly } from '../../lib/test-only';
 import type { ColumnDef } from '@tanstack/react-table';
 import { DataGrid } from './data-grid';
 import { DataGridCell } from './data-grid-cell';
 import { DataGridToolbar } from './data-grid-toolbar';
+import { Chip } from './chip';
 import { dataGridGuidelines } from './data-grid.guidelines';
 
 interface Gallery {
@@ -317,5 +319,53 @@ export const DensityPerGrid: Story = {
     // Two-line rows: 48 compact, 64 comfortable.
     await expect(Math.round(compact)).toBe(48);
     await expect(Math.round(airy)).toBe(64);
+  }),
+};
+
+/**
+ * Controlled pagination with a filter (#202): the page lives in the parent,
+ * which resets it to 0 when the filter changes and stores whatever the grid
+ * reports — with no equality guard of its own, as in the Lumendesk case. The
+ * grid reports only real page changes and doesn't auto-reset a controlled
+ * page, so a filter click is a handful of renders, not a loop; a page past
+ * the end after filtering steps back to the last page.
+ */
+function ControlledPaginationDemo() {
+  const renders = useRef(0);
+  renders.current += 1;
+  const [overdueOnly, setOverdueOnly] = useState(false);
+  const [page, setPage] = useState({ pageIndex: 0, pageSize: 5 });
+  useEffect(() => setPage((p) => ({ ...p, pageIndex: 0 })), [overdueOnly]);
+  const rows = overdueOnly ? CLIENTS.filter((c) => c.state === 'Overdue') : CLIENTS;
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <Chip pressed={overdueOnly} onPressedChange={setOverdueOnly}>
+          Overdue only
+        </Chip>
+        <span data-testid="renders" className="sr-only">
+          {renders.current}
+        </span>
+      </div>
+      <DataGrid {...clientBase} data={rows} pagination={page} onPaginationChange={setPage} />
+    </div>
+  );
+}
+
+export const ControlledPagination: Story = {
+  name: 'Controlled pagination + filter (no loop)',
+  render: () => <ControlledPaginationDemo />,
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const renders = () => Number(canvasElement.querySelector('[data-testid=renders]')!.textContent);
+    // Go to the last page, then filter: 7 overdue rows fit on 2 pages.
+    await userEvent.click(canvas.getByRole('button', { name: 'Go to page 5' }));
+    await waitFor(() => expect(canvasElement.textContent).toContain('21–23 of 23'));
+    const before = renders();
+    await userEvent.click(canvas.getByRole('button', { name: 'Overdue only' })); // real pointer events
+    await new Promise((r) => setTimeout(r, 600));
+    // A filter click settles in a few renders (the case looped thousands of times).
+    await expect(renders() - before).toBeLessThan(10);
+    await expect(canvasElement.textContent).toContain('1–5 of 7');
   }),
 };

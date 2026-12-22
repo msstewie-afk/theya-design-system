@@ -103,3 +103,27 @@ body.sb-main-padded #storybook-root {
 [data-theme="dark"] img[src$="/silk/4-vertical.webp"] { content: url("/asset-examples/silk/4-vertical-dark.webp"); }
 [data-theme="dark"] img[src$="/silk/5-vertical.webp"] { content: url("/asset-examples/silk/5-vertical-dark.webp"); }
 [data-theme="dark"] img[src$="/silk/6-vertical.webp"] { content: url("/asset-examples/silk/6-vertical-dark.webp"); }
+
+/* Lime has its own demo pictures (Maria, 21.12: the silk and the blue waves
+   suit neither its colour nor its mood). Every silk and background picture the
+   landing stories use is swapped by file name for one of the lime set
+   (public/asset-examples/lime), a darker one in the dark theme. These rules come
+   after the dark swap above, so they win in lime dark too. */
+[data-brand="lime"] img[src*="/silk/1"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
+[data-brand="lime"] img[src*="/silk/2"] { content: url("/asset-examples/lime/fluted-glass.webp"); }
+[data-brand="lime"] img[src*="/silk/3"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
+[data-brand="lime"] img[src*="/silk/4"] { content: url("/asset-examples/lime/ribbed-metal.webp"); }
+[data-brand="lime"] img[src*="/silk/5"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
+[data-brand="lime"] img[src*="/silk/6"] { content: url("/asset-examples/lime/digital-mesh.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/silk/1"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/silk/2"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/silk/3"] { content: url("/asset-examples/lime/perforated-metal.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/silk/4"] { content: url("/asset-examples/lime/ribbed-metal.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/silk/5"] { content: url("/asset-examples/lime/digital-mesh.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/silk/6"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"] img[src$="/backgrounds/orange-paper-waves.webp"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src$="/backgrounds/orange-paper-waves.webp"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
+[data-brand="lime"] img[src$="/backgrounds/cream-silk-ribbons.webp"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src$="/backgrounds/cream-silk-ribbons.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"] img[src$="/backgrounds/olive-blur.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src$="/backgrounds/olive-blur.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }

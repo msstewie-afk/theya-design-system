@@ -52,6 +52,8 @@ export function Stamp({ shape = 'circle', tone = 'yellow', tilt = -8, size = 'md
   const pathId = useId();
   const deg = Math.max(-15, Math.min(15, tilt));
   const withRing = shape === 'circle' && !!ring;
+  // A single short word (up to 4 letters) in the middle is set large.
+  const short = typeof children === 'string' && children.trim().length <= 4 && !/\s/.test(children.trim());
   return (
     <span
       data-slot="stamp"
@@ -60,7 +62,8 @@ export function Stamp({ shape = 'circle', tone = 'yellow', tilt = -8, size = 'md
       {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}
       style={{ '--stamp-tilt': `${deg}deg`, ...style } as CSSProperties}
       className={cn(
-        'relative inline-flex shrink-0 select-none items-center justify-center rotate-[var(--stamp-tilt)]',
+        // A size container: the middle words scale with the stamp itself.
+        'relative inline-flex shrink-0 select-none items-center justify-center rotate-[var(--stamp-tilt)] [container-type:size]',
         shape === 'circle' ? 'rounded-full' : 'rounded-[28%]',
         // Forced colors: the pastel fill drops; the outer edge keeps the shape.
         'forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]',
@@ -95,7 +98,14 @@ export function Stamp({ shape = 'circle', tone = 'yellow', tilt = -8, size = 'md
         <span
           className={cn(
             'relative flex flex-col items-center text-center font-display-heavy uppercase leading-[0.95]',
-            withRing ? 'max-w-[44%] text-[0.75em]' : 'max-w-[72%]',
+            withRing
+              ? 'max-w-[44%] text-[0.75em]'
+              : // One short word ("New") fills the stamp, about a sixth of
+                // its width from each edge (Maria 20.12: "much bigger");
+                // longer words and several lines stay at the stamp's size.
+                short
+                ? 'max-w-[80%] text-[27cqw]'
+                : 'max-w-[72%]',
           )}
         >
           {children}

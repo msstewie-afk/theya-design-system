@@ -92,7 +92,7 @@ export const FloatingPill: Story = {
   render: () => (
     <Page ground="photo">
       <header className="sticky top-0 z-20 flex justify-center px-[var(--display-gutter)] pt-4">
-        <div data-surface="card" className="flex w-full max-w-[56rem] items-center justify-between gap-4 rounded-[var(--size-border-radius-border-radius-max)] border border-solid border-[var(--color-border-border-subtle)] bg-[color-mix(in_oklab,var(--color-bg-surface-bg-surface)_88%,transparent)] py-2 ps-4 pe-2 shadow-[var(--shadow-elevation-lg)] backdrop-blur-md">
+        <div data-surface="card" className="flex w-full max-w-[56rem] items-center justify-between gap-2 rounded-[var(--size-border-radius-border-radius-max)] sm:gap-4 border border-solid border-[var(--color-border-border-subtle)] bg-[color-mix(in_oklab,var(--color-bg-surface-bg-surface)_88%,transparent)] py-2 ps-4 pe-2 shadow-[var(--shadow-elevation-lg)] backdrop-blur-md">
           <DemoProductLogo />
           <MegaMenu items={DEMO_LANDING_MENU} layout="bar" className="max-md:hidden" />
           <div className="flex items-center gap-2">

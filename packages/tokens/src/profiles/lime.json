@@ -1,5 +1,5 @@
 {
-  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, near-black green dark mode; Manrope, pill buttons, softer radii",
+  "description": "Lime: lime primary with forest-green text on it, green-tinted neutrals, near-black green dark mode; Manrope, pill buttons, softer radii; headings Anybody expanded (width 130%), weight by size: 800 large, 700 middle, 600 small, Cyrillic from Unbounded (Maria 19.12); gradient canvas: lime with mint, pale lime and a warm yellow bloom, dark green ink (Maria 20.12)",
   "primary": "#9fe870",
   "onPrimary": "#163300",
   "neutral": {
@@ -7,10 +7,34 @@
     "chroma": 0.1
   },
   "font": "Manrope",
+  "headingFont": "Anybody Expanded",
+  "headingStretch": "130%",
+  "headingStretchMobile": "90%",
+  "headingStretchSmall": "90%",
+  "plainAccent": true,
+  "typography": {
+    "heading-heading-3xl-weight": "800",
+    "heading-heading-2xl-weight": "800",
+    "heading-heading-xl-weight": "800",
+    "heading-heading-l-weight": "700",
+    "heading-heading-m-weight": "700",
+    "heading-heading-s-weight": "600",
+    "heading-heading-xs-weight": "600",
+    "heading-heading-2xs-weight": "600",
+    "heading-heading-3xs-weight": "600",
+    "display-display-s-weight": "800"
+  },
+  "displayTitleWeight": 800,
   "radius": {
-    "scale": 1.5,
+    "scale": 1,
     "button": "max",
     "field": "xl"
+  },
+  "shadow": {
+    "hue": 135,
+    "chroma": 1.2,
+    "lightness": 0.55,
+    "opacity": 0.5
   },
   "light": {
     "tokens": {
@@ -25,6 +49,14 @@
       "text-text-link-on-tonal": "#163300",
       "icon-icon-primary": "#163300",
       "border-border-primary": "#163300"
+    },
+    "componentVars": {
+      "--switch-thumb-on": "#4d7b2d",
+      "--switch-thumb-on-warning": "#a65700",
+      "--switch-thumb-on-danger": "#9f4135",
+      "--switch-check": "#fff",
+      "--switch-check-warning": "#fff",
+      "--switch-thumb-off": "#576577"
     }
   },
   "dark": {
@@ -45,6 +77,16 @@
       "icon-icon-primary": "#9fe870",
       "border-border-primary": "#9fe870",
       "border-border-subtler": "#373a37"
+    },
+    "componentVars": {
+      "--switch-thumb-on": "#4d7b2d",
+      "--switch-thumb-on-warning": "#a65700",
+      "--switch-thumb-on-danger": "#9f4135",
+      "--switch-check": "#fff",
+      "--switch-check-warning": "#fff",
+      "--switch-track-off": "#576577",
+      "--switch-track-off-hover": "#657386",
+      "--switch-thumb-off": "#bacce5"
     }
   },
   "accept": [
@@ -52,5 +94,38 @@
     "light: bg-primary-bg-primary on bg-surface-bg-surface-base"
   ],
   "displayHeavyFont": "Fredoka Heavy",
-  "serifFont": "Literata"
+  "serifFont": "Literata",
+  "gradient": {
+    "ink": "#163300",
+    "base": "#9fe870",
+    "spots": [
+      {
+        "color": "#c8f7a0",
+        "at": "88% 8%",
+        "size": "55% 60%"
+      },
+      {
+        "color": "#87e8bf",
+        "at": "8% 92%",
+        "size": "50% 55%"
+      },
+      {
+        "color": "#b7ee6a",
+        "at": "45% 45%",
+        "size": "40% 45%"
+      },
+      {
+        "color": "#e3fbcf",
+        "at": "0% 0%",
+        "size": "38% 50%",
+        "bloom": true
+      },
+      {
+        "color": "#ffdb61",
+        "at": "100% 100%",
+        "size": "36% 46%",
+        "bloom": true
+      }
+    ]
+  }
 }

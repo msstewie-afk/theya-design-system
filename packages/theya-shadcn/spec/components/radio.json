@@ -83,7 +83,6 @@
     },
     {
       "name": "RadioGroup",
-      "description": "Vertical list by default with a 12px gap between options (same rhythm as\nCheckboxGroup md); `orientation=\"horizontal\"` lays them out in a row.\nPass `className` to override (e.g. `gap-0` for rows with their own padding).",
       "props": [
         {
           "name": "defaultValue",
@@ -133,6 +132,10 @@
       {
         "name": "States",
         "id": "selection-radio--states"
+      },
+      {
+        "name": "KeyboardInARow",
+        "id": "selection-radio--keyboard-in-a-row"
       }
     ]
   }

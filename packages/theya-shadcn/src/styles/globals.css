@@ -732,9 +732,50 @@
    Display) defaults to old-style ones, and "10 weeks" / "115 kcal" bob along
    the line. Geologica's figures are lining already, so this is a no-op there.
    A numeric utility on the same element (tabular-nums) still wins. */
+/* The heading face's width (font-stretch): a theme's own, narrower on
+   phones if it sets one (lime: 130%, 110% under 640px). */
+:root,
+[data-brand] {
+  --theya-heading-stretch: var(--theme-heading-stretch, normal);
+}
+@media (max-width: 639.98px) {
+  :root,
+  [data-brand] {
+    --theya-heading-stretch: var(--theme-heading-stretch-mobile, var(--theme-heading-stretch, normal));
+  }
+}
+/* Small headings and eyebrows at the theme's small-heading width (lime: an
+   extended face on the big titles only, regular on card titles, wordmarks
+   and eyebrows — Maria 20.12). Set on the element itself, so it wins over
+   the page-level width above. */
+:where(.text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs, .text-eyebrow-m, .text-eyebrow-s) {
+  --theya-heading-stretch: var(--theme-heading-stretch-small, var(--theme-heading-stretch, normal));
+}
+
+/* A theme without a second title face (plainAccent, lime): HeroAccent's
+   serif line, serif titles and serif quotes are upright, at the title's own
+   size and weight. The fallbacks are today's values, so other themes keep
+   their serif italic. */
+@layer utilities {
+  .italic:is(.font-display-serif, [data-slot='hero-accent']) {
+    font-style: var(--theme-serif-style, italic);
+  }
+  [data-slot='hero-accent'][data-variant='serif'] {
+    font-size: var(--theme-serif-scale, 1.12em);
+    font-weight: var(--theme-serif-weight, 400);
+    line-height: var(--theme-serif-leading, 0.82);
+  }
+  [data-slot='hero-accent'][data-variant='serif'].block {
+    line-height: var(--theme-serif-leading, 1.05);
+  }
+}
+
 @layer base {
   .font-heading {
     font-variant-numeric: lining-nums;
+    /* A theme with a variable-width heading face sets its width here
+       (iris: Anybody 75%, lime: Anybody 130%); others stay normal. */
+    font-stretch: var(--theya-heading-stretch, normal);
   }
 }
 
@@ -806,6 +847,7 @@
   letter-spacing: var(--tw-tracking, var(--typography-eyebrow-eyebrow-m-letter-spacing));
   font-weight: var(--tw-font-weight, var(--typography-eyebrow-eyebrow-m-weight));
   text-transform: uppercase;
+  font-stretch: var(--theya-heading-stretch, normal);
   font-variant-numeric: lining-nums;
 }
 @utility text-eyebrow-s {
@@ -815,5 +857,6 @@
   letter-spacing: var(--tw-tracking, var(--typography-eyebrow-eyebrow-s-letter-spacing));
   font-weight: var(--tw-font-weight, var(--typography-eyebrow-eyebrow-s-weight));
   text-transform: uppercase;
+  font-stretch: var(--theya-heading-stretch, normal);
   font-variant-numeric: lining-nums;
 }

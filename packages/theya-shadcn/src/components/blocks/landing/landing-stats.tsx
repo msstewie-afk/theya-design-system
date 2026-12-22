@@ -50,7 +50,8 @@ export function StatsRow({ items, align = 'start', className, ...props }: StatsR
         <div
           key={i}
           className={cn(
-            'flex min-w-0 flex-col gap-2 lg:flex-1 lg:px-8',
+            // flex-auto: a wider figure ("2,000+" in a wide face) takes its width first, so it never runs into the next column's rule.
+            'flex min-w-0 flex-col gap-2 lg:flex-auto lg:px-8',
             // A rule before every figure but the first, on wide screens.
             i > 0 && 'lg:border-0 lg:border-s lg:border-solid lg:border-[var(--color-border-border-subtle)]',
             i === 0 && 'lg:ps-0',

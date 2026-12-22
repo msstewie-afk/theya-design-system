@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { MediaStage } from './media-stage';
 import { mediaStageGuidelines } from './media-stage.guidelines';
+import { demoFilm } from './demo-data';
 
 const BG = 'asset-examples/backgrounds';
 const VIDEO = 'asset-examples/video';
@@ -50,6 +51,8 @@ export const Image: Story = {
 /** A muted, looping video with Pause. */
 export const Video: Story = {
   args: { video: { src: `${VIDEO}/silk-slow-zoom.mp4`, poster: `${VIDEO}/silk-slow-zoom-poster.jpg` }, caption: 'The workshop, Sofia.' },
+  // In lime, lime's own film (demoFilm); elsewhere the cream silk of the args.
+  render: (args, { globals }) => <MediaStage {...args} video={globals.brand === 'lime' ? demoFilm('lime') : args.video} />,
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     const stage = canvasElement.querySelector('[data-slot=media-stage]') as HTMLElement;

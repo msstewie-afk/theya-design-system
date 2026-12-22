@@ -308,6 +308,10 @@
       {
         "name": "FitWidth",
         "id": "selection-combobox--fit-width"
+      },
+      {
+        "name": "LeaveWithTypedText",
+        "id": "selection-combobox--leave-with-typed-text"
       }
     ]
   }

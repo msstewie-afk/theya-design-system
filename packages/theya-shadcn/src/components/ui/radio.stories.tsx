@@ -98,3 +98,34 @@ export const States: Story = {
     </div>
   ),
 };
+
+/**
+ * Keyboard (#203): in a row all four arrows move between options (the row is
+ * layout only), and the first arrow after a programmatic `.focus()` on the
+ * checked radio selects the option it moves to.
+ */
+export const KeyboardInARow: Story = {
+  name: 'Keyboard in a row, after programmatic focus',
+  render: () => (
+    <RadioGroup defaultValue="card" orientation="horizontal" aria-label="Payment method">
+      <Radio value="card" label="Card" />
+      <Radio value="bank" label="Bank transfer" />
+      <Radio value="invoice" label="Invoice" />
+    </RadioGroup>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const [card, bank, invoice] = ['Card', 'Bank transfer', 'Invoice'].map((name) => canvas.getByRole('radio', { name }));
+    // A form focusing its first field on a step change.
+    card.focus();
+    await expect(card).toHaveFocus();
+    await userEvent.keyboard('{ArrowDown}');
+    await waitFor(() => expect(bank).toHaveFocus());
+    await waitFor(() => expect(bank).toBeChecked());
+    // Up/Down and Left/Right both work in a row.
+    await userEvent.keyboard('{ArrowRight}');
+    await waitFor(() => expect(invoice).toBeChecked());
+    await userEvent.keyboard('{ArrowUp}');
+    await waitFor(() => expect(bank).toBeChecked());
+  }),
+};

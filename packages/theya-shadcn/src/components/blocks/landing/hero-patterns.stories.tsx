@@ -15,7 +15,7 @@ import { Popover, PopoverContent, PopoverTrigger } from '../../ui/popover';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { MegaMenu } from '../navigation/mega-menu';
 import { AmbientBlobs } from './ambient-blobs';
-import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoProductLogo } from './demo-data';
+import { BookmarksPreview, DEMO_LANDING_MENU, DemoLogos, DemoProductLogo, demoFilm } from './demo-data';
 import { DeviceFrame } from './device-frame';
 import { Hero, HeroAccent } from './hero';
 import { ImageGround, type ImageGroundStep } from './image-ground';
@@ -549,7 +549,7 @@ export const SearchFirst: Story = {
         <main id="main" tabIndex={-1} className="outline-none">
           <Hero
             layout="inset"
-            className="pt-[calc(var(--display-gutter)/2)] [&>div]:min-h-[min(60svh,35rem)] [&>div>div:has([data-slot=hero-title])]:max-w-[56rem] [&_[data-slot=hero-title]]:text-[calc(var(--text-heading-2xl)*1.18)]"
+            className="pt-[calc(var(--display-gutter)/2)] [&>div]:min-h-[min(60svh,35rem)] [&>div>div:has([data-slot=hero-title])]:max-w-[64rem] [&_[data-slot=hero-title]]:text-[calc(var(--text-heading-2xl)*1.18)]"
             title="Find a cabin within two hours of the city"
             description="Four hundred places to stay, each one checked by someone who slept there."
             media={<SearchGround brand={brand} />}
@@ -622,7 +622,8 @@ export const BigType: Story = {
     // The cream film suits ochre and ash; the other themes get a light
     // recolor in their own tone (scripts/recolor-silk-film.py).
     const tone = FILM_TONE[String(globals.brand ?? '')];
-    const film = `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
+    // Lime has its own film (demoFilm); the path without the extension, as below.
+    const film = globals.brand === 'lime' ? demoFilm('lime', 'lime').src.replace(/\.mp4$/, '') : `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
     // ?v=2: the tone files were replaced under the same names; skip stale caches.
     return (
     <Page>
@@ -762,7 +763,8 @@ export const ObjectCentre: Story = {
           {!gradient && <AmbientBlobs tone="primary" className="-z-10" />}
           <LayoutGrid className="items-center gap-y-12 lg:h-full">
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 1, to: 5 } : { from: 1, to: 3 }} className="lg:row-start-1">
-              <h1 id="hp-object-title" className="m-0 font-heading text-heading-2xl text-balance">
+              {/* A narrow column: a wide theme face sets the title at its small-heading width, so it keeps to two lines (lime, Maria 20.12). */}
+              <h1 id="hp-object-title" className="m-0 font-heading text-heading-2xl text-balance heading-stretch-small">
                 A feed you finish
               </h1>
               <p className="m-0 mt-4 max-w-[26rem] font-body text-body-l text-pretty text-[var(--color-text-text-subtle)]">Thirty posts a day from people you chose, then it says you are done.</p>
