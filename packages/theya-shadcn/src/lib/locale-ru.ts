@@ -82,6 +82,7 @@ export const ru: TheyaMessages = {
     open: 'Открыть список',
     options: 'Варианты',
     more: (n, labels) => `Ещё ${n}: ${labels}`,
+    noMatch: 'Выберите вариант из списка',
   },
   command: {
     title: 'Командная палитра',

@@ -65,6 +65,7 @@ export const en = {
     open: 'Open options',
     options: 'Options',
     more: (n: number, labels: string) => `${n} more: ${labels}`,
+    noMatch: 'Choose an option from the list',
   },
   command: {
     title: 'Command palette',

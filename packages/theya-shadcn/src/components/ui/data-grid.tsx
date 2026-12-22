@@ -212,20 +212,29 @@ function columnWidth(id: string, meta: DataGridColumnMeta, size: number): number
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** A state that is controlled when `value` is given, internal otherwise. */
-function useMaybeControlled<T>(value: T | undefined, onChange: OnChangeFn<T> | undefined, initial: T): [T, OnChangeFn<T>] {
+/**
+ * A state that is controlled when `value` is given, internal otherwise.
+ * `same`: when the resolved next value equals the current one, nothing is
+ * stored and `onChange` is not called — a controlled parent that stores a new
+ * object with the same values would otherwise re-render the grid, which
+ * reports again, and the two loop (#202).
+ */
+function useMaybeControlled<T>(value: T | undefined, onChange: OnChangeFn<T> | undefined, initial: T, same?: (a: T, b: T) => boolean): [T, OnChangeFn<T>] {
   const [own, setOwn] = useState<T>(initial);
   const current = value !== undefined ? value : own;
   const set: OnChangeFn<T> = useCallback(
     (updater: Updater<T>) => {
       const next = typeof updater === 'function' ? (updater as (old: T) => T)(current) : updater;
+      if (same?.(current, next)) return;
       if (value === undefined) setOwn(next);
       onChange?.(next);
     },
-    [current, value, onChange],
+    [current, value, onChange, same],
   );
   return [current, set];
 }
+
+const samePage = (a: PaginationState, b: PaginationState) => a.pageIndex === b.pageIndex && a.pageSize === b.pageSize;
 
 const metaOf = (column: Column<unknown, unknown> | Column<never, unknown>) => (column.columnDef.meta ?? {}) as DataGridColumnMeta;
 
@@ -417,7 +426,8 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
 
   const [sorting, setSorting] = useMaybeControlled(props.sorting, props.onSortingChange, []);
   const [columnFilters, setColumnFilters] = useMaybeControlled(props.columnFilters, props.onColumnFiltersChange, []);
-  const [pagination, setPagination] = useMaybeControlled(props.pagination, props.onPaginationChange, { pageIndex: 0, pageSize });
+  const [pagination, setPagination] = useMaybeControlled(props.pagination, props.onPaginationChange, { pageIndex: 0, pageSize }, samePage);
+  const controlledPage = props.pagination !== undefined;
   const [rowSelection, setRowSelection] = useMaybeControlled(props.rowSelection, props.onRowSelectionChange, {});
 
   // Inline callbacks and nodes from the caller (getRowLabel={(r) => r.name},
@@ -497,6 +507,10 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
     manualSorting,
     manualFiltering,
     manualPagination,
+    // Controlled pagination: the parent owns the page, so the table doesn't
+    // reset it on every data change (that reset is what fed the #202 loop);
+    // a page past the end is clamped below instead.
+    autoResetPageIndex: controlledPage ? false : undefined,
     pageCount,
     rowCount,
     getCoreRowModel: getCoreRowModel(),
@@ -665,6 +679,11 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
   } as CSSProperties;
 
   const pagesTotal = table.getPageCount();
+  // Fewer pages after the data changed (a filter): step back to the last page.
+  // Through setPagination, so an unchanged page never reaches onChange.
+  useEffect(() => {
+    if (paged && pagesTotal > 0 && pagination.pageIndex > pagesTotal - 1) setPagination({ ...pagination, pageIndex: pagesTotal - 1 });
+  }, [paged, pagesTotal, pagination, setPagination]);
   const showPager = paged && !loading && pagesTotal > 1;
   const showPageSize = paged && !loading && !!pageSizeOptions?.length && rows.length > 0;
   const rowTotal = table.getRowCount();
@@ -801,6 +820,9 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                           // Top-aligned: when a title wraps, its first line and chevron stay on the
                           // other headers' line (Мария 16.12.2026, issue #112).
                           'align-top font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]',
+                          // 4px less under the titles: header title → first row's text equals one
+                          // row's text → the next (agent 9's measure, #164 point 2: 30.5 vs 26.5).
+                          'pb-1.5',
                           meta.pin && 'md:bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
                         )}
                       >

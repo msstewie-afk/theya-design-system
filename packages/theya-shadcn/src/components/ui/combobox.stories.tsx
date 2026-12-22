@@ -470,3 +470,45 @@ export const FitWidth: Story = {
     }
   }),
 };
+
+/**
+ * Leaving the field with half-typed text (#203): one matching option is
+ * selected ("Ger" → Germany); no match keeps the text and says to choose from
+ * the list. The old value isn't silently brought back. Escape still reverts.
+ */
+export const LeaveWithTypedText: Story = {
+  name: 'Leaving with typed text',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex w-72 flex-col gap-4">
+      <Field>
+        <Label htmlFor="leave-country">Country</Label>
+        <Combobox options={COUNTRIES} defaultValue="bg" id="leave-country" />
+      </Field>
+      <button type="button">Next field</button>
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const input = canvasElement.querySelector<HTMLInputElement>('#leave-country')!;
+    await expect(input.value).toBe('Bulgaria');
+    // One match: selected on Tab.
+    await userEvent.click(input);
+    await userEvent.keyboard('Ger');
+    await userEvent.tab();
+    await waitFor(() => expect(input.value).toBe('Germany'));
+    await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+    // No match: the text stays, the field is invalid and says why.
+    await userEvent.click(input);
+    await userEvent.keyboard('Xyz');
+    await userEvent.tab();
+    await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
+    await expect(input.value).toBe('Xyz');
+    await expect(canvasElement.textContent).toContain('Choose an option from the list');
+    // Picking an option clears the message.
+    await userEvent.click(input);
+    await userEvent.clear(input);
+    await userEvent.keyboard('Geo{Enter}');
+    await waitFor(() => expect(input.value).toBe('Georgia'));
+    await expect(canvasElement.textContent).not.toContain('Choose an option from the list');
+  }),
+};
