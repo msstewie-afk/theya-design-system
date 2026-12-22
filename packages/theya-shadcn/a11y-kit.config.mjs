@@ -59,6 +59,9 @@ const config = {
       // Text over pictures, measured from pixels since 2026-11-25 (agent 1's ImageGround request).
       { title: 'Data/Scheduler', kind: 'text', part: 'AM – ', why: 'agent 3: the now-line dot crosses an event label and the pixel scan reads it as ground; a scanner limit, not a text color' },
       { title: 'Text Input/PasswordStrengthMeter', kind: 'nontext', themes: ['light'], fg: '#efb300', why: 'accepted deviation (Мария, 2026-10-26): the Meter decision, yellow "good" fill in light' },
+      // Lime light keeps its own pale yellow too (Мария, 2026-12-22, #221): darker fills read orange.
+      { title: 'Status & Feedback/Meter', kind: 'nontext', brands: ['lime'], themes: ['light'], fg: '#ffdb61', why: 'accepted deviation (Мария, 2026-12-22, #221): lime light keeps the pale yellow warning fill, 1.17:1 against the track' },
+      { title: 'Text Input/PasswordStrengthMeter', kind: 'nontext', brands: ['lime'], themes: ['light'], fg: '#ffdb61', why: 'accepted deviation (Мария, 2026-12-22, #221): the Meter decision in lime light, pale yellow "good" fill' },
       // Switch has no edges since 21.12 (Мария): a track under 3:1 against the surface is accepted, because
       // the state is carried by the thumb — its position and the check — which the scan still measures
       // against the track ("thumb against the track" stays a failure).
