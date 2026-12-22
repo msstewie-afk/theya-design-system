@@ -43,12 +43,13 @@ export const MissionPhoto: Story = {
     <Block fit>
       {(id) => (
         <div className="flex flex-col gap-12">
-          <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-16">
-            {/* Half a row wide: a wide theme face sets it at its small-heading width (lime), or it runs to six lines. */}
-            <h2 id={id} className="m-0 font-heading text-heading-3xl text-balance text-[var(--color-text-text)] heading-stretch-small">
+          <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-x-16">
+            {/* The full row wide, so a wide face (lime) takes two balanced lines; in half a
+                row it took three or four lines of the same width, read as a block (Maria 22.12). */}
+            <h2 id={id} className="m-0 font-heading text-heading-2xl text-balance text-[var(--color-text-text)] lg:col-span-2">
               We help people keep what they read
             </h2>
-            <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">
+            <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)] lg:col-start-2">
               Daybook is a small, independent company. No investors to please, no ads to sell: the people who pay for it are the people we build it for.
             </p>
           </div>

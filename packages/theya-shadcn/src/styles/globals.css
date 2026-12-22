@@ -752,6 +752,19 @@
   --theya-heading-stretch: var(--theme-heading-stretch-small, var(--theme-heading-stretch, normal));
 }
 
+/* Heading-xl and smaller in the body face, for a theme that sets it (lime,
+   Maria 22.12: extended only on big titles). A heading that grows to 2xl or
+   more at a breakpoint keeps the heading face. The fallback is the heading
+   face, so other themes are unchanged. */
+:where(.text-heading-xl, .text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs):not([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display']) {
+  --font-heading: var(--theme-heading-font-small, var(--typography-font-family-heading));
+}
+/* The same for a serif-classed small title (lime's plainAccent points the
+   serif at the heading face); other themes keep their serif. */
+.font-display-serif:where(.text-heading-xl, .text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs):not([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display']) {
+  font-family: var(--theme-heading-font-small, var(--font-display-serif));
+}
+
 /* A theme without a second title face (plainAccent, lime): HeroAccent's
    serif line, serif titles and serif quotes are upright, at the title's own
    size and weight. The fallbacks are today's values, so other themes keep

@@ -372,7 +372,7 @@ export function DemoFeatureVisual({ id }: { id: DemoFeatureId }) {
 export const DEMO_TEAM = [
   { id: 'nora', name: 'Linh Tran', role: 'Founder, CEO', team: 'Leadership', bio: 'Started Daybook to find one article again.' },
   { id: 'mei', name: 'Mei Tanaka', role: 'Design lead', team: 'Design', bio: 'Draws every screen on paper first.' },
-  { id: 'ada', name: 'Ada Okafor', role: 'Head of product', team: 'Product', bio: 'Reads every support ticket.' },
+  { id: 'ada', name: 'Ada Brooks', role: 'Head of product', team: 'Product', bio: 'Reads every support ticket.' },
   { id: 'luca', name: 'Luca Ferri', role: 'Engineer, search', team: 'Engineering', bio: 'Made search find half-remembered words.' },
   { id: 'lea', name: 'Lea Haddad', role: 'Engineer, sync', team: 'Engineering', bio: 'Keeps every device in step.' },
   { id: 'sam', name: 'Sam Keller', role: 'Partnerships', team: 'Sales', bio: 'Brings Daybook to schools and libraries.' },

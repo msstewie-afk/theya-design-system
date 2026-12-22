@@ -17,10 +17,10 @@ export default meta;
 type Story = StoryObj<typeof TeamGrid>;
 
 const MEMBERS = [
-  { id: '1', name: 'Mira Petrova', role: 'Founder, chandler', photo: `${P}/portrait-01.webp`, bio: 'Pours every scent first.', href: '#mira' },
-  { id: '2', name: 'Ivo Stanev', role: 'Workshops', photo: `${P}/portrait-02.webp`, href: '#ivo' },
-  { id: '3', name: 'Lena Koleva', role: 'Packaging and gifts', photo: `${P}/portrait-03.webp`, href: '#lena' },
-  { id: '4', name: 'Dan Ilov', role: 'Orders and delivery', photo: `${P}/portrait-06.webp`, href: '#dan' },
+  { id: '1', name: 'Mira Petrova', role: 'Founder, chandler', photo: `${P}/team-05.webp`, bio: 'Pours every scent first.', href: '#mira' },
+  { id: '2', name: 'Ivo Stanev', role: 'Workshops', photo: `${P}/team-06.webp`, href: '#ivo' },
+  { id: '3', name: 'Lena Koleva', role: 'Packaging and gifts', photo: `${P}/team-09.webp`, href: '#lena' },
+  { id: '4', name: 'Dan Ilov', role: 'Orders and delivery', photo: `${P}/team-08.webp`, href: '#dan' },
 ];
 
 /** Four people, each with a portrait (a card without a photo reads as a bug: Maria 20.12). Each card is one link. */

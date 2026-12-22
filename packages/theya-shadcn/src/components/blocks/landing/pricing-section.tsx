@@ -82,6 +82,7 @@ export function PricingSection({
 }: PricingSectionProps) {
   const uid = useId();
   const [period, setPeriod] = useState<PricingPeriod>(defaultPeriod);
+  const anyIntro = plans.some((p) => p.featuresIntro);
   // The prices count from the previous period's values, not from zero.
   const previous = useRef<PricingPeriod>(defaultPeriod);
   const changePeriod = (next: PricingPeriod) => {
@@ -132,10 +133,13 @@ export function PricingSection({
               const was = previous.current === 'yearly' ? plan.yearly : plan.monthly;
               const label = plan.cta ?? `Start with ${plan.name}`;
               return (
-                <li key={plan.id} className="min-w-0">
+                // Subgrid rows: name and description, price, button, features sit on
+                // one level across the cards of a row, however long each part is
+                // (Maria 22.12: prices, buttons and lists must not jump).
+                <li key={plan.id} className="row-span-4 grid min-w-0 grid-rows-subgrid gap-0">
                   <Card
                     appearance={plan.recommended ? 'filled' : 'outlined'}
-                    className="flex h-full flex-col gap-6 rounded-[var(--size-border-radius-border-radius-4xl)] p-6 @2xl:p-7"
+                    className="row-span-4 grid grid-rows-subgrid gap-6 rounded-[var(--size-border-radius-border-radius-4xl)] p-6 @2xl:p-7"
                   >
                     <div className="flex flex-col gap-2">
                       <div className="flex items-center justify-between gap-3">
@@ -154,7 +158,8 @@ export function PricingSection({
                       {plan.description && <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{plan.description}</p>}
                     </div>
 
-                    <div className="flex flex-col gap-1">
+                    {/* Bottom-aligned, so a "Let's talk" line and its note sit level with the prices. */}
+                    <div className="flex flex-col justify-end gap-1">
                       {plan.priceLabel ? (
                         <p className="m-0 font-heading text-heading-xl">{plan.priceLabel}</p>
                       ) : (
@@ -190,8 +195,13 @@ export function PricingSection({
                       {plan.href ? <a href={plan.href}>{label}</a> : label}
                     </Button>
 
-                    <div className="flex flex-col gap-3 border-0 border-t border-solid border-[var(--color-border-border-subtle)] pt-6">
-                      {plan.featuresIntro && <p className="m-0 font-body text-body-s font-semibold">{plan.featuresIntro}</p>}
+                    <div className="flex flex-col justify-start gap-3 border-0 border-t border-solid border-[var(--color-border-border-subtle)] pt-6">
+                      {plan.featuresIntro ? (
+                        <p className="m-0 font-body text-body-s font-semibold">{plan.featuresIntro}</p>
+                      ) : (
+                        // An empty intro line when another plan has one, so every list starts level.
+                        anyIntro && <p aria-hidden className="invisible m-0 font-body text-body-s font-semibold">&nbsp;</p>
+                      )}
                       <ul role="list" className="m-0 flex list-none flex-col gap-3 p-0">
                         {plan.features.map((f, i) => (
                           <li key={i} className="flex gap-3 font-body text-body-m">
