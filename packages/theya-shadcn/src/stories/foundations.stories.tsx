@@ -1085,7 +1085,7 @@ export const Layering: Story = {
           <div className="absolute left-16 top-8 z-(--z-index-toast) flex h-16 w-40 items-center justify-center rounded-[var(--size-border-radius-border-radius-md)] bg-[var(--color-bg-primary-bg-primary)] font-mono text-body-s text-[var(--color-text-text-on-primary)]">
             z-(--z-index-toast)
           </div>
-          <div className="absolute left-8 top-0 z-10 flex h-16 w-40 items-start rounded-[var(--size-border-radius-border-radius-md)] bg-[var(--color-bg-danger-bg-danger)] px-3 py-2 font-mono text-body-s text-[var(--color-text-text-on-dark)]">
+          <div className="absolute left-8 top-0 z-10 flex h-16 w-40 items-start rounded-[var(--size-border-radius-border-radius-md)] bg-[var(--color-bg-danger-bg-danger)] px-3 py-2 font-mono text-body-s text-[var(--color-text-text-on-danger)]">
             z-10
           </div>
         </div>

@@ -59,6 +59,10 @@ const config = {
       // Text over pictures, measured from pixels since 2026-11-25 (agent 1's ImageGround request).
       { title: 'Data/Scheduler', kind: 'text', part: 'AM – ', why: 'agent 3: the now-line dot crosses an event label and the pixel scan reads it as ground; a scanner limit, not a text color' },
       { title: 'Text Input/PasswordStrengthMeter', kind: 'nontext', themes: ['light'], fg: '#efb300', why: 'accepted deviation (Мария, 2026-10-26): the Meter decision, yellow "good" fill in light' },
+      // Switch has no edges since 21.12 (Мария): a track under 3:1 against the surface is accepted, because
+      // the state is carried by the thumb — its position and the check — which the scan still measures
+      // against the track ("thumb against the track" stays a failure).
+      { kind: 'nontext', part: 'track against the surface', why: 'accepted deviation (Мария, 2026-12-21): Switch has no track edge; on/off is read from the thumb position and check, measured separately against the track' },
     ],
   },
   // The code reader (a11y-kit code): every component's source and the global stylesheets.

@@ -103,7 +103,7 @@ function ToggleGroupItem({ className, children, appearance, size, iconOnly, ...p
           'shadow-control hover:shadow-control-hover',
           'data-[state=off]:bg-[var(--color-bg-neutral-bg-neutral-subtle)] data-[state=off]:text-[var(--color-text-text-subtle)]',
           'data-[state=off]:hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]',
-          'data-[state=on]:bg-[var(--color-bg-neutral-bg-neutral-strong)] data-[state=on]:text-[var(--color-text-text-on-dark)] data-[state=on]:shadow-control-pressed',
+          'data-[state=on]:bg-[var(--color-bg-neutral-bg-neutral-strong)] data-[state=on]:text-[var(--color-text-text-on-neutral)] data-[state=on]:shadow-control-pressed',
           'data-[state=on]:hover:bg-[var(--color-bg-neutral-bg-neutral-strong-hover)]',
           'disabled:pointer-events-none disabled:opacity-50',
           className,
