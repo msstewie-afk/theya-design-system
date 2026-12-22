@@ -151,13 +151,13 @@
      letter-spacing + weight together via Tailwind v4's paired
      --text-*--line-height / --text-*--letter-spacing / --text-*--font-weight
      variables, matching how the tokens are actually structured. */
-  --text-heading-3xl: var(--typography-heading-heading-3xl-size);
-  --text-heading-3xl--line-height: var(--typography-heading-heading-3xl-line-height);
+  --text-heading-3xl: calc(var(--typography-heading-heading-3xl-size) * var(--theme-big-heading-scale, 1));
+  --text-heading-3xl--line-height: calc(var(--typography-heading-heading-3xl-line-height) * var(--theme-big-heading-scale, 1));
   --text-heading-3xl--letter-spacing: var(--typography-heading-heading-3xl-letter-spacing);
   --text-heading-3xl--font-weight: var(--typography-heading-heading-3xl-weight);
 
-  --text-heading-2xl: var(--typography-heading-heading-2xl-size);
-  --text-heading-2xl--line-height: var(--typography-heading-heading-2xl-line-height);
+  --text-heading-2xl: calc(var(--typography-heading-heading-2xl-size) * var(--theme-big-heading-scale, 1));
+  --text-heading-2xl--line-height: calc(var(--typography-heading-heading-2xl-line-height) * var(--theme-big-heading-scale, 1));
   --text-heading-2xl--letter-spacing: var(--typography-heading-heading-2xl-letter-spacing);
   --text-heading-2xl--font-weight: var(--typography-heading-heading-2xl-weight);
 

@@ -12,6 +12,7 @@
   "headingStretchMobile": "90%",
   "headingStretchSmall": "90%",
   "headingSmallBody": true,
+  "bigHeadingScale": 0.85,
   "plainAccent": true,
   "typography": {
     "heading-heading-3xl-weight": "800",

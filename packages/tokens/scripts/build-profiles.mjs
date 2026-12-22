@@ -20,6 +20,7 @@
  *      "headingFont"?: "Playfair Display",   // headings, display and eyebrow (a stack in HEADING_STACKS)
  *      "headingStretch"?: "75%",              // font-stretch of the heading face (variable width axis)
  *      "headingStretchSmall"?: "100%",        // font-stretch of heading-l and smaller, eyebrows
+ *      "bigHeadingScale"?: 0.85,              // heading-2xl and 3xl size and leading factor (lime)
  *      "headingSmallBody"?: true,             // heading-xl and smaller in the body face (lime)
  *      "plainAccent"?: true,                  // no serif/italic accent: HeroAccent and serif titles use the heading face, upright
  *      "shadow"?: { "hue"?: 60, "chroma"?: 1 },  // re-hue the light shadow tint (hue default: neutral.hue)
@@ -605,6 +606,13 @@ for (const profile of profiles) {
   if (profile.headingStretchSmall) {
     if (!/^\d{2,3}%$/.test(profile.headingStretchSmall)) problems.push(`${profile.name}: headingStretchSmall must be a percentage like "100%"`);
     else shared.set('--theme-heading-stretch-small', profile.headingStretchSmall);
+  }
+  // `bigHeadingScale`: heading-2xl and 3xl (landing titles) at this share of
+  // their size and line height (Maria 22.12, lime 0.85: the extended face ran
+  // big titles to three or four lines of the same width).
+  if (profile.bigHeadingScale !== undefined) {
+    if (!(profile.bigHeadingScale > 0.5 && profile.bigHeadingScale <= 1.2)) problems.push(`${profile.name}: bigHeadingScale must be a factor like 0.85`);
+    else shared.set('--theme-big-heading-scale', String(profile.bigHeadingScale));
   }
   // `headingSmallBody`: heading-xl and smaller set in the body face, at
   // normal width (Maria 22.12, lime: the extended face only on big landing
