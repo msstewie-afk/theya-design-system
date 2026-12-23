@@ -497,12 +497,16 @@ export function FilterField({
             }
           }}
         >
-          {/* A plain button, no popup ARIA: the whole field is deliberately a
-              plain-input pattern (see the input below), and Escape puts focus
-              back in the input, not on this button. */}
+          {/* The input stays a plain textbox: combobox ARIA on it broke typing
+              under VoiceOver in Safari (13.12, accepted deviation for 4.1.2,
+              issue #81). This button only says whether the attribute list is
+              open and which list it opens (4.1.2); focus still goes to the
+              input, and Escape puts it back there. */}
           <button
             type="button"
             aria-label={addLabel}
+            aria-expanded={stepOneOpen}
+            aria-controls={stepOneOpen ? listboxId : undefined}
             disabled={disabled}
             onClick={() => {
               if (stepOneOpen) closePopover();
