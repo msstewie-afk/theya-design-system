@@ -22,6 +22,7 @@
  *      "headingStretchSmall"?: "100%",        // font-stretch of heading-l and smaller, eyebrows
  *      "bigHeadingScale"?: 0.85,              // heading-2xl and 3xl size and leading factor (lime)
  *      "longHeadingScale"?: 0.85,             // long big titles (heading-long) factor (lime)
+ *      "bigHeadingCaps"?: true | "0.03em",     // big titles in capitals with this tracking (iris)
  *      "headingSmallBody"?: true,             // heading-xl and smaller in the body face (lime)
  *      "plainAccent"?: true,                  // no serif/italic accent: HeroAccent and serif titles use the heading face, upright
  *      "shadow"?: { "hue"?: 60, "chroma"?: 1 },  // re-hue the light shadow tint (hue default: neutral.hue)
@@ -839,6 +840,14 @@ for (const profile of profiles) {
   // `grid`: the theme's own column grid (FUME's 18 columns, 06.12), per
   // breakpoint of display.json; what it leaves out keeps Theya's grid.
   // :root[data-brand] outranks display.css's :root, which loads later.
+  // `bigHeadingCaps`: big titles (heading-2xl, 3xl and the display sizes,
+  // breakpoint variants included) in capitals with a little tracking, so a
+  // condensed face's letters don't touch (Maria 23.12, iris). A rule, not a
+  // variable: a theme without it keeps each heading's own case and tracking.
+  if (profile.bigHeadingCaps) {
+    const tracking = typeof profile.bigHeadingCaps === 'string' ? profile.bigHeadingCaps : '0.03em';
+    css.push(`[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) {\n  text-transform: uppercase;\n  letter-spacing: ${tracking};\n}`);
+  }
   const gridCss = profileGrid(profile);
   if (gridCss) {
     css.push(gridCss);

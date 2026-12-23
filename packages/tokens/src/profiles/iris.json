@@ -8,6 +8,8 @@
   "font": "Onest",
   "headingFont": "Anybody Condensed",
   "headingStretch": "75%",
+  "headingSmallBody": true,
+  "bigHeadingCaps": "0.03em",
   "radius": {
     "anchor": {
       "lg": 2
