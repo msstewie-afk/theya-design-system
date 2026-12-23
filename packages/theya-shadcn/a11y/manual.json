@@ -2180,6 +2180,7 @@
       { "at": "VoiceOver", "browser": "Safari", "date": "2026-11-08", "result": "pass", "notes": "menus-dropdownmenu--with-sub-menu, phone width, by hand (Мария): the submenu drills down in place; activating \"Copy\" moves focus to its first item and it is spoken; ArrowLeft returns to \"Copy\"." }
     ],
     "FilterField": [
+      { "criterion": "4.1.2", "note": "The text input is a plain textbox, not role=combobox: with combobox ARIA (aria-expanded / aria-controls / aria-activedescendant) on it, VoiceOver in Safari on macOS 26 stopped typing after the first letter (hand check and Guidepup run, 13.12). Whether the attribute list is open is exposed on the Add filter button instead (aria-expanded, aria-controls), and the list itself is a labelled listbox. Accepted by Мария, 2026-12-23 (issue #81). Recorded by agent 3." },
       { "criterion": "1.4.11", "note": "The highlighted (keyboard-active) option is a bg-neutral-subtle fill, 1.15:1 light / 1.35:1 dark on the overlay (needs 3:1). Accepted by Maria, 2026-10-26, under the library focus deviation: the option is also exposed through aria-activedescendant / roving focus and the fill matches the rest of the system; a 2px start bar was considered and declined." }
     ],
     "Menubar": [
