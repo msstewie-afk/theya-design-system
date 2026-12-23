@@ -124,8 +124,12 @@ export interface TickerStripProps extends ComponentProps<'div'> {
  */
 export function TickerStrip({ items, tone = 'inverse', duration = 40, className, ...props }: TickerStripProps) {
   return (
-    <div data-slot="ticker-strip" data-theme={tone === 'inverse' ? 'dark' : undefined} className={cn('w-full overflow-hidden', TICKER_TONE[tone], className)} {...props}>
-      <Marquee duration={duration} gap="1.5rem" fade={false} className="h-9 ps-4 pe-1 [&_[data-slot=button]]:!text-current [&_[data-slot=button]_svg]:!text-current [&_[data-slot=button]:hover]:!bg-[color-mix(in_oklab,currentColor_12%,transparent)]">
+    // The primary tone is a primary surface, so the pause button takes the
+    // on-primary focus ring (#91). Its focus fill follows the strip's own
+    // colour like the hover fill, or the icon vanished on the opaque neutral
+    // focus fill (#90).
+    <div data-slot="ticker-strip" data-theme={tone === 'inverse' ? 'dark' : undefined} data-surface={tone === 'primary' ? 'primary' : undefined} className={cn('w-full overflow-hidden', TICKER_TONE[tone], className)} {...props}>
+      <Marquee duration={duration} gap="1.5rem" fade={false} className="h-9 ps-4 pe-1 [&_[data-slot=button]]:!text-current [&_[data-slot=button]_svg]:!text-current [&_[data-slot=button]:hover]:!bg-[color-mix(in_oklab,currentColor_12%,transparent)] [&_[data-slot=button]:focus-visible]:!bg-[color-mix(in_oklab,currentColor_12%,transparent)]">
         {items.map((item, i) => (
           <span key={i} className="flex shrink-0 items-center gap-6 font-body text-body-s font-semibold whitespace-nowrap uppercase tracking-[0.06em]">
             {item}

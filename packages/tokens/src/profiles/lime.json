@@ -160,10 +160,12 @@
     "componentVars": {
       "--switch-thumb-on": "#4d7b2d",
       "--switch-thumb-on-warning": "#a65700",
-      "--switch-thumb-on-danger": "#9f4135",
+      "--switch-thumb-on-danger": "#8a3328",
       "--switch-check": "#fff",
       "--switch-check-warning": "#fff",
-      "--switch-thumb-off": "#576577"
+      "--switch-thumb-off": "#576577",
+      "--switch-check-danger": "#fff",
+      "--switch-track-off-hover": "#acbfd9"
     }
   },
   "dark": {
@@ -295,12 +297,13 @@
     "componentVars": {
       "--switch-thumb-on": "#4d7b2d",
       "--switch-thumb-on-warning": "#a65700",
-      "--switch-thumb-on-danger": "#9f4135",
+      "--switch-thumb-on-danger": "#8a3328",
       "--switch-check": "#fff",
       "--switch-check-warning": "#fff",
       "--switch-track-off": "#576577",
-      "--switch-track-off-hover": "#657386",
-      "--switch-thumb-off": "#bacce5"
+      "--switch-track-off-hover": "#525f70",
+      "--switch-thumb-off": "#bacce5",
+      "--switch-check-danger": "#fff"
     }
   },
   "accept": [
