@@ -339,9 +339,12 @@ export function SidebarItem({ icon, badge, badgeTone = 'neutral', actions, actio
             : 'bg-[var(--color-bg-primary-bg-primary-subtle)] text-[var(--color-text-text-link-on-tonal)]'),
         // The current item is told apart by more than color (WCAG 1.4.1): a
         // semibold label and a 2px bar at the start edge, in the text color.
-        // lg's filled item already differs in lightness, not only hue: no bar there.
+        // Expanded lg: the filled item plus its semibold label, no bar (issue #170).
+        // Collapsed lg: the label is hidden and the fill is under 3:1 against the
+        // rail in several themes, so the bar comes back, inside the fill (issue #195).
         active && 'font-semibold',
-        active && !lg && "before:absolute before:inset-y-2 before:start-0 before:w-0.5 before:rounded-full before:bg-current before:content-['']",
+        active && (!lg || collapsed) && "before:absolute before:inset-y-2 before:w-0.5 before:rounded-full before:bg-current before:content-['']",
+        active && (lg ? 'before:start-1' : 'before:start-0'),
         lg ? '[&>svg]:size-6' : '[&>svg]:size-4',
         '[&>svg]:shrink-0 [&>svg]:opacity-90',
         collapsed && (lg ? 'mx-auto size-10 min-h-0 justify-center p-0' : 'mx-auto size-[1.875rem] justify-center p-0'),
