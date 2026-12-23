@@ -1,5 +1,18 @@
 # @theya/tokens
 
+## 0.12.0
+
+### Minor Changes
+
+- 899a9a3: Iris and lime get Anybody headings (Maria 19.12): iris condensed (width 75%, 600, Cyrillic from Fira Sans Extra Condensed 600); lime expanded (width 130%, 90% under 640px; 800 for the large headings, 700 middle, 600 small; Cyrillic from Unbounded). New profile fields headingStretch and headingStretchMobile; .font-heading, eyebrows and prose headings read the width.
+- 7b811b1: Lime review, part 1 (Maria 20–21.12): no italic or second face in titles (profile plainAccent); extended face on big headings only (headingStretchSmall, heading-stretch-small / -wide utilities); softer lime-tinted shadows (shadow.opacity, shadow.lightness) and the base radius scale; a lime gradient canvas. Photos for every team member; a larger single-word Stamp; StatsRow columns size to their figures.
+- ee0f766: Lime: light, bright status fills with dark text, like its lime primary — success mint, warning warm yellow, danger coral, info sky blue — and a cool blue-grey secondary, in light and dark (Maria 20.12). Needs components on text-on-<status> (agent 2).
+- aff0c6f: New tokens for text and icons on a filled status surface: text-on-success, -warning, -danger, -info, -secondary, -neutral and icon-on-* (white everywhere, like text-on-dark). A theme with light status fills can set them dark (lime, next).
+
+### Patch Changes
+
+- 8dd4e92: Profiles can set a component's own local variables (componentVars, per mode, --switch-* for now). Lime light and dark and Ash dark set the Switch thumb, check and off-track colours agent 2 measured (#210), for Switch #205.
+
 ## 0.11.1
 
 ### Patch Changes

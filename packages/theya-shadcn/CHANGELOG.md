@@ -1,5 +1,40 @@
 # @theya/shadcn
 
+## 0.14.0
+
+### Minor Changes
+
+- 1147944: New charts (#173): `DivergingBarChart` — two measures per period above and below one zero line, one scale, direct labels, a hidden table; `StatusStrip` — a run timeline of equal cells (ok / failed with its count / no run), read as a list. LineChart: a "Reference series" story (previous period as a neutral, dashed second series — already supported).
+- 39366b7: Chip heights follow `data-density` like Button (#165): lg = control-lg (28 / 32 / 36), md and sm 6 and 8px less, floored at 26 / 24. Button's icon–label gap follows the rendered height — 4px up to 36px, 8px from 40px — so a comfortable lg gets 8 and a compact xl gets 4; default density unchanged.
+- 5204fb8: DataGrid / DataGridCell — Lumendesk notes (#164):
+  - First-line alignment: every cell starts at its row's first text line; one-object kinds (badge, status, usage, sparkline, checkbox, menu, fields) centre on that line. Row geometry lives in table.css (`--dt-cell-h`, `--dt-pt`), so a bare Table with DataGridCell gets it too. `custom` keeps the old centring.
+  - Checkbox column 56px: 20px each side of the box (header too).
+  - `columnSizing="content"`: columns as wide as their content, no wrapping; the primary column takes the rest and truncates.
+  - `density` prop: sets `data-density` on this grid only.
+  - `pageSizeOptions`: "Rows per page" select and "x–y of n" on the pager's line; they stay on a single page. New `dataGridText.rowsPerPage` / `range` strings in 5 locales. The pager's landmark name includes the grid's `ariaLabel`.
+  - Row menu trigger shows on hover, keyboard focus (`:focus-visible`) or open — no longer stuck after a mouse-opened menu closes.
+  - Badge cells default to md (sm geometry in compact density, where a 32px badge would cross a two-line row's edge).
+- 899a9a3: Iris and lime get Anybody headings (Maria 19.12): iris condensed (width 75%, 600, Cyrillic from Fira Sans Extra Condensed 600); lime expanded (width 130%, 90% under 640px; 800 for the large headings, 700 middle, 600 small; Cyrillic from Unbounded). New profile fields headingStretch and headingStretchMobile; .font-heading, eyebrows and prose headings read the width.
+- 7b811b1: Lime review, part 1 (Maria 20–21.12): no italic or second face in titles (profile plainAccent); extended face on big headings only (headingStretchSmall, heading-stretch-small / -wide utilities); softer lime-tinted shadows (shadow.opacity, shadow.lightness) and the base radius scale; a lime gradient canvas. Photos for every team member; a larger single-word Stamp; StatsRow columns size to their figures.
+- f352adc: Lumendesk notes from agent 9 (#166, #168, #169, #171):
+  - Checkbox: tick and minus drawn at stroke 2.25 (was Iconoir's 1.5).
+  - EmptyState: title and description form one block (`EmptyStateText`, 4px inside), 12px to the icon and the actions.
+  - ToneIcon: `surface="sunken"` for neutral-subtle backgrounds — surface-coloured square, tone in the icon.
+  - Badge / Chip: icon drawing matched to the label's cap height (Badge md 14px, Chip lg 13px) and centred on the caps (within 0.5px), new "Icon sizes" stories.
+- 87e9050: Select / Combobox: `widthSize="fit"` (#172). SelectTrigger takes `fitOptions` (the option labels) and is as wide as the longest; Combobox (single mode) sizes to its longest option label or placeholder. Labels are laid out invisibly in the value's grid cell — no measuring, no width jump.
+- 2d863b4: Sidebar (#170): `SectionNav` — the same SidebarSection / SidebarItem as an in-page section nav, no provider, never collapsed, not tied to the rail cookie (SidebarSection / SidebarItem also work outside a provider now). `size="lg"` on Sidebar and `sidebarSize` on WorkspaceLayout: 17px labels, 24px icons, 48px rows, filled current item.
+- 30d7852: ToggleGroup `appearance="chip"` (#167): items look exactly like a neutral Chip of the same size (shared `chipShapeClass`), 4px apart, solid when selected — still a radio group. Chip exports `chipShapeClass(size, pill)`.
+
+### Patch Changes
+
+- 1006bf2: DataGrid: controlled pagination no longer loops (#202). `onPaginationChange` is not called when the page index and size don't change; with controlled `pagination` the table doesn't auto-reset the page on data changes, and a page past the end steps back to the last page.
+- 5947722: Lime contrast (#197): ToggleGroup chip on-state ink `text-on-neutral`; StatusStrip failed count `text-on-danger`; Switch thumb gets an edge in the track's ink (`icon-on-secondary` off, `icon-on-<tone>` on) — invisible where that ink is white, visible on Lime's pale fills.
+- 8cc9450: Maps block "Regions shaded": the four delivery steps are a fill, a tint, an outline and a dashed outline, so the tiles pass contrast in every theme (the mixed middle step failed in ash dark).
+- 0fc15b8: RadioGroup: `orientation` is layout only — all four arrows move between options in a row too; the first arrow after a programmatic focus selects the option it moves to (#203). Combobox (single): leaving the field with typed text selects the one matching option, or keeps the text and shows "Choose an option from the list" instead of silently reverting; Escape still reverts (#203). DataGrid: 4px less under the header titles, so header → first row equals row → row (#164).
+- f36ab21: Components on filled status fills take the new per-status ink (#188): `text-on-<status>` / `icon-on-<status>` instead of `text-on-dark` / `icon-on-dark` (Button, Chip and filled Badge, BadgeIndicator, Tooltip tones, Timeline, Stepper, PasswordStrengthMeter, StatusTracker, shadcn `--destructive-foreground`). The tokens are white everywhere today, so nothing changes visually; a theme with light status fills (lime) can now set them dark.
+
+  `text-on-warning` / `icon-on-warning` are dark ink in light theme (Maria, 20.12): the amber fill always took dark text; Button, Chip/Badge, BadgeIndicator and Timeline warning now read it from the token.
+
 ## 0.13.0
 
 ### Minor Changes
