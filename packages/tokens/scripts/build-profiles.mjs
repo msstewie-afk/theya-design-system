@@ -637,6 +637,8 @@ for (const profile of profiles) {
     shared.set('--theme-serif-scale', '1em');
     shared.set('--theme-serif-leading', '1.05');
     shared.set('--theme-serif-weight', String(profile.displayTitleWeight ?? 700));
+    // And its width: a condensed or extended heading face (iris, lime).
+    shared.set('--theme-serif-stretch', 'var(--theya-heading-stretch, normal)');
   }
   // `headingStretchMobile`: the width under 640px. A wide face (lime 130%)
   // pushed the header and long words past a 360px screen.
@@ -846,7 +848,7 @@ for (const profile of profiles) {
   // variable: a theme without it keeps each heading's own case and tracking.
   if (profile.bigHeadingCaps) {
     const tracking = typeof profile.bigHeadingCaps === 'string' ? profile.bigHeadingCaps : '0.03em';
-    css.push(`[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) {\n  text-transform: uppercase;\n  letter-spacing: ${tracking};\n}`);
+    css.push(`[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) {\n  text-transform: uppercase;\n  letter-spacing: ${tracking};\n}`, `[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) [data-slot='hero-accent'] {\n  letter-spacing: inherit;\n}`);
   }
   const gridCss = profileGrid(profile);
   if (gridCss) {

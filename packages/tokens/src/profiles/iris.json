@@ -10,6 +10,8 @@
   "headingStretch": "75%",
   "headingSmallBody": true,
   "bigHeadingCaps": "0.03em",
+  "plainAccent": true,
+  "displayTitleWeight": 600,
   "radius": {
     "anchor": {
       "lg": 2
