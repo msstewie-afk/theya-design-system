@@ -796,6 +796,11 @@
        (iris: Anybody 75%, lime: Anybody 130%); others stay normal. */
     font-stretch: var(--theya-heading-stretch, normal);
   }
+  /* A theme without a serif accent (plainAccent) sets serif titles in the
+     heading face, at its width too (iris condensed, Maria 23.12). */
+  .font-display-serif {
+    font-stretch: var(--theme-serif-stretch, normal);
+  }
 }
 
 /* Medium weight for Fira Code labels (CodeBlock / CodeEditor / DiffViewer
