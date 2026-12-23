@@ -158,3 +158,45 @@ body.sb-main-padded #storybook-root {
 [data-brand="lime"][data-theme="dark"] img[src$="/backgrounds/cream-silk-ribbons.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }
 [data-brand="lime"] img[src$="/backgrounds/olive-blur.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }
 [data-brand="lime"][data-theme="dark"] img[src$="/backgrounds/olive-blur.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+
+/* Iris: Maria's violet textures (23.12) for every background, abstract and
+   silk demo picture, picked by kind like lime's; dark gets the darker ones. */
+[data-brand="iris"] img[src*="/backgrounds/"] { content: url("/asset-examples/iris/paper-cuts.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="silk"] { content: url("/asset-examples/iris/folded-titanium.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="white"] { content: url("/asset-examples/iris/prism-shadow.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="ribbon"] { content: url("/asset-examples/iris/folded-titanium.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="glass"] { content: url("/asset-examples/iris/optical-glass.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="blur"] { content: url("/asset-examples/iris/light-slit.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="mist"] { content: url("/asset-examples/iris/prism-shadow.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="glow"] { content: url("/asset-examples/iris/light-slit.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="lines"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="wave"] { content: url("/asset-examples/iris/violet-fins.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="fiber"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="network"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="particle"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="grain"] { content: url("/asset-examples/iris/pixel-relief.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="cubes"] { content: url("/asset-examples/iris/pixel-relief.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="blocks"] { content: url("/asset-examples/iris/pixel-relief.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="bars"] { content: url("/asset-examples/iris/violet-fins.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="curve"] { content: url("/asset-examples/iris/violet-fins.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="dunes"] { content: url("/asset-examples/iris/paper-cuts.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src*="rings"] { content: url("/asset-examples/iris/optical-glass.webp"); }
+[data-brand="iris"] img[src$="/photos/abstract-blue.webp"] { content: url("/asset-examples/iris/optical-glass.webp"); }
+[data-brand="iris"] img[src$="/photos/abstract-dawn.webp"] { content: url("/asset-examples/iris/prism-shadow.webp"); }
+[data-brand="iris"] img[src$="/photos/abstract-glass.webp"] { content: url("/asset-examples/iris/optical-glass.webp"); }
+[data-brand="iris"] img[src$="/photos/abstract-orange.webp"] { content: url("/asset-examples/iris/paper-cuts.webp"); }
+[data-brand="iris"] img[src$="/photos/abstract-pink.webp"] { content: url("/asset-examples/iris/folded-titanium.webp"); }
+[data-brand="iris"] img[src$="/photos/abstract-streak.webp"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"] img[src$="/photos/abstract-teal.webp"] { content: url("/asset-examples/iris/violet-fins.webp"); }
+[data-brand="iris"] img[src*="/silk/1"] { content: url("/asset-examples/iris/optical-glass.webp"); }
+[data-brand="iris"] img[src*="/silk/2"] { content: url("/asset-examples/iris/prism-shadow.webp"); }
+[data-brand="iris"] img[src*="/silk/3"] { content: url("/asset-examples/iris/folded-titanium.webp"); }
+[data-brand="iris"] img[src*="/silk/4"] { content: url("/asset-examples/iris/paper-cuts.webp"); }
+[data-brand="iris"] img[src*="/silk/5"] { content: url("/asset-examples/iris/violet-fins.webp"); }
+[data-brand="iris"] img[src*="/silk/6"] { content: url("/asset-examples/iris/pixel-relief.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/1"] { content: url("/asset-examples/iris/light-slit.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/2"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/3"] { content: url("/asset-examples/iris/pixel-relief.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/4"] { content: url("/asset-examples/iris/violet-fins.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/5"] { content: url("/asset-examples/iris/light-slit.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/6"] { content: url("/asset-examples/iris/signal-lines.webp"); }

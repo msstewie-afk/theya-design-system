@@ -412,26 +412,44 @@ export function DemoMiniLink({ index = 0 }: { index?: number }) {
 // motion. Cards take a soft tonal fill (lib/tonal-fills); a picture slot takes one of the
 // blue silk pictures in /asset-examples/silk (Maria, 7.11); the dark theme swaps in their -dark copies.
 
-/** Lime's films (Maria's stills, set in slow motion by scripts/lime-films.py), one per silk tone. */
-const LIME_FILM: Record<string, string> = {
-  '': 'architectural-folds',
-  blue: 'liquid-chrome',
-  violet: 'fluted-glass',
-  teal: 'digital-mesh',
-  orange: 'motion-blur',
-  lime: 'parametric-waves',
-  slate: 'ribbed-metal',
+/** A theme's own films (Maria's stills, set in slow motion by scripts/lime-films.py), one per silk tone. */
+const THEME_FILMS: Record<string, Record<string, string>> = {
+  lime: {
+    '': 'architectural-folds',
+    blue: 'liquid-chrome',
+    violet: 'fluted-glass',
+    teal: 'digital-mesh',
+    orange: 'motion-blur',
+    lime: 'parametric-waves',
+    slate: 'ribbed-metal',
+  },
+  // Iris, Maria 23.12.
+  iris: {
+    '': 'paper-cuts',
+    blue: 'optical-glass',
+    violet: 'violet-fins',
+    teal: 'signal-lines',
+    orange: 'light-slit',
+    lime: 'prism-shadow',
+    slate: 'folded-titanium',
+  },
 };
+
+/** Whether a theme has its own films (lime, iris). */
+export function hasThemeFilms(brand: unknown): boolean {
+  return typeof brand === 'string' && brand in THEME_FILMS;
+}
 
 /**
  * The demo film for a theme: the silk slow zoom in a tone ('' is the cream
- * original), or in lime its own film for that slot (Maria 21.12: the silk
- * suits neither lime's colour nor its mood).
+ * original), or in a theme with its own films (lime 21.12, iris 23.12) the
+ * film for that slot: the silk suits neither theme's colour nor its mood.
  */
 export function demoFilm(brand: unknown, tone = ''): { src: string; poster: string } {
-  if (brand === 'lime') {
-    const name = LIME_FILM[tone] ?? LIME_FILM[''];
-    return { src: `asset-examples/video/lime/${name}.mp4`, poster: `asset-examples/video/lime/${name}-poster.jpg` };
+  if (hasThemeFilms(brand)) {
+    const films = THEME_FILMS[brand as string];
+    const name = films[tone] ?? films[''];
+    return { src: `asset-examples/video/${brand}/${name}.mp4`, poster: `asset-examples/video/${brand}/${name}-poster.jpg` };
   }
   const base = `asset-examples/video/silk-slow-zoom${tone ? `-${tone}` : ''}`;
   return { src: `${base}.mp4`, poster: `${base}-poster.jpg` };
