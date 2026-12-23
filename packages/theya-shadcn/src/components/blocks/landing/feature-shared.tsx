@@ -16,12 +16,12 @@ import { warnDeprecated } from '../../../lib/deprecation';
 export type TitleFont = 'theme' | 'display-serif' | /** @deprecated use 'theme' */ 'sans' | /** @deprecated use 'display-serif' */ 'serif';
 
 /**
- * A long big title (over 30 characters, Maria 22.12 "count the characters")
+ * A long big title (over 27 characters, Maria 22.12 "count the characters")
  * takes the `heading-long` utility: a theme that sets a long-heading scale
  * (lime) sets it smaller, so it keeps to two lines; elsewhere it is unchanged.
  */
 export function longTitleClass(title: ReactNode): string | undefined {
-  return textOf(title).length > 30 ? 'heading-long' : undefined;
+  return textOf(title).length > 27 ? 'heading-long' : undefined;
 }
 
 /** The plain text of a title, through wrapping elements such as `<span id>`. */

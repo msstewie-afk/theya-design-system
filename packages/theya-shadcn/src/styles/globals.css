@@ -759,6 +759,12 @@
 :where(.text-heading-xl, .text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs):not([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display']) {
   --font-heading: var(--theme-heading-font-small, var(--typography-font-family-heading));
 }
+/* ScrollHighlight is a statement paragraph, not a title: in a theme that sets
+   small titles in the body face (lime) it takes the body face too, or the
+   extended face runs it to seven lines (Maria 20.12 and 22.12). */
+[data-slot='scroll-highlight'] {
+  --font-heading: var(--theme-heading-font-small, var(--typography-font-family-heading));
+}
 /* The same for a serif-classed small title (lime's plainAccent points the
    serif at the heading face); other themes keep their serif. */
 .font-display-serif:where(.text-heading-xl, .text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs):not([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display']) {
