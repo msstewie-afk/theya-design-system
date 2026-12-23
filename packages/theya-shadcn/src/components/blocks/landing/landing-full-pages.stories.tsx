@@ -293,7 +293,7 @@ export const Presentational: Story = {
               <img src="asset-examples/backgrounds/cream-silk-ribbons.webp" alt="" className="block aspect-[4/3] size-full object-cover" />
             </LayoutGridItem>
             <LayoutGridItem lg={{ from: 8, to: 12 }} className="flex flex-col justify-center gap-6 p-8 lg:ps-12">
-              <h2 id="halden-repairs-title" className="m-0 font-heading text-heading-2xl">
+              <h2 id="halden-repairs-title" className="m-0 font-heading text-heading-2xl heading-long">
                 Repairs, for as long as you keep it
               </h2>
               <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">

@@ -1,7 +1,7 @@
-import type { ComponentProps, ReactNode } from 'react';
+import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Wordmark } from './wordmark';
-import { titleFontClass, type TitleFont } from './feature-shared';
+import { longTitleClass, titleFontClass, type TitleFont } from './feature-shared';
 
 export type HeroLayout = 'centered' | 'split' | 'inset' | 'statement' | 'wordmark';
 
@@ -137,8 +137,12 @@ export function Hero({
   const centered = layout === 'centered';
   const inset = layout === 'inset';
 
+  // One-word product name (Bookmarks, Mealwise): never wider than its column
+  // (a wide theme face ran it into the media, lime, Maria 22.12).
+  const nameFit = Boolean(subtitle) && typeof title === 'string' && !/\s/.test(title.trim());
   const text = (
-    <div className={cn('relative z-[1] flex flex-col', centered ? 'items-center text-center' : 'items-start')}>
+    // A product name (title with a subtitle) is a query container, so the name can be fitted to the column below.
+    <div className={cn('relative z-[1] flex flex-col', centered ? 'items-center text-center' : 'items-start', nameFit && '@container')}>
       {eyebrow &&
         (typeof eyebrow === 'string' ? (
           <p data-slot="hero-eyebrow" className="m-0 mb-6 font-body text-body-s font-semibold uppercase tracking-[0.08em] text-[var(--color-text-text-subtle)]">
@@ -153,12 +157,15 @@ export function Hero({
           column is half as wide, so heading-2xl (36 → 64 px). */}
       <Title
         data-slot="hero-title"
+        style={nameFit ? ({ '--hero-name-chars': String(title).trim().length } as CSSProperties) : undefined}
         className={cn(
           'm-0 text-balance text-[var(--color-text-text)]',
           // A title with a subtitle is a product name (Bookmarks, Mealwise):
           // a wide theme face sets it at its small-heading width, or one long
           // word runs into the media (lime, Maria 20.12).
           subtitle && 'heading-stretch-small',
+          longTitleClass(title),
+          nameFit && (titleSize === 'display' ? 'hero-name-fit-display' : centered ? 'hero-name-fit-3xl' : 'hero-name-fit-2xl'),
           titleSize === 'display'
             ? // The display scale with the theme's display face and weight (a
               // profile's displayFont), or Theya's display serif.

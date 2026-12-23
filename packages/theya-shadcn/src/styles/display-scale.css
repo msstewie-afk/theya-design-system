@@ -250,3 +250,26 @@
     font-stretch: var(--theme-heading-stretch-mobile, var(--theme-heading-stretch, normal));
   }
 }
+
+/* A long big title (longTitleClass, over 30 characters) in a theme with a
+   long-heading scale (lime 0.85): zoom shrinks the type and, by the same
+   factor, widens the line it wraps in, so it keeps to two lines. */
+@utility heading-long {
+  zoom: var(--theme-long-heading-scale, 1);
+}
+
+/* A one-word product name in the hero (Hero nameFit): at most the heading
+   size, and never wider than its column. 0.64 em is the average
+   letter width for the widest theme face (lime's extended Anybody). */
+@utility hero-name-fit-2xl {
+  font-size: min(var(--text-heading-2xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  line-height: 1.05;
+}
+@utility hero-name-fit-3xl {
+  font-size: min(var(--text-heading-3xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  line-height: 1.05;
+}
+@utility hero-name-fit-display {
+  font-size: min(var(--text-display-xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  line-height: 1.05;
+}

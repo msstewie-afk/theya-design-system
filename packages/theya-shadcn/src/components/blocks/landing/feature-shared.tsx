@@ -1,6 +1,6 @@
 'use client';
 
-import { useId, type ReactNode } from 'react';
+import { isValidElement, useId, type ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { warnDeprecated } from '../../../lib/deprecation';
 
@@ -14,6 +14,23 @@ import { warnDeprecated } from '../../../lib/deprecation';
  * to pick `serif` on a serif theme (PlateCovery, 21.11).
  */
 export type TitleFont = 'theme' | 'display-serif' | /** @deprecated use 'theme' */ 'sans' | /** @deprecated use 'display-serif' */ 'serif';
+
+/**
+ * A long big title (over 30 characters, Maria 22.12 "count the characters")
+ * takes the `heading-long` utility: a theme that sets a long-heading scale
+ * (lime) sets it smaller, so it keeps to two lines; elsewhere it is unchanged.
+ */
+export function longTitleClass(title: ReactNode): string | undefined {
+  return textOf(title).length > 30 ? 'heading-long' : undefined;
+}
+
+/** The plain text of a title, through wrapping elements such as `<span id>`. */
+function textOf(node: ReactNode): string {
+  if (typeof node === 'string' || typeof node === 'number') return String(node);
+  if (Array.isArray(node)) return node.map(textOf).join('');
+  if (isValidElement<{ children?: ReactNode }>(node)) return textOf(node.props.children);
+  return '';
+}
 
 /** Classes for a TitleFont: the family and, for the display serif, its tighter line height. */
 export function titleFontClass(font: TitleFont = 'theme') {
@@ -47,7 +64,7 @@ export function SectionHead({
   return (
     <div className={cn('flex flex-col', align === 'center' ? 'items-center text-center' : 'items-start')}>
       {eyebrow && <p className="m-0 mb-4 font-body text-body-s font-semibold uppercase tracking-[0.08em] text-[var(--color-text-text-subtle)]">{eyebrow}</p>}
-      <Title className="m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)]">{title}</Title>
+      <Title className={cn('m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)]', longTitleClass(title))}>{title}</Title>
       {description && <p className="m-0 mt-4 max-w-[36rem] text-pretty font-body text-body-l text-[var(--color-text-text-subtle)]">{description}</p>}
     </div>
   );
