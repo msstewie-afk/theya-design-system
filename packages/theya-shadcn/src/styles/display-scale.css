@@ -81,12 +81,12 @@
 /* The utilities read --text-*, so the remap is on those (the --typography-*
    tokens resolve at :root and would not follow a nested attribute). */
 [data-scale='display'] {
-  --text-heading-3xl: var(--display-heading-3xl-size);
-  --text-heading-3xl--line-height: var(--display-heading-3xl-line-height);
+  --text-heading-3xl: calc(var(--display-heading-3xl-size) * var(--theme-big-heading-scale, 1));
+  --text-heading-3xl--line-height: calc(var(--display-heading-3xl-line-height) * var(--theme-big-heading-scale, 1));
   --text-heading-3xl--letter-spacing: -0.03em;
   --text-heading-3xl--font-weight: var(--display-title-weight, var(--typography-weight-medium));
-  --text-heading-2xl: var(--display-heading-2xl-size);
-  --text-heading-2xl--line-height: var(--display-heading-2xl-line-height);
+  --text-heading-2xl: calc(var(--display-heading-2xl-size) * var(--theme-big-heading-scale, 1));
+  --text-heading-2xl--line-height: calc(var(--display-heading-2xl-line-height) * var(--theme-big-heading-scale, 1));
   --text-heading-2xl--letter-spacing: -0.025em;
   --text-heading-2xl--font-weight: var(--display-title-weight, var(--typography-weight-medium));
   --text-heading-xl: var(--display-heading-xl-size);
@@ -206,10 +206,10 @@
   --text-display-2xl: var(--display-display-2xl-size-fit);
   --text-display-xl: var(--display-display-xl-size-fit);
   --text-display-xl--line-height: var(--display-display-xl-line-height-fit);
-  --text-heading-3xl: var(--display-heading-3xl-size-fit);
-  --text-heading-3xl--line-height: var(--display-heading-3xl-line-height-fit);
-  --text-heading-2xl: var(--display-heading-2xl-size-fit);
-  --text-heading-2xl--line-height: var(--display-heading-2xl-line-height-fit);
+  --text-heading-3xl: calc(var(--display-heading-3xl-size-fit) * var(--theme-big-heading-scale, 1));
+  --text-heading-3xl--line-height: calc(var(--display-heading-3xl-line-height-fit) * var(--theme-big-heading-scale, 1));
+  --text-heading-2xl: calc(var(--display-heading-2xl-size-fit) * var(--theme-big-heading-scale, 1));
+  --text-heading-2xl--line-height: calc(var(--display-heading-2xl-line-height-fit) * var(--theme-big-heading-scale, 1));
   --text-heading-xl: var(--display-heading-xl-size-fit);
   --text-heading-xl--line-height: var(--display-heading-xl-line-height-fit);
   --text-body-l: var(--display-body-l-size-fit);
@@ -249,4 +249,27 @@
   @media (max-width: 639.98px) {
     font-stretch: var(--theme-heading-stretch-mobile, var(--theme-heading-stretch, normal));
   }
+}
+
+/* A long big title (longTitleClass, over 30 characters) in a theme with a
+   long-heading scale (lime 0.85): zoom shrinks the type and, by the same
+   factor, widens the line it wraps in, so it keeps to two lines. */
+@utility heading-long {
+  zoom: var(--theme-long-heading-scale, 1);
+}
+
+/* A one-word product name in the hero (Hero nameFit): at most the heading
+   size, and never wider than its column. 0.64 em is the average
+   letter width for the widest theme face (lime's extended Anybody). */
+@utility hero-name-fit-2xl {
+  font-size: min(var(--text-heading-2xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  line-height: 1.05;
+}
+@utility hero-name-fit-3xl {
+  font-size: min(var(--text-heading-3xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  line-height: 1.05;
+}
+@utility hero-name-fit-display {
+  font-size: min(var(--text-display-xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  line-height: 1.05;
 }

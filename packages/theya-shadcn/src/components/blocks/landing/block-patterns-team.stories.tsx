@@ -108,7 +108,7 @@ export const FounderSpotlight: Story = {
             <img src={nora.portrait} alt="" className="aspect-[4/5] w-full max-w-[min(28rem,57svh)] rounded-[var(--size-border-radius-border-radius-5xl)] object-cover object-[50%_20%]" />
             <div className="flex flex-col gap-6">
               <p className="m-0 font-body text-body-m font-semibold text-[var(--color-text-text-subtle)]">A letter from our founder</p>
-              <h2 id={id} className="m-0 font-heading text-heading-2xl text-balance text-[var(--color-text-text)]">
+              <h2 id={id} className="m-0 font-heading text-heading-2xl text-balance text-[var(--color-text-text)] heading-long">
                 I saved a thousand links and could never find one
               </h2>
               <div className="flex max-w-[40rem] flex-col gap-4 font-body text-body-l text-[var(--color-text-text-subtle)]">

@@ -55,14 +55,14 @@ interface Review {
 
 const REVIEWS: Review[] = [
   { quote: 'I stopped losing the article I meant to cite. Every link I save lands in the right folder before I even think about it.', name: 'Lena Ortiz', role: 'Research lead, Lumen', photo: 1, stars: 5 },
-  { quote: 'Search by a word I half remember, and there it is.', name: 'Marcus Webb', role: 'Editor, Kestrel', photo: 4, stars: 5 },
-  { quote: 'Our team keeps one reading list now instead of six. Onboarding a new writer takes an afternoon, not a week of forwarded links.', name: 'Priya Natarajan', role: 'Head of content, Orbitly', photo: 6, stars: 5 },
-  { quote: 'The browser import moved eight years of bookmarks in a minute. Nothing got lost.', name: 'Tom Eriksen', role: 'Product designer, Quartz', photo: 9, stars: 5 },
+  { quote: 'Search by a word I half remember, and there it is.', name: 'Marcus Webb', role: 'Editor, Kestrel', photo: 6, stars: 5 },
+  { quote: 'Our team keeps one reading list now instead of six. Onboarding a new writer takes an afternoon, not a week of forwarded links.', name: 'Arjun Natarajan', role: 'Head of content, Orbitly', photo: 8, stars: 5 },
+  { quote: 'The browser import moved eight years of bookmarks in a minute. Nothing got lost.', name: 'Tom Eriksen', role: 'Product designer, Quartz', photo: 10, stars: 5 },
   { quote: 'Folders that sort themselves sounded like a gimmick. It is the reason I open the app every morning.', name: 'Aiko Tanaka', role: 'Founder, Bloom', photo: 2, stars: 5 },
-  { quote: 'Quiet, fast, and it never asks me to tidy up.', name: 'Daniel Moreau', role: 'Writer', photo: 3, stars: 4 },
+  { quote: 'Quiet, fast, and it never asks me to tidy up.', name: 'Danielle Moore', role: 'Writer', photo: 3, stars: 4 },
   { quote: 'We share folders with clients instead of sending a list of links in an email. They actually read them now.', name: 'Sofia Lind', role: 'Strategist, Greenhouse', photo: 5, stars: 5 },
-  { quote: 'Exactly what I wanted from bookmarks for years.', name: 'Omar Haddad', role: 'Engineer, Loop & Co', photo: 7, stars: 5 },
-  { quote: 'I keep sources for a book here. Three hundred links, and I can still find the one about winter wheat in two seconds.', name: 'Clara Novak', role: 'Author', photo: 8, stars: 5 },
+  { quote: 'Exactly what I wanted from bookmarks for years.', name: 'Leo Tan', role: 'Engineer, Loop & Co', photo: 7, stars: 5 },
+  { quote: 'I keep sources for a book here. Three hundred links, and I can still find the one about winter wheat in two seconds.', name: 'Clara Novak', role: 'Author', photo: 9, stars: 5 },
 ];
 
 const stars = (value: number) => <Rating readOnly value={value} size="sm" formatLabel={(v, m) => `Rated ${v} out of ${m}`} />;
@@ -146,9 +146,9 @@ export const OneQuote: Story = {
               <span aria-hidden>”</span>
             </blockquote>
             <figcaption className="flex items-center gap-3 text-start">
-              <Avatar src={avatar(6)} alt="" size="lg" />
+              <Avatar src={avatar(8)} alt="" size="lg" />
               <span className="flex flex-col">
-                <span className="font-body text-body-m font-semibold text-[var(--color-text-text)]">Priya Natarajan</span>
+                <span className="font-body text-body-m font-semibold text-[var(--color-text-text)]">Arjun Natarajan</span>
                 <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">Head of content, Orbitly</span>
               </span>
             </figcaption>
@@ -289,7 +289,7 @@ export const Stories: Story = {
               company="Orbitly"
               stat={{ value: '6 → 1', label: 'reading lists for the whole newsroom' }}
               quote="New writers find our sources on day one."
-              cite="Priya Natarajan, Head of content"
+              cite="Arjun Natarajan, Head of content"
               href="#orbitly"
             />
             <StoryCard

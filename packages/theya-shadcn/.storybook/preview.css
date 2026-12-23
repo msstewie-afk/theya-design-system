@@ -109,6 +109,37 @@ body.sb-main-padded #storybook-root {
    landing stories use is swapped by file name for one of the lime set
    (public/asset-examples/lime), a darker one in the dark theme. These rules come
    after the dark swap above, so they win in lime dark too. */
+/* Lime, every other background and abstract picture (Maria 22.12: "everywhere
+   the pictures I sent"): a lime texture picked by the file's kind — silk and
+   ribbons to chrome, glass to fluted glass, blurs and mists to motion blur,
+   lines and waves to parametric waves, and so on. The named swaps below win. */
+[data-brand="lime"] img[src*="/backgrounds/"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="silk"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="white"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="glass"] { content: url("/asset-examples/lime/fluted-glass.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="blur"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="mist"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="glow"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="lines"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="wave"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="fiber"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="network"] { content: url("/asset-examples/lime/digital-mesh.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="particle"] { content: url("/asset-examples/lime/digital-mesh.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="grain"] { content: url("/asset-examples/lime/digital-mesh.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="cubes"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="blocks"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="bars"] { content: url("/asset-examples/lime/ribbed-metal.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="curve"] { content: url("/asset-examples/lime/ribbed-metal.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="dunes"] { content: url("/asset-examples/lime/ribbed-metal.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="rings"] { content: url("/asset-examples/lime/perforated-metal.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src*="ribbon"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
+[data-brand="lime"] img[src$="/photos/abstract-blue.webp"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
+[data-brand="lime"] img[src$="/photos/abstract-dawn.webp"] { content: url("/asset-examples/lime/fluted-glass.webp"); }
+[data-brand="lime"] img[src$="/photos/abstract-glass.webp"] { content: url("/asset-examples/lime/digital-mesh.webp"); }
+[data-brand="lime"] img[src$="/photos/abstract-orange.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"] img[src$="/photos/abstract-pink.webp"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
+[data-brand="lime"] img[src$="/photos/abstract-streak.webp"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
+[data-brand="lime"] img[src$="/photos/abstract-teal.webp"] { content: url("/asset-examples/lime/ribbed-metal.webp"); }
 [data-brand="lime"] img[src*="/silk/1"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
 [data-brand="lime"] img[src*="/silk/2"] { content: url("/asset-examples/lime/fluted-glass.webp"); }
 [data-brand="lime"] img[src*="/silk/3"] { content: url("/asset-examples/lime/architectural-folds.webp"); }

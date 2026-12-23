@@ -20,6 +20,9 @@
  *      "headingFont"?: "Playfair Display",   // headings, display and eyebrow (a stack in HEADING_STACKS)
  *      "headingStretch"?: "75%",              // font-stretch of the heading face (variable width axis)
  *      "headingStretchSmall"?: "100%",        // font-stretch of heading-l and smaller, eyebrows
+ *      "bigHeadingScale"?: 0.85,              // heading-2xl and 3xl size and leading factor (lime)
+ *      "longHeadingScale"?: 0.85,             // long big titles (heading-long) factor (lime)
+ *      "headingSmallBody"?: true,             // heading-xl and smaller in the body face (lime)
  *      "plainAccent"?: true,                  // no serif/italic accent: HeroAccent and serif titles use the heading face, upright
  *      "shadow"?: { "hue"?: 60, "chroma"?: 1 },  // re-hue the light shadow tint (hue default: neutral.hue)
  *      "typography"?: { "display-display-s-letter-spacing": "0.4px" },  // typography tokens, after the fonts
@@ -605,6 +608,24 @@ for (const profile of profiles) {
     if (!/^\d{2,3}%$/.test(profile.headingStretchSmall)) problems.push(`${profile.name}: headingStretchSmall must be a percentage like "100%"`);
     else shared.set('--theme-heading-stretch-small', profile.headingStretchSmall);
   }
+  // `bigHeadingScale`: heading-2xl and 3xl (landing titles) at this share of
+  // their size and line height (Maria 22.12, lime 0.85: the extended face ran
+  // big titles to three or four lines of the same width).
+  if (profile.bigHeadingScale !== undefined) {
+    if (!(profile.bigHeadingScale > 0.5 && profile.bigHeadingScale <= 1.2)) problems.push(`${profile.name}: bigHeadingScale must be a factor like 0.85`);
+    else shared.set('--theme-big-heading-scale', String(profile.bigHeadingScale));
+  }
+  // `longHeadingScale`: a further factor for long big titles (the
+  // heading-long utility, over 30 characters; lime 0.85, Maria 22.12).
+  if (profile.longHeadingScale !== undefined) {
+    if (!(profile.longHeadingScale > 0.5 && profile.longHeadingScale <= 1)) problems.push(`${profile.name}: longHeadingScale must be a factor like 0.85`);
+    else shared.set('--theme-long-heading-scale', String(profile.longHeadingScale));
+  }
+  // `headingSmallBody`: heading-xl and smaller set in the body face, at
+  // normal width (Maria 22.12, lime: the extended face only on big landing
+  // titles, stats, stickers and stamps; card titles, names, plan names,
+  // wordmarks and section subtitles in a larger body face, no condensed).
+  if (profile.headingSmallBody) shared.set('--theme-heading-font-small', 'var(--typography-font-family-body)');
   // `plainAccent`: no second face in titles. HeroAccent's serif line, serif
   // titles and serif quotes take the heading face, upright, at the title's
   // size and weight (Maria 20.12, lime: "no italic").

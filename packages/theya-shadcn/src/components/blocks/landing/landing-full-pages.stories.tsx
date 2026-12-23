@@ -95,7 +95,7 @@ export const Restrained: Story = {
         <LayoutGrid asChild className="gap-y-10 pb-16 pt-8 lg:pt-16">
           <section aria-labelledby="daybook-title">
             <LayoutGridItem lg={{ from: 1, to: 5 }} className="flex flex-col justify-center gap-8">
-              <h1 id="daybook-title" className="m-0 max-w-[12ch] font-heading text-[clamp(40px,4.4vw,64px)] font-semibold leading-[1] tracking-[-0.04em]">
+              <h1 id="daybook-title" className="heading-long m-0 max-w-[12ch] font-heading text-[clamp(40px,4.4vw,64px)] font-semibold leading-[1] tracking-[-0.04em]">
                 Notes that keep the shape of your day
               </h1>
               <p className="m-0 max-w-[34ch] font-body text-body-l text-[var(--color-text-text-subtle)]">
@@ -293,7 +293,7 @@ export const Presentational: Story = {
               <img src="asset-examples/backgrounds/cream-silk-ribbons.webp" alt="" className="block aspect-[4/3] size-full object-cover" />
             </LayoutGridItem>
             <LayoutGridItem lg={{ from: 8, to: 12 }} className="flex flex-col justify-center gap-6 p-8 lg:ps-12">
-              <h2 id="halden-repairs-title" className="m-0 font-heading text-heading-2xl">
+              <h2 id="halden-repairs-title" className="m-0 font-heading text-heading-2xl heading-long">
                 Repairs, for as long as you keep it
               </h2>
               <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">

@@ -151,13 +151,13 @@
      letter-spacing + weight together via Tailwind v4's paired
      --text-*--line-height / --text-*--letter-spacing / --text-*--font-weight
      variables, matching how the tokens are actually structured. */
-  --text-heading-3xl: var(--typography-heading-heading-3xl-size);
-  --text-heading-3xl--line-height: var(--typography-heading-heading-3xl-line-height);
+  --text-heading-3xl: calc(var(--typography-heading-heading-3xl-size) * var(--theme-big-heading-scale, 1));
+  --text-heading-3xl--line-height: calc(var(--typography-heading-heading-3xl-line-height) * var(--theme-big-heading-scale, 1));
   --text-heading-3xl--letter-spacing: var(--typography-heading-heading-3xl-letter-spacing);
   --text-heading-3xl--font-weight: var(--typography-heading-heading-3xl-weight);
 
-  --text-heading-2xl: var(--typography-heading-heading-2xl-size);
-  --text-heading-2xl--line-height: var(--typography-heading-heading-2xl-line-height);
+  --text-heading-2xl: calc(var(--typography-heading-heading-2xl-size) * var(--theme-big-heading-scale, 1));
+  --text-heading-2xl--line-height: calc(var(--typography-heading-heading-2xl-line-height) * var(--theme-big-heading-scale, 1));
   --text-heading-2xl--letter-spacing: var(--typography-heading-heading-2xl-letter-spacing);
   --text-heading-2xl--font-weight: var(--typography-heading-heading-2xl-weight);
 
@@ -750,6 +750,25 @@
    the page-level width above. */
 :where(.text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs, .text-eyebrow-m, .text-eyebrow-s) {
   --theya-heading-stretch: var(--theme-heading-stretch-small, var(--theme-heading-stretch, normal));
+}
+
+/* Heading-xl and smaller in the body face, for a theme that sets it (lime,
+   Maria 22.12: extended only on big titles). A heading that grows to 2xl or
+   more at a breakpoint keeps the heading face. The fallback is the heading
+   face, so other themes are unchanged. */
+:where(.text-heading-xl, .text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs):not([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display']) {
+  --font-heading: var(--theme-heading-font-small, var(--typography-font-family-heading));
+}
+/* ScrollHighlight is a statement paragraph, not a title: in a theme that sets
+   small titles in the body face (lime) it takes the body face too, or the
+   extended face runs it to seven lines (Maria 20.12 and 22.12). */
+[data-slot='scroll-highlight'] {
+  --font-heading: var(--theme-heading-font-small, var(--typography-font-family-heading));
+}
+/* The same for a serif-classed small title (lime's plainAccent points the
+   serif at the heading face); other themes keep their serif. */
+.font-display-serif:where(.text-heading-xl, .text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs):not([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display']) {
+  font-family: var(--theme-heading-font-small, var(--font-display-serif));
 }
 
 /* A theme without a second title face (plainAccent, lime): HeroAccent's
