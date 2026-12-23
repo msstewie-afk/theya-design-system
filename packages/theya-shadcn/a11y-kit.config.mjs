@@ -59,6 +59,9 @@ const config = {
       // Text over pictures, measured from pixels since 2026-11-25 (agent 1's ImageGround request).
       { title: 'Data/Scheduler', kind: 'text', part: 'AM – ', why: 'agent 3: the now-line dot crosses an event label and the pixel scan reads it as ground; a scanner limit, not a text color' },
       { title: 'Text Input/PasswordStrengthMeter', kind: 'nontext', themes: ['light'], fg: '#efb300', why: 'accepted deviation (Мария, 2026-10-26): the Meter decision, yellow "good" fill in light' },
+      // Iris's own warning yellow (status palette, Мария 23.12): the same Meter decision.
+      { title: 'Status & Feedback/Meter', kind: 'nontext', brands: ['iris'], themes: ['light'], fg: '#f2c230', why: 'accepted deviation (Мария, 2026-10-26, iris palette 2026-12-23): light keeps the yellow warning fill, 1.53:1 against the track' },
+      { title: 'Text Input/PasswordStrengthMeter', kind: 'nontext', brands: ['iris'], themes: ['light'], fg: '#f2c230', why: 'accepted deviation (Мария, 2026-10-26, iris palette 2026-12-23): the Meter decision, yellow "good" fill in light' },
       // Lime light keeps its own pale yellow too (Мария, 2026-12-22, #221): darker fills read orange.
       { title: 'Status & Feedback/Meter', kind: 'nontext', brands: ['lime'], themes: ['light'], fg: '#ffdb61', why: 'accepted deviation (Мария, 2026-12-22, #221): lime light keeps the pale yellow warning fill, 1.17:1 against the track' },
       { title: 'Text Input/PasswordStrengthMeter', kind: 'nontext', brands: ['lime'], themes: ['light'], fg: '#ffdb61', why: 'accepted deviation (Мария, 2026-12-22, #221): the Meter decision in lime light, pale yellow "good" fill' },
