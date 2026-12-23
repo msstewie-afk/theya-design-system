@@ -7175,6 +7175,13 @@
           "date": "2026-12-13",
           "result": "pass",
           "notes": "By hand (Мария), after the roving-focus rewrite 9a2f0fb: typing in the field works under VoiceOver (zzqx typed in full; before the rewrite input died after the first letter). Combobox ARIA on the input is what broke typing on macOS 26."
+        },
+        {
+          "at": "VoiceOver (Guidepup)",
+          "browser": "Playwright WebKit",
+          "date": "2026-12-23",
+          "result": "pass",
+          "notes": "Automated run after 9ecb43b (Add filter got aria-expanded / aria-controls, #81) (a11y/voiceover, 2026-12-23 16:14): filterfield. Typing still works letter by letter (\"z\", \"z\", \"q\", \"x\", then \"zzqx\" at 4374 ms) and \"No attributes.\" is spoken (3013 ms). The new button attributes did not bring back the 13.12 typing break."
         }
       ],
       "deviations": [
