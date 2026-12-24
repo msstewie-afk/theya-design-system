@@ -26,18 +26,18 @@ export function Accordion(props: AccordionProps) {
   // through this destructure+spread on its own.
   if (props.type === 'single') {
     const { collapsible = true, ...rest } = props;
-    return <AccordionPrimitive.Root {...(rest as any)} type="single" collapsible={collapsible} />;
+    return <AccordionPrimitive.Root data-slot="accordion" {...(rest as any)} type="single" collapsible={collapsible} />;
   }
-  return <AccordionPrimitive.Root {...(props as any)} type="multiple" />;
+  return <AccordionPrimitive.Root data-slot="accordion" {...(props as any)} type="multiple" />;
 }
 
 export function AccordionItem({ className, ...props }: React.ComponentProps<typeof AccordionPrimitive.Item>) {
-  return <AccordionPrimitive.Item className={cn('border-b border-solid border-[var(--color-border-border-subtler)] last:border-b-0', className)} {...props} />;
+  return <AccordionPrimitive.Item data-slot="accordion-item" className={cn('border-b border-solid border-[var(--color-border-border-subtler)] last:border-b-0', className)} {...props} />;
 }
 
 export function AccordionTrigger({ className, children, ...props }: React.ComponentProps<typeof AccordionPrimitive.Trigger>) {
   return (
-    <AccordionPrimitive.Header className="flex">
+    <AccordionPrimitive.Header data-slot="accordion-trigger" className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
           'flex flex-1 items-start justify-between gap-4 rounded-[var(--size-border-radius-border-radius-md)] py-4 cursor-pointer',
@@ -68,7 +68,7 @@ export function AccordionContent({ className, children, role, ...props }: React.
   // many panels. Pass role="region" to get it back (labelled by the trigger).
   const regionProps = role ? { role } : { role: undefined, 'aria-labelledby': undefined };
   return (
-    <AccordionPrimitive.Content
+    <AccordionPrimitive.Content data-slot="accordion-content"
       {...regionProps}
       className={cn(
         'overflow-hidden font-body text-body-m text-[var(--color-text-text-subtler)]',

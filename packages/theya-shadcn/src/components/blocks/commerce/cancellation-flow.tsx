@@ -76,7 +76,7 @@ export function CancellationFlow({ planName = 'Pro', accessUntil = 'Nov 3, 2026'
     return (
       // Replaces the step whose button was just pressed: focus the result
       // title so it isn't lost to <body> and the outcome is read out.
-      <CompletionScreen
+      <CompletionScreen data-slot="cancellation-flow"
         focusOnMount
         className={className}
         title={copy.title}
@@ -88,7 +88,7 @@ export function CancellationFlow({ planName = 'Pro', accessUntil = 'Nov 3, 2026'
   }
 
   return (
-    <section aria-labelledby={titleId} className={cn('mx-auto flex w-full max-w-xl flex-col gap-6', className)}>
+    <section data-slot="cancellation-flow" aria-labelledby={titleId} className={cn('mx-auto flex w-full max-w-xl flex-col gap-6', className)}>
       <div>
         <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`Step ${step + 1} of 3`}</p>
         <h2 id={titleId} tabIndex={-1} className="mt-1 font-body text-heading-s font-semibold text-[var(--color-text-text)] outline-none">

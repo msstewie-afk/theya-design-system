@@ -40,7 +40,7 @@ export interface OrderReviewProps {
 export function OrderReview({ sections, lines, totals, currency = 'USD', taxLabel, onPlaceOrder, placing = false, legal, className }: OrderReviewProps) {
   const headingId = useId();
   return (
-    <div className={cn('grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start', className)}>
+    <div data-slot="order-review" className={cn('grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start', className)}>
       <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-6">
         <div>
           <h2 id={headingId} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">

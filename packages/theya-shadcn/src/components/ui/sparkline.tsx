@@ -113,7 +113,7 @@ export function Sparkline({
   );
 
   return (
-    <div
+    <div data-slot="sparkline"
       role="img"
       aria-label={label}
       className={cn('inline-block align-middle', width === undefined && 'block w-full', className)}

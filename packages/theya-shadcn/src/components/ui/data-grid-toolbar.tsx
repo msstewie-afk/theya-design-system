@@ -281,7 +281,7 @@ export function DataGridToolbar<TData>({
   const selectable = table.getAllLeafColumns().some((c) => c.id === SELECT_COLUMN_ID);
 
   return (
-    <div
+    <div data-slot="data-grid-toolbar"
       ref={root}
       data-state={active ? 'selected' : 'default'}
       // On the primary fill, controls inside switch to their on-primary colours.

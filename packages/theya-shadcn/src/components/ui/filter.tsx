@@ -86,7 +86,7 @@ export function Filter({
 
   return (
     <Popover sheet open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
+      <PopoverTrigger data-slot="filter" asChild>
         <button
           type="button"
           disabled={disabled}

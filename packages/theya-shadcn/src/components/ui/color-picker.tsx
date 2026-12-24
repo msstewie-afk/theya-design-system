@@ -816,14 +816,14 @@ export function ColorPicker({
 
   if (views.length === 1) {
     return (
-      <div className={cn('w-[19rem] max-w-full', className)} {...props}>
+      <div data-slot="color-picker" className={cn('w-[19rem] max-w-full', className)} {...props}>
         {content[views[0]]}
       </div>
     );
   }
 
   return (
-    <div className={cn('w-[19rem] max-w-full', className)} {...props}>
+    <div data-slot="color-picker" className={cn('w-[19rem] max-w-full', className)} {...props}>
     <Tabs value={view} onValueChange={(v) => setView(v as ColorPickerView)} className="flex flex-col gap-3">
       <TabsList>
         {views.map((v) => (
@@ -907,7 +907,7 @@ export function ColorField({
   const swatchSize = heightSize === 'sm' ? 'size-5' : 'size-6';
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div data-slot="color-field" className={cn('flex flex-col gap-1', className)}>
       {label && <Label htmlFor={id}>{label}</Label>}
       <div className="relative">
         <Popover sheet>

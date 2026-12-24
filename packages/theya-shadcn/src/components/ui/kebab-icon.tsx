@@ -33,7 +33,7 @@ export interface KebabIconProps {
 
 export function KebabIconVertical({ className, size = 'md' }: KebabIconProps) {
   return (
-    <svg
+    <svg data-slot="kebab-icon-vertical"
       viewBox="0 0 16 16"
       fill="none"
       className={cn(SIZE_CLASS[size], className)}
@@ -57,7 +57,7 @@ export function KebabIconVertical({ className, size = 'md' }: KebabIconProps) {
 
 export function KebabIconHorizontal({ className, size = 'md' }: KebabIconProps) {
   return (
-    <svg
+    <svg data-slot="kebab-icon-horizontal"
       viewBox="0 0 16 16"
       fill="none"
       className={cn(SIZE_CLASS[size], className)}

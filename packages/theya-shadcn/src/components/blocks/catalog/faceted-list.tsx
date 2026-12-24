@@ -167,7 +167,7 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
   );
 
   return (
-    <section aria-labelledby={headingId} className={cn('@container relative w-full', className)}>
+    <section data-slot="faceted-list" aria-labelledby={headingId} className={cn('@container relative w-full', className)}>
       {/* tabIndex -1: focus target when the chips or the empty state go away.
           Hidden until it has focus; then it shows as a small label over the
           top of the section (like a skip link), so a keyboard user can see

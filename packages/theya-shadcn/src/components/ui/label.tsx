@@ -13,7 +13,7 @@ import { useTheyaI18n } from '../../lib/i18n';
  */
 export function OptionalMark() {
   const { t } = useTheyaI18n();
-  return <span className="font-body text-body-s font-normal text-[var(--color-text-text-subtler)]">{t.label.optional}</span>;
+  return <span data-slot="optional-mark" className="font-body text-body-s font-normal text-[var(--color-text-text-subtler)]">{t.label.optional}</span>;
 }
 
 /**
@@ -31,7 +31,7 @@ function Label({
   ...props
 }: React.ComponentProps<typeof LabelPrimitive.Root> & { 'data-error'?: boolean; required?: boolean; optional?: boolean }) {
   return (
-    <LabelPrimitive.Root
+    <LabelPrimitive.Root data-slot="label"
       className={cn(
         'flex items-center gap-1 font-body text-body-m text-[var(--color-text-text)]',
         'peer-disabled:cursor-not-allowed peer-disabled:text-[var(--color-text-text-disabled)]',

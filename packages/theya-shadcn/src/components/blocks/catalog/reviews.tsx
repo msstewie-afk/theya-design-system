@@ -92,7 +92,7 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
     );
 
   return (
-    <section aria-labelledby={headingId} className={cn('flex flex-col gap-5 sm:gap-6', className)}>
+    <section data-slot="reviews" aria-labelledby={headingId} className={cn('flex flex-col gap-5 sm:gap-6', className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id={headingId} className={headingClassName ?? 'font-body text-body-l font-semibold text-[var(--color-text-text)]'}>
           Reviews

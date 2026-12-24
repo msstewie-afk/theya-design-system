@@ -18,8 +18,9 @@ export function AuthHeader({ appName, title, children }: { appName: string; titl
 // are not marked by color alone (WCAG 1.4.1).
 export const authLink = 'font-semibold';
 
-export function AuthFrame({ className, children }: { className?: string; children: ReactNode }) {
-  return <div className={cn('flex w-full max-w-sm flex-col gap-6', className)}>{children}</div>;
+// Other props (data-slot) go on the frame: it is the root of SignUpForm and PasswordReset.
+export function AuthFrame({ className, children, ...props }: React.ComponentProps<'div'>) {
+  return <div {...props} className={cn('flex w-full max-w-sm flex-col gap-6', className)}>{children}</div>;
 }
 
 export const MIN_PASSWORD = 8;

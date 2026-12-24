@@ -18,7 +18,7 @@ export interface MenubarProps extends React.ComponentProps<typeof MenubarPrimiti
 }
 
 export const Menubar = ({ className, bordered = true, ...props }: MenubarProps) => (
-  <MenubarPrimitive.Root
+  <MenubarPrimitive.Root data-slot="menubar"
     className={cn(
       'flex items-center gap-0.5 rounded-[var(--size-border-radius-border-radius-xl)] p-1',
       bordered && 'border border-solid border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface)] shadow-elevation-sm',
@@ -38,7 +38,7 @@ export const MenubarSub = MenubarPrimitive.Sub;
 
 export function MenubarTrigger({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.Trigger>) {
   return (
-    <MenubarPrimitive.Trigger
+    <MenubarPrimitive.Trigger data-slot="menubar-trigger"
       className={cn(
         'flex items-center rounded-[var(--size-border-radius-border-radius-md)]',
         'px-3 py-1.5 font-body text-body-m font-medium text-[var(--color-text-text)] outline-none cursor-pointer',
@@ -65,7 +65,7 @@ export function MenubarContent({
 }: React.ComponentProps<typeof MenubarPrimitive.Content>) {
   return (
     <MenubarPrimitive.Portal>
-      <MenubarPrimitive.Content
+      <MenubarPrimitive.Content data-slot="menubar-content"
         data-bloom=""
         align={align}
         alignOffset={alignOffset}
@@ -94,7 +94,7 @@ export interface MenubarItemProps extends React.ComponentProps<typeof MenubarPri
 
 export function MenubarItem({ className, inset, tone = 'neutral', children, ...props }: MenubarItemProps) {
   return (
-    <MenubarPrimitive.Item
+    <MenubarPrimitive.Item data-slot="menubar-item"
       className={cn(
         'relative flex cursor-default select-none items-center gap-2',
         'rounded-[var(--size-border-radius-border-radius-md)]',
@@ -115,7 +115,7 @@ export function MenubarItem({ className, inset, tone = 'neutral', children, ...p
 
 export function MenubarCheckboxItem({ className, children, checked, ...props }: React.ComponentProps<typeof MenubarPrimitive.CheckboxItem>) {
   return (
-    <MenubarPrimitive.CheckboxItem
+    <MenubarPrimitive.CheckboxItem data-slot="menubar-checkbox-item"
       checked={checked}
       className={cn(
         'relative flex cursor-default select-none items-center gap-2',
@@ -139,7 +139,7 @@ export function MenubarCheckboxItem({ className, children, checked, ...props }: 
 
 export function MenubarRadioItem({ className, children, ...props }: React.ComponentProps<typeof MenubarPrimitive.RadioItem>) {
   return (
-    <MenubarPrimitive.RadioItem
+    <MenubarPrimitive.RadioItem data-slot="menubar-radio-item"
       className={cn(
         'relative flex cursor-default select-none items-center gap-2',
         'rounded-[var(--size-border-radius-border-radius-md)] py-[var(--size-density-density-item-py)] ps-8 pe-3',
@@ -162,7 +162,7 @@ export function MenubarRadioItem({ className, children, ...props }: React.Compon
 
 export function MenubarLabel({ className, inset, ...props }: React.ComponentProps<typeof MenubarPrimitive.Label> & { inset?: boolean }) {
   return (
-    <MenubarPrimitive.Label
+    <MenubarPrimitive.Label data-slot="menubar-label"
       className={cn('px-3 pb-1 pt-1.5 font-body text-body-xs font-medium text-[var(--color-text-text-subtler)]', inset && 'ps-8', className)}
       {...props}
     />
@@ -170,16 +170,16 @@ export function MenubarLabel({ className, inset, ...props }: React.ComponentProp
 }
 
 export function MenubarSeparator({ className, ...props }: React.ComponentProps<typeof MenubarPrimitive.Separator>) {
-  return <MenubarPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-[var(--color-border-border-subtler)]', className)} {...props} />;
+  return <MenubarPrimitive.Separator data-slot="menubar-separator" className={cn('-mx-1 my-1 h-px bg-[var(--color-border-border-subtler)]', className)} {...props} />;
 }
 
 export function MenubarShortcut({ className, ...props }: React.ComponentProps<'span'>) {
-  return <span className={cn('ms-auto font-mono text-body-xs leading-none text-[var(--color-text-text-subtler)]', className)} {...props} />;
+  return <span data-slot="menubar-shortcut" className={cn('ms-auto font-mono text-body-xs leading-none text-[var(--color-text-text-subtler)]', className)} {...props} />;
 }
 
 export function MenubarSubTrigger({ className, inset, children, ...props }: React.ComponentProps<typeof MenubarPrimitive.SubTrigger> & { inset?: boolean }) {
   return (
-    <MenubarPrimitive.SubTrigger
+    <MenubarPrimitive.SubTrigger data-slot="menubar-sub-trigger"
       className={cn(
         'flex cursor-default select-none items-center rounded-[var(--size-border-radius-border-radius-md)]',
         'px-3 py-[var(--size-density-density-item-py)] font-body text-body-m outline-none',
@@ -199,7 +199,7 @@ export function MenubarSubTrigger({ className, inset, children, ...props }: Reac
 export function MenubarSubContent({ className, collisionPadding = 16, ...props }: React.ComponentProps<typeof MenubarPrimitive.SubContent>) {
   return (
     <MenubarPrimitive.Portal>
-      <MenubarPrimitive.SubContent
+      <MenubarPrimitive.SubContent data-slot="menubar-sub-content"
         collisionPadding={collisionPadding}
         data-bloom=""
         className={cn(

@@ -34,7 +34,7 @@ export function Calendar({
   );
 
   return (
-    <DayPicker
+    <DayPicker data-slot="calendar"
       // Month and weekday names in the app's locale (a `locale` prop still wins).
       locale={dateLocale}
       showOutsideDays={showOutsideDays}

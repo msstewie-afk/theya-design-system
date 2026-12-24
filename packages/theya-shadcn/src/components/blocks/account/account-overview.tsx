@@ -57,7 +57,7 @@ const FACT_TONE = {
 export function AccountOverview({ user, attention = [], areas, className }: AccountOverviewProps) {
   const uid = useId();
   return (
-    <div className={cn('@container flex w-full flex-col gap-8', className)}>
+    <div data-slot="account-overview" className={cn('@container flex w-full flex-col gap-8', className)}>
       <header className="flex items-center gap-4">
         <Avatar size="lg">
           {user.avatarUrl && <AvatarImage src={user.avatarUrl} alt="" />}

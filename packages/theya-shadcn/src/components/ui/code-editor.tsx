@@ -314,7 +314,7 @@ export function CodeEditor({
   const hasHeader = Boolean(filename || language || copy || clearable);
 
   return (
-    <div
+    <div data-slot="code-editor"
       {...props}
       className={cn(
         'theya-code-editor flex flex-col overflow-hidden rounded-[var(--size-border-radius-border-radius-xl)] border border-[var(--color-border-border)] text-body-s shadow-elevation-sm transition-[border-color,box-shadow]',

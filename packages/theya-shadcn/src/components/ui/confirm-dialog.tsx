@@ -164,7 +164,7 @@ export function ConfirmDialog({
   return (
     <AlertDialog open={open} onOpenChange={setOpen} titleSize={titleSize} contentGap={contentGap ?? (hasBody && !headerDivider ? 'none' : undefined)}>
       {trigger && <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>}
-      <AlertDialogContent
+      <AlertDialogContent data-slot="confirm-dialog"
         onCloseAutoFocus={(e) => {
           if (focusHandled.current) e.preventDefault();
           focusHandled.current = false;

@@ -128,7 +128,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
     );
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cn('flex w-full flex-col gap-4', className)}>
+    <section data-slot="saved-items" aria-labelledby={`${uid}-h`} className={cn('flex w-full flex-col gap-4', className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id={`${uid}-h`} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">
           {`Saved (${items.length})`}

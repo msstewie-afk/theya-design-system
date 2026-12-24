@@ -90,7 +90,7 @@ export function TimeRangePicker({
   };
 
   return (
-    <div role="group" aria-label={ariaLabel} aria-labelledby={ariaLabelledby} className={cn('flex items-center gap-2', className)}>
+    <div data-slot="time-range-picker" role="group" aria-label={ariaLabel} aria-labelledby={ariaLabelledby} className={cn('flex items-center gap-2', className)}>
       <TimeField
         aria-label={startLabel ?? t.timeRangePicker.start}
         value={range.start ?? ''}

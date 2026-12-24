@@ -115,6 +115,8 @@ function defaultFilter(option: ComboboxOption, query: string): boolean {
 
 export function Combobox(props: ComboboxProps) {
   const { t } = useTheyaI18n();
+  // A wrapper (TimeField) names the root after itself: findings are attributed by data-slot.
+  const slot = (props as { 'data-slot'?: string })['data-slot'] ?? 'combobox';
   const {
     options,
     placeholder = t.combobox.placeholder,
@@ -423,7 +425,7 @@ export function Combobox(props: ComboboxProps) {
   return (
     <>
     <Popover open={open && !readOnly && !disabled} onOpenChange={handleOpenChange}>
-      <PopoverAnchor asChild>
+      <PopoverAnchor data-slot={slot} asChild>
         <div
           ref={fieldRef}
           className={cn(

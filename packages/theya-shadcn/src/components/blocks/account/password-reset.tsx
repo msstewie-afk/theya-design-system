@@ -90,7 +90,7 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
   );
 
   return (
-    <AuthFrame className={className}>
+    <AuthFrame data-slot="password-reset" className={className}>
       <div ref={headingRef} className="[&_h1]:outline-none">
         <AuthHeader appName={appName} title={titles[step]} />
       </div>

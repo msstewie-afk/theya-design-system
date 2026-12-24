@@ -43,7 +43,7 @@ export function PageBreadcrumbs({ path, current, back, maxVisible = 4, className
   const parent = path[path.length - 1];
 
   return (
-    <div className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-body-s text-[var(--color-text-text-subtle)]', className)}>
+    <div data-slot="page-breadcrumbs" className={cn('flex flex-wrap items-center gap-x-4 gap-y-2 font-body text-body-s text-[var(--color-text-text-subtle)]', className)}>
       {back && (
         <>
           <a href={back.href} className={cn(linkClass, 'inline-flex items-center gap-1 font-medium text-[var(--color-text-text-link)] hover:text-[var(--color-text-text-link-hover)]')}>

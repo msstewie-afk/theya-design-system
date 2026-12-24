@@ -13,12 +13,12 @@ import { useTheyaI18n } from '../../lib/i18n';
  */
 export function Breadcrumb(props: React.ComponentProps<'nav'>) {
   const { t } = useTheyaI18n();
-  return <nav aria-label={t.breadcrumb.label} {...props} />;
+  return <nav data-slot="breadcrumb" aria-label={t.breadcrumb.label} {...props} />;
 }
 
 export function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol'>) {
   return (
-    <ol
+    <ol data-slot="breadcrumb-list"
       className={cn('flex flex-wrap items-center gap-2 font-body text-body-s text-[var(--color-text-text-subtler)]', className)}
       {...props}
     />
@@ -26,7 +26,7 @@ export function BreadcrumbList({ className, ...props }: React.ComponentProps<'ol
 }
 
 export function BreadcrumbItem({ className, ...props }: React.ComponentProps<'li'>) {
-  return <li className={cn('inline-flex items-center gap-2', className)} {...props} />;
+  return <li data-slot="breadcrumb-item" className={cn('inline-flex items-center gap-2', className)} {...props} />;
 }
 
 export function BreadcrumbLink({
@@ -38,7 +38,7 @@ export function BreadcrumbLink({
 }: React.ComponentProps<'a'> & { asChild?: boolean; /** Icon before the label. Omit `children` for an icon-only crumb — pass `aria-label` for its accessible name. */ icon?: ReactNode }) {
   const Comp = asChild ? Slot : 'a';
   return (
-    <Comp
+    <Comp {...(asChild ? {} : { 'data-slot': 'breadcrumb-link' })}
       className={cn(
         'inline-flex items-center gap-2 rounded-[var(--size-border-radius-border-radius-sm)] outline-none transition-colors duration-standard ease-enter motion-reduce:transition-none hover:text-[var(--color-text-text)] focus-visible:focus-ring',
         className,
@@ -62,7 +62,7 @@ export function BreadcrumbPage({
   ...props
 }: React.ComponentProps<'span'> & { /** Icon before the label. Omit `children` for an icon-only crumb — pass `aria-label` for its accessible name. */ icon?: ReactNode }) {
   return (
-    <span
+    <span data-slot="breadcrumb-page"
       role="link"
       aria-disabled="true"
       aria-current="page"
@@ -81,7 +81,7 @@ export function BreadcrumbPage({
 
 export function BreadcrumbSeparator({ children, className, ...props }: React.ComponentProps<'li'>) {
   return (
-    <li role="presentation" aria-hidden="true" className={cn('[&>svg]:size-3.5 text-[var(--color-icon-icon-subtler)]', className)} {...props}>
+    <li data-slot="breadcrumb-separator" role="presentation" aria-hidden="true" className={cn('[&>svg]:size-3.5 text-[var(--color-icon-icon-subtler)]', className)} {...props}>
       {children ?? <NavArrowRight className="rtl:-scale-x-100" />}
     </li>
   );
@@ -123,7 +123,7 @@ export function BreadcrumbEllipsis({ className, items, ...props }: BreadcrumbEll
     );
   }
   return (
-    <span role="presentation" aria-hidden="true" className={cn('flex size-9 items-center justify-center', className)} {...props}>
+    <span data-slot="breadcrumb-ellipsis" role="presentation" aria-hidden="true" className={cn('flex size-9 items-center justify-center', className)} {...props}>
       <MoreHoriz className="size-4" />
       <span className="sr-only">{t.breadcrumb.more}</span>
     </span>

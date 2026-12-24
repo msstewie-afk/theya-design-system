@@ -22,7 +22,7 @@ export interface PromptSuggestionsProps extends Omit<React.ComponentProps<'div'>
  */
 function PromptSuggestions({ items, onSelect, className, ...props }: PromptSuggestionsProps) {
   return (
-    <div className={cn('flex flex-wrap gap-2', className)} {...props}>
+    <div data-slot="prompt-suggestions" className={cn('flex flex-wrap gap-2', className)} {...props}>
       {items.map((item) => (
         <button
           key={item.id}

@@ -54,7 +54,7 @@ export function CategoryLanding({ title, description, total, allHref, categories
   const count = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? noun.one : noun.many}`;
 
   return (
-    <div className={cn('@container flex w-full flex-col gap-10', className)}>
+    <div data-slot="category-landing" className={cn('@container flex w-full flex-col gap-10', className)}>
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex max-w-2xl flex-col gap-1">
           <h1 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{title}</h1>

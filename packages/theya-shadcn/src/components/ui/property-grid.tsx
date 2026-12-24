@@ -83,7 +83,7 @@ export function PropertyGrid({
     // label goes above its control, one column (Maria, 2026-11-08); a switch
     // keeps label and switch on one line. Measured on the grid, not the
     // viewport, so a narrow panel on a desktop stacks too.
-    <div id={id} className={cn('@container', className)}>
+    <div data-slot="property-grid" id={id} className={cn('@container', className)}>
     <div
       className={cn(
         'grid grid-cols-1',

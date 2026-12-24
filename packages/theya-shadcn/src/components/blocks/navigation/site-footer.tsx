@@ -217,7 +217,7 @@ export function SiteFooter({
   const uid = useId();
   const current = languages.find((l) => l.value === language);
   return (
-    <footer className={cn('@container w-full border-t border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-neutral-bg-neutral-subtler)]', className)}>
+    <footer data-slot="site-footer" className={cn('@container w-full border-t border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-neutral-bg-neutral-subtler)]', className)}>
       <div className={cn('flex flex-col gap-10 py-12', contentClassName ?? 'mx-auto max-w-7xl px-6')}>
         {newsletter && <NewsletterForm {...newsletter} />}
         <div className="grid gap-10 @4xl:grid-cols-[18rem_minmax(0,1fr)]">

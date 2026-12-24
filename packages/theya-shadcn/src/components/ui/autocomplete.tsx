@@ -169,7 +169,7 @@ export function Autocomplete({
 
   return (
     <Popover open={open && !readOnly} onOpenChange={setOpen}>
-      <PopoverAnchor asChild>
+      <PopoverAnchor data-slot="autocomplete" asChild>
         <div className={cn('relative', className)}>
           <input
             ref={inputRef}
