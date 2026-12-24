@@ -118,11 +118,12 @@ const checkboxVariants = cva(
         error: true,
         class: [
           'border-[var(--color-border-border-danger)]',
-          'aria-checked:bg-[var(--color-bg-danger-bg-danger)] aria-checked:border-transparent',
-          'aria-[checked=mixed]:bg-[var(--color-bg-danger-bg-danger)] aria-[checked=mixed]:border-transparent',
+          // The danger edge stays on checked and mixed, as on the primary box: it
+          // matches the fill in most themes and shows where the fill is pale
+          // (Lime light #ff9686, 2.11:1 on white; its edge is 4.0:1, issue #225).
           // Dark: the red fill is 1.84:1 on the surface; the danger edge is 3.6:1.
-          '[[data-theme=dark]_&]:not-disabled:aria-checked:border-[var(--color-border-border-danger)]',
-          '[[data-theme=dark]_&]:not-disabled:aria-[checked=mixed]:border-[var(--color-border-border-danger)]',
+          'aria-checked:bg-[var(--color-bg-danger-bg-danger)] aria-checked:border-[var(--color-border-border-danger)]',
+          'aria-[checked=mixed]:bg-[var(--color-bg-danger-bg-danger)] aria-[checked=mixed]:border-[var(--color-border-border-danger)]',
           // Translucent like every other ring (accepted deviation 2026-09-27:
           // the ring's contrast is changed by the token, never per component).
           'focus-visible:focus-ring-error',
@@ -209,11 +210,16 @@ export const Checkbox = forwardRef<ElementRef<typeof CheckboxPrimitive.Root>, Ch
                   // color — white in Theya, dark for a light brand fill
                   // (product profiles, e.g. a lime primary).
                   'text-[var(--color-text-text-on-primary)]',
-                  // On a primary surface the box itself is now filled
-                  // white (see checkboxVariants above), so the mark
-                  // needs to invert to the brand-blue icon color to
-                  // stay visible against it.
-                  '[[data-surface=primary]_&]:text-[var(--color-icon-icon-primary)]',
+                  // On a primary surface the box itself is filled white
+                  // (see checkboxVariants above), so the mark takes the
+                  // bar's own fill color, cut out of the white box. A light
+                  // brand fill (lime, ash dark) sets --checkbox-tick-on-primary
+                  // to its dark ink (build-profiles). icon-primary was light in
+                  // dark themes and vanished on the white box (issue #228).
+                  // Important: gradient-canvas.css gives everything inside a field
+                  // box on the primary surface the field's own text color (light
+                  // in dark), and the unchecked box carries bg-input.
+                  '[[data-surface=primary]_&]:text-[var(--checkbox-tick-on-primary,var(--color-bg-primary-bg-primary))]! [[data-surface=primary]_&]:[&_*]:text-[var(--checkbox-tick-on-primary,var(--color-bg-primary-bg-primary))]!',
                 ],
             'group/mark',
             // Checked: the tick is drawn along its stroke (see the Check below), so the
