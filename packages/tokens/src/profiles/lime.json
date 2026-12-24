@@ -42,8 +42,8 @@
   },
   "light": {
     "tokens": {
-      "border-border": "#929591",
-      "bg-surface-bg-surface-base": "#ffffff",
+      "border-border": "#8a8d89",
+      "bg-surface-bg-surface-base": "#f4f6f2",
       "bg-surface-bg-surface": "#ffffff",
       "bg-neutral-bg-neutral-subtle": "#ecefec",
       "text-text": "#0e0f0c",
@@ -159,7 +159,9 @@
       "bg-neutral-bg-neutral-strong-hover": "#c0c6bf",
       "bg-neutral-bg-neutral-strong-pressed": "#b0b6af",
       "text-text-on-neutral": "#1f231e",
-      "icon-icon-on-neutral": "#1f231e"
+      "icon-icon-on-neutral": "#1f231e",
+      "bg-surface-bg-surface-page": "#f4f6f2",
+      "bg-input-bg-input": "#ffffff"
     },
     "componentVars": {
       "--switch-thumb-on": "#4d7b2d",
@@ -175,9 +177,9 @@
   "dark": {
     "tokens": {
       "bg-surface-bg-surface-base": "#121512",
-      "bg-surface-bg-surface": "#121512",
+      "bg-surface-bg-surface": "#1a1d19",
       "bg-surface-bg-surface-overlay": "#2b2d2a",
-      "bg-input-bg-input": "#121512",
+      "bg-input-bg-input": "#0c0e0b",
       "bg-primary-bg-primary-subtle": "#292c29",
       "bg-primary-bg-primary-subtle-hover": "#333632",
       "bg-primary-bg-primary-subtle-pressed": "#3d403c",
@@ -296,7 +298,10 @@
       "bg-neutral-bg-neutral-strong-hover": "#c0c6bf",
       "bg-neutral-bg-neutral-strong-pressed": "#b0b6af",
       "text-text-on-neutral": "#1f231e",
-      "icon-icon-on-neutral": "#1f231e"
+      "icon-icon-on-neutral": "#1f231e",
+      "bg-surface-bg-surface-page": "#121512",
+      "bg-surface-bg-surface-sunken": "#151714",
+      "bg-surface-bg-surface-sunken-on-page": "#0d0f0c"
     },
     "componentVars": {
       "--switch-thumb-on": "#4d7b2d",
