@@ -154,7 +154,7 @@ function EmailCta({ titleId }: { titleId: string }) {
               <SuccessCheck />
             </EmptyStateIcon>
             <div className="flex flex-col gap-1">
-              <p className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">Check your inbox</p>
+              <p className="m-0 font-landing text-heading-s text-[var(--color-text-text)]">Check your inbox</p>
               {/* Two short lines: where the link went, and how long it works. */}
               <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">
                 The link is on its way to <strong className="font-semibold break-all text-[var(--color-text-text)]">{sent}</strong>.
@@ -253,7 +253,8 @@ export const AppDownload: Story = {
     return (
       <Page>
         <SectionPanel data-fit="screen" tone={gradient ? 'gradient' : 'subtle'} padding="none" className={cn(inset, fitInPage)}>
-          <div data-scale="display" className="container-display grid gap-x-16 lg:grid-cols-2">
+          {/* With a person, the grid fills the one-screen panel, so the cut-off photo sits on the panel's bottom edge, not above it (Maria 24.12). */}
+          <div data-scale="display" className={cn('container-display grid gap-x-16 lg:grid-cols-2', photo.person && 'flex-1')}>
             <div className="section-display flex flex-col items-start justify-center gap-8 max-lg:pb-0">
               <SectionHead title="Your reading list goes where you go" description="Save on the computer, read on the train. The app keeps every folder in step." />
               <StoreButtons show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
@@ -298,7 +299,7 @@ export const TwoWays: Story = {
             <LandingCard surface="tonal" className="flex flex-col items-start gap-6 p-8">
               <Flash aria-hidden className="size-8 text-[var(--color-icon-icon-primary)]" />
               <div className="flex flex-col gap-2">
-                <h3 className="m-0 font-heading text-heading-m text-[var(--color-text-text)]">Try it yourself</h3>
+                <h3 className="m-0 font-landing text-heading-m text-[var(--color-text-text)]">Try it yourself</h3>
                 <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">Free for good. Import your bookmarks and see your library sort itself.</p>
               </div>
               <Button size="lg" rightIcon={<ArrowRight />} className="mt-auto">
@@ -308,7 +309,7 @@ export const TwoWays: Story = {
             <LandingCard className="flex flex-col items-start gap-6 p-8">
               <ChatBubble aria-hidden className="size-8 text-[var(--color-icon-icon-primary)]" />
               <div className="flex flex-col gap-2">
-                <h3 className="m-0 font-heading text-heading-m text-[var(--color-text-text)]">Talk to us</h3>
+                <h3 className="m-0 font-landing text-heading-m text-[var(--color-text-text)]">Talk to us</h3>
                 <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">For teams of twenty and more: a 30-minute call about SSO, roles and moving your library.</p>
               </div>
               <Button size="lg" appearance="outlined" className="mt-auto">

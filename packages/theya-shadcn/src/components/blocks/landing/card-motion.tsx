@@ -71,7 +71,7 @@ export function FolderReveal({ href, label, meta, items, className, ...props }: 
       ))}
       {/* The front pocket, over the cards. */}
       <span className="absolute inset-x-0 bottom-0 z-10 flex h-[62%] flex-col justify-end gap-1 rounded-[var(--size-border-radius-border-radius-4xl)] bg-[var(--color-bg-primary-bg-primary)] p-6 text-[var(--color-text-text-on-primary)] transition-transform duration-slower ease-spring group-hover/folder:translate-y-2 motion-reduce:transition-none">
-        <span className="font-heading text-heading-xs font-semibold">{label}</span>
+        <span className="font-landing text-heading-xs font-semibold">{label}</span>
         {meta && <span className="font-body text-body-s text-[var(--color-text-text-subtle-on-primary)]">{meta}</span>}
       </span>
     </a>

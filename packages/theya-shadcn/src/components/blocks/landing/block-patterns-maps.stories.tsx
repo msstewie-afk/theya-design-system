@@ -105,7 +105,7 @@ export const MapWithCard: Story = {
                 return (
                   <div className="flex flex-col gap-3">
                     <div className="flex flex-col gap-1">
-                      <p className="m-0 font-heading text-heading-xs text-[var(--color-text-text)]">{point.name}</p>
+                      <p className="m-0 font-landing text-heading-xs text-[var(--color-text-text)]">{point.name}</p>
                       <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{point.address}</p>
                     </div>
                     <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 font-body text-body-s">

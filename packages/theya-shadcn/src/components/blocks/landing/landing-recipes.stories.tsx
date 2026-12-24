@@ -54,7 +54,7 @@ function Screen({ kind }: { kind: 'today' | 'stage' | 'list' }) {
       className="mx-auto w-full max-w-[18rem] overflow-hidden rounded-[2rem] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-4 shadow-[var(--shadow-lg,0_12px_32px_-12px_rgb(0_0_0/0.25))]"
     >
       <p className="m-0 caption-mono text-[var(--color-text-text-subtle)]">PlateCovery</p>
-      <p className="m-0 mt-1 font-heading text-heading-s text-[var(--color-text-text)]">{title}</p>
+      <p className="m-0 mt-1 font-landing text-heading-s text-[var(--color-text-text)]">{title}</p>
       <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0">
         {rows.map(([a, b, c]) => (
           <li
@@ -135,7 +135,7 @@ export const AppRestrained: Story = {
     <div className="bg-[var(--color-bg-surface-bg-surface)]">
       <SiteHeader
         skipToId="main-app"
-        logo={<span className="font-heading text-heading-s text-[var(--color-text-text)]">PlateCovery</span>}
+        logo={<span className="font-landing text-heading-s text-[var(--color-text-text)]">PlateCovery</span>}
         actions={<Button>Get the app</Button>}
       />
       <main id="main-app" tabIndex={-1} className="outline-none">
@@ -157,7 +157,7 @@ export const AppRestrained: Story = {
         />
         <section data-scale="display" className="section-display" aria-label="Why">
           <div className="container-display">
-            <ScrollHighlight className="m-0 max-w-[22ch] font-heading text-heading-2xl">
+            <ScrollHighlight className="m-0 max-w-[22ch] font-landing text-heading-2xl">
               Eating well after surgery should not mean reading forums at midnight.
             </ScrollHighlight>
           </div>
@@ -169,7 +169,7 @@ export const AppRestrained: Story = {
                 <LandingCard key={s.title} surface="tonal" hue={s.hue} className="grid min-h-[26rem] items-center gap-8 p-6 lg:grid-cols-2 lg:p-12">
                   <div className="flex flex-col gap-4">
                     <p className="m-0 caption-mono">{String(i + 1).padStart(2, '0')}</p>
-                    <h2 className="m-0 font-heading text-heading-xl">{s.title}</h2>
+                    <h2 className="m-0 font-landing text-heading-xl">{s.title}</h2>
                     <p className="m-0 font-body text-body-l">{s.text}</p>
                   </div>
                   <Screen kind={s.kind} />
@@ -233,7 +233,7 @@ export const AppRestrained: Story = {
       <div className="bg-[var(--color-bg-surface-bg-surface-sunken)]">
         <SiteFooter
           appName="PlateCovery"
-          logo={<span className="font-heading text-heading-s text-[var(--color-text-text)]">PlateCovery</span>}
+          logo={<span className="font-landing text-heading-s text-[var(--color-text-text)]">PlateCovery</span>}
           tagline="Gentle food for recovery."
           columns={[
             {

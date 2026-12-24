@@ -22,7 +22,7 @@ type Story = StoryObj<typeof SectionPanel>;
 function Content({ title, body }: { title: string; body: string }) {
   return (
     <div className="container-display-narrow flex flex-col items-start gap-4">
-      <h2 className="m-0 font-heading text-heading-2xl text-[var(--color-text-text)]">{title}</h2>
+      <h2 className="m-0 font-landing text-heading-2xl text-[var(--color-text-text)]">{title}</h2>
       <p className="m-0 text-body-l text-[var(--color-text-text-subtle)]">{body}</p>
     </div>
   );
@@ -34,7 +34,7 @@ export const Playground: Story = {
   render: (args) => (
     <SectionPanel {...args} aria-labelledby="panel-title">
       <div className="container-display-narrow flex flex-col items-start gap-4">
-        <h2 id="panel-title" className="m-0 font-heading text-heading-2xl text-[var(--color-text-text)]">
+        <h2 id="panel-title" className="m-0 font-landing text-heading-2xl text-[var(--color-text-text)]">
           Built for big collections
         </h2>
         <p className="m-0 text-body-l text-[var(--color-text-text-subtle)]">Drag links between folders, or let rules sort them.</p>
@@ -56,7 +56,7 @@ export const Stacked: Story = {
       </SectionPanel>
       <SectionPanel tone="primary" overlap aria-label="Get started">
         <div className="container-display-narrow flex flex-col items-start gap-6">
-          <h2 className="m-0 font-heading text-heading-2xl">Start with your browser’s bookmarks</h2>
+          <h2 className="m-0 font-landing text-heading-2xl">Start with your browser’s bookmarks</h2>
           <Button size="2xl">Import bookmarks</Button>
         </div>
       </SectionPanel>

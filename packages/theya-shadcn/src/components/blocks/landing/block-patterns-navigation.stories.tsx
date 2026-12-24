@@ -32,7 +32,7 @@ function Page({ children, ground = 'surface' }: { children: ReactNode; ground?: 
       {ground === 'photo' && <img src="asset-examples/photos/plates-seafood-dark.webp" alt="" className="absolute inset-0 size-full object-cover" />}
       {children}
       <main id="main" tabIndex={-1} className="relative container-display py-24 outline-none">
-        <h1 className={ground === 'photo' ? 'sr-only' : 'm-0 max-w-[40rem] font-heading text-heading-xl text-[var(--color-text-text)] sm:text-heading-2xl heading-long'}>Everything you saved, one search away</h1>
+        <h1 className={ground === 'photo' ? 'sr-only' : 'm-0 max-w-[40rem] font-landing text-heading-xl text-[var(--color-text-text)] sm:text-heading-2xl heading-long'}>Everything you saved, one search away</h1>
       </main>
     </div>
   );

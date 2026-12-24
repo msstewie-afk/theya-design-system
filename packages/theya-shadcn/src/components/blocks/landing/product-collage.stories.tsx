@@ -30,7 +30,7 @@ function SavedCard() {
       <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">Saved this week</p>
       {/* Wraps when the card is narrow (a wide theme face): the chart keeps the card's padding. */}
       <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2">
-        <CountUp to={128} className="font-heading text-heading-2xl normal-nums" />
+        <CountUp to={128} className="font-landing text-heading-2xl normal-nums" />
         <Sparkline data={[4, 9, 7, 14, 12, 19, 24]} area ariaLabel="Links saved per day, rising from 4 to 24" width={120} />
       </div>
     </Card>

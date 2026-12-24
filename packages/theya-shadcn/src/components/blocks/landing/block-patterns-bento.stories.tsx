@@ -39,7 +39,7 @@ function Tile({ id, hue = 'primary', large, className }: { id: DemoFeatureId; hu
   return (
     <LandingCard surface="tonal" hue={hue} className={cn('h-full justify-between gap-6 overflow-hidden p-6 lg:p-8', className)}>
       <div className="flex flex-col gap-2">
-        <h3 className={cn('m-0 font-heading font-semibold', large ? 'text-heading-m' : 'text-heading-xs')}>{f.title}</h3>
+        <h3 className={cn('m-0 font-landing font-semibold', large ? 'text-heading-m' : 'text-heading-xs')}>{f.title}</h3>
         <p className="m-0 max-w-[36rem] font-body text-body-m">{f.description}</p>
       </div>
       {/* In the large tile the slice is centred in the free room and drawn bigger (layout untouched). */}
@@ -173,7 +173,7 @@ export const AlternatingRows: Story = {
               <div key={fid} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
                 <div className={cn('flex flex-col gap-3', i % 2 === 1 && 'lg:order-last')}>
                   <p className="m-0 font-body text-body-m font-semibold text-[var(--color-text-text-subtle)]">Step {i + 1}</p>
-                  <h3 className="m-0 font-heading text-heading-l text-balance text-[var(--color-text-text)]">{f.title}</h3>
+                  <h3 className="m-0 font-landing text-heading-l text-balance text-[var(--color-text-text)]">{f.title}</h3>
                   <p className="m-0 max-w-[32rem] font-body text-body-l text-[var(--color-text-text-subtle)]">{f.description}</p>
                 </div>
                 <LandingCard surface="tonal" hue={(['success', 'info', 'primary'] as const)[i]} className="items-center p-6 sm:p-10">

@@ -43,7 +43,7 @@ export const Backdrop: Story = {
     <section aria-labelledby="bw-title" className="bg-[var(--color-bg-neutral-bg-neutral-subtler)] px-6 py-16">
       <BackdropWord lines={['Readers', 'choice']} textClassName="font-display-heavy" className="mx-auto max-w-[64rem]">
         <div className="flex flex-col items-center gap-2 text-center">
-          <h2 id="bw-title" className="m-0 font-heading text-heading-2xl text-[var(--color-text-text)]">
+          <h2 id="bw-title" className="m-0 font-landing text-heading-2xl text-[var(--color-text-text)]">
             App of the year
           </h2>
           <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">Voted by 40,000 readers, 2026.</p>
@@ -136,7 +136,7 @@ export const InAPage: Story = {
       <section data-scale="display" data-fit="screen" data-theme="dark" aria-labelledby="iap-award" className="section-display bg-[var(--color-bg-primary-bg-primary)] [color-scheme:dark]">
         <BackdropWord lines={['Best', 'reading app']} strength={14} textClassName="font-display-heavy" className="container-display">
           <div className="flex flex-col items-center gap-3 text-center text-[var(--color-text-text-on-primary)]">
-            <h2 id="iap-award" className="m-0 font-heading text-heading-2xl">App of the year</h2>
+            <h2 id="iap-award" className="m-0 font-landing text-heading-2xl">App of the year</h2>
             <p className="m-0 font-body text-body-l">Voted by 40,000 readers, 2026.</p>
           </div>
         </BackdropWord>
@@ -144,7 +144,7 @@ export const InAPage: Story = {
       <SectionEdge from={primary} to={sunken} shape="wave" size="md" />
       <section data-scale="display" aria-labelledby="iap-next" className="section-display bg-[var(--color-bg-neutral-bg-neutral-subtler)]">
         <div className="container-display flex flex-col items-center gap-6 text-center">
-          <h2 id="iap-next" className="m-0 font-heading text-heading-2xl text-[var(--color-text-text)]">Ready when you are</h2>
+          <h2 id="iap-next" className="m-0 font-landing text-heading-2xl text-[var(--color-text-text)]">Ready when you are</h2>
           <Sticker tone="yellow" tilt={4}>
             Get the app
           </Sticker>

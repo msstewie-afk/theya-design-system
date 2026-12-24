@@ -366,7 +366,7 @@ export const Split: Story = {
                   </CollageItem>
                   <CollageItem x={52} y={74} width={42} depth={0.8} hideNarrow>
                     <PhotoCard className="flex-col items-start gap-1">
-                      <span className="font-heading text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">12k</span>
+                      <span className="font-landing text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">12k</span>
                       <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">sources saved this week</span>
                     </PhotoCard>
                   </CollageItem>
@@ -691,7 +691,7 @@ export const Bento: Story = {
           <LayoutGrid className="gap-y-[var(--layout-grid-gap)]">
             <LayoutGridItem md={ash ? { from: 1, to: 3 } : { from: 1, to: 4 }} lg={ash ? { from: 1, to: 9 } : { from: 1, to: 6 }} className="md:row-start-1">
               <LandingCard surface="primary" className="flex h-full min-h-[22rem] flex-col justify-between gap-10 p-8 sm:p-10">
-                <h1 id="hp-bento-title" className="m-0 font-heading text-heading-2xl text-balance">
+                <h1 id="hp-bento-title" className="m-0 font-landing text-heading-2xl text-balance">
                   Team chat that stays on topic
                 </h1>
                 <div className="flex flex-col items-start gap-6">
@@ -764,7 +764,7 @@ export const ObjectCentre: Story = {
           <LayoutGrid className="items-center gap-y-12 lg:h-full">
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 1, to: 5 } : { from: 1, to: 3 }} className="lg:row-start-1">
               {/* A narrow column: a wide theme face sets the title at its small-heading width, so it keeps to two lines (lime, Maria 20.12). */}
-              <h1 id="hp-object-title" className="m-0 font-heading text-heading-2xl text-balance heading-stretch-small">
+              <h1 id="hp-object-title" className="m-0 font-landing text-heading-2xl text-balance heading-stretch-small">
                 A feed you finish
               </h1>
               <p className="m-0 mt-4 max-w-[26rem] font-body text-body-l text-pretty text-[var(--color-text-text-subtle)]">Thirty posts a day from people you chose, then it says you are done.</p>
@@ -786,7 +786,7 @@ export const ObjectCentre: Story = {
               />
             </LayoutGridItem>
             <LayoutGridItem md={{ from: 1, to: -1 }} lg={ash ? { from: 13, to: -1 } : { from: 9, to: -1 }} className="lg:row-start-1 lg:ps-[var(--layout-grid-gap)]">
-              <p className="m-0 font-heading text-heading-l text-balance">No ads, no counts, no infinite scroll.</p>
+              <p className="m-0 font-landing text-heading-l text-balance">No ads, no counts, no infinite scroll.</p>
               <StoreButtons className="mt-8" show="both" appStore="#app-store" googlePlay="#google-play" size="xl" />
             </LayoutGridItem>
           </LayoutGrid>

@@ -33,7 +33,7 @@ export const Stack: Story = {
             <LandingCard key={f.id} surface="tonal" hue={HUES[i]} className="grid min-h-[24rem] items-center gap-8 p-6 lg:grid-cols-2 lg:p-12">
               <div className="flex flex-col gap-4">
                 <p className="m-0 font-body text-body-s font-medium tabular-nums">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="m-0 font-heading text-heading-xl">{f.title}</h3>
+                <h3 className="m-0 font-landing text-heading-xl">{f.title}</h3>
                 <p className="m-0 font-body text-body-l">{f.description}</p>
               </div>
               <DemoFeatureVisual id={f.id} />
@@ -112,7 +112,7 @@ export const Reveal: Story = {
   render: () => (
     <section data-scale="display" className="section-display" aria-labelledby="reveal-title">
       <div className="container-display flex flex-col gap-10">
-        <h2 id="reveal-title" className="m-0 font-heading text-heading-2xl text-[var(--color-text-text)]">
+        <h2 id="reveal-title" className="m-0 font-landing text-heading-2xl text-[var(--color-text-text)]">
           Built for big collections
         </h2>
         <RevealGroup className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6" stagger={90}>

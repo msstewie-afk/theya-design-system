@@ -58,7 +58,7 @@ export const Deck: Story = {
           <LandingCard key={f.id} surface="tonal" hue={HUES[i]} className="grid items-center gap-8 p-8 lg:grid-cols-2 lg:p-16">
             <div className="flex flex-col gap-4">
               <p className="m-0 font-body text-body-s font-medium tabular-nums">{String(i + 1).padStart(2, '0')} / 05</p>
-              <h3 className="m-0 font-heading text-heading-2xl heading-stretch-small">{f.title}</h3>
+              <h3 className="m-0 font-landing text-heading-2xl heading-stretch-small">{f.title}</h3>
               <p className="m-0 font-body text-body-l">{f.description}</p>
             </div>
             <div className="max-lg:hidden">{'Visual' in f ? <DemoFeatureVisual id={f.id} /> : <BookmarksPreview floating={false} />}</div>
@@ -123,7 +123,7 @@ export const Deal: Story = {
       <Spacer label="Scroll down" />
       <section data-scale="display" className="section-display" aria-labelledby="deal-title">
         <div className="container-display flex flex-col gap-10">
-          <h2 id="deal-title" className="m-0 font-heading text-heading-2xl text-[var(--color-text-text)]">
+          <h2 id="deal-title" className="m-0 font-landing text-heading-2xl text-[var(--color-text-text)]">
             Built for big collections
           </h2>
           <FanOut>
@@ -147,7 +147,7 @@ export const Tunnel: Story = {
     <div className="bg-[var(--color-bg-surface-bg-surface)]">
       <Spacer label="Scroll down" />
       <DepthTunnel items={Array.from({ length: 16 }, (_, i) => <DemoMiniLink key={i} index={i} />)}>
-        <h2 className="m-0 text-balance font-heading text-heading-3xl text-[var(--color-text-text)]">Every link you ever saved</h2>
+        <h2 className="m-0 text-balance font-landing text-heading-3xl text-[var(--color-text-text)]">Every link you ever saved</h2>
         <p className="m-0 mt-6 font-body text-body-l text-[var(--color-text-text-subtle)]">Twelve years of tabs, in one place you can search.</p>
       </DepthTunnel>
       <Spacer label="" />
@@ -170,7 +170,7 @@ export const MaskReveal: Story = {
           <img src="asset-examples/silk/2.webp" alt="" />
         }>
         <div className="flex max-w-[34rem] flex-col items-start gap-6 rounded-[var(--size-border-radius-border-radius-4xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-8">
-          <h2 id="reveal-title" className="m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)]">
+          <h2 id="reveal-title" className="m-0 text-balance font-landing text-heading-2xl text-[var(--color-text-text)]">
             Room for everything you read
           </h2>
           <Button>Start free</Button>
@@ -205,7 +205,7 @@ export const Sideways: Story = {
         {CONTROL.map((c, i) => (
           <LandingCard key={c.title} surface="tonal" hue={HUES[i % HUES.length]} className="h-[26rem] w-[min(22rem,80vw)] justify-between gap-6 p-6">
             <div className="flex flex-col gap-2">
-              <h3 className="m-0 font-heading text-heading-xs font-semibold">{c.title}</h3>
+              <h3 className="m-0 font-landing text-heading-xs font-semibold">{c.title}</h3>
               <p className="m-0 font-body text-body-s">{c.description}</p>
             </div>
             <DemoFeatureVisual id={DEMO_FEATURES[i % DEMO_FEATURES.length].id} />
@@ -241,7 +241,7 @@ export const Masonry: Story = {
       <StatCard key="s1" surface="primary" value="12M" label="things saved this year" />,
       // A slice of the product, as on the Sideways cards: a whole card, not three loose rows.
       <LandingCard key="m1" surface="tonal" hue="info" className="gap-4 p-5">
-        <h3 className="m-0 font-heading text-heading-xs font-semibold">Bring everything over</h3>
+        <h3 className="m-0 font-landing text-heading-xs font-semibold">Bring everything over</h3>
         <DemoFeatureVisual id="import" />
       </LandingCard>,
       <QuoteCard key="q2" surface="outlined" quote="I save a recipe on the phone and it is on the laptop by dinner." name="Tom Ide" title="Home cook" />,

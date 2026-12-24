@@ -55,13 +55,13 @@ export function TeamGrid({ eyebrow, title, description, members, action, classNa
                 {m.photo ? (
                   <img src={m.photo} alt="" loading="lazy" className="size-full object-cover" />
                 ) : (
-                  <div aria-hidden="true" className="grid size-full place-items-center font-heading text-heading-xl text-[var(--color-text-text-subtle)]">
+                  <div aria-hidden="true" className="grid size-full place-items-center font-landing text-heading-xl text-[var(--color-text-text-subtle)]">
                     {initials(m.name)}
                   </div>
                 )}
               </div>
               <div className="flex flex-col gap-1">
-                <h3 className="m-0 font-heading text-heading-xs text-[var(--color-text-text)]">
+                <h3 className="m-0 font-landing text-heading-xs text-[var(--color-text-text)]">
                   {m.href ? (
                     // The name is the link; its ::after stretches over the card, so the whole card is one target.
                     <a href={m.href} className="text-inherit no-underline outline-none after:absolute after:inset-0 after:rounded-[var(--size-border-radius-border-radius-3xl)] hover:underline focus-visible:after:focus-ring">

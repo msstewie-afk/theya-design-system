@@ -72,7 +72,7 @@ function PostCard({ post, large }: { post: Post; large?: boolean }) {
     <article className="group relative flex h-full flex-col gap-4">
       <img src={post.cover} alt="" loading="lazy" className={cn('aspect-[3/2] w-full object-cover transition-opacity group-hover:opacity-90', rounded)} />
       <PostMeta post={post} />
-      <h3 className={cn('m-0 font-heading text-balance text-[var(--color-text-text)]', large ? 'text-heading-xl' : 'text-heading-xs')}>
+      <h3 className={cn('m-0 font-landing text-balance text-[var(--color-text-text)]', large ? 'text-heading-xl' : 'text-heading-xs')}>
         {/* The title is the one link; its ::after stretches over the card. */}
         <a href={`#${post.id}`} className="text-inherit no-underline after:absolute after:inset-0 hover:underline focus-visible:underline">
           {post.title}
@@ -156,7 +156,7 @@ export const FeaturedAndList: Story = {
                   <article className="group relative grid grid-cols-[1fr_6rem] gap-4 sm:grid-cols-[1fr_8rem]">
                     <div className="flex flex-col gap-2">
                       <PostMeta post={p} />
-                      <h3 className="m-0 font-heading text-heading-xs text-[var(--color-text-text)]">
+                      <h3 className="m-0 font-landing text-heading-xs text-[var(--color-text-text)]">
                         <a href={`#${p.id}`} className="text-inherit no-underline after:absolute after:inset-0 hover:underline focus-visible:underline">
                           {p.title}
                         </a>
@@ -192,7 +192,7 @@ export const TextList: Story = {
             {POSTS.map((p) => (
               <li key={p.id} className="border-t border-solid border-x-0 border-b-0 border-[var(--color-border-border-subtle)] last:border-b">
                 <a href={`#${p.id}`} className="group flex flex-col gap-1 py-5 text-inherit no-underline sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
-                  <span className="font-heading text-heading-s text-[var(--color-text-text)] group-hover:underline group-focus-visible:underline">{p.title}</span>
+                  <span className="font-landing text-heading-s text-[var(--color-text-text)] group-hover:underline group-focus-visible:underline">{p.title}</span>
                   <time dateTime={p.date} className="shrink-0 font-body text-body-m tabular-nums text-[var(--color-text-text-subtle)]">
                     {formatDate(p.date)}
                   </time>

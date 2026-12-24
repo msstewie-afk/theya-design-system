@@ -57,7 +57,7 @@ function Sent({ title, children, again, onAgain }: { title: string; children: Re
   return (
     <div className="flex flex-col items-start gap-3">
       <CheckCircle aria-hidden className="size-8 text-[var(--color-icon-icon-success)]" />
-      <p className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">{title}</p>
+      <p className="m-0 font-landing text-heading-s text-[var(--color-text-text)]">{title}</p>
       <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{children}</p>
       <Button appearance="outlined" onClick={onAgain} className="mt-2">
         {again}
@@ -206,7 +206,7 @@ export const ChannelCards: Story = {
                   <span aria-hidden className="grid size-12 place-items-center rounded-[var(--size-border-radius-border-radius-xl)] bg-[var(--color-bg-surface-bg-surface)] text-[var(--color-icon-icon-primary)] [&_svg]:size-6">
                     {d.icon}
                   </span>
-                  <h3 className="m-0 font-heading text-heading-s">{d.title}</h3>
+                  <h3 className="m-0 font-landing text-heading-s">{d.title}</h3>
                   <p className="m-0 grow font-body text-body-m">{d.text}</p>
                   <Button asChild appearance="outlined" tone="neutral" rightIcon={<ArrowRight />}>
                     <a href={d.href}>{d.action}</a>
@@ -245,7 +245,7 @@ export const FormAndFaq: Story = {
             <ContactForm />
           </LandingCard>
           <div className="flex flex-col gap-4">
-            <h3 className="m-0 font-heading text-heading-xs text-[var(--color-text-text)]">Quick answers</h3>
+            <h3 className="m-0 font-landing text-heading-xs text-[var(--color-text-text)]">Quick answers</h3>
             <Accordion type="single" collapsible>
               {QUICK.map((it) => (
                 <AccordionItem key={it.q} value={it.q}>
@@ -290,7 +290,7 @@ export const Offices: Story = {
                   <LandingCard surface="outlined" className="w-full gap-6 p-6">
                     <div className="flex flex-col gap-1">
                       <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{o.country}</p>
-                      <h3 className="m-0 font-heading text-heading-m text-[var(--color-text-text)]">{o.city}</h3>
+                      <h3 className="m-0 font-landing text-heading-m text-[var(--color-text-text)]">{o.city}</h3>
                       <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{o.address}</p>
                     </div>
                     <div className="flex items-center gap-3 border-t border-solid border-x-0 border-b-0 border-[var(--color-border-border-subtle)] pt-5">

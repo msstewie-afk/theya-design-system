@@ -25,7 +25,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section data-scale="display" className="section-display" aria-labelledby="cards-title">
       <div className="container-display flex flex-col gap-10">
-        <h2 id="cards-title" className="m-0 font-heading text-heading-2xl text-[var(--color-text-text)]">
+        <h2 id="cards-title" className="m-0 font-landing text-heading-2xl text-[var(--color-text-text)]">
           {title}
         </h2>
         {children}
@@ -232,10 +232,10 @@ export const LiveBento: Story = {
           <LandingCard surface="tonal" hue="secondary" className="h-full justify-between gap-6 p-6 lg:p-8">
             <div className="flex items-start justify-between gap-4">
               <div className="flex flex-col gap-1">
-                <h3 className="m-0 font-heading text-heading-xs font-semibold">Links saved per week</h3>
+                <h3 className="m-0 font-landing text-heading-xs font-semibold">Links saved per week</h3>
                 <p className="m-0 font-body text-body-s">The last 26 weeks</p>
               </div>
-              <p className="m-0 font-heading text-heading-xl font-semibold tabular-nums">
+              <p className="m-0 font-landing text-heading-xl font-semibold tabular-nums">
                 <CountUp to={587} />
               </p>
             </div>
@@ -261,7 +261,7 @@ export const LiveBento: Story = {
           <BentoItem key={t.label}>
             <LandingCard surface="tonal" hue={t.hue} className="h-full justify-between gap-6 p-6">
               <div className="flex flex-col gap-1">
-                <p className="m-0 font-heading text-heading-xl font-semibold tabular-nums">
+                <p className="m-0 font-landing text-heading-xl font-semibold tabular-nums">
                   <CountUp to={t.to} prefix={t.label === 'Fewer duplicates' ? '−' : '+'} suffix="%" />
                 </p>
                 <h3 className="m-0 font-body text-body-m font-semibold">{t.label}</h3>
@@ -316,7 +316,7 @@ export const Surfaces: Story = {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {SURFACES.map((surface) => (
           <LandingCard key={surface} surface={surface} className="gap-2 p-6">
-            <h3 className="m-0 font-heading text-heading-xs font-semibold">{surface}</h3>
+            <h3 className="m-0 font-landing text-heading-xs font-semibold">{surface}</h3>
             <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">Text and links keep their contrast on every surface.</p>
           </LandingCard>
         ))}
