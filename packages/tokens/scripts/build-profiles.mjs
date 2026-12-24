@@ -844,11 +844,12 @@ for (const profile of profiles) {
   // :root[data-brand] outranks display.css's :root, which loads later.
   // `bigHeadingCaps`: big titles (heading-2xl, 3xl and the display sizes,
   // breakpoint variants included) in capitals with a little tracking, so a
-  // condensed face's letters don't touch (Maria 23.12, iris). A rule, not a
+  // condensed face's letters don't touch, and tight leading, as capitals
+  // have no descenders (Maria 23.12, iris). A rule, not a
   // variable: a theme without it keeps each heading's own case and tracking.
   if (profile.bigHeadingCaps) {
     const tracking = typeof profile.bigHeadingCaps === 'string' ? profile.bigHeadingCaps : '0.03em';
-    css.push(`[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) {\n  text-transform: uppercase;\n  letter-spacing: ${tracking};\n}`, `[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) [data-slot='hero-accent'] {\n  letter-spacing: inherit;\n}`);
+    css.push(`[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) {\n  text-transform: uppercase;\n  letter-spacing: ${tracking};\n  line-height: 1;\n}`, `[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) [data-slot='hero-accent'] {\n  letter-spacing: inherit;\n}`);
   }
   const gridCss = profileGrid(profile);
   if (gridCss) {

@@ -314,10 +314,10 @@ const FLOEMA_ITEMS = [
   { x: 8, y: 42, w: 10, img: '6-square' },
   { x: 37, y: 48, w: 8, img: '2-square' },
   { x: 61, y: 42, w: 9, img: '4-portrait' },
-  { x: 85, y: 52, w: 8, img: '6-portrait' },
-  { x: 2, y: 74, w: 9, img: '5-square' },
-  { x: 26, y: 78, w: 7, img: '4-square' },
-  { x: 52, y: 76, w: 9, img: '1-square-dark' },
+  // Eight different pictures, the six silk ones and two backgrounds: a theme
+  // with eight textures of its own (lime, iris) can show them all once (Maria 24.12).
+  { x: 2, y: 74, w: 9, img: 'backgrounds/peach-pink-glow' },
+  { x: 52, y: 76, w: 9, img: 'backgrounds/graphite-lines' },
 ];
 
 /**
@@ -349,7 +349,7 @@ export const CollageField: Story = {
       <ul aria-label="Verdeal products" className="relative m-0 h-[78svh] list-none overflow-hidden p-0">
         {FLOEMA_ITEMS.map((it) => (
           <li key={it.img} className="absolute" style={{ left: `${it.x}%`, top: `${it.y}%`, width: `max(${it.w}vw, 64px)` }}>
-            <img src={`asset-examples/silk/${it.img}.webp`} alt="" className="block w-full object-cover" />
+            <img src={`asset-examples/${it.img.includes('/') ? it.img : `silk/${it.img}`}.webp`} alt="" className="block w-full object-cover" />
           </li>
         ))}
       </ul>

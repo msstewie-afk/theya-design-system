@@ -7,7 +7,9 @@ import { useInView } from '../../ui/use-in-view';
 
 /*
  * Small live charts for landing cards and bento tiles: bars that grow and a
- * trend you can scrub (for a ring that fills, use ProgressRing from ui). They play once, the first time
+ * trend you can scrub. The bars that aren't picked out take a solid tone of the
+ * card's own hue (--landing-bar-muted, set by LandingCard), not the ink at a
+ * low alpha, which read washed out on a coloured card (Maria 24.12); (for a ring that fills, use ProgressRing from ui). They play once, the first time
  * they scroll into view (with reduced motion they are simply drawn), and
  * each is one picture to assistive tech: role="img" with a label that says
  * what the chart shows, so nothing depends on seeing it move.
@@ -57,7 +59,7 @@ export function GrowBars({ values, label, highlightLast = true, caption, classNa
             key={i}
             className={cn(
               'flex-1 origin-bottom rounded-t-[var(--size-border-radius-border-radius-sm)] motion-safe:transition-transform motion-safe:duration-slower motion-safe:ease-spring',
-              highlightLast && i === values.length - 1 ? 'bg-[var(--color-icon-icon-primary)]' : 'bg-[color-mix(in_oklab,var(--color-icon-icon-primary)_30%,transparent)]',
+              highlightLast && i === values.length - 1 ? 'bg-[var(--color-icon-icon-primary)]' : 'bg-[var(--landing-bar-muted,var(--color-bg-primary-bg-primary-status))]',
             )}
             style={{ height: `${(v / max) * 100}%`, transform: seen ? 'scaleY(1)' : 'scaleY(0)', transitionDelay: `${i * 60}ms` }}
           />
@@ -119,7 +121,7 @@ export function TrendChart({ values, periods, label, caption, className, ...prop
             key={i}
             className={cn(
               'w-1.5 origin-bottom rounded-full motion-safe:transition-[transform,background-color] motion-safe:duration-slower motion-safe:ease-spring',
-              at === null ? (i === values.length - 1 ? 'bg-[var(--color-icon-icon-primary)]' : 'bg-[color-mix(in_oklab,var(--color-icon-icon-primary)_28%,transparent)]') : i === at ? 'bg-[var(--color-icon-icon-primary)]' : i < at ? 'bg-[color-mix(in_oklab,var(--color-icon-icon-primary)_45%,transparent)]' : 'bg-[color-mix(in_oklab,var(--color-icon-icon-primary)_18%,transparent)]',
+              at === null ? (i === values.length - 1 ? 'bg-[var(--color-icon-icon-primary)]' : 'bg-[var(--landing-bar-muted,var(--color-bg-primary-bg-primary-status))]') : i === at ? 'bg-[var(--color-icon-icon-primary)]' : i < at ? 'bg-[color-mix(in_oklab,var(--color-icon-icon-primary)_45%,transparent)]' : 'bg-[color-mix(in_oklab,var(--color-icon-icon-primary)_18%,transparent)]',
             )}
             style={{ height: `${Math.max(6, (v / max) * 75)}%`, transform: seen ? 'scaleY(1)' : 'scaleY(0)', transitionDelay: seen && at === null ? `${i * 25}ms` : undefined }}
           />
