@@ -23,7 +23,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <ThemeScript defaultTheme="system" />
       </head>
       <body className="min-h-dvh bg-background text-foreground">
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50">
+        {/* Above the sticky Topbar (z-sticky) when focused: with z-50 it opened
+            under the bar and stayed invisible (a11y-kit pages, WCAG 2.4.11). */}
+        <a
+          href="#main"
+          className="sr-only rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-surface-bg-surface)] shadow-elevation-md focus:not-sr-only focus:fixed focus:start-4 focus:top-2 focus:z-overlay focus:px-4 focus:py-2"
+        >
           Skip to content
         </a>
         <Topbar>

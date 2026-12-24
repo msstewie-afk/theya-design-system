@@ -483,8 +483,9 @@ function storyUrl(url, id, globals) {
   return `${url}/iframe.html?id=${encodeURIComponent(id)}&viewMode=story${g ? `&globals=${encodeURIComponent(g)}` : ''}`;
 }
 
+// `id` is a story id, or { href } for any page (page mode, engine/pages.mjs).
 async function load(page, url, id, globals) {
-  await page.goto(storyUrl(url, id, globals), { waitUntil: 'load', timeout: 30000 });
+  await page.goto(typeof id === 'object' ? id.href : storyUrl(url, id, globals), { waitUntil: 'load', timeout: 30000 });
   await page.waitForFunction(() => {
     const root = document.querySelector('#storybook-root') || document.querySelector('#root');
     return root && root.childElementCount > 0;
@@ -641,15 +642,16 @@ async function advisory(page, axePath) {
   return [];
 }
 
-async function runStory(page, ctx, url, story, globals) {
+export async function runStory(page, ctx, url, story, globals) {
   const findings = Object.fromEntries(AUTO_CRITERIA.map((c) => [c, []]));
   const truncated = [];
   const advisoryFound = [];
   const add = (c, line) => findings[c].push(line);
 
   // As rendered: names, links, labels, order, advisory rules, then the Tab pass.
+  const target = story.href ? { href: story.href } : story.id;
   await page.setViewportSize(VIEWPORT);
-  await load(page, url, story.id, globals);
+  await load(page, url, target, globals);
   const params = await storyParams(page);
   const skip = new Set((params.auto && params.auto.skip) || []);
 
@@ -681,15 +683,15 @@ async function runStory(page, ctx, url, story, globals) {
   for (const s of steps) if (s.noFocusChange) add('2.4.7', `${s.desc}: no visible change when focused`);
 
   // Keyboard: a fresh load, start point moved first.
-  await load(page, url, story.id, globals);
+  await load(page, url, target, globals);
   const walk = await keyboardWalk(page);
   if (walk.trapped) add('2.1.2', 'Tab cycles and neither Escape nor Shift+Tab leaves it');
   if (walk.complete) for (const t of walk.unreached) add('2.1.1', `not reached by Tab: ${t.desc}`);
-  await load(page, url, story.id, globals);
+  await load(page, url, target, globals);
   for (const l of await call(page, 'pointerOnly')) add('2.1.1', l);
 
   // 1.4.12 text spacing.
-  await load(page, url, story.id, globals);
+  await load(page, url, target, globals);
   await page.addStyleTag({ content: SPACING });
   await page.waitForTimeout(150);
   let clip = await call(page, 'clipped', '1.4.12');
@@ -697,7 +699,7 @@ async function runStory(page, ctx, url, story, globals) {
   truncated.push(...clip.intentional);
 
   // 1.4.4 text only at 200%.
-  await load(page, url, story.id, globals);
+  await load(page, url, target, globals);
   await page.addStyleTag({ content: BIG_TEXT });
   await page.waitForTimeout(150);
   clip = await call(page, 'clipped', '1.4.4');
@@ -707,7 +709,7 @@ async function runStory(page, ctx, url, story, globals) {
   // 1.4.10 reflow at 320 CSS px, Storybook's own padding kept around the story.
   const pad = await page.evaluate(() => [document.body, document.querySelector('#storybook-root')].filter(Boolean).reduce((sum, el) => sum + parseFloat(getComputedStyle(el).paddingLeft) + parseFloat(getComputedStyle(el).paddingRight), 0));
   await page.setViewportSize({ width: REFLOW_WIDTH + Math.round(pad || 0), height: VIEWPORT.height });
-  await load(page, url, story.id, globals);
+  await load(page, url, target, globals);
   const r = await call(page, 'reflow', REFLOW_WIDTH);
   if (r) add('1.4.10', r);
   await page.setViewportSize(VIEWPORT);
@@ -741,7 +743,7 @@ async function pool(items, n, fn) {
   return results;
 }
 
-function resolveAxe(ctx) {
+export function resolveAxe(ctx) {
   const tries = [
     () => ctx.require.resolve('axe-core/axe.min.js'),
     () => createRequire(ctx.require.resolve('axe-playwright')).resolve('axe-core/axe.min.js'),
@@ -925,4 +927,5 @@ async function main() {
   console.log(`wrote ${path.relative(root, outFile)}`);
 }
 
-await main();
+// Imported as a library (engine/pages.mjs) → no run of its own.
+if (!globalThis.__a11yKitLibrary) await main();
