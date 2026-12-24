@@ -42,8 +42,8 @@
         "comment": "Icon on a filled info surface; pairs with text-on-info."
       },
       "icon-on-secondary": {
-        "value": "{color.white}",
-        "comment": "Icon on a filled secondary surface; pairs with text-on-secondary."
+        "value": "{color.slate.slate-800}",
+        "comment": "Icon on a filled secondary surface; pairs with text-on-secondary. Dark in light theme: the light secondary fill takes dark ink, white is ~2.6:1 (issue #193, Maria 23.12.2026)."
       },
       "icon-on-neutral": {
         "value": "{color.white}",
@@ -123,8 +123,8 @@
         "comment": "Text on a filled info surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
       },
       "text-on-secondary": {
-        "value": "{color.white}",
-        "comment": "Text on a filled secondary surface (filled Button, Badge, Alert, Toast). White, like text-on-dark, in every theme that does not set it; a theme with light status fills (lime) sets it dark. Maria, 20.12.2026."
+        "value": "{color.slate.slate-800}",
+        "comment": "Text on a filled secondary surface (filled Badge, BadgeIndicator). Dark in light theme: the light secondary fill takes dark ink, white is ~2.6:1 (issue #193, Maria 23.12.2026); white in dark theme."
       },
       "text-on-neutral": {
         "value": "{color.white}",

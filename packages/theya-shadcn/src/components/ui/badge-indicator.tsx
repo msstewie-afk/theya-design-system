@@ -78,7 +78,8 @@ interface ToneTokens {
 const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
   neutral: {
     filledBg: 'bg-[var(--color-bg-secondary-bg-secondary-strong)]',
-    filledText: 'text-[var(--color-text-text-on-secondary)]',
+    // Button's filled-secondary ink (white; lime sets it dark for its light strong fill).
+    filledText: 'text-[var(--button-secondary-ink,var(--color-text-text-on-dark))]',
     outlinedBg: 'bg-[var(--color-bg-secondary-bg-secondary-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-strong)]',
     outlinedText: 'text-[var(--color-text-text-subtler)]',
