@@ -162,6 +162,7 @@
       "icon-icon-on-neutral": "#1f231e"
     },
     "componentVars": {
+      "--button-secondary-ink": "#19273a",
       "--switch-thumb-on": "#4d7b2d",
       "--switch-thumb-on-warning": "#a65700",
       "--switch-thumb-on-danger": "#8a3328",
@@ -299,6 +300,7 @@
       "icon-icon-on-neutral": "#1f231e"
     },
     "componentVars": {
+      "--button-secondary-ink": "#19273a",
       "--switch-thumb-on": "#4d7b2d",
       "--switch-thumb-on-warning": "#a65700",
       "--switch-thumb-on-danger": "#8a3328",
