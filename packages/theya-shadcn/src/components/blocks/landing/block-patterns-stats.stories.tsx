@@ -110,7 +110,7 @@ export const SplitPhoto: Story = {
               ].map((s) => (
                 <div key={s.l} className="flex flex-col gap-1">
                   <dt className="order-last font-body text-body-s text-[var(--color-text-text-subtle)]">{s.l}</dt>
-                  <dd className="m-0 font-heading text-heading-xl tabular-nums text-[var(--color-text-text)]">{s.v}</dd>
+                  <dd className="m-0 font-landing text-heading-xl tabular-nums text-[var(--color-text-text)]">{s.v}</dd>
                 </div>
               ))}
             </dl>
@@ -134,11 +134,11 @@ export const OneNumber: Story = {
     <Block fit>
       {(id) => (
         <div className="grid items-end gap-8 lg:grid-cols-[3fr_2fr] lg:gap-16">
-          <p className="m-0 font-heading text-[clamp(7rem,min(24vw,34svh),22rem)] leading-[0.85] font-semibold tracking-[-0.04em] tabular-nums text-[var(--color-text-text)]">
+          <p className="m-0 font-landing text-[clamp(7rem,min(24vw,34svh),22rem)] leading-[0.85] font-semibold tracking-[-0.04em] tabular-nums text-[var(--color-text-text)]">
             <CountUp to={48} suffix="M" />
           </p>
           <div className="flex flex-col gap-4 lg:pb-6">
-            <h2 id={id} className="m-0 font-heading text-heading-l text-balance text-[var(--color-text-text)]">
+            <h2 id={id} className="m-0 font-landing text-heading-l text-balance text-[var(--color-text-text)]">
               Pages kept whole, so a link never goes dead on you
             </h2>
             <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">Every page is saved as it was the day you kept it: text, pictures and all. One in five of them is already gone from the web.</p>
@@ -168,7 +168,7 @@ export const Charts: Story = {
           <SectionHead title={<span id={id}>Faster than the folder you have now</span>} description="Time to find a page saved last year, from 40 readers in a test in November 2026." />
           <div className="grid gap-4 lg:grid-cols-2">
             <LandingCard surface="outlined" className="gap-6 p-6 lg:p-8">
-              <h3 className="m-0 font-heading text-heading-xs text-[var(--color-text-text)]">Time to find a page</h3>
+              <h3 className="m-0 font-landing text-heading-xs text-[var(--color-text-text)]">Time to find a page</h3>
               <CompareBars
                 items={[
                   { label: 'Scrolling through browser bookmarks', amount: 94, value: '94 s' },
@@ -180,13 +180,13 @@ export const Charts: Story = {
             <div className="grid gap-4">
               <LandingCard surface="tonal" hue="secondary" className="gap-6 p-6">
                 <div className="flex items-start justify-between gap-4">
-                  <h3 className="m-0 font-heading text-heading-xs">Links saved per week</h3>
-                  <p className="m-0 font-heading text-heading-l tabular-nums">587</p>
+                  <h3 className="m-0 font-landing text-heading-xs">Links saved per week</h3>
+                  <p className="m-0 font-landing text-heading-l tabular-nums">587</p>
                 </div>
                 <TrendChart values={WEEKS} periods={WEEKS.map((_, i) => `Week ${i + 1}`)} label="Links saved per week over 26 weeks: from 180 to 587, with a peak of 602 in week 25." caption="180 → 587 in 26 weeks" />
               </LandingCard>
               <LandingCard surface="tonal" hue="success" className="gap-4 p-6">
-                <h3 className="m-0 font-heading text-heading-xs">Read within a week of saving</h3>
+                <h3 className="m-0 font-landing text-heading-xs">Read within a week of saving</h3>
                 <GrowBars values={[22, 26, 31, 35, 38, 44, 49, 53]} label="Share of links read within a week, eight months: 22% to 53%" caption="22% → 53% in 8 months" />
               </LandingCard>
             </div>

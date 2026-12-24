@@ -54,7 +54,7 @@ function IntegrationCard({ item, index, total }: { item: Integration; index: num
         {item.icon}
       </span>
       <span className="flex min-w-0 flex-col gap-1">
-        <span className="font-heading text-heading-xs">{item.name}</span>
+        <span className="font-landing text-heading-xs">{item.name}</span>
         {item.description && <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">{item.description}</span>}
       </span>
     </>

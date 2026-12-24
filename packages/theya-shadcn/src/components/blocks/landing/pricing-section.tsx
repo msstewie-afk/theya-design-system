@@ -143,7 +143,7 @@ export function PricingSection({
                   >
                     <div className="flex flex-col gap-2">
                       <div className="flex items-center justify-between gap-3">
-                        <h3 className="m-0 font-heading text-heading-s">{plan.name}</h3>
+                        <h3 className="m-0 font-landing text-heading-s">{plan.name}</h3>
                         {plan.recommended && (
                           // Inverse of the card: the on-primary color as the fill, the primary as the text.
                           <Badge
@@ -161,13 +161,13 @@ export function PricingSection({
                     {/* Bottom-aligned, so a "Let's talk" line and its note sit level with the prices. */}
                     <div className="flex flex-col justify-end gap-1">
                       {plan.priceLabel ? (
-                        <p className="m-0 font-heading text-heading-xl">{plan.priceLabel}</p>
+                        <p className="m-0 font-landing text-heading-xl">{plan.priceLabel}</p>
                       ) : (
                         <p className="m-0 flex items-baseline gap-2">
                           {/* key: a new CountUp per period, so it runs from the old price to the new one.
                               normal-nums: some display faces (Schibsted Grotesk) draw tabular digits as
                               slab-footed, mono-looking figures; at this size the width jitter is not seen. */}
-                          <CountUp key={period} from={was} to={price} duration={500} format={money} className="font-heading text-heading-2xl normal-nums" />
+                          <CountUp key={period} from={was} to={price} duration={500} format={money} className="font-landing text-heading-2xl normal-nums" />
                           <span className="font-body text-body-m text-[var(--color-text-text-subtle)]">/ month</span>
                         </p>
                       )}

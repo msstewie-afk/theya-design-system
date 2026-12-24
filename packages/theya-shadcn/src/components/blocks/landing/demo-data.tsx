@@ -135,15 +135,15 @@ export function BookmarksPreview({ className, floating = true, folder = 'reading
  * different styles the way real logo rows are. No real brands (Theya rule).
  */
 export const DEMO_LOGOS: { name: string; icon: ComponentType<SVGProps<SVGSVGElement>>; style: string }[] = [
-  { name: 'Northwind', icon: Wind, style: 'font-heading font-semibold' },
+  { name: 'Northwind', icon: Wind, style: 'font-landing font-semibold' },
   { name: 'Fieldnote', icon: Book, style: 'font-display-serif font-semibold italic text-[1.25em]' },
-  { name: 'Quartz', icon: Hexagon, style: 'font-heading font-bold uppercase tracking-[0.12em] text-[0.85em]' },
-  { name: 'Lumen', icon: SunLight, style: 'font-heading font-medium' },
-  { name: 'Kestrel', icon: Compass, style: 'font-heading font-bold' },
-  { name: 'Orbitly', icon: Planet, style: 'font-heading font-semibold lowercase' },
+  { name: 'Quartz', icon: Hexagon, style: 'font-landing font-bold uppercase tracking-[0.12em] text-[0.85em]' },
+  { name: 'Lumen', icon: SunLight, style: 'font-landing font-medium' },
+  { name: 'Kestrel', icon: Compass, style: 'font-landing font-bold' },
+  { name: 'Orbitly', icon: Planet, style: 'font-landing font-semibold lowercase' },
   { name: 'Greenhouse', icon: Leaf, style: 'font-display-serif font-semibold text-[1.25em]' },
-  { name: 'Loop & Co', icon: Infinite, style: 'font-heading font-medium' },
-  { name: 'Bloom', icon: Flower, style: 'font-heading font-bold' },
+  { name: 'Loop & Co', icon: Infinite, style: 'font-landing font-medium' },
+  { name: 'Bloom', icon: Flower, style: 'font-landing font-bold' },
 ];
 
 /** The first `count` demo logos (all nine by default). */
@@ -166,7 +166,7 @@ export function DemoProductLogo({ href = '#top', name = 'Bookmarks' }: { href?: 
   return (
     <a
       href={href}
-      className="inline-flex items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)] font-heading text-heading-xs font-semibold text-[var(--color-text-text)] no-underline outline-none focus-visible:focus-ring"
+      className="inline-flex items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)] font-landing text-heading-xs font-semibold text-[var(--color-text-text)] no-underline outline-none focus-visible:focus-ring"
     >
       <span className="flex size-8 items-center justify-center rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]">
         <Bookmark aria-hidden className="size-5" />

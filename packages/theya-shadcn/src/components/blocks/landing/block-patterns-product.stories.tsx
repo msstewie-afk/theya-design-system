@@ -131,7 +131,7 @@ export const GalleryAndBuy: Story = {
           <div className="flex flex-col gap-8">
             <div className="flex flex-col gap-4">
               <p className="m-0 font-body text-body-s font-semibold uppercase tracking-wide text-[var(--color-text-text-subtle)]">Tableware</p>
-              <h1 id={titleId} className="m-0 font-heading text-heading-xl text-balance text-[var(--color-text-text)] md:text-heading-2xl">
+              <h1 id={titleId} className="m-0 font-landing text-heading-xl text-balance text-[var(--color-text-text)] md:text-heading-2xl">
                 {PLATE.name}
               </h1>
               <div className="flex flex-wrap items-center gap-2">
@@ -245,7 +245,7 @@ export const ProductGrid: Story = {
                         )}
                       </div>
                       <div className="flex flex-1 flex-col gap-1">
-                        <h3 className="m-0 font-heading text-heading-xs text-balance text-[var(--color-text-text)]">
+                        <h3 className="m-0 font-landing text-heading-xs text-balance text-[var(--color-text-text)]">
                           <a href={`#${p.id}`} className="text-inherit no-underline hover:underline focus-visible:underline">
                             {p.name}
                           </a>
@@ -297,7 +297,7 @@ export const SpecsAccordion: Story = {
                 <img src={photo('still-blue-plates')} alt="" className={cn('aspect-square w-full object-cover sm:w-48', rounded)} />
                 <div className="flex flex-1 flex-col justify-between gap-6">
                   <div className="flex flex-col gap-1">
-                    <h2 id={id} className="m-0 font-heading text-heading-l text-[var(--color-text-text)]">
+                    <h2 id={id} className="m-0 font-landing text-heading-l text-[var(--color-text-text)]">
                       Stone plates, set of four
                     </h2>
                     <div className="flex flex-wrap items-center gap-3">
@@ -396,7 +396,7 @@ export const DownloadOptions: Story = {
                       {d.recommended && <Badge tone="primary">For this device</Badge>}
                     </div>
                     <div className="flex flex-1 flex-col gap-1">
-                      <h3 className="m-0 font-heading text-heading-xs text-[var(--color-text-text)]">{d.title}</h3>
+                      <h3 className="m-0 font-landing text-heading-xs text-[var(--color-text-text)]">{d.title}</h3>
                       <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{d.needs}</p>
                       <p className="m-0 font-body text-body-s tabular-nums text-[var(--color-text-text-subtle)]">{d.file}</p>
                     </div>

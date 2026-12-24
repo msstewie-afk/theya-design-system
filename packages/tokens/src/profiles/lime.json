@@ -8,6 +8,7 @@
   },
   "font": "Manrope",
   "headingFont": "Anybody Expanded",
+  "headingFontLandingOnly": true,
   "headingStretch": "130%",
   "headingStretchMobile": "90%",
   "headingStretchSmall": "90%",

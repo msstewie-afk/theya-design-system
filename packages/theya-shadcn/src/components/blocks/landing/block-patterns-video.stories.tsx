@@ -124,7 +124,7 @@ export const Library: Story = {
                       </span>
                       <span className="absolute end-3 bottom-3 rounded-[var(--size-border-radius-border-radius-md)] bg-[color-mix(in_oklab,black_70%,transparent)] px-2 py-0.5 font-body text-body-s font-semibold tabular-nums text-white">{v.length}</span>
                     </span>
-                    <span className="font-heading text-heading-xs text-[var(--color-text-text)] group-hover:underline">{v.title}</span>
+                    <span className="font-landing text-heading-xs text-[var(--color-text-text)] group-hover:underline">{v.title}</span>
                   </button>
                 </li>
               ))}

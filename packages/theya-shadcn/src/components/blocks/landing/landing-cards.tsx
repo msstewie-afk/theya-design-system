@@ -168,7 +168,7 @@ function CardTitleLink({
   'aria-label'?: string;
 }) {
   return (
-    <Tag className={cn('m-0 text-balance font-heading text-[var(--color-text-text)]', className)}>
+    <Tag className={cn('m-0 text-balance font-landing text-[var(--color-text-text)]', className)}>
       {href ? (
         <a href={href} aria-label={ariaLabel} data-card-link className="text-inherit no-underline outline-none after:absolute after:inset-0 after:z-10 after:content-['']">
           {children}
@@ -303,7 +303,7 @@ export function StatCard({ value, label, source, className, ...props }: StatCard
   return (
     <LandingCard className={cn('justify-between gap-8 p-6 lg:p-8', className)} {...props}>
       <div className="flex flex-col gap-2">
-        <p className="m-0 font-heading text-heading-2xl font-semibold tabular-nums text-[var(--color-text-text)]">{value}</p>
+        <p className="m-0 font-landing text-heading-2xl font-semibold tabular-nums text-[var(--color-text-text)]">{value}</p>
         <p className="m-0 font-body text-body-l text-[var(--color-text-text)]">{label}</p>
       </div>
       {source && <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{source}</p>}
@@ -344,7 +344,7 @@ export function StoryCard({ media, company, label, stat, quote, cite, href, link
         </div>
         {stat && (
           <p className="m-0 flex flex-col">
-            <span className="font-heading text-heading-xl font-semibold tabular-nums">{stat.value}</span>
+            <span className="font-landing text-heading-xl font-semibold tabular-nums">{stat.value}</span>
             <span className="font-body text-body-m text-[var(--color-text-text-subtle)]">{stat.label}</span>
           </p>
         )}

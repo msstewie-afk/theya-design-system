@@ -140,7 +140,7 @@ export const OneQuote: Story = {
           </h2>
           <div className="mt-8">{stars(5)}</div>
           <figure className="m-0 mt-6 flex max-w-[52rem] flex-col items-center gap-8">
-            <blockquote className="m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)]">
+            <blockquote className="m-0 text-balance font-landing text-heading-2xl text-[var(--color-text-text)]">
               <span aria-hidden>“</span>
               Eight years of research moved in a minute. Now the whole team finds what anyone saved.
               <span aria-hidden>”</span>

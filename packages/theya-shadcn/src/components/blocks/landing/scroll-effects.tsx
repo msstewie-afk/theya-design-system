@@ -221,7 +221,7 @@ export function ScrollHighlight({ className, children, ...props }: ScrollHighlig
     !reduced,
   );
   return (
-    <p ref={ref} data-slot="scroll-highlight" className={cn('m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)] heading-stretch-small', className)} {...props}>
+    <p ref={ref} data-slot="scroll-highlight" className={cn('m-0 text-balance font-landing text-heading-2xl text-[var(--color-text-text)] heading-stretch-small', className)} {...props}>
       {words.map((w, i) =>
         /\s+/.test(w) ? (
           w

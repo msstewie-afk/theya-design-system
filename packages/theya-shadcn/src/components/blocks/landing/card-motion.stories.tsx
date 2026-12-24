@@ -28,10 +28,10 @@ const TemplateCard = ({ i, compact = false }: { i: number; compact?: boolean }) 
   <article className={`flex flex-col justify-between rounded-[var(--size-border-radius-border-radius-4xl)] [--landing-inner-radius:var(--size-border-radius-border-radius-xl)] ${tonalFillAt(i, TEMPLATES.length)} ${compact ? 'h-36 gap-2 p-4' : 'h-72 gap-4 p-6'}`}>
     <p className={`m-0 font-body font-medium tabular-nums ${compact ? 'text-body-xs' : 'text-body-s'}`}>{compact ? String(i + 1).padStart(2, '0') : `Template ${String(i + 1).padStart(2, '0')}`}</p>
     {compact ? (
-      <h3 className="m-0 font-heading text-body-m font-semibold">{TEMPLATES[i]}</h3>
+      <h3 className="m-0 font-landing text-body-m font-semibold">{TEMPLATES[i]}</h3>
     ) : (
       <div className="flex flex-col gap-2">
-        <h3 className="m-0 font-heading text-heading-xs font-semibold">{TEMPLATES[i]}</h3>
+        <h3 className="m-0 font-landing text-heading-xs font-semibold">{TEMPLATES[i]}</h3>
         <p className="m-0 font-body text-body-s">Folders, tags and rules, ready to fill.</p>
       </div>
     )}
@@ -120,7 +120,7 @@ export const Fan: Story = {
           <LandingCard key={f.id} surface="tonal" hue={HUES[i]} className="h-[26rem] gap-6 p-6">
             <DemoFeatureVisual id={f.id} />
             <div className="flex flex-col gap-2">
-              <h3 className="m-0 font-heading text-heading-xs font-semibold">{f.title}</h3>
+              <h3 className="m-0 font-landing text-heading-xs font-semibold">{f.title}</h3>
               <p className="m-0 font-body text-body-s">{f.description}</p>
             </div>
           </LandingCard>
@@ -175,7 +175,7 @@ export const Flip: Story = {
             front={<StatCard surface={i === 0 ? 'primary' : 'tonal'} hue={HUES[i]} value={s.v} label={s.l} source="The source is on the back of the card" />}
             back={
               <div className="flex h-full flex-col justify-end gap-2">
-                <p className="m-0 font-heading text-heading-xl font-semibold text-[var(--color-text-text)]">{s.v}</p>
+                <p className="m-0 font-landing text-heading-xl font-semibold text-[var(--color-text-text)]">{s.v}</p>
                 <p className="m-0 font-body text-body-m text-[var(--color-text-text)]">{s.b}</p>
               </div>
             }

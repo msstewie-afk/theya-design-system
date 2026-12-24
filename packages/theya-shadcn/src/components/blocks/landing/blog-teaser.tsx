@@ -71,7 +71,7 @@ export function BlogTeaser({ eyebrow, title, description, posts, action, locale 
                 )}
                 <div className="flex flex-col gap-2">
                   {post.category && <p className="m-0 caption-mono text-[var(--color-text-text-subtle)]">{post.category}</p>}
-                  <h3 className="m-0 font-heading text-heading-xs">
+                  <h3 className="m-0 font-landing text-heading-xs">
                     {/* The title is the link; ::after stretches it over the card. */}
                     <a
                       href={post.href}

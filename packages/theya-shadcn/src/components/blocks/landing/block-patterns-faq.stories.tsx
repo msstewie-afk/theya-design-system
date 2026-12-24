@@ -206,7 +206,7 @@ export const WithContactCard: Story = {
                 ))}
               </AvatarGroup>
               <div className="flex flex-col gap-1">
-                <p className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">Still have questions?</p>
+                <p className="m-0 font-landing text-heading-s text-[var(--color-text-text)]">Still have questions?</p>
                 <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">Our support team answers within a day, on weekdays within an hour.</p>
               </div>
               <div className="flex flex-wrap gap-3">

@@ -76,7 +76,7 @@ export const LargeCards: Story = {
                 <LandingCard surface="outlined" className="h-full overflow-hidden">
                   <img src={p.portrait} alt="" loading="lazy" className="aspect-[4/5] w-full object-cover object-[50%_20%]" />
                   <div className="flex flex-col gap-1 p-6">
-                    <h3 className="m-0 font-heading text-heading-s text-[var(--color-text-text)]">{p.name}</h3>
+                    <h3 className="m-0 font-landing text-heading-s text-[var(--color-text-text)]">{p.name}</h3>
                     <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{p.role}</p>
                     <p className="m-0 mt-2 font-body text-body-m text-[var(--color-text-text)]">{p.bio}</p>
                   </div>
@@ -108,7 +108,7 @@ export const FounderSpotlight: Story = {
             <img src={nora.portrait} alt="" className="aspect-[4/5] w-full max-w-[min(28rem,57svh)] rounded-[var(--size-border-radius-border-radius-5xl)] object-cover object-[50%_20%]" />
             <div className="flex flex-col gap-6">
               <p className="m-0 font-body text-body-m font-semibold text-[var(--color-text-text-subtle)]">A letter from our founder</p>
-              <h2 id={id} className="m-0 font-heading text-heading-2xl text-balance text-[var(--color-text-text)] heading-long">
+              <h2 id={id} className="m-0 font-landing text-heading-2xl text-balance text-[var(--color-text-text)] heading-long">
                 I saved a thousand links and could never find one
               </h2>
               <div className="flex max-w-[40rem] flex-col gap-4 font-body text-body-l text-[var(--color-text-text-subtle)]">
@@ -116,7 +116,7 @@ export const FounderSpotlight: Story = {
                 <p className="m-0">Daybook is the drawer that reads for you: every page kept whole, every word searchable, nothing sold. We'll keep it that way.</p>
               </div>
               <p className="m-0 flex flex-col">
-                <span className="font-heading text-heading-xs text-[var(--color-text-text)]">{nora.name}</span>
+                <span className="font-landing text-heading-xs text-[var(--color-text-text)]">{nora.name}</span>
                 <span className="font-body text-body-m text-[var(--color-text-text-subtle)]">{nora.role}</span>
               </p>
             </div>

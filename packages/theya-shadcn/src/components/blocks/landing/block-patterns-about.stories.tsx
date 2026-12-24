@@ -46,7 +46,7 @@ export const MissionPhoto: Story = {
           <div className="grid gap-6 lg:grid-cols-[3fr_2fr] lg:items-end lg:gap-x-16">
             {/* The full row wide, so a wide face (lime) takes two balanced lines; in half a
                 row it took three or four lines of the same width, read as a block (Maria 22.12). */}
-            <h2 id={id} className="m-0 font-heading text-heading-2xl text-balance text-[var(--color-text-text)] lg:col-span-2">
+            <h2 id={id} className="m-0 font-landing text-heading-2xl text-balance text-[var(--color-text-text)] lg:col-span-2">
               We help people keep what they read
             </h2>
             <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)] lg:col-start-2">
@@ -124,9 +124,9 @@ export const StoryByYear: Story = {
                 {/* The rail: a dot on each year and a line to the next. */}
                 <span aria-hidden className="absolute top-3 left-[calc(5rem+0.75rem-5px)] size-2.5 rounded-full bg-[var(--color-icon-icon-primary)] sm:left-[calc(7rem+0.75rem-5px)]" />
                 {i < YEARS.length - 1 && <span aria-hidden className="absolute top-6 bottom-0 left-[calc(5rem+0.75rem-0.5px)] w-px bg-[var(--color-border-border-subtle)] sm:left-[calc(7rem+0.75rem-0.5px)]" />}
-                <p className="m-0 font-heading text-heading-l tabular-nums text-[var(--color-text-text)]">{y.year}</p>
+                <p className="m-0 font-landing text-heading-l tabular-nums text-[var(--color-text-text)]">{y.year}</p>
                 <div className="flex flex-col gap-1 ps-6">
-                  <h3 className="m-0 font-heading text-heading-xs text-[var(--color-text-text)]">{y.title}</h3>
+                  <h3 className="m-0 font-landing text-heading-xs text-[var(--color-text-text)]">{y.title}</h3>
                   <p className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{y.text}</p>
                 </div>
               </li>
@@ -193,11 +193,11 @@ export const PortraitBio: Story = {
               <dl className="m-0 grid grid-cols-2 gap-6 border-t border-solid border-x-0 border-b-0 border-[var(--color-border-border-subtle)] pt-6">
                 <div className="flex flex-col gap-1">
                   <dt className="font-body text-body-s text-[var(--color-text-text-subtle)]">Libraries led</dt>
-                  <dd className="m-0 font-heading text-heading-l text-[var(--color-text-text)]">42</dd>
+                  <dd className="m-0 font-landing text-heading-l text-[var(--color-text-text)]">42</dd>
                 </div>
                 <div className="flex flex-col gap-1">
                   <dt className="font-body text-body-s text-[var(--color-text-text-subtle)]">With Daybook since</dt>
-                  <dd className="m-0 font-heading text-heading-l text-[var(--color-text-text)]">2023</dd>
+                  <dd className="m-0 font-landing text-heading-l text-[var(--color-text-text)]">2023</dd>
                 </div>
               </dl>
             </div>

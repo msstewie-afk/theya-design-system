@@ -7,6 +7,7 @@
   },
   "font": "Onest",
   "headingFont": "Anybody Condensed",
+  "headingFontLandingOnly": true,
   "headingStretch": "75%",
   "headingSmallBody": true,
   "bigHeadingCaps": "0.03em",

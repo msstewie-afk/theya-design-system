@@ -60,7 +60,7 @@ export function StatsRow({ items, align = 'start', className, ...props }: StatsR
         >
           {/* The number comes first on screen, the label first in the reading order. */}
           <dt className="order-2 font-body text-body-l text-[var(--color-text-text-subtle)]">{item.label}</dt>
-          <dd className="order-1 m-0 font-heading text-heading-2xl font-semibold tabular-nums text-[var(--color-text-text)]">{item.value}</dd>
+          <dd className="order-1 m-0 font-landing text-heading-2xl font-semibold tabular-nums text-[var(--color-text-text)]">{item.value}</dd>
         </div>
       ))}
     </dl>
@@ -101,7 +101,7 @@ export function CompareBars({ items, className, ...props }: CompareBarsProps) {
         <li key={i} className="flex flex-col gap-2">
           <div className="flex items-baseline justify-between gap-4">
             <span className={cn('font-body text-body-l', item.highlight ? 'font-semibold text-[var(--color-text-text)]' : 'text-[var(--color-text-text-subtle)]')}>{item.label}</span>
-            <span className={cn('shrink-0 font-heading tabular-nums', item.highlight ? 'text-heading-l font-semibold text-[var(--color-text-text)]' : 'text-heading-s text-[var(--color-text-text-subtle)]')}>{item.value}</span>
+            <span className={cn('shrink-0 font-landing tabular-nums', item.highlight ? 'text-heading-l font-semibold text-[var(--color-text-text)]' : 'text-heading-s text-[var(--color-text-text-subtle)]')}>{item.value}</span>
           </div>
           <div aria-hidden className="h-3 overflow-hidden rounded-full bg-[var(--color-bg-surface-bg-surface-sunken)]">
             <div
@@ -172,7 +172,7 @@ export function BeforeAfter({ rows, beforeLabel, afterLabel, taskLabel, caption,
                 {r.task}
               </th>
               <td className={cn(cell, 'font-body text-body-m tabular-nums text-[var(--color-text-text-subtle)] sm:text-body-l')}>{r.before}</td>
-              <td className={cn(cell, after, 'font-heading text-heading-xs font-semibold tabular-nums text-[var(--color-text-text)] sm:text-heading-s')}>{r.after}</td>
+              <td className={cn(cell, after, 'font-landing text-heading-xs font-semibold tabular-nums text-[var(--color-text-text)] sm:text-heading-s')}>{r.after}</td>
             </tr>
           ))}
         </tbody>

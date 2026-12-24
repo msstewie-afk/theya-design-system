@@ -19,7 +19,7 @@ function PhoneScreen() {
   return (
     <div className="flex h-full flex-col gap-4 px-5 pb-5 pt-14">
       <div className="flex items-center justify-between">
-        <h3 className="m-0 font-heading text-heading-s">Reading</h3>
+        <h3 className="m-0 font-landing text-heading-s">Reading</h3>
         <Button appearance="ghost" tone="neutral" size="sm" iconOnly aria-label="Search">
           <Search />
         </Button>
@@ -52,7 +52,7 @@ export const PhoneOnCanvas: Story = {
   render: (args) => (
     <DeviceFrame {...args} screen="canvas" className="w-[300px]">
       <div className="flex h-full flex-col px-6 pb-6 pt-16">
-        <p className="m-0 font-heading text-heading-l">Everything you meant to read, in one place</p>
+        <p className="m-0 font-landing text-heading-l">Everything you meant to read, in one place</p>
         <p className="m-0 mt-3 font-body text-body-m text-[var(--color-text-text-subtle)]">Save from any app. Find it by a word you remember.</p>
         <div className="mt-auto flex flex-col gap-2">
           <Button fullWidth>Get started</Button>

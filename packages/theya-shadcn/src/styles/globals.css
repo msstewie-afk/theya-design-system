@@ -119,6 +119,10 @@
 
   /* ---------- Font families ---------- */
   --font-heading: var(--typography-font-family-heading);
+  /* Landing titles (blocks/landing use font-landing): the heading face, or a
+     theme's landing-only face (iris condensed, lime extended Anybody; Maria
+     24.12: those faces only on landing patterns, never in the app). */
+  --font-landing: var(--theme-landing-font, var(--typography-font-family-heading));
   --font-body: var(--typography-font-family-body);
   /* Tailwind's font-thin … font-black utilities read these. Without them
      they'd stay at CSS's nominal 100–900, which Geologica renders a step
@@ -758,12 +762,14 @@
    face, so other themes are unchanged. */
 :where(.text-heading-xl, .text-heading-l, .text-heading-m, .text-heading-s, .text-heading-xs, .text-heading-2xs, .text-heading-3xs):not([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display']) {
   --font-heading: var(--theme-heading-font-small, var(--typography-font-family-heading));
+  --font-landing: var(--theme-heading-font-small, var(--theme-landing-font, var(--typography-font-family-heading)));
 }
 /* ScrollHighlight is a statement paragraph, not a title: in a theme that sets
    small titles in the body face (lime) it takes the body face too, or the
    extended face runs it to seven lines (Maria 20.12 and 22.12). */
 [data-slot='scroll-highlight'] {
   --font-heading: var(--theme-heading-font-small, var(--typography-font-family-heading));
+  --font-landing: var(--theme-heading-font-small, var(--theme-landing-font, var(--typography-font-family-heading)));
 }
 /* The same for a serif-classed small title (lime's plainAccent points the
    serif at the heading face); other themes keep their serif. */
@@ -790,7 +796,8 @@
 }
 
 @layer base {
-  .font-heading {
+  .font-heading,
+  .font-landing {
     font-variant-numeric: lining-nums;
     /* A theme with a variable-width heading face sets its width here
        (iris: Anybody 75%, lime: Anybody 130%); others stay normal. */

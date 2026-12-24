@@ -93,7 +93,7 @@ export function FeatureShowcase({ variant = 'accordion', eyebrow, title, descrip
               <TabsContent key={item.id} value={item.id} className="mt-0 w-full">
                 <div className="grid items-center gap-8 rounded-[var(--size-border-radius-border-radius-5xl)] bg-[var(--color-bg-surface-bg-surface-sunken)] p-4 sm:p-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-12 lg:ps-12">
                   <div className="flex flex-col gap-4 px-2 pt-2 lg:p-0">
-                    <h3 className="m-0 text-balance font-heading text-heading-xl text-[var(--color-text-text)]">{item.title}</h3>
+                    <h3 className="m-0 text-balance font-landing text-heading-xl text-[var(--color-text-text)]">{item.title}</h3>
                     <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">{item.description}</p>
                   </div>
                   <div className="flex [&>*]:w-full">{item.media}</div>

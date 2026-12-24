@@ -333,7 +333,7 @@ export const OnBrightGradient: Story = {
           <DeviceFrame className="mx-auto w-[280px]">
             <div className="flex h-full flex-col gap-3 px-4 pb-4 pt-12">
               <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">Stage 2 · Expanding</p>
-              <p className="m-0 font-heading text-heading-m">Today</p>
+              <p className="m-0 font-landing text-heading-m">Today</p>
               {['Oat porridge with banana', 'Soft white fish, mashed potato', 'Rice pudding'].map((dish, i) => (
                 <div key={dish} className="rounded-[var(--size-border-radius-border-radius-xl)] bg-[var(--color-bg-surface-bg-surface)] p-3 shadow-elevation-xs">
                   <p className="m-0 font-body text-body-xs text-[var(--color-text-text-subtle)]">{['Breakfast', 'Lunch', 'Dessert'][i]}</p>

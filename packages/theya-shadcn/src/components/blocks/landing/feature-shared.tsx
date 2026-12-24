@@ -38,7 +38,7 @@ export function titleFontClass(font: TitleFont = 'theme') {
   if (font === 'serif') warnDeprecated('titleFont serif', 'use titleFont="display-serif" (EB Garamond).');
   // 1.12: the gap from a descender to the next line's capital stays over 0.1em
   // in every theme's serif (Maria 13.12; at 0.92 they overlapped by ~0.08em).
-  return font === 'display-serif' || font === 'serif' ? 'font-display-serif leading-[1.12]' : 'font-heading';
+  return font === 'display-serif' || font === 'serif' ? 'font-display-serif leading-[1.12]' : 'font-landing';
 }
 
 // The sunken sheet a feature visual sits on. Radius follows the padding:
@@ -64,7 +64,7 @@ export function SectionHead({
   return (
     <div className={cn('flex flex-col', align === 'center' ? 'items-center text-center' : 'items-start')}>
       {eyebrow && <p className="m-0 mb-4 font-body text-body-s font-semibold uppercase tracking-[0.08em] text-[var(--color-text-text-subtle)]">{eyebrow}</p>}
-      <Title className={cn('m-0 text-balance font-heading text-heading-2xl text-[var(--color-text-text)]', longTitleClass(title))}>{title}</Title>
+      <Title className={cn('m-0 text-balance font-landing text-heading-2xl text-[var(--color-text-text)]', longTitleClass(title))}>{title}</Title>
       {description && <p className="m-0 mt-4 max-w-[36rem] text-pretty font-body text-body-l text-[var(--color-text-text-subtle)]">{description}</p>}
     </div>
   );

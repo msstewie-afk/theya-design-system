@@ -224,7 +224,7 @@ export const ShopProduct: Story = {
       <SiteHeader
         skipToId="main"
         logo={
-          <a href="#top" className="font-heading text-heading-s font-semibold tracking-[-0.03em] text-[var(--color-text-text)] no-underline">
+          <a href="#top" className="font-landing text-heading-s font-semibold tracking-[-0.03em] text-[var(--color-text-text)] no-underline">
             pantry
           </a>
         }
@@ -249,7 +249,7 @@ export const ShopProduct: Story = {
       </main>
       <SiteFooter
         appName="Pantry"
-        logo={<span className="font-heading text-heading-xs font-semibold tracking-[-0.03em]">pantry</span>}
+        logo={<span className="font-landing text-heading-xs font-semibold tracking-[-0.03em]">pantry</span>}
         tagline="Bread, jars and plates from five shops in Lisbon."
         columns={[
           { title: 'Shop', links: SHOP_NAV },

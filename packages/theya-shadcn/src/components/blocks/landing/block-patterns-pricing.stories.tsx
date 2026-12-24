@@ -109,7 +109,7 @@ function BigPrice({ amount, was, per }: { amount: number; was?: number; per?: st
           {money(was)}
         </s>
       )}
-      <span className="font-heading text-heading-2xl normal-nums">{money(amount)}</span>
+      <span className="font-landing text-heading-2xl normal-nums">{money(amount)}</span>
       {per && <span className="font-body text-body-m text-[var(--color-text-text-subtle)]">/ {per}</span>}
       {was !== undefined && (
         <Badge tone="success" appearance="filled" className="self-center">
@@ -236,7 +236,7 @@ export const OnePrice: Story = {
           </div>
           <Card appearance="outlined" className="flex flex-col gap-6 rounded-[var(--size-border-radius-border-radius-4xl)] p-8">
             <div className="flex items-center justify-between gap-3">
-              <h3 className="m-0 font-heading text-heading-s">Daybook for life</h3>
+              <h3 className="m-0 font-landing text-heading-s">Daybook for life</h3>
               <Badge tone="success" appearance="tonal">
                 Launch price
               </Badge>
@@ -273,7 +273,7 @@ function UsageCalculator({ titleId }: { titleId: string }) {
             <span className="font-body text-body-m font-semibold text-[var(--color-text-text)]" aria-hidden>
               Readers
             </span>
-            <span className="font-heading text-heading-l tabular-nums text-[var(--color-text-text)]" aria-hidden>
+            <span className="font-landing text-heading-l tabular-nums text-[var(--color-text-text)]" aria-hidden>
               {seats}
             </span>
           </div>

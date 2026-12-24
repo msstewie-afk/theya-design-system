@@ -77,7 +77,7 @@ export const Restrained: Story = {
         Skip to content
       </a>
       <header className="flex items-center justify-between px-[var(--display-gutter)] py-5">
-        <span className="font-heading text-[22px] font-semibold tracking-[-0.04em]">daybook</span>
+        <span className="font-landing text-[22px] font-semibold tracking-[-0.04em]">daybook</span>
         <nav aria-label="Main" className="flex items-center gap-6">
           <a href="#daybook-how" className="font-body text-body-m text-[var(--color-text-text)] no-underline hover:underline max-sm:hidden">
             How it works
@@ -97,7 +97,7 @@ export const Restrained: Story = {
           <section aria-labelledby="daybook-title">
             <LayoutGridItem lg={{ from: 1, to: 5 }} className="flex flex-col justify-center gap-8">
               {/* The heading tokens, so a theme sets its own case and size (iris capitals); the column has room for 3xl (Maria 24.12). */}
-              <h1 id="daybook-title" className="m-0 max-w-[12ch] font-heading text-heading-2xl font-semibold lg:text-heading-3xl">
+              <h1 id="daybook-title" className="m-0 max-w-[12ch] font-landing text-heading-2xl font-semibold lg:text-heading-3xl">
                 Notes that keep the shape of your day
               </h1>
               <p className="m-0 max-w-[34ch] font-body text-body-l text-[var(--color-text-text-subtle)]">
@@ -122,7 +122,7 @@ export const Restrained: Story = {
 
         <section aria-label="Why Daybook" data-scale="display" className="section-display">
           <div className="container-display">
-            <ScrollHighlight className="m-0 max-w-[24ch] font-heading text-heading-2xl font-semibold">
+            <ScrollHighlight className="m-0 max-w-[24ch] font-landing text-heading-2xl font-semibold">
               Most notes apps ask where a page goes. Daybook only asks what happened today, and keeps the rest in order for you.
             </ScrollHighlight>
           </div>
@@ -135,7 +135,7 @@ export const Restrained: Story = {
                 <LandingCard key={d.title} surface="tonal" hue={d.hue} className="grid min-h-[24rem] items-center gap-8 p-6 lg:grid-cols-2 lg:p-12">
                   <div className="flex flex-col gap-4">
                     <p className="m-0 font-body text-body-s font-medium tabular-nums">{String(i + 1).padStart(2, '0')}</p>
-                    <h2 className="m-0 font-heading text-heading-xl font-semibold">{d.title}</h2>
+                    <h2 className="m-0 font-landing text-heading-xl font-semibold">{d.title}</h2>
                     <p className="m-0 font-body text-body-l">{d.text}</p>
                   </div>
                   <img src={d.img} alt="" className="aspect-square w-full max-w-[22rem] justify-self-center object-cover" />
@@ -189,7 +189,7 @@ export const Restrained: Story = {
 
       <SiteFooter
         appName="Daybook"
-        logo={<span className="font-heading text-[18px] font-semibold tracking-[-0.04em]">daybook</span>}
+        logo={<span className="font-landing text-[18px] font-semibold tracking-[-0.04em]">daybook</span>}
         tagline="Notes that keep the shape of your day."
         columns={[
           { title: 'App', links: [{ label: 'How it works', href: '#daybook-how' }, { label: 'Questions', href: '#daybook-faq' }] },
@@ -277,12 +277,12 @@ export const Presentational: Story = {
           </div>
         </section>
 
-        <HorizontalScroll id="halden-lamps" aria-label="Lamps" header={<h2 className="m-0 font-heading text-heading-2xl">The lamps</h2>}>
+        <HorizontalScroll id="halden-lamps" aria-label="Lamps" header={<h2 className="m-0 font-landing text-heading-2xl">The lamps</h2>}>
           {LAMPS.map((l) => (
             <LandingCard key={l.name} surface="outlined" className="h-[28rem] w-[min(22rem,80vw)] justify-between gap-4 overflow-hidden p-0">
               <img src={l.img} alt="" className="h-[70%] w-full object-cover" />
               <div className="flex flex-col gap-1 px-5 pb-5">
-                <h3 className="m-0 font-heading text-heading-s">{l.name}</h3>
+                <h3 className="m-0 font-landing text-heading-s">{l.name}</h3>
                 <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{l.note}</p>
               </div>
             </LandingCard>
@@ -295,7 +295,7 @@ export const Presentational: Story = {
               <img src="asset-examples/backgrounds/graphite-lines.webp" alt="" className="block aspect-[4/3] size-full object-cover" />
             </LayoutGridItem>
             <LayoutGridItem lg={{ from: 8, to: 12 }} className="flex flex-col justify-center gap-6 p-8 lg:ps-12">
-              <h2 id="halden-repairs-title" className="m-0 font-heading text-heading-2xl heading-long">
+              <h2 id="halden-repairs-title" className="m-0 font-landing text-heading-2xl heading-long">
                 Repairs, for as long as you keep it
               </h2>
               <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">

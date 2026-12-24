@@ -201,7 +201,7 @@ export function StickySteps({ eyebrow, title, description, steps, className, ...
               )}
               <div className="flex flex-col gap-2">
                 <p className="m-0 font-body text-body-s font-medium tabular-nums text-[var(--color-text-text-subtle)]">{String(i + 1).padStart(2, '0')}</p>
-                <h3 className="m-0 font-heading text-heading-xl text-[var(--color-text-text)]">{s.title}</h3>
+                <h3 className="m-0 font-landing text-heading-xl text-[var(--color-text-text)]">{s.title}</h3>
                 <p className="m-0 font-body text-body-l text-[var(--color-text-text-subtle)]">{s.description}</p>
               </div>
             </li>

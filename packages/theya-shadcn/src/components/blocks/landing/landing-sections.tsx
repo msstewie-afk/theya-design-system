@@ -47,7 +47,7 @@ export function TestimonialCase({ quote, name, role, avatar, media, results, ser
         <blockquote
           className={cn(
             'm-0 text-pretty text-[var(--color-text-text)]',
-            serif ? 'font-display-serif text-heading-xl leading-[1.25]' : 'font-heading text-heading-l',
+            serif ? 'font-display-serif text-heading-xl leading-[1.25]' : 'font-landing text-heading-l',
           )}
         >
           <span aria-hidden>“</span>
@@ -71,7 +71,7 @@ export function TestimonialCase({ quote, name, role, avatar, media, results, ser
               {results.slice(0, 2).map((r, i) => (
                 <div key={i} className="flex min-w-0 flex-col gap-1">
                   <dt className="order-2 font-body text-body-s text-[var(--color-text-text-subtle)]">{r.label}</dt>
-                  <dd className="order-1 m-0 font-heading text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">{r.value}</dd>
+                  <dd className="order-1 m-0 font-landing text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">{r.value}</dd>
                 </div>
               ))}
             </dl>

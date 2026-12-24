@@ -24,6 +24,7 @@
  *      "longHeadingScale"?: 0.85,             // long big titles (heading-long) factor (lime)
  *      "bigHeadingCaps"?: true | "0.03em",     // big titles in capitals with this tracking (iris)
  *      "headingSmallBody"?: true,             // heading-xl and smaller in the body face (lime)
+ *      "headingFontLandingOnly"?: true,       // headingFont on landing titles only (font-landing); elsewhere the body face
  *      "plainAccent"?: true,                  // no serif/italic accent: HeroAccent and serif titles use the heading face, upright
  *      "shadow"?: { "hue"?: 60, "chroma"?: 1 },  // re-hue the light shadow tint (hue default: neutral.hue)
  *      "typography"?: { "display-display-s-letter-spacing": "0.4px" },  // typography tokens, after the fonts
@@ -594,6 +595,14 @@ for (const profile of profiles) {
       }
     }
   }
+  // `headingFontLandingOnly`: the heading face for landing titles only
+  // (font-landing, blocks/landing); headings everywhere else (app patterns,
+  // prose, tables) take the body face. For a display face such as condensed
+  // or extended Anybody (iris, lime; Maria 24.12).
+  if (profile.headingFontLandingOnly && profile.headingFont && shared.has('--typography-font-family-heading')) {
+    shared.set('--theme-landing-font', shared.get('--typography-font-family-heading'));
+    shared.set('--typography-font-family-heading', 'var(--typography-font-family-body)');
+  }
   // `headingStretch`: the width of the heading face, for a variable face with
   // a width axis (Anybody: "75%" condensed, "130%" expanded). Emitted as
   // --theme-heading-stretch; .font-heading, the eyebrow and prose headings
@@ -849,7 +858,7 @@ for (const profile of profiles) {
   // variable: a theme without it keeps each heading's own case and tracking.
   if (profile.bigHeadingCaps) {
     const tracking = typeof profile.bigHeadingCaps === 'string' ? profile.bigHeadingCaps : '0.03em';
-    css.push(`[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) {\n  text-transform: uppercase;\n  letter-spacing: ${tracking};\n  line-height: 1;\n}`, `[data-brand='${profile.name}'] :is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) [data-slot='hero-accent'] {\n  letter-spacing: inherit;\n}`);
+    css.push(`[data-brand='${profile.name}'] :is(.font-landing, .font-display-serif):is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) {\n  text-transform: uppercase;\n  letter-spacing: ${tracking};\n  line-height: 1;\n}`, `[data-brand='${profile.name}'] :is(.font-landing, .font-display-serif):is([class*='text-heading-2xl'], [class*='text-heading-3xl'], [class*='text-display-']) [data-slot='hero-accent'] {\n  letter-spacing: inherit;\n}`);
   }
   const gridCss = profileGrid(profile);
   if (gridCss) {
