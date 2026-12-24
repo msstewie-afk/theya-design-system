@@ -206,7 +206,9 @@ const config = {
       // Each names its owner; remove an entry with its fix.
       known: Object.fromEntries(
         [
-          // None open. Danger text on the danger tint (dusk, ochre dark) fixed by agent 1 in 9f7eea28.
+          // Danger text on the danger tint (dusk, ochre dark) fixed by agent 1 in 9f7eea28.
+          // agent 1: lime light's secondary fill (#738295) is mid-grey: neither its dark ink (3.84:1) nor white passes 4.5:1. Pair added with #193.
+          ['color-text-text-on-secondary on color-bg-secondary-bg-secondary', { lime: ['light'] }],
         ],
       ),
       // a11y-kit tokens: the colour pairs every component inherits, in every theme and brand.
@@ -220,6 +222,9 @@ const config = {
           need: 4.5,
         })),
         { what: 'text on a primary fill (1.4.3)', fg: 'color-text-text-on-primary', bg: 'color-bg-primary-bg-primary', need: 4.5 },
+        // Filled secondary Badge / BadgeIndicator: dark ink on the light secondary fill (issue #193).
+        { what: 'text on a secondary fill (1.4.3)', fg: 'color-text-text-on-secondary', bg: 'color-bg-secondary-bg-secondary', need: 4.5 },
+        { what: 'icon on a secondary fill (1.4.11)', fg: 'color-icon-icon-on-secondary', bg: 'color-bg-secondary-bg-secondary', need: 3 },
         // Selected option cards, tab tracks and menu anchors sit on primary-subtle.
         ...['color-text-text-subtle', 'color-text-text-subtler'].map((fg) => ({ what: 'secondary text on a selected fill (1.4.3)', fg, bg: 'color-bg-primary-bg-primary-subtle', need: 4.5 })),
         // Danger text on its tinted fill: a highlighted destructive menu item, a file error, a count badge.
