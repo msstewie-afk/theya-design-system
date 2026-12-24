@@ -118,11 +118,12 @@ const checkboxVariants = cva(
         error: true,
         class: [
           'border-[var(--color-border-border-danger)]',
-          'aria-checked:bg-[var(--color-bg-danger-bg-danger)] aria-checked:border-transparent',
-          'aria-[checked=mixed]:bg-[var(--color-bg-danger-bg-danger)] aria-[checked=mixed]:border-transparent',
+          // The danger edge stays on checked and mixed, as on the primary box: it
+          // matches the fill in most themes and shows where the fill is pale
+          // (Lime light #ff9686, 2.11:1 on white; its edge is 4.0:1, issue #225).
           // Dark: the red fill is 1.84:1 on the surface; the danger edge is 3.6:1.
-          '[[data-theme=dark]_&]:not-disabled:aria-checked:border-[var(--color-border-border-danger)]',
-          '[[data-theme=dark]_&]:not-disabled:aria-[checked=mixed]:border-[var(--color-border-border-danger)]',
+          'aria-checked:bg-[var(--color-bg-danger-bg-danger)] aria-checked:border-[var(--color-border-border-danger)]',
+          'aria-[checked=mixed]:bg-[var(--color-bg-danger-bg-danger)] aria-[checked=mixed]:border-[var(--color-border-border-danger)]',
           // Translucent like every other ring (accepted deviation 2026-09-27:
           // the ring's contrast is changed by the token, never per component).
           'focus-visible:focus-ring-error',
