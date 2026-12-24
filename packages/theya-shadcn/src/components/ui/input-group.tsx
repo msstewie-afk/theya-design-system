@@ -12,7 +12,7 @@ import { cn } from '../../lib/utils';
  */
 function InputGroup({ className, onMouseDown, ...props }: React.ComponentProps<'div'>) {
   return (
-    <div
+    <div data-slot="input-group"
       // Clicking anywhere in the group (padding, an addon) focuses the
       // input. Without this, only a click directly on the input's own hit
       // area would focus it, even though the whole bordered box reads as
@@ -72,7 +72,7 @@ export interface InputGroupAddonProps extends React.ComponentProps<'div'> {
 /** Non-interactive segment: short text ("https://") or a 16px icon. */
 function InputGroupAddon({ className, position = 'start', divider = true, ...props }: InputGroupAddonProps) {
   return (
-    <div
+    <div data-slot="input-group-addon"
       data-position={position}
       data-flush={divider ? undefined : ''}
       aria-hidden="true"
@@ -108,7 +108,7 @@ function InputGroupAddon({ className, position = 'start', divider = true, ...pro
 // couldn't focus the field by ref (ActivityHistory had to fall back to getElementById).
 const InputGroupInput = forwardRef<HTMLInputElement, React.ComponentPropsWithoutRef<'input'>>(function InputGroupInput({ className, type, ...props }, ref) {
   return (
-    <input
+    <input data-slot="input-group-input"
       ref={ref}
       type={type}
       className={cn(

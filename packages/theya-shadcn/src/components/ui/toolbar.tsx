@@ -23,7 +23,7 @@ import { Link } from './link';
 // based collapsing into the "more" menu never ran — only maxVisible did.
 export const Toolbar = forwardRef<React.ElementRef<typeof ToolbarPrimitive.Root>, React.ComponentPropsWithoutRef<typeof ToolbarPrimitive.Root>>(function Toolbar({ className, ...props }, ref) {
   return (
-    <ToolbarPrimitive.Root
+    <ToolbarPrimitive.Root data-slot="toolbar"
       ref={ref}
       className={cn('flex items-center gap-1', 'data-[orientation=vertical]:flex-col data-[orientation=vertical]:items-stretch', className)}
       {...props}
@@ -58,7 +58,7 @@ export const ToolbarButton = forwardRef<HTMLButtonElement, ToolbarButtonProps>(f
   }
 
   return (
-    <ToolbarPrimitive.Button
+    <ToolbarPrimitive.Button data-slot="toolbar-button"
       ref={ref}
       className={cn(buttonVariants({ appearance, tone, size, iconOnly }), 'rounded-[var(--size-border-radius-border-radius-md)]', className)}
       {...props}
@@ -79,12 +79,12 @@ export type ToolbarGroupProps = Omit<React.ComponentProps<typeof ToolbarPrimitiv
 
 export function ToolbarGroup({ className, type, ...props }: ToolbarGroupProps) {
   const resolvedProps = { ...props, type: type ?? 'multiple' } as React.ComponentProps<typeof ToolbarPrimitive.ToggleGroup>;
-  return <ToolbarPrimitive.ToggleGroup {...resolvedProps} className={cn('flex items-center gap-1 data-[orientation=vertical]:flex-col', className)} />;
+  return <ToolbarPrimitive.ToggleGroup data-slot="toolbar-group" {...resolvedProps} className={cn('flex items-center gap-1 data-[orientation=vertical]:flex-col', className)} />;
 }
 
 export function ToolbarSeparator({ className, ...props }: React.ComponentProps<typeof ToolbarPrimitive.Separator>) {
   return (
-    <ToolbarPrimitive.Separator
+    <ToolbarPrimitive.Separator data-slot="toolbar-separator"
       className={cn(
         'shrink-0 bg-[var(--color-border-border)]',
         // Radix's separator data-orientation is PERPENDICULAR to its

@@ -70,7 +70,7 @@ export function CompareBar({ items, max = 4, onRemove, onClear, onCompare, class
   const hint = !ready ? 'Pick at least 2 to compare.' : items.length >= max ? `That's the maximum of ${max}. Remove one to add another.` : `You can add up to ${max}.`;
   if (!items.length) return null;
   return (
-    <section
+    <section data-slot="compare-bar"
       ref={rootRef}
       aria-label="Comparison"
       className={cn(
@@ -216,7 +216,7 @@ export function ComparisonTable({ items, getHref, onRemove, className }: Compari
   const firstGroupRow = shown.find((r) => r.group)?.id;
 
   return (
-    <div className={cn('flex flex-col gap-4', className)}>
+    <div data-slot="comparison-table" className={cn('flex flex-col gap-4', className)}>
       <div className="flex items-center justify-end gap-2">
         <Switch id={diffId} checked={onlyDifferences} onCheckedChange={setOnlyDifferences} />
         <label htmlFor={diffId} className="cursor-pointer font-body text-body-m text-[var(--color-text-text)]">
@@ -371,7 +371,7 @@ export function CompareFlow({ items, max = 4, initialSelection, getHref, classNa
   };
 
   return (
-    <div ref={rootRef} className={cn('@container flex w-full flex-col gap-5', className)}>
+    <div data-slot="compare-flow" ref={rootRef} className={cn('@container flex w-full flex-col gap-5', className)}>
       {view === 'browse' ? (
         <>
           {/* tabIndex -1: focus target when the tray empties (no ring, it's programmatic only). */}

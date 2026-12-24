@@ -31,7 +31,7 @@ export const RadioGroup = forwardRef<ElementRef<typeof RadioGroupPrimitive.Root>
 ) {
   const lastArrow = useRef(0);
   return (
-    <RadioGroupPrimitive.Root
+    <RadioGroupPrimitive.Root data-slot="radio-group"
       ref={ref}
       className={cn('flex', orientation === 'horizontal' ? 'flex-row flex-wrap gap-x-6 gap-y-3' : 'flex-col gap-3', className)}
       onKeyDownCapture={(e) => {
@@ -114,7 +114,7 @@ export const Radio = forwardRef<ElementRef<typeof RadioGroupPrimitive.Item>, Rad
     if (!label) return box;
 
     return (
-      <div className="inline-flex flex-col items-start gap-[var(--size-margin-margin-2xs)]">
+      <div data-slot="radio" className="inline-flex flex-col items-start gap-[var(--size-margin-margin-2xs)]">
         <label
           htmlFor={resolvedId}
           className={cn(

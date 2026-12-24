@@ -16,7 +16,7 @@ export interface FieldsetProps extends React.ComponentProps<'fieldset'> {
 function Fieldset({ legend, description, className, children, ...props }: FieldsetProps) {
   const hasHeader = Boolean(legend || description);
   return (
-    <fieldset className={cn('m-0 min-w-0 border-0 p-0', className)} {...props}>
+    <fieldset data-slot="fieldset" className={cn('m-0 min-w-0 border-0 p-0', className)} {...props}>
       {legend && (
         // Same type style as EntityForm's section headings
         // (font-body text-body-l font-semibold), so a Fieldset reads as a

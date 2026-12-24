@@ -85,7 +85,7 @@ export function PushSheet({ open, onOpenChange, side = 'right', width = '22.5rem
       <PushSheetContext.Provider value={{ onOpenChange, titleId, setHasTitle }}>
         <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}>
           <DialogPrimitive.Portal>
-            <DialogPrimitive.Overlay
+            <DialogPrimitive.Overlay data-slot="push-sheet"
               className={cn(
                 'fixed inset-0 z-drawer bg-[var(--color-bg-surface-bg-scrim)]',
                 'data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 motion-reduce:animate-none!',
@@ -124,7 +124,7 @@ export function PushSheet({ open, onOpenChange, side = 'right', width = '22.5rem
 
   return (
     <PushSheetContext.Provider value={{ onOpenChange, titleId, setHasTitle }}>
-      <div
+      <div data-slot="push-sheet"
         ref={rootRef}
         role="dialog"
         aria-modal="false"
@@ -151,15 +151,15 @@ export function PushSheet({ open, onOpenChange, side = 'right', width = '22.5rem
 }
 
 export function PushSheetHeader({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div className={cn('flex items-center justify-between gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-5 py-4 text-start', className)} {...props} />;
+  return <div data-slot="push-sheet-header" className={cn('flex items-center justify-between gap-2 border-b border-solid border-[var(--color-border-border-subtler)] px-5 py-4 text-start', className)} {...props} />;
 }
 
 export function PushSheetBody({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div className={cn('flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-5', className)} {...props} />;
+  return <div data-slot="push-sheet-body" className={cn('flex flex-1 flex-col gap-4 overflow-y-auto px-5 py-5', className)} {...props} />;
 }
 
 export function PushSheetFooter({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div className={cn('mt-auto flex items-center justify-end gap-2 border-t border-solid border-[var(--color-border-border-subtler)] px-5 py-4', className)} {...props} />;
+  return <div data-slot="push-sheet-footer" className={cn('mt-auto flex items-center justify-end gap-2 border-t border-solid border-[var(--color-border-border-subtler)] px-5 py-4', className)} {...props} />;
 }
 
 export function PushSheetTitle({ id, className, ...props }: React.ComponentProps<'h2'>) {
@@ -168,11 +168,11 @@ export function PushSheetTitle({ id, className, ...props }: React.ComponentProps
     setHasTitle(true);
     return () => setHasTitle(false);
   }, [setHasTitle]);
-  return <h2 id={id ?? titleId} className={cn('min-w-0 truncate font-body text-body-l font-semibold text-[var(--color-text-text)]', className)} {...props} />;
+  return <h2 data-slot="push-sheet-title" id={id ?? titleId} className={cn('min-w-0 truncate font-body text-body-l font-semibold text-[var(--color-text-text)]', className)} {...props} />;
 }
 
 export function PushSheetDescription({ className, ...props }: React.ComponentProps<'p'>) {
-  return <p className={cn('font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props} />;
+  return <p data-slot="push-sheet-description" className={cn('font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props} />;
 }
 
 // forwardRef: a wrapper over a native control must pass refs through (focus
@@ -185,7 +185,7 @@ export const PushSheetClose = forwardRef<HTMLButtonElement, React.ComponentProps
   };
   const Comp = asChild ? Slot : 'button';
   return (
-    <Comp ref={ref} onClick={handleClick} {...(asChild ? {} : { type: 'button' as const })} {...props}>
+    <Comp {...(asChild ? {} : { 'data-slot': 'push-sheet-close' })} ref={ref} onClick={handleClick} {...(asChild ? {} : { type: 'button' as const })} {...props}>
       {children}
     </Comp>
   );

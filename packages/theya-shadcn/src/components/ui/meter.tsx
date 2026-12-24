@@ -99,7 +99,7 @@ export function Meter({ value, min = 0, max = 100, label, format, getValueLabel,
   const valueText = getValueLabel?.(formatted, value) ?? thresholdText;
 
   return (
-    <div
+    <div data-slot="meter"
       role="meter"
       aria-valuenow={value}
       aria-valuemin={min}

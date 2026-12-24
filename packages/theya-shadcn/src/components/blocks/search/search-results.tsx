@@ -92,7 +92,7 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
   const plural = (n: number) => (n === 1 ? 'result' : 'results');
 
   return (
-    <div ref={rootRef} className={cn('@container flex w-full flex-col gap-6', className)}>
+    <div data-slot="search-results" ref={rootRef} className={cn('@container flex w-full flex-col gap-6', className)}>
       <form
         role="search"
         aria-label="Site"
@@ -224,7 +224,7 @@ function Count({ n }: { n: number }) {
 /** One result per row: type, name with the matched words marked, where it lives, a line of text, a fact. */
 export function ResultList({ items, query, className }: { items: SearchItem[]; query: string; className?: string }) {
   return (
-    <ul className={cn('flex flex-col', className)}>
+    <ul data-slot="result-list" className={cn('flex flex-col', className)}>
       {items.map((item) => (
         <li key={item.id} className="relative -mx-3 flex items-start gap-3 rounded-[var(--size-border-radius-border-radius-lg)] px-3 py-3 has-[a:hover]:bg-[var(--color-bg-neutral-bg-neutral-subtler)] has-[a:focus-visible]:focus-ring">
           <TypeIcon type={item.type} />

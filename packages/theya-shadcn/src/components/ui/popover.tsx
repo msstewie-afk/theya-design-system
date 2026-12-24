@@ -92,7 +92,7 @@ function PopoverTrigger({ id, ref, ...props }: React.ComponentProps<typeof Popov
     else if (ref) (ref as React.MutableRefObject<HTMLButtonElement | null>).current = el;
   };
   if (sheet) return <DrawerTrigger id={triggerId} ref={setNode} {...props} />;
-  return <PopoverPrimitive.Trigger id={triggerId} ref={setNode} {...props} />;
+  return <PopoverPrimitive.Trigger {...(props.asChild ? {} : { 'data-slot': 'popover-trigger' })} id={triggerId} ref={setNode} {...props} />;
 }
 
 // forwardRef: both were Radix forwardRef components before the sheet mode;
@@ -103,9 +103,9 @@ const PopoverAnchor = forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<
 ) {
   const sheet = useContext(SheetContext);
   // A sheet has nothing to anchor to: render the anchored element as is.
-  if (sheet) return asChild ? <>{children}</> : <div ref={ref} {...props}>{children}</div>;
+  if (sheet) return asChild ? <>{children}</> : <div data-slot="popover-anchor" ref={ref} {...props}>{children}</div>;
   return (
-    <PopoverPrimitive.Anchor ref={ref} asChild={asChild} {...props}>
+    <PopoverPrimitive.Anchor {...(asChild ? {} : { 'data-slot': 'popover-anchor' })} ref={ref} asChild={asChild} {...props}>
       {children}
     </PopoverPrimitive.Anchor>
   );
@@ -113,7 +113,7 @@ const PopoverAnchor = forwardRef<HTMLDivElement, React.ComponentPropsWithoutRef<
 
 const PopoverClose = forwardRef<HTMLButtonElement, React.ComponentPropsWithoutRef<typeof PopoverPrimitive.Close>>(function PopoverClose(props, ref) {
   const sheet = useContext(SheetContext);
-  return sheet ? <DrawerClose ref={ref} {...props} /> : <PopoverPrimitive.Close ref={ref} {...props} />;
+  return sheet ? <DrawerClose ref={ref} {...props} /> : <PopoverPrimitive.Close {...(props.asChild ? {} : { 'data-slot': 'popover-close' })} ref={ref} {...props} />;
 });
 
 export interface PopoverContentProps extends React.ComponentProps<typeof PopoverPrimitive.Content> {
@@ -166,7 +166,7 @@ function PopoverContent({
   const labelledBy = !named && ctx?.hasTrigger.current ? ctx.triggerId.current : undefined;
   return (
     <PopoverPrimitive.Portal>
-      <PopoverPrimitive.Content
+      <PopoverPrimitive.Content data-slot="popover-content"
         data-bloom=""
         align={align}
         sideOffset={sideOffset}

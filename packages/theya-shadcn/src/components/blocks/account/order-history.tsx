@@ -82,7 +82,7 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
   });
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cn('@container flex w-full flex-col gap-4', className)}>
+    <section data-slot="order-history" aria-labelledby={`${uid}-h`} className={cn('@container flex w-full flex-col gap-4', className)}>
       <h2 id={`${uid}-h`} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">
         Orders
       </h2>

@@ -73,7 +73,7 @@ export function HelpIcon({
 
   return (
     <Tooltip>
-      <TooltipTrigger asChild>
+      <TooltipTrigger data-slot="help-icon" asChild>
         <button type="button" aria-label={name} className={cn(helpIconVariants({ size }), className)} {...props}>
           {glyph}
         </button>

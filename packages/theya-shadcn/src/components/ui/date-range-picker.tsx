@@ -95,7 +95,7 @@ export function DateRangePicker({
   const showClearControl = showClear && !disabled && Boolean(selected?.from);
 
   return (
-    <div className={cn('relative', className)}>
+    <div data-slot="date-range-picker" className={cn('relative', className)}>
       <Popover sheet open={open} onOpenChange={onOpenChange}>
         <PopoverTrigger asChild>
           <button

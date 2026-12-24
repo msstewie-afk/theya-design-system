@@ -67,7 +67,7 @@ export function PricedOptions({ legend, description, options, value, defaultValu
   };
 
   return (
-    <fieldset className={cn('m-0 min-w-0 border-0 p-0', className)} aria-describedby={description ? descriptionId : undefined}>
+    <fieldset data-slot="priced-options" className={cn('m-0 min-w-0 border-0 p-0', className)} aria-describedby={description ? descriptionId : undefined}>
       <legend id={legendId} className="mb-1 p-0 font-body text-body-l font-semibold text-[var(--color-text-text)]">
         {legend}
       </legend>

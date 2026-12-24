@@ -19,7 +19,7 @@ export function MessagePopup(props: PopoverProps) {
 }
 
 export function MessagePopupTrigger({ asChild = true, ...props }: React.ComponentProps<typeof PopoverTrigger>) {
-  return <PopoverTrigger asChild={asChild} {...props} />;
+  return <PopoverTrigger {...(asChild ? {} : { 'data-slot': 'message-popup-trigger' })} asChild={asChild} {...props} />;
 }
 
 export interface MessagePopupContentProps extends Omit<React.ComponentProps<typeof PopoverContent>, 'title'> {
@@ -48,7 +48,7 @@ export function MessagePopupContent({
   const titleId = useId();
   const descriptionId = useId();
   return (
-    <PopoverContent
+    <PopoverContent data-slot="message-popup-content"
       aria-labelledby={!sheet && title != null ? titleId : undefined}
       // Phone sheet: Popover would name it after the trigger; a text title names it here too.
       aria-label={sheet && typeof title === 'string' ? title : undefined}

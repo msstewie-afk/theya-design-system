@@ -177,7 +177,7 @@ export function RangeBrush({ children, labels, height = 240, selectedRange, onRa
     : chart;
 
   return (
-    <div
+    <div data-slot="range-brush"
       role="group"
       aria-roledescription={t.rangeBrush.roleDescription}
       aria-label={ariaLabel ?? t.rangeBrush.label}

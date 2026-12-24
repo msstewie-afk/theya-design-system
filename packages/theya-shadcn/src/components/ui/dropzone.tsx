@@ -108,7 +108,7 @@ function Dropzone({
   };
 
   return (
-    <div ref={rootRef} className={cn('flex w-full max-w-md min-w-0 flex-col gap-3', className)}>
+    <div data-slot="dropzone" ref={rootRef} className={cn('flex w-full max-w-md min-w-0 flex-col gap-3', className)}>
       <input
         ref={inputRef}
         type="file"

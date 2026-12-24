@@ -329,6 +329,7 @@ function CellBox({
   const height = lines === 2 ? 'var(--dt-cell-h, var(--dt-row-h-2))' : 'var(--dt-cell-h, var(--dt-row-h))';
   return (
     <div
+      data-slot="data-grid-cell"
       data-kind={kind}
       data-lines={lines}
       className={cn(

@@ -173,7 +173,7 @@ export const Switch = forwardRef<ElementRef<typeof SwitchPrimitive.Root>, Switch
     if (!label) return track;
 
     return (
-      <div className="inline-flex flex-col items-start gap-[var(--size-margin-margin-2xs)]">
+      <div data-slot="switch" className="inline-flex flex-col items-start gap-[var(--size-margin-margin-2xs)]">
         <label
           htmlFor={resolvedId}
           className={cn(

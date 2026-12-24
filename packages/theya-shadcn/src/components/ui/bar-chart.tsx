@@ -88,7 +88,7 @@ export function BarChart({ data, orientation = 'vertical', height = 240, valueSt
   };
 
   return (
-    <div ref={ref} role="img" aria-label={summary} className={cn('relative z-[2] w-full', className)} style={{ height }}>
+    <div data-slot="bar-chart" ref={ref} role="img" aria-label={summary} className={cn('relative z-[2] w-full', className)} style={{ height }}>
       <div aria-hidden="true" className="size-full">
         <ResponsiveContainer width="100%" height={height}>
           <RBarChart data={rows} layout={horizontal ? 'vertical' : 'horizontal'} margin={MARGIN} accessibilityLayer={false}>

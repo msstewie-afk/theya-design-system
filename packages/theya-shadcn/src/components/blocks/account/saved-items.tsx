@@ -128,7 +128,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
     );
 
   return (
-    <section aria-labelledby={`${uid}-h`} className={cn('flex w-full flex-col gap-4', className)}>
+    <section data-slot="saved-items" aria-labelledby={`${uid}-h`} className={cn('flex w-full flex-col gap-4', className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id={`${uid}-h`} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">
           {`Saved (${items.length})`}
@@ -154,7 +154,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
       {/* Bulk bar: always visible, so selecting has an obvious purpose. */}
       {/* The select-all bar sits on the surface with a subtle outline, like the list below:
           on the neutral-subtler tint the Checkbox edge was 2.86:1 (light) / 2.22:1 (dark). */}
-      <div className="@container flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--size-border-radius-border-radius-xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] px-3 py-2">
+      <div className="@container flex flex-wrap items-center gap-x-4 gap-y-2 rounded-[var(--size-border-radius-border-radius-xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] px-4 py-2">
         <div className="flex items-center gap-2">
           <Checkbox
             id={`${uid}-all`}

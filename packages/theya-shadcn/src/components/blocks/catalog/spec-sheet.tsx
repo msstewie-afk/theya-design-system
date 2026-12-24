@@ -39,7 +39,7 @@ export function SpecSheet({ groups, initialCount = 8, className }: SpecSheetProp
   let budget = all ? Infinity : initialCount;
 
   return (
-    <div className={cn('flex flex-col gap-6', className)}>
+    <div data-slot="spec-sheet" className={cn('flex flex-col gap-6', className)}>
       <div id={contentId} className="flex flex-col gap-6">
         {groups.map((g) => {
           const shown = g.specs.slice(0, Math.max(budget, 0));

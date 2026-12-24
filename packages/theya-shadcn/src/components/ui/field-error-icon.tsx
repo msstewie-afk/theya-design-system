@@ -12,7 +12,7 @@
  */
 export function FieldErrorIcon({ className, size = 12 }: { className?: string; size?: 12 | 14 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 12 12" fill="none" aria-hidden="true" className={className}>
+    <svg data-slot="field-error-icon" width={size} height={size} viewBox="0 0 12 12" fill="none" aria-hidden="true" className={className}>
       <circle cx="6" cy="6" r="6" fill="currentColor" />
       <rect x="5.25" y="2.5" width="1.5" height="4" rx="0.75" fill="white" />
       <circle cx="6" cy="8.5" r="0.9" fill="white" />

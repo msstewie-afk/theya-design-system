@@ -3,6 +3,7 @@
 import { useState, useRef, useId, useMemo, useEffect, useLayoutEffect } from 'react';
 import type { ReactNode, KeyboardEvent } from 'react';
 import { NavArrowDown, Check, Xmark, Plus } from 'iconoir-react';
+import { TruncatedText } from './truncated-text';
 import { cn } from '../../lib/utils';
 import { Spinner } from './spinner';
 import { Popover, PopoverAnchor, PopoverContent } from './popover';
@@ -114,6 +115,8 @@ function defaultFilter(option: ComboboxOption, query: string): boolean {
 
 export function Combobox(props: ComboboxProps) {
   const { t } = useTheyaI18n();
+  // A wrapper (TimeField) names the root after itself: findings are attributed by data-slot.
+  const slot = (props as { 'data-slot'?: string })['data-slot'] ?? 'combobox';
   const {
     options,
     placeholder = t.combobox.placeholder,
@@ -195,6 +198,12 @@ export function Combobox(props: ComboboxProps) {
   // Sync the visible text with the committed value when NOT actively
   // editing (closed) — mirrors it, but never fights the user's own
   // in-progress typing while the popup is open.
+  // A new committed value (a pick, or a controlled reset by the parent)
+  // ends the unmatched state, so the field mirrors that value again.
+  useEffect(() => {
+    setUnmatched(false);
+  }, [currentSingle]);
+
   useEffect(() => {
     if (open || unmatched) return;
     setQuery(multiple ? '' : committedText);
@@ -348,6 +357,10 @@ export function Combobox(props: ComboboxProps) {
           setQuery(pick.label);
           setUnmatched(false);
         } else setUnmatched(true);
+      } else {
+        // Left without typing (or with the committed label back): the
+        // field shows the committed value again, so it is not unmatched.
+        setUnmatched(false);
       }
     }
     setOpen(next);
@@ -412,7 +425,7 @@ export function Combobox(props: ComboboxProps) {
   return (
     <>
     <Popover open={open && !readOnly && !disabled} onOpenChange={handleOpenChange}>
-      <PopoverAnchor asChild>
+      <PopoverAnchor data-slot={slot} asChild>
         <div
           ref={fieldRef}
           className={cn(
@@ -497,7 +510,9 @@ export function Combobox(props: ComboboxProps) {
               // In the single-line field the chips keep their width; only a
               // lone chip shrinks and truncates when even it does not fit.
               <Chip key={option.value} size="sm" interactive={false} className={cn('max-w-full', collapse && shownChips.length === 1 && 'min-w-0 shrink')}>
-                <span className="min-w-0 max-w-[10rem] truncate">{renderChip?.(option) ?? option.label}</span>
+                {/* TruncatedText: a cut label (narrow field, 200% text, wider
+                    spacing) opens in full on hover and focus (WCAG 1.4.4 / 1.4.12). */}
+                <TruncatedText className="max-w-[10rem]">{renderChip?.(option) ?? option.label}</TruncatedText>
                 {!readOnly && <ChipRemove aria-label={t.common.remove(String(option.label))} onClick={() => removeChipAt(index)} />}
               </Chip>
             ))}
@@ -679,7 +694,9 @@ export function Combobox(props: ComboboxProps) {
                     heightSize === 'sm' ? 'text-body-s' : 'text-body-m', 'text-[var(--color-text-text)]',
                     multiple && isSelected && !isCreateRow
                       ? index === activeIndex
-                        ? 'bg-[var(--color-bg-primary-bg-primary-subtle-hover)]'
+                        ? // The hover fill alone is 1.09:1 against the selected fill, so the
+                          // active selected row also gets a start bar (issue #6, Мария 23.12).
+                          'bg-[var(--color-bg-primary-bg-primary-subtle-hover)] before:pointer-events-none before:absolute before:inset-y-1 before:start-0.5 before:w-0.5 before:rounded-full before:bg-[var(--color-border-border-primary)]'
                         : 'bg-[var(--color-bg-primary-bg-primary-subtle)]'
                       : index === activeIndex && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
                     option.disabled && 'pointer-events-none opacity-50',

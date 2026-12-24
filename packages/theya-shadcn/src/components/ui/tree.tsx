@@ -270,7 +270,7 @@ export function Tree({
     });
 
   return (
-    <ul role="tree" onKeyDown={onKeyDown} className={cn('flex flex-col', className)} {...props}>
+    <ul data-slot="tree" role="tree" onKeyDown={onKeyDown} className={cn('flex flex-col', className)} {...props}>
       {renderNodes(items, 1)}
     </ul>
   );

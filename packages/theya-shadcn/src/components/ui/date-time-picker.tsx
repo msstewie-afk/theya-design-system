@@ -127,7 +127,7 @@ export function DateTimePicker({
   const timeName = label ? undefined : ariaLabel ? t.timeField.timeOf(ariaLabel) : t.timeField.time;
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div data-slot="date-time-picker" className={cn('flex flex-col gap-1', className)}>
       {label && (
         <>
           <Label id={labelId} htmlFor={dateId} required={required} optional={optional}>

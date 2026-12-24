@@ -85,7 +85,7 @@ function FormItem({ className, ...props }: React.ComponentProps<'div'>) {
   const value = useMemo(() => ({ id, hasDescription, setHasDescription }), [id, hasDescription]);
   return (
     <FormItemContext.Provider value={value}>
-      <div ref={ref} className={cn('grid gap-1', className)} {...props} />
+      <div data-slot="form-item" ref={ref} className={cn('grid gap-1', className)} {...props} />
       {name && <ShakeOnFailedSubmit name={name} target={ref} />}
     </FormItemContext.Provider>
   );
@@ -117,7 +117,7 @@ function ShakeOnFailedSubmit({ name, target }: { name: string; target: RefObject
 function FormLabel({ className, ...props }: React.ComponentProps<typeof Label>) {
   const { error, formItemId } = useFormField();
   return (
-    <Label
+    <Label data-slot="form-label"
       data-error={!!error}
       htmlFor={formItemId}
       className={cn('data-[error=true]:text-[var(--color-text-text-danger)]', className)}
@@ -147,7 +147,7 @@ function FormDescription({ className, ...props }: React.ComponentProps<'p'>) {
     return () => setHasDescription?.(false);
   }, [setHasDescription]);
   return (
-    <p
+    <p data-slot="form-description"
       id={formDescriptionId}
       className={cn('font-body text-body-xs text-[var(--color-text-text-subtler)]', className)}
       {...props}
@@ -163,7 +163,7 @@ function FormMessage({ className, ...props }: React.ComponentProps<'p'>) {
   // (role="alert", WCAG 4.1.3; found in the VoiceOver dry run) and carries the
   // error icon, so it doesn't rest on the red alone (WCAG 1.4.1).
   return (
-    <p
+    <p data-slot="form-message"
       id={formMessageId}
       role={error ? 'alert' : undefined}
       className={cn('flex items-start gap-1 font-body text-body-xs font-medium text-[var(--color-text-text-danger)]', className)}

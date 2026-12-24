@@ -84,7 +84,7 @@ export function MegaMenu({ items, currentId, layout = 'auto', drawerTrigger = 'l
   return (
     // Drawer mode: the wrapper goes to the end of the bar, so the menu button
     // sits apart from the logo or title (Maria, 2026-11-07).
-    <div className={cn('flex items-center', layout === 'drawer' && 'ms-auto', layout === 'auto' && 'max-md:ms-auto', className)}>
+    <div data-slot="mega-menu" className={cn('flex items-center', layout === 'drawer' && 'ms-auto', layout === 'auto' && 'max-md:ms-auto', className)}>
       {/* Wide */}
       <NavigationMenu aria-label="Main" className={cn(layout === 'auto' && 'hidden md:flex', layout === 'drawer' && 'hidden')} delayDuration={150}>
         <NavigationMenuList>

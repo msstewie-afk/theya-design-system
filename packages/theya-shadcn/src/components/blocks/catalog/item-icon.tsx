@@ -25,7 +25,7 @@ const ICONS: Record<CatalogIconKey, React.ComponentType<React.SVGProps<SVGSVGEle
 export function ItemIcon({ icon, size = 'md', className }: { icon: CatalogIconKey; size?: 'sm' | 'md' | 'lg'; className?: string }) {
   const Glyph = ICONS[icon];
   return (
-    <span
+    <span data-slot="item-icon"
       aria-hidden="true"
       className={cn(
         'grid shrink-0 place-items-center bg-[var(--color-bg-primary-bg-primary-subtle)] text-[var(--color-icon-icon-primary)]',

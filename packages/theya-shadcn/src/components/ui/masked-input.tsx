@@ -169,7 +169,7 @@ export const MaskedInput = forwardRef<HTMLInputElement, MaskedInputProps>(functi
   );
 
   return (
-    <TextField
+    <TextField data-slot="masked-input"
       ref={ref}
       value={current}
       onChange={handleChange}

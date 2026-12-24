@@ -108,7 +108,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
   return (
     // Container query, not viewport: the table/tabs switch follows the
     // space the component actually gets (a narrow column, a docs block).
-    <div className={cn('@container flex w-full flex-col gap-5', className)}>
+    <div data-slot="plan-comparison" className={cn('@container flex w-full flex-col gap-5', className)}>
       {/* Narrow: the period toggle sits above the tabs. */}
       <div className="@3xl:hidden">{periodToggle}</div>
 
