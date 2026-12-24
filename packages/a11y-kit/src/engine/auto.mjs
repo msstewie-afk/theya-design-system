@@ -69,9 +69,17 @@ function installHelpers() {
     if (text) return text;
     return clean(el.getAttribute('title') || el.getAttribute('placeholder') || '');
   };
+  // Page mode (engine/pages.mjs sets window.__a11yAutoSlots): every element in a
+  // finding carries the nearest data-slot, ⟨slot⟩, or ⟨product⟩ outside any slot,
+  // so the finding can be tied to a design-system component. Off for stories.
+  const inSlot = (el) => {
+    if (!window.__a11yAutoSlots || !el || !el.closest) return '';
+    const s = el.closest('[data-slot]');
+    return s ? ` ⟨${s.getAttribute('data-slot')}⟩` : ' ⟨product⟩';
+  };
   const describe = (el) => {
     const n = name(el).slice(0, 40);
-    return n ? `${el.tagName.toLowerCase()} "${n}"` : el.tagName.toLowerCase();
+    return (n ? `${el.tagName.toLowerCase()} "${n}"` : el.tagName.toLowerCase()) + inSlot(el);
   };
   const selectorish = (el) => {
     let s = el.tagName.toLowerCase();
@@ -310,7 +318,7 @@ function installHelpers() {
   const overlayOf = (node) => {
     for (let n = node; n && n !== document.documentElement; n = n.parentElement) {
       const p = getComputedStyle(n).position;
-      if (p === 'sticky' || p === 'fixed') return { el: n, kind: `${p} ${n.tagName.toLowerCase()}` };
+      if (p === 'sticky' || p === 'fixed') return { el: n, kind: `${p} ${n.tagName.toLowerCase()}${inSlot(n)}` };
     }
     return null;
   };
@@ -436,11 +444,11 @@ function installHelpers() {
       const overY = hidesY && el.scrollHeight > el.clientHeight + 1;
       if (!overX && !overY) continue;
       const text = clean(el.textContent).slice(0, 40);
-      const line = `${tag}: ${slotDesc(el)} "${text}"`;
+      const line = `${tag}: ${slotDesc(el)}${inSlot(el)} "${text}"`;
       const ellipsis = s.textOverflow === 'ellipsis' && /nowrap|pre/.test(s.whiteSpace);
       const clamp = s.webkitLineClamp && s.webkitLineClamp !== 'none';
       if (ellipsis || clamp) intentional.push(line);
-      else found.push(`${slotDesc(el)} "${text}" is cut off`);
+      else found.push(`${slotDesc(el)}${inSlot(el)} "${text}" is cut off`);
     }
     return { found, intentional };
   }
@@ -464,7 +472,7 @@ function installHelpers() {
     // Two-dimensional content may scroll: only blocks outside it count.
     const offenders = out.filter(({ el }) => !el.closest(TWO_D));
     if (!offenders.length) return null;
-    return `page scrolls horizontally at ${viewWidth}px (content ${Math.round(doc.scrollWidth - pad)}px in ${viewWidth}px): ${offenders.slice(0, 3).map(({ el, width }) => `${el.tagName.toLowerCase()} ${width}px wide`).join(', ')}`;
+    return `page scrolls horizontally at ${viewWidth}px (content ${Math.round(doc.scrollWidth - pad)}px in ${viewWidth}px): ${offenders.slice(0, 3).map(({ el, width }) => `${el.tagName.toLowerCase()}${inSlot(el)} ${width}px wide`).join(', ')}`;
   }
 
   window.__a11yAuto = { labelInName, inlineLinks, linkSnapshot, centerOf, labels, order, step, lookOf, offLook, toStart, atStart, markInitialDialogs, keyboardTargets, pointerOnly, clipped, reflow };

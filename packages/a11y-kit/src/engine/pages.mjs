@@ -3,7 +3,7 @@
  * URL) instead of on Storybook stories, and every finding is tied to the
  * design-system component it sits in, through the nearest `data-slot`.
  *
- *   a11y-kit pages --base <url> [--routes /,/a/b] [--themes light,dark] [--out <file>] [--ci]
+ *   a11y-kit pages --base <url> [--routes /,/a/b] [--themes light,dark] [--workers 2] [--out <file>] [--ci]
  *
  * Config (a11y-kit.config.mjs of the product, or of the design system
  * running it against a product), all optional when given on the command line:
@@ -24,6 +24,9 @@
  *   2.1.1 / 2.1.2, 1.4.12, 1.4.4, 1.4.10.
  * A finding on an element inside a `data-slot` is attributed to that
  * component ("design system"); one outside any slot belongs to the product.
+ * The browser checks mark each element they name with ⟨slot⟩ or ⟨product⟩
+ * (window.__a11yAutoSlots); a 2.4.11 line names both the focused element
+ * and what covers it, and is attributed to every slot it names.
  * --ci exits 1 when any page has a finding.
  */
 import fs from 'node:fs';
@@ -105,45 +108,61 @@ async function main() {
   const { chromium } = ctx.require('@playwright/test');
   ctx.axePath = resolveAxe(ctx);
   const browser = await chromium.launch();
-  const pages = [];
-  try {
-    for (const route of routes) {
-      for (const theme of themes) {
-        const context2 = await browser.newContext({ viewport: VIEWPORT, colorScheme: theme === 'dark' ? 'dark' : 'light' });
-        const page = await context2.newPage();
-        const href = base + route;
-        const entry = { route, theme, axe: [], checks: {}, errors: [] };
-        try {
-          await page.goto(href, { waitUntil: 'load', timeout: 30000 });
-          await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
-          entry.title = await page.title();
-          entry.axe = (await axePage(page, ctx.axePath, ignore)).map((f) => ({ ...f, component: componentOf(f.slot), owner: f.slot ? 'design-system' : 'product' }));
-          const r = await runStory(page, ctx, base, { id: route, href }, {});
-          // The browser checks report text, not elements: they are not tied to a component (yet).
-          entry.checks = Object.fromEntries(Object.entries(r.findings).map(([c, v]) => [c, v.filter((l) => !ignored(l))]).filter(([, v]) => v.length));
-          if (r.truncated.length) entry.truncated = r.truncated;
-          if (r.advisory.length) entry.advisory = r.advisory;
-        } catch (err) {
-          entry.errors.push(String((err && err.message) || err).split('\n')[0]);
-        }
-        await context2.close();
-        pages.push(entry);
-        const n = entry.axe.length + Object.values(entry.checks).reduce((s, v) => s + v.length, 0);
-        console.log(`${route} [${theme}] ${entry.errors.length ? 'ERROR ' + entry.errors[0] : `${n} findings (axe ${entry.axe.length}, design system ${entry.axe.filter((f) => f.owner === 'design-system').length})`}`);
-      }
+  const workers = Number(arg('--workers') || cfg.workers || 2);
+  const jobs = routes.flatMap((route) => themes.map((theme) => ({ route, theme })));
+  const pages = new Array(jobs.length);
+  const runOne = async ({ route, theme }) => {
+    const context2 = await browser.newContext({ viewport: VIEWPORT, colorScheme: theme === 'dark' ? 'dark' : 'light' });
+    await context2.addInitScript(() => { window.__a11yAutoSlots = true; });
+    const page = await context2.newPage();
+    const href = base + route;
+    const entry = { route, theme, axe: [], checks: {}, errors: [] };
+    try {
+      await page.goto(href, { waitUntil: 'load', timeout: 30000 });
+      await page.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
+      entry.title = await page.title();
+      entry.axe = (await axePage(page, ctx.axePath, ignore)).map((f) => ({ ...f, component: componentOf(f.slot), owner: f.slot ? 'design-system' : 'product' }));
+      const r = await runStory(page, ctx, base, { id: route, href }, {});
+      entry.checks = Object.fromEntries(Object.entries(r.findings).map(([c, v]) => [c, v.filter((l) => !ignored(l))]).filter(([, v]) => v.length));
+      if (r.truncated.length) entry.truncated = r.truncated;
+      if (r.advisory.length) entry.advisory = r.advisory;
+    } catch (err) {
+      entry.errors.push(String((err && err.message) || err).split('\n')[0]);
     }
+    await context2.close();
+    const n = entry.axe.length + Object.values(entry.checks).reduce((s, v) => s + v.length, 0);
+    console.log(`${route} [${theme}] ${entry.errors.length ? 'ERROR ' + entry.errors[0] : `${n} findings (axe ${entry.axe.length}, checks ${n - entry.axe.length})`}`);
+    return entry;
+  };
+  try {
+    let next = 0;
+    await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, async () => {
+      while (next < jobs.length) { const i = next++; pages[i] = await runOne(jobs[i]); }
+    }));
   } finally {
     await browser.close();
   }
 
   // Per component: which pages show its findings, so a product run reads as a to-do for the design system.
   const byComponent = {};
-  for (const p of pages) for (const f of p.axe) {
-    if (f.owner !== 'design-system') continue;
-    const k = f.component || `slot:${f.slot}`;
-    (byComponent[k] ??= []).push(`${p.route} [${p.theme}] ${f.rule} (${f.sc.join(', ') || 'best practice'}): ${f.target}`);
+  const product = [];
+  const put = (slot, line) => (byComponent[componentOf(slot) || `slot:${slot}`] ??= []).push(line);
+  for (const p of pages) {
+    for (const f of p.axe) {
+      const line = `${p.route} [${p.theme}] ${f.rule} (${f.sc.join(', ') || 'best practice'}): ${f.target}`;
+      if (f.owner === 'design-system') put(f.slot, line);
+      else product.push(line);
+    }
+    for (const [sc, lines] of Object.entries(p.checks)) {
+      for (const l of lines) {
+        const line = `${p.route} [${p.theme}] ${sc}: ${l}`;
+        const slotsIn = [...new Set([...l.matchAll(/⟨([a-z0-9-]+)⟩/g)].map((m) => m[1]).filter((x) => x !== 'product'))];
+        if (slotsIn.length) for (const sl of slotsIn) put(sl, line);
+        else product.push(line);
+      }
+    }
   }
-  const report = { $comment: 'Generated by a11y-kit pages against a running product. Do not edit.', date: new Date().toISOString().slice(0, 10), base, pages, byComponent };
+  const report = { $comment: 'Generated by a11y-kit pages against a running product. Do not edit.', date: new Date().toISOString().slice(0, 10), base, pages, byComponent, product };
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, JSON.stringify(report, null, 2) + '\n');
   console.log(`wrote ${path.relative(process.cwd(), out)}`);
