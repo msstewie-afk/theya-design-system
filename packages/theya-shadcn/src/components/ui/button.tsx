@@ -372,7 +372,10 @@ export const buttonVariants = cva(
         class: [
           // Dark state layer reads these (see DARK_STATES).
           '[--btn-rest:var(--color-bg-secondary-bg-secondary-strong)] [--btn-hover:var(--color-bg-secondary-bg-secondary-strong-hover)]',
-          'bg-[var(--color-bg-secondary-bg-secondary-strong)] text-[var(--color-text-text-on-secondary)]',
+          // White on the strong fill; text-on-secondary is the ink for the light
+          // secondary fill (dark since #193). A theme with a light strong fill
+          // sets --button-secondary-ink (lime).
+          'bg-[var(--color-bg-secondary-bg-secondary-strong)] text-[var(--button-secondary-ink,var(--color-text-text-on-dark))]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-secondary-bg-secondary-strong-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-secondary-bg-secondary-strong-pressed)]',
         ],
