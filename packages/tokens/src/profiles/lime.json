@@ -164,6 +164,7 @@
       "bg-input-bg-input": "#ffffff"
     },
     "componentVars": {
+      "--button-secondary-ink": "#19273a",
       "--switch-thumb-on": "#4d7b2d",
       "--switch-thumb-on-warning": "#a65700",
       "--switch-thumb-on-danger": "#8a3328",
@@ -304,6 +305,7 @@
       "bg-surface-bg-surface-sunken-on-page": "#0d0f0c"
     },
     "componentVars": {
+      "--button-secondary-ink": "#19273a",
       "--switch-thumb-on": "#4d7b2d",
       "--switch-thumb-on-warning": "#a65700",
       "--switch-thumb-on-danger": "#8a3328",

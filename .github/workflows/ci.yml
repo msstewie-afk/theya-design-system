@@ -540,6 +540,56 @@ jobs:
             forced)     node scripts/a11y-forced.mjs --url http://localhost:6008 --workers 2 --ci --shard ${{ matrix.shard }}/6 ;;
           esac
 
+  # Page mode (a11y-kit pages): the same checks on a product's own pages. The
+  # pilot app (apps/pilot) installs the packed package as an outside app would,
+  # is built and started, and every route × theme in the config's `pages` is
+  # checked; findings are tied to Theya components by data-slot (a11y/pages.json).
+  a11y-pages:
+    if: ${{ github.event_name != 'push' }}
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: packages/theya-shadcn
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v5
+        with:
+          version: ${{ env.PNPM_VERSION }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        working-directory: .
+
+      - name: Install Chromium for the test-runner
+        run: |
+          PW_DIR=$(node -e "const r=require.resolve('@storybook/test-runner');console.log(require('path').dirname(require.resolve('playwright/package.json',{paths:[r]})))")
+          node "$PW_DIR/cli.js" install --with-deps chromium
+
+      - name: Pilot app from the packed package
+        working-directory: apps/pilot
+        run: |
+          npm run theya
+          npm run build
+          npm run start >/dev/null 2>&1 &
+          for i in $(seq 1 30); do curl -sf http://localhost:5190/ >/dev/null && exit 0; sleep 1; done
+          echo "The pilot did not start" && exit 1
+
+      - name: Page checks (routes × light/dark)
+        shell: bash
+        run: node ../a11y-kit/bin/a11y-kit.mjs pages --ci | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload the page report
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: a11y-pages
+          path: packages/theya-shadcn/a11y/pages.json
+          if-no-files-found: ignore
+
   # Full set: one job per product theme (~12 minutes each).
   brands:
     if: ${{ github.event_name != 'push' }}
