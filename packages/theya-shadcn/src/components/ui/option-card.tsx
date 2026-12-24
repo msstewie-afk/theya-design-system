@@ -252,7 +252,8 @@ function OptionCard({ className, value, title, description, icon, aside, exclusi
       <span aria-hidden="true" data-slot="option-card-indicator" className={LINE_BOX}>
         <span className={cn(INDICATOR_CLASS, 'rounded-full')}>
           <RadioGroupPrimitive.Indicator className="flex items-center justify-center">
-            <span className="size-1.5 rounded-full bg-[var(--color-icon-icon-on-dark)]" />
+            {/* icon-on-primary: white on Theya's blue, dark on a light brand fill (lime, issue #228). */}
+            <span className="size-1.5 rounded-full bg-[var(--color-icon-icon-on-primary)]" />
           </RadioGroupPrimitive.Indicator>
         </span>
       </span>

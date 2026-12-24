@@ -397,6 +397,9 @@ for (const profile of profiles) {
         on = contrast('#ffffff', fill) >= 4.5 ? '#ffffff' : ramps.blue['blue-900'];
       }
       out.set('--color-text-text-on-primary', on);
+      // Checkbox on the primary fill: its box is white, and the tick takes the
+      // fill color. A light fill (lime, ash dark) gives the tick the dark ink instead (issue #228).
+      if (contrast('#ffffff', fill) < 3) out.set('--checkbox-tick-on-primary', on);
       out.set('--color-icon-icon-on-primary', on);
       // Theya's on-primary helpers are white with alpha (subtle text,
       // borders, focus ring on a filled card or bulk bar). With dark ink on
