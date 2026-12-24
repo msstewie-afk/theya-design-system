@@ -343,8 +343,10 @@ export function SidebarItem({ icon, badge, badgeTone = 'neutral', actions, actio
         // Collapsed lg: the label is hidden and the fill is under 3:1 against the
         // rail in several themes, so the bar comes back, inside the fill (issue #195).
         active && 'font-semibold',
-        active && (!lg || collapsed) && "before:absolute before:inset-y-2 before:w-0.5 before:rounded-full before:bg-current before:content-['']",
-        active && (lg ? 'before:start-1' : 'before:start-0'),
+        // Every before: utility emits the pseudo-element, so the position goes
+        // with the bar: on the expanded lg item a lone before:start-1 made a
+        // static flex child, 12px wider with the gap (issue #258).
+        active && (!lg || collapsed) && cn("before:absolute before:inset-y-2 before:w-0.5 before:rounded-full before:bg-current before:content-['']", lg ? 'before:start-1' : 'before:start-0'),
         lg ? '[&>svg]:size-6' : '[&>svg]:size-4',
         '[&>svg]:shrink-0 [&>svg]:opacity-90',
         collapsed && (lg ? 'mx-auto size-10 min-h-0 justify-center p-0' : 'mx-auto size-[1.875rem] justify-center p-0'),
