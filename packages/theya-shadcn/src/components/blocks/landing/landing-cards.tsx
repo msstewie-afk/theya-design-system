@@ -34,6 +34,19 @@ const HUE_ACCENT = TONAL_ACCENT;
 // text uses the full ink and links the on-tonal link color.
 const ON_TONAL = '[--color-text-text-subtle:var(--color-text-text)]';
 
+// The quiet bars of a chart in the card (GrowBars, TrendChart): a solid tone
+// of the card's hue, its status colour taken a little toward the page, so it
+// sits between the tinted fill and the picked-out ink in both themes (a pale
+// status, as lime's, would match the light ink in dark otherwise).
+const BAR_TONE: Record<LandingCardHue, string> = {
+  primary: '[--landing-bar-muted:color-mix(in_oklab,var(--color-bg-primary-bg-primary-status)_85%,var(--color-bg-surface-bg-surface))]',
+  secondary: '[--landing-bar-muted:color-mix(in_oklab,var(--color-bg-secondary-bg-secondary-strong)_85%,var(--color-bg-surface-bg-surface))]',
+  success: '[--landing-bar-muted:color-mix(in_oklab,var(--color-bg-success-bg-success-status)_85%,var(--color-bg-surface-bg-surface))]',
+  warning: '[--landing-bar-muted:color-mix(in_oklab,var(--color-bg-warning-bg-warning-status)_85%,var(--color-bg-surface-bg-surface))]',
+  info: '[--landing-bar-muted:color-mix(in_oklab,var(--color-bg-info-bg-info-status)_85%,var(--color-bg-surface-bg-surface))]',
+  neutral: '[--landing-bar-muted:color-mix(in_oklab,var(--color-bg-neutral-bg-neutral-strong)_85%,var(--color-bg-surface-bg-surface))]',
+};
+
 const SURFACE: Record<Exclude<LandingCardSurface, 'tonal'>, string> = {
   outlined: 'border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)]',
   sunken: 'bg-[var(--color-bg-surface-bg-surface-sunken)]',
@@ -46,6 +59,8 @@ const SURFACE: Record<Exclude<LandingCardSurface, 'tonal'>, string> = {
     '[--color-icon-icon:var(--color-text-text-on-primary)]',
     '[--color-icon-icon-subtle:var(--color-icon-icon-on-primary)]',
     '[--color-border-border-subtler:var(--color-border-border-subtler-on-primary)]',
+    // Blue on blue: the quiet bars a deeper primary, the picked-out one the on-primary ink.
+    '[--landing-bar-muted:var(--color-bg-primary-bg-primary-pressed)]',
   ),
 };
 
@@ -97,7 +112,7 @@ export function LandingCard({ surface = 'outlined', hue = 'primary', hover = 'no
         'relative isolate flex h-full min-w-0 flex-col overflow-hidden text-[var(--color-text-text)]',
         RADIUS,
         // Tonal cards part from their neighbours by a translucent border in their own hue, not a shadow.
-        surface === 'tonal' ? [HUE[hue], TONAL_BORDER[hue], ON_TONAL, HUE_ACCENT[hue]] : SURFACE[surface],
+        surface === 'tonal' ? [HUE[hue], TONAL_BORDER[hue], ON_TONAL, HUE_ACCENT[hue], BAR_TONE[hue]] : SURFACE[surface],
         // The stretched title link draws the focus ring round the whole card.
         'has-[[data-card-link]:focus-visible]:focus-ring',
         // Spotlight, tilt and lift also turn an outlined card's border primary while hovered.

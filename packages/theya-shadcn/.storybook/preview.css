@@ -151,7 +151,7 @@ body.sb-main-padded #storybook-root {
 [data-brand="lime"][data-theme="dark"] img[src*="/silk/3"] { content: url("/asset-examples/lime/perforated-metal.webp"); }
 [data-brand="lime"][data-theme="dark"] img[src*="/silk/4"] { content: url("/asset-examples/lime/ribbed-metal.webp"); }
 [data-brand="lime"][data-theme="dark"] img[src*="/silk/5"] { content: url("/asset-examples/lime/digital-mesh.webp"); }
-[data-brand="lime"][data-theme="dark"] img[src*="/silk/6"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/silk/6"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
 [data-brand="lime"] img[src$="/backgrounds/orange-paper-waves.webp"] { content: url("/asset-examples/lime/architectural-folds.webp"); }
 [data-brand="lime"][data-theme="dark"] img[src$="/backgrounds/orange-paper-waves.webp"] { content: url("/asset-examples/lime/parametric-waves.webp"); }
 [data-brand="lime"] img[src$="/backgrounds/cream-silk-ribbons.webp"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
@@ -198,5 +198,17 @@ body.sb-main-padded #storybook-root {
 [data-brand="iris"][data-theme="dark"] img[src*="/silk/2"] { content: url("/asset-examples/iris/signal-lines.webp"); }
 [data-brand="iris"][data-theme="dark"] img[src*="/silk/3"] { content: url("/asset-examples/iris/pixel-relief.webp"); }
 [data-brand="iris"][data-theme="dark"] img[src*="/silk/4"] { content: url("/asset-examples/iris/violet-fins.webp"); }
-[data-brand="iris"][data-theme="dark"] img[src*="/silk/5"] { content: url("/asset-examples/iris/light-slit.webp"); }
-[data-brand="iris"][data-theme="dark"] img[src*="/silk/6"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/5"] { content: url("/asset-examples/iris/folded-titanium.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/silk/6"] { content: url("/asset-examples/iris/paper-cuts.webp"); }
+
+/* Two pictures that join the six silk ones where a story needs more than six
+   (Collage field, Daybook): each theme maps them to its two textures the silk
+   doesn't use, so no picture repeats (Maria 24.12). */
+[data-brand="lime"] img[src*="/backgrounds/"][src$="/peach-pink-glow.webp"] { content: url("/asset-examples/lime/motion-blur.webp"); }
+[data-brand="lime"] img[src*="/backgrounds/"][src$="/graphite-lines.webp"] { content: url("/asset-examples/lime/perforated-metal.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/backgrounds/"][src$="/peach-pink-glow.webp"] { content: url("/asset-examples/lime/liquid-chrome.webp"); }
+[data-brand="lime"][data-theme="dark"] img[src*="/backgrounds/"][src$="/graphite-lines.webp"] { content: url("/asset-examples/lime/fluted-glass.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src$="/peach-pink-glow.webp"] { content: url("/asset-examples/iris/light-slit.webp"); }
+[data-brand="iris"] img[src*="/backgrounds/"][src$="/graphite-lines.webp"] { content: url("/asset-examples/iris/signal-lines.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/backgrounds/"][src$="/peach-pink-glow.webp"] { content: url("/asset-examples/iris/optical-glass.webp"); }
+[data-brand="iris"][data-theme="dark"] img[src*="/backgrounds/"][src$="/graphite-lines.webp"] { content: url("/asset-examples/iris/prism-shadow.webp"); }

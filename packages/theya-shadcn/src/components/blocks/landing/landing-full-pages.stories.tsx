@@ -49,16 +49,17 @@ const landmarks: Story['play'] = async ({ canvasElement }) => {
 /* ------------------------------------------------------------------------ */
 
 const TILES = [
+  // One frame colour for all four, the primary's subtle tint (Maria 24.12: no green, yellow and grey).
   { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: 'asset-examples/silk/1-square.webp', offset: '' },
-  { bg: 'bg-[var(--color-bg-warning-bg-warning-subtle)]', img: 'asset-examples/silk/4-square.webp', offset: 'sm:translate-y-[50%]' },
-  { bg: 'bg-[var(--color-bg-success-bg-success-subtle)]', img: 'asset-examples/silk/5-square.webp', offset: '' },
-  { bg: 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]', img: 'asset-examples/silk/2-square.webp', offset: 'sm:translate-y-[50%]' },
+  { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: 'asset-examples/silk/4-square.webp', offset: 'sm:translate-y-[50%]' },
+  { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: 'asset-examples/silk/5-square.webp', offset: '' },
+  { bg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]', img: 'asset-examples/silk/2-square.webp', offset: 'sm:translate-y-[50%]' },
 ];
 
 const DAYS: { title: string; text: string; hue: LandingCardHue; img: string }[] = [
   { title: 'Every page knows its day', text: 'Write, and the page files itself under today. Find last Tuesday by scrolling, not by searching.', hue: 'primary', img: 'asset-examples/silk/3-square.webp' },
   { title: 'Sketch where you write', text: 'Draw over a note with your finger or a pencil; the drawing stays part of the page.', hue: 'secondary', img: 'asset-examples/silk/6-square.webp' },
-  { title: 'Quiet by default', text: 'No streaks, no badges, no reminders unless you ask for one.', hue: 'neutral', img: 'asset-examples/silk/1-square.webp' },
+  { title: 'Quiet by default', text: 'No streaks, no badges, no reminders unless you ask for one.', hue: 'neutral', img: 'asset-examples/backgrounds/peach-pink-glow.webp' },
 ];
 
 /**
@@ -95,7 +96,8 @@ export const Restrained: Story = {
         <LayoutGrid asChild className="gap-y-10 pb-16 pt-8 lg:pt-16">
           <section aria-labelledby="daybook-title">
             <LayoutGridItem lg={{ from: 1, to: 5 }} className="flex flex-col justify-center gap-8">
-              <h1 id="daybook-title" className="heading-long m-0 max-w-[12ch] font-heading text-[clamp(40px,4.4vw,64px)] font-semibold leading-[1] tracking-[-0.04em]">
+              {/* The heading tokens, so a theme sets its own case and size (iris capitals); the column has room for 3xl (Maria 24.12). */}
+              <h1 id="daybook-title" className="m-0 max-w-[12ch] font-heading text-heading-2xl font-semibold lg:text-heading-3xl">
                 Notes that keep the shape of your day
               </h1>
               <p className="m-0 max-w-[34ch] font-body text-body-l text-[var(--color-text-text-subtle)]">
@@ -213,7 +215,7 @@ const LAMPS = [
   { name: 'Halden 01', note: 'Paper shade, oak base', img: 'asset-examples/backgrounds/orange-paper-waves.webp' },
   { name: 'Halden 02', note: 'Linen drum, brass stem', img: 'asset-examples/backgrounds/cream-silk-ribbons.webp' },
   { name: 'Halden 03', note: 'Glass globe, wall arm', img: 'asset-examples/backgrounds/olive-blur.webp' },
-  { name: 'Halden 04', note: 'Pleated shade, floor', img: 'asset-examples/backgrounds/orange-paper-waves.webp' },
+  { name: 'Halden 04', note: 'Pleated shade, floor', img: 'asset-examples/backgrounds/silk-waves-amber.webp' },
 ];
 
 /**
@@ -252,7 +254,7 @@ export const Presentational: Story = {
           eyebrow="Field notes, winter"
           title="Light that stays when the days get short"
           description="Lamps made in one workshop, from the shade to the switch, and repaired there for as long as you keep them."
-          media={<img src="asset-examples/backgrounds/orange-paper-waves.webp" alt="" />}
+          media={<img src="asset-examples/backgrounds/peach-pink-glow.webp" alt="" />}
           actions={
             <Button asChild size="xl" rightIcon={<ArrowRight />}>
               <a href="#halden-lamps">See the lamps</a>
@@ -290,7 +292,7 @@ export const Presentational: Story = {
         <LayoutGrid asChild gap="none" className="py-16">
           <section id="halden-repairs" aria-labelledby="halden-repairs-title">
             <LayoutGridItem lg={{ from: 1, to: 7 }} bleed="both" bleedLg="start">
-              <img src="asset-examples/backgrounds/cream-silk-ribbons.webp" alt="" className="block aspect-[4/3] size-full object-cover" />
+              <img src="asset-examples/backgrounds/graphite-lines.webp" alt="" className="block aspect-[4/3] size-full object-cover" />
             </LayoutGridItem>
             <LayoutGridItem lg={{ from: 8, to: 12 }} className="flex flex-col justify-center gap-6 p-8 lg:ps-12">
               <h2 id="halden-repairs-title" className="m-0 font-heading text-heading-2xl heading-long">
