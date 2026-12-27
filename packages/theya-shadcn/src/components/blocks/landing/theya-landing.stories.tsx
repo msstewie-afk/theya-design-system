@@ -85,6 +85,7 @@ function LiveCard({ sky }: { sky: Sky }) {
         </div>
         <Switch defaultChecked label="Allow downloads" description="Clients can save the originals" />
         <QuotaBar
+          role="group"
           aria-label="Storage"
           total={384}
           formatValue={(n) => `${n} GB`}
