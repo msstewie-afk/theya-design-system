@@ -386,6 +386,14 @@ for (const profile of profiles) {
     const built = mode === 'light' ? builtLight : builtDark;
     const out = new Map();
     for (const [token, { family, step }] of refs) if (ramps[family]?.[step]) out.set(token, ramps[family][step]);
+    // The light block is written without a theme selector, so a token that is
+    // re-hued in light but not in dark (light: a slate step; dark: white)
+    // would keep the light value in dark. Write Theya's dark value for it.
+    if (mode === 'dark') {
+      for (const [token, { family, step }] of lightRefs) {
+        if (!out.has(token) && ramps[family]?.[step] && builtDark.has(token)) out.set(token, builtDark.get(token));
+      }
+    }
 
     if (full) {
       const fill = primaryHex(mode);
@@ -397,6 +405,9 @@ for (const profile of profiles) {
         on = contrast('#ffffff', fill) >= 4.5 ? '#ffffff' : ramps.blue['blue-900'];
       }
       out.set('--color-text-text-on-primary', on);
+      // Checkbox on the primary fill: its box is white, and the tick takes the
+      // fill color. A light fill (lime, ash dark) gives the tick the dark ink instead (issue #228).
+      if (contrast('#ffffff', fill) < 3) out.set('--checkbox-tick-on-primary', on);
       out.set('--color-icon-icon-on-primary', on);
       // Theya's on-primary helpers are white with alpha (subtle text,
       // borders, focus ring on a filled card or bulk bar). With dark ink on
@@ -481,7 +492,7 @@ for (const profile of profiles) {
     // #205/#210: --switch-thumb-on, --switch-track-off, …). Emitted as named,
     // on the brand selector; not tokens and not in the contract.
     for (const [key, value] of Object.entries(profile[mode]?.componentVars ?? {})) {
-      if (!/^--(switch)-[a-z-]+$/.test(key)) problems.push(`${profile.name} (${mode}): componentVars key ${key} — a known component's --<component>-<name>`);
+      if (!/^--(switch|button)-[a-z-]+$/.test(key)) problems.push(`${profile.name} (${mode}): componentVars key ${key} — a known component's --<component>-<name>`);
       else out.set(key, String(value).toLowerCase());
     }
     for (const [fgKey, bgKey, floor] of profile.vars?.contrast ?? []) {

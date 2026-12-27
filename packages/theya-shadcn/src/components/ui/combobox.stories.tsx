@@ -504,6 +504,16 @@ export const LeaveWithTypedText: Story = {
     await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
     await expect(input.value).toBe('Xyz');
     await expect(canvasElement.textContent).toContain('Choose an option from the list');
+    // Back in and out without typing: the committed value shows again.
+    await userEvent.click(input);
+    await userEvent.tab();
+    await waitFor(() => expect(input.value).toBe('Germany'));
+    await expect(input).not.toHaveAttribute('aria-invalid', 'true');
+    await expect(canvasElement.textContent).not.toContain('Choose an option from the list');
+    await userEvent.click(input);
+    await userEvent.keyboard('Xyz');
+    await userEvent.tab();
+    await waitFor(() => expect(input).toHaveAttribute('aria-invalid', 'true'));
     // Picking an option clears the message.
     await userEvent.click(input);
     await userEvent.clear(input);

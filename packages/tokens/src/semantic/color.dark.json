@@ -687,7 +687,8 @@
         "value": "{color.green-a.green-a400}"
       },
       "focus-ring-warning": {
-        "value": "{color.orange-a.orange-a400}"
+        "value": "{color.yellow-a.yellow-a400}",
+        "comment": "Back to the yellow ring: the orange one was fainter on the dark background (issue #100, Maria 23.12.2026)."
       }
     },
     "code": {
