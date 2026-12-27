@@ -83,10 +83,11 @@ Names in the size and typography collections come from `theia-names.json`, spell
 THEIA (`Heading/Heading 3XL/Font`): the swap matches them letter by letter. A variable an
 earlier run created in another spelling is renamed.
 
-Tried on 2026-12-27 on a copy of PlateCovery's screens (36 screens, 4213 layers): every
-Theme variable moved to the product, 1115 of them inside component instances, and
-fills, strokes, fonts, radii and sizes stayed as in the original file. The headings
-stayed with THEIA, because the product had no text styles then; now it has.
+Tried on 2026-12-27 on a copy of PlateCovery's screens (36 screens, 4213 layers, dark):
+all Theme and typography variables, the radii a brand changes and all 775 styled texts
+moved to the product, inside component instances too; colours, fonts, weights and sizes
+stayed as in the original file. Paddings, gaps and density stay with THEIA on purpose.
+The Swap library button can stay grey for a minute in a big file: wait.
 
 ## Shadows
 
