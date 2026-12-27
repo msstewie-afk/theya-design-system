@@ -532,6 +532,9 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
 
   // ----- scrolling container and heights
   const scrollRef = useRef<HTMLDivElement>(null);
+  // What scrolls: the phone list's box, or (table, bounded) the Table's own frame.
+  const scroller = (): HTMLElement | null =>
+    asList || !bounded ? scrollRef.current : (scrollRef.current?.querySelector<HTMLElement>(':scope > [data-slot="table-container"]') ?? scrollRef.current);
   const footerRef = useRef<HTMLDivElement>(null);
   const [viewportMax, setViewportMax] = useState<number | undefined>(undefined);
   useLayoutEffect(() => {
@@ -554,17 +557,33 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
 
   // ----- virtualization (only with a bounded height)
   const virtual = virtualized && bounded;
-  const rowEstimate = estimateRowHeight ?? (lines === 2 ? 56 : 44);
+  // The estimate is replaced by the first drawn row's real height: rows of a grid share one
+  // height (density, lines), and a measured size that differs from the estimate makes the
+  // virtualizer recompute every row after it, which is O(rows) per new row at 100k (#200).
+  const [measuredRowH, setMeasuredRowH] = useState<number | undefined>(undefined);
+  const rowEstimate = estimateRowHeight ?? measuredRowH ?? (lines === 2 ? 56 : 44);
   const virtualizer = useVirtualizer({
     count: virtual ? rows.length : 0,
-    getScrollElement: () => scrollRef.current,
+    getScrollElement: scroller,
     estimateSize: () => rowEstimate,
     overscan,
   });
+  useLayoutEffect(() => {
+    if (!virtual || estimateRowHeight !== undefined || measuredRowH !== undefined) return;
+    const first = scrollRef.current?.querySelector<HTMLElement>('tbody tr[data-index]');
+    const h = first?.getBoundingClientRect().height;
+    if (h) setMeasuredRowH(h);
+  });
+  useLayoutEffect(() => {
+    if (measuredRowH !== undefined) virtualizer.measure();
+  }, [measuredRowH, virtualizer]);
   const vItems = virtual ? virtualizer.getVirtualItems() : [];
   const padTop = vItems.length ? vItems[0].start : 0;
   const padBottom = vItems.length ? virtualizer.getTotalSize() - vItems[vItems.length - 1].end : 0;
   const visibleRows = virtual ? vItems.map((v) => rows[v.index]) : rows;
+  // Absolute position of each drawn row among all rows (virtual window, or the current page).
+  const firstIndex = virtual ? 0 : paged || props.manualPagination ? pagination.pageIndex * pagination.pageSize : 0;
+  const absIndex = (i: number) => (virtual ? vItems[i].index : firstIndex + i);
 
   // ----- infinite scroll
   const sentinel = useRef<HTMLTableRowElement>(null);
@@ -573,7 +592,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
     const el = sentinel.current;
     if (!el) return;
     const io = new IntersectionObserver((entries) => entries[0].isIntersecting && onLoadMore?.(), {
-      root: bounded ? scrollRef.current : null,
+      root: bounded ? scroller() : null,
       rootMargin: '200px',
     });
     io.observe(el);
@@ -584,7 +603,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
   const onFocusCapture = (e: FocusEvent<HTMLDivElement>) => {
     const target = e.target as HTMLElement;
     const cell = target.closest('td,th') as HTMLElement | null;
-    const box = scrollRef.current;
+    const box = scroller();
     if (!cell || !box || cell.dataset.pinned) return;
     const ring = 4;
     const head = stickyHeader ? (box.querySelector('thead') as HTMLElement | null)?.offsetHeight ?? 0 : 0;
@@ -596,7 +615,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
     else if (c.bottom + ring > b.bottom) box.scrollTop += c.bottom + ring - b.bottom;
     // Sideways the Table's own container scrolls, not this box (unless it is bounded): scrolling the box left a cell
     // under a pinned column whenever the grid had no maxHeight (#148).
-    const x = (cell.closest('[data-slot="table-container"]') as HTMLElement | null) ?? box;
+    const x = bounded ? box : ((cell.closest('[data-slot="table-container"]') as HTMLElement | null) ?? box);
     const bx = x.getBoundingClientRect();
     if (c.left - ring < bx.left + pinnedStart) x.scrollLeft -= bx.left + pinnedStart - (c.left - ring);
     else if (c.right + ring > bx.right - pinnedEnd) x.scrollLeft += c.right + ring - (bx.right - pinnedEnd);
@@ -687,6 +706,10 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
   const showPager = paged && !loading && pagesTotal > 1;
   const showPageSize = paged && !loading && !!pageSizeOptions?.length && rows.length > 0;
   const rowTotal = table.getRowCount();
+  // When only part of the rows is in the DOM (a virtual window or one page), the table
+  // tells assistive tech the full count and each row its position (ARIA rowcount/rowindex).
+  const headerRowCount = hideHeader ? 0 : headerGroups.length;
+  const ariaRowCount = rowTotal > visibleRows.length ? rowTotal + headerRowCount : undefined;
   const footer =
     showPager || showPageSize ? (
       <div ref={footerRef} className={cn('flex flex-wrap items-center gap-x-6 gap-y-2', showPageSize ? 'justify-between' : 'justify-center')}>
@@ -795,16 +818,25 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
           'relative w-full',
           embedded && '[&_.isolate]:rounded-none [&_.isolate]:border-0 [&_.isolate]:bg-transparent',
           embedded && embeddedBottomRounded && '[&_.isolate]:rounded-b-[var(--size-border-radius-border-radius-2xl)]',
-          bounded && 'overflow-auto',
+          // Bounded: the Table's own frame scrolls both ways, up to the height. It was
+          // already the sideways scroller, so with this box scrolling vertically the
+          // sticky header stuck to the frame and scrolled away with it (#200).
+          bounded && '[&>[data-slot=table-container]]:overflow-auto [&>[data-slot=table-container]]:max-h-[var(--data-grid-max-h)]',
         )}
-        style={bounded ? { maxHeight: bodyMax } : undefined}
+        style={bounded ? { ['--data-grid-max-h' as string]: typeof bodyMax === 'number' ? `${bodyMax}px` : bodyMax } : undefined}
       >
-        <Table mobileLayout={layout} columnsPerPage={columnsPerPage} className={cn('w-full', !byContent && 'md:table-fixed md:min-w-[var(--data-grid-min-width)]', pagedPhone && 'table-fixed')} style={{ ['--data-grid-min-width' as string]: `${minTableWidth}px` }}>
+        <Table
+          mobileLayout={layout}
+          columnsPerPage={columnsPerPage}
+          aria-rowcount={ariaRowCount}
+          className={cn('w-full', !byContent && 'md:table-fixed md:min-w-[var(--data-grid-min-width)]', pagedPhone && 'table-fixed')}
+          style={{ ['--data-grid-min-width' as string]: `${minTableWidth}px` }}
+        >
           {ariaLabel && <TableCaption className="sr-only">{ariaLabel}</TableCaption>}
           {!hideHeader && (
             <TableHeader className={cn(stickyHeader && bounded && 'sticky top-0 z-[3]')}>
-              {headerGroups.map((hg) => (
-                <TableRow key={hg.id} className="hover:bg-transparent">
+              {headerGroups.map((hg, hi) => (
+                <TableRow key={hg.id} aria-rowindex={ariaRowCount ? hi + 1 : undefined} className="hover:bg-transparent">
                   {hg.headers.map((h) => {
                     const meta = metaOf(h.column as Column<unknown, unknown>);
                     const sorted = h.column.getIsSorted();
@@ -877,9 +909,10 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
             )}
 
             {!firstLoad &&
-              visibleRows.map((row) => (
+              visibleRows.map((row, i) => (
                 <GridRow
                   key={row.id}
+                  ariaRowIndex={ariaRowCount ? headerRowCount + 1 + absIndex(i) : undefined}
                   row={row}
                   rowMenu={rowMenu}
                   label={labelOf(row.original)}
@@ -889,7 +922,7 @@ export function DataGrid<TData>(props: DataGridProps<TData>) {
                   cellClasses={cellClasses}
                   pinStyle={pagedPhone ? undefined : pinStyle}
                   measure={virtual ? virtualizer.measureElement : undefined}
-                  index={virtual ? rows.indexOf(row) : undefined}
+                  index={virtual ? vItems[i].index : undefined}
                 />
               ))}
 
@@ -933,6 +966,17 @@ function HeaderSelectAll<TData>({ table, tooltip, label }: { table: TanstackTabl
   );
 }
 
+// A pinned cell is opaque, or the middle columns show through it while they scroll
+// underneath (#200): the surface, with the row's hover / selected tint layered on top.
+// Being opaque it covers the row's divider (an inset shadow on the tr), so it draws it.
+const PINNED_DIVIDER = 'md:shadow-[inset_0_-1px_0_0_var(--color-border-border-subtler)] md:[tr:last-child>&]:shadow-none';
+const pinnedBg = (selected: boolean) =>
+  PINNED_DIVIDER +
+  ' ' +
+  (selected
+    ? 'md:[background-color:var(--color-bg-surface-bg-surface)] md:[background-image:linear-gradient(var(--color-bg-primary-bg-primary-subtle),var(--color-bg-primary-bg-primary-subtle))] md:group-hover/row:[background-image:linear-gradient(var(--color-bg-primary-bg-primary-subtle-hover),var(--color-bg-primary-bg-primary-subtle-hover))]'
+    : 'md:[background-color:var(--color-bg-surface-bg-surface)] md:group-hover/row:[background-image:linear-gradient(var(--color-bg-neutral-bg-neutral-subtle-hover),var(--color-bg-neutral-bg-neutral-subtle-hover))]');
+
 function GridRow<TData>({
   row,
   rowMenu,
@@ -944,6 +988,7 @@ function GridRow<TData>({
   pinStyle,
   measure,
   index,
+  ariaRowIndex,
   item = false,
 }: {
   row: Row<TData>;
@@ -956,6 +1001,8 @@ function GridRow<TData>({
   pinStyle?: (id: string, meta: DataGridColumnMeta) => CSSProperties | undefined;
   measure?: (el: Element | null) => void;
   index?: number;
+  /** aria-rowindex when only part of the rows is in the DOM (virtual window, a page). */
+  ariaRowIndex?: number;
   /** Render as a phone-stack list item instead of a table row. */
   item?: boolean;
 }) {
@@ -1035,7 +1082,7 @@ function GridRow<TData>({
 
     if (cell.column.id === MENU_COLUMN_ID) {
       return (
-        <TableCell key={cell.id} data-column-id={cell.column.id} data-pinned="right" stackAction label={false} style={pinStyle?.(cell.column.id, meta)} className={cn(cellClasses(meta), 'relative z-[1] w-12')}>
+        <TableCell key={cell.id} data-column-id={cell.column.id} data-pinned="right" stackAction label={false} style={pinStyle?.(cell.column.id, meta)} className={cn(cellClasses(meta), 'relative z-[1] w-12', pinnedBg(selected))}>
           {menuNode}
         </TableCell>
       );
@@ -1050,7 +1097,11 @@ function GridRow<TData>({
         data-pinned={meta.pin}
         style={pinStyle?.(cell.column.id, meta)}
         label={cell.column.id === SELECT_COLUMN_ID ? false : stackLabel}
-        className={cn(cellClasses(meta), meta.control && 'relative z-[1]', meta.pin && selected && 'md:bg-[color-mix(in_srgb,var(--color-bg-primary-bg-primary-subtle)_100%,var(--color-bg-surface-bg-surface))]')}
+        className={cn(
+          cellClasses(meta),
+          meta.control && 'relative z-[1]',
+          meta.pin && pinnedBg(selected),
+        )}
       >
         {body}
       </TableCell>
@@ -1146,6 +1197,7 @@ function GridRow<TData>({
         measure?.(el);
       }}
       data-index={index}
+      aria-rowindex={ariaRowIndex}
       data-state={selected ? 'selected' : undefined}
       data-menu-open={menuOpen !== 'none' || undefined}
       aria-selected={row.getCanSelect() ? selected : undefined}

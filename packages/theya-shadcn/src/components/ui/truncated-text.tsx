@@ -55,13 +55,15 @@ export function TruncatedText({ className, asChild = false, side = 'top', lines 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    measure();
+    // No synchronous measure here: ResizeObserver reports once on observe, after
+    // layout, so many cells mounting at once (a virtualized grid row) don't each
+    // force a layout (#200).
     const resize = new ResizeObserver(measure);
     resize.observe(el);
     // Text changes don't resize the box; a font that loads late does change the width.
     const text = new MutationObserver(measure);
     text.observe(el, { childList: true, characterData: true, subtree: true });
-    document.fonts?.ready.then(measure).catch(() => {});
+    if (document.fonts && document.fonts.status !== 'loaded') document.fonts.ready.then(measure).catch(() => {});
     // The control that takes focus for this text: an ancestor, or — when the
     // control sits beside the text (a stretched link or an overlay button in
     // a card) — the one marked data-truncate-owner in the nearest
@@ -79,14 +81,15 @@ export function TruncatedText({ className, asChild = false, side = 'top', lines 
     owner.addEventListener('blur', hide);
     // Text the pointer can't reach (pointer-events: none over a stretched
     // button): hovering the owner opens it, after the usual tooltip pause.
-    const unreachable = getComputedStyle(el).pointerEvents === 'none';
+    // Read on the first hover, not on mount: a computed-style read per mounted text
+    // forces a style pass (#200).
+    let unreachable: boolean | undefined;
+    const isUnreachable = () => (unreachable ??= getComputedStyle(el).pointerEvents === 'none');
     let timer: ReturnType<typeof setTimeout> | undefined;
-    const enter = () => { clearTimeout(timer); onBubble.current = false; timer = setTimeout(() => setOpen(true), 500); };
-    const leave = () => { clearTimeout(timer); timer = setTimeout(() => { if (!onBubble.current && !owner.matches(':focus-visible')) setOpen(false); }, 150); };
-    if (unreachable) {
-      owner.addEventListener('pointerenter', enter);
-      owner.addEventListener('pointerleave', leave);
-    }
+    const enter = () => { if (!isUnreachable()) return; clearTimeout(timer); onBubble.current = false; timer = setTimeout(() => setOpen(true), 500); };
+    const leave = () => { if (!isUnreachable()) return; clearTimeout(timer); timer = setTimeout(() => { if (!onBubble.current && !owner.matches(':focus-visible')) setOpen(false); }, 150); };
+    owner.addEventListener('pointerenter', enter);
+    owner.addEventListener('pointerleave', leave);
     return () => {
       clearTimeout(timer);
       resize.disconnect();
