@@ -15,7 +15,7 @@ Russian version: [figma-queue.ru.md](./figma-queue.ru.md).
 
 | Since | Area | What | Needs |
 |---|---|---|---|
-| 2026-12-27 | Product theme files (agent 1) | `npm run figma:product -- <brand>` writes one brand into a product's own Figma file: THEIA's variable names, the brand's values, light and dark. | Swap library tried on a copy of PlateCovery's screens: works, nothing changed in the look. Next: swap the real files, then the `ember` / `ash` modes can leave THEIA. |
+| 2026-12-27 | Theme modes (agent 1) | THEIA keeps `default` / `dark` only; brands live in product files (`npm run figma:product -- <brand>`). | Maria: publish THEIA. Agent 2: after it, no `ember` / `ash` modes in sheets or reviews; a brand is checked in its product file. |
 | 2026-12-11 | Combobox `multiple` (Figma first, Мария 11.12) | The field stays one line high: the chips that fit, then a +N chip (Chip primary filled sm); at least one chip, truncated with an ellipsis in a narrow field; while typing the chips collapse further to keep ~80 px for the query; +N has an accessible name ("3 more: A, B, C") and a tooltip; Backspace in an empty query removes the last value, hidden ones too. The open list keeps every option in place: selected ones get bg-primary-subtle, a check on the left and × on the right as a hint; the whole row toggles (`role="option"`, `aria-selected`), no button inside the option. Today the field wraps and selected options leave the list. Figma: Combobox multiple filled variants, Combobox/Option, Combobox/Content (multiple), sheet on the Select page. | Code: Combobox (`combobox.tsx`, stories, a11y in both themes). |
 | 0.8.0 | Column grid (agent 1; added by agent 4 at release) | Tokens `--layout-grid-columns/-gap/-margin/-max` (4/8/12 columns; ash 18 from 1024 px), `LayoutGrid`, `gap="none"`. | Agent 2: `figma-run sync`; page frames' layout grids from the tokens. |
 | 0.8.0 | Light islands (agent 1; added by agent 4 at release) | `[data-theme="light"]` inside a dark page resolves tokens to light; SectionPanel `contentTheme="light"`; ImageGround in dark is now light. | Agent 2: a light mode inside a dark frame — switch the variable mode on that frame. |
@@ -50,6 +50,7 @@ Russian version: [figma-queue.ru.md](./figma-queue.ru.md).
 
 | Date | Version | Area | Figma |
 |---|---|---|---|
+| 2026-12-27 | unreleased | Product themes (agent 1): PlateCovery's working file swapped to its theme file, 36 screens, no visible change. Modes `ember`, `ember dark`, `ash`, `ash dark` removed from Theme; Theya's values unchanged in every collection. Color system page: the "Ember · Ash" swatch column (241 rows) removed, intro updated | Theme; Color system `6675:386` |
 | 2026-12-16 | unreleased (#110) | Issue #103: BadgeIndicator tone=primary (24 variants: bg-primary + text-on-dark, outlined primary-subtle + border-primary; dark ink in dark is code-only, like danger); StatusDot 8px, StatusDot/Label gap md 12 / sm 8; primitive gray-a050 (5%), Theme bg-neutral-subtler dark → gray-a050, ember dark / ash dark 5% | BadgeIndicator, StatusDot, Theme |
 | 2026-12-16 | unreleased (#111) | Issue #104: Command — items 40 (py size10), radius lg, icon gap 12; group padding 8, gap 2; heading pt 12 / pb 6; input row ps 20, gap 12 (search icon at 20, text at 48). All on size variables | Command |
 | 2026-12-16 | unreleased (#108) | New BulletChart (issue #102): page BulletChart after Sparkline — set tone × size × ranges (16 variants), booleans showTarget / showProjection / showFigures; track bg-neutral-subtle + border, value icon-{tone}, projection 30% + dashed outline, target text line with surface ring, ranges with dividers and labels, figures value-over-label. All colors on variables | BulletChart |
@@ -96,6 +97,6 @@ Russian version: [figma-queue.ru.md](./figma-queue.ru.md).
 
 ## Accepted differences
 
-- Brand modes in Figma: only default, ember and ash (Мария 06.12.2026). The plan allows 10 modes per collection; dusk, iris, lagoon, lime and ochre stay in code only (`FIGMA_BRANDS` in `packages/tokens/scripts/figma-payload.mjs`).
+- Brands are not modes of THEIA (Мария 27.12.2026): Theme has `default` and `dark`, and each product has a Figma file with its brand under the same variable names. Existing files: PlateCovery (ember), FUME (ash). See "Product files" in `packages/tokens/scripts/figma/README.md`.
 - Motion components (CountUp, Marquee, Reveal, SurfaceEffect, TextEffect) are not drawn (Мария's decision, 06.10).
 - UrlTabs is not a separate Figma component: it looks like TabsList / TabsTrigger.

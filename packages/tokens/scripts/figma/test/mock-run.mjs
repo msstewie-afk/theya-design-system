@@ -1,9 +1,8 @@
 // Runs the generated check/sync scripts against an in-memory stand-in for the
 // Figma variables API, seeded from the payload's Theya values (as the file
-// looked before brands). Checks: sync adds the brand modes and the brand/
-// variables to "2." (Theme), points the "@brand:" aliases there, check then
-// reports ok; a mode limit below what is needed stops sync before
-// any change.
+// looked before brands). Checks: sync adds the brand/ variables to "2." (Theme)
+// and no brand modes, points the "@brand:" aliases there, check then reports ok;
+// a mode limit below what is needed stops sync before any change.
 //   node scripts/figma/test/mock-run.mjs
 import { readFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -39,6 +38,7 @@ function makeFigma(modeLimit) {
     async getLocalVariablesAsync() { return vars; },
   };
   // Effect styles as the file had them: an older scale, unbound colours.
+  api.limit = (x) => { modeLimit = x; };
   const styles = Object.keys(P.effects).map((name) => ({ name, effects: [{ type: 'DROP_SHADOW', color: { r: 0.05, g: 0.05, b: 0.1, a: 0.1 }, offset: { x: 0, y: 2 }, radius: 4, spread: -2, visible: true }] }));
   return { variables: api, getLocalEffectStylesAsync: async () => styles, _cols: cols, _vars: vars, _styles: styles };
 }
@@ -78,16 +78,16 @@ let failed = 0; const expect = (cond, msg) => { console.log((cond ? 'ok   ' : 'F
   const parts = ['2-brand', '2-not-brand', '1-3-4-5-6-7'];
   const theme = () => figma._cols.find((c) => c.name === 'Theme');
   const before = await Promise.all(parts.map((x) => run(figma, `check-${x}.js`)));
-  expect(before.every((r) => !r.ok) && before[0].Theme.missingModes.length === 4, 'check before sync: not ok, 4 brand modes missing in Theme');
+  expect(!before[0].ok && !before[0].Theme.missingModes?.length, 'check before sync: not ok, no mode missing in Theme');
   expect(before[0].Theme.missing > 0, 'check before sync: brand/ variables missing in Theme');
   const s = [];
   for (const x of parts) s.push(await run(figma, `sync-${x}.js`));
-  expect(JSON.stringify(s[0].Theme.modes) === JSON.stringify(['added ash', 'added ash dark', 'added ember', 'added ember dark']), 'sync adds the 4 brand modes to Theme (FIGMA_BRANDS)');
+  expect(theme().modes.map((m) => m.name).join() === 'default,dark', 'Theme keeps two modes, default and dark: brands live in product files');
   expect(!s.some((l) => l.createdCollections), 'no Brand collection is created');
   const t = theme(); const mode = (n) => t.modes.find((m) => m.name === n).modeId;
   const byId = new Map(figma._vars.map((v) => [v.id, v]));
   const fam = figma._vars.find((v) => v.variableCollectionId === t.id && v.name === 'brand/font-family/heading');
-  expect(fam && fam.valuesByMode[mode('ember')] === 'Playfair Display' && fam.valuesByMode[mode('ember dark')] === 'Playfair Display' && fam.valuesByMode[mode('dark')] !== 'Playfair Display', 'brand/font-family/heading: Playfair Display in ember and ember dark only');
+  expect(fam && fam.valuesByMode[mode('default')] !== 'Playfair Display' && fam.valuesByMode[mode('dark')] !== 'Playfair Display', 'brand/font-family/heading: Theya\'s font, no brand value');
   const h = figma._vars.find((v) => v.name === 'heading/heading-xl/font');
   const hTarget = h && byId.get(Object.values(h.valuesByMode)[0]?.id);
   expect(hTarget && hTarget.variableCollectionId === t.id && hTarget.name.startsWith('brand/'), '"6." heading font aliases a brand/ variable in Theme');
@@ -112,12 +112,14 @@ let failed = 0; const expect = (cond, msg) => { console.log((cond ? 'ok   ' : 'F
   const touchesDensity = figma._vars.filter((v) => v.name.startsWith('brand/')).some((v) => Object.values(v.valuesByMode).some((x) => x?.type === 'VARIABLE_ALIAS' && byId.get(x.id).variableCollectionId === density.id));
   expect(!touchesDensity, 'no brand/ value aliases "7. Density"');
 }
-{ // 2. limit below 6: sync stops before writing anything
+{ // 2. a missing mode the plan has no room for: sync stops before writing anything
   const figma = await seeded(4);
+  figma._cols.find((c) => c.name === 'Theme').modes.pop();
+  figma.variables.limit(1);
   const snapshot = JSON.stringify(figma._vars.map((v) => [v.name, v.valuesByMode])) + figma._cols.map((c) => c.name + c.modes.length).join();
   let err = null; try { await run(figma, 'sync-2-brand.js'); } catch (e) { err = e.message; }
-  expect(err && /fewer than 6 modes/.test(err), 'mode limit 4: sync refuses with a clear error');
+  expect(err && /fewer than 2 modes/.test(err), 'mode limit 1: sync refuses with a clear error');
   const after = JSON.stringify(figma._vars.map((v) => [v.name, v.valuesByMode])) + figma._cols.map((c) => c.name + c.modes.length).join();
-  expect(after === snapshot, 'mode limit 4: file unchanged, probe collection removed');
+  expect(after === snapshot, 'mode limit 1: file unchanged, probe collection removed');
 }
 process.exit(failed ? 1 : 0);

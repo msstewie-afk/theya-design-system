@@ -23,35 +23,32 @@ run it in the Figma plugin console. The script returns a JSON report.
 
 ## Brand themes
 
-Brands (`src/profiles/*.json`) reach Figma as modes, from the built values in
-`build/css/profiles.json`. Only the brands in `FIGMA_BRANDS` (`../figma-payload.mjs`)
-do: the THEIA plan allows 10 modes per collection, and each brand takes two
-(Мария 06.12.2026: ember for PlateCovery, ash for FUME; dusk, iris, lagoon, lime
-and ochre stay in code only):
+THEIA holds Theya only: Theme has two modes, `default` and `dark` (Мария
+27.12.2026; the `ember` and `ash` modes were removed that day). A brand
+(`src/profiles/*.json`) lives in its product's own Figma file, see "Product files".
+What brands left in THEIA is the shape of its variables:
 
-- colors: modes of `2.` — `<brand>` and `<brand> dark` beside `default` / `dark`.
-  A mode a profile leaves alone is not in the payload; `want()` in `lib.js` falls
-  back to Theya's value in the same theme.
 - radii, font families, weights and the radius roles (`theme-radius/field`,
   `theme-radius/button`): in Theme too, as `brand/<name>` (since 2026-11-14;
-  before that a separate collection "9. Brand"), so one mode switch (ember,
-  ember dark…) changes colours, fonts and radii together. Theya's value sits in
-  `default` and `dark`, a brand's in `<brand>` and `<brand> dark`. The variables
-  of `4.`, `5.`, `6.` a profile overrides alias `brand/<same name>` (`@brand:` in
-  the payload); those collections get no modes. `payload.brandMoved` lists them
+  before that a separate collection "9. Brand"), so a product file can replace
+  colours, fonts and radii together. THEIA holds Theya's value. Which variables
+  sit there is set by `SHAPE_BRANDS` in `../figma-payload.mjs`: components are
+  bound to them, so the list stays. The variables
+  of `4.`, `5.`, `6.` a profile overrides alias `brand/<same name>` (`@brand:` in the
+  payload); those collections get no modes. `payload.brandMoved` lists them
   (Theme also has the colours `brand/brand` and `brand/values-panel`, which are
   not brand variables). Density (`7.`) and brand never drive the same variable:
   `figma-payload.mjs` stops if one would.
 - component text steps (`componentText` in a profile, e.g. Ember's drawer
   description in body M): `brand/theme-text/<part>/size` and `/line-height`,
   Theya's value the part's own step; the component's text node binds them, so
-  the text style stays and the size follows the mode.
+  the text style stays and the size follows the theme.
 
 ## Product files
 
-A product's theme can also live in a Figma file of its own, with the **same
-variable names** as THEIA and the brand's values. This has no mode limit: THEIA
-holds Theya, every product file holds one brand (modes `default` / `dark`).
+A product's theme lives in a Figma file of its own, with the **same variable
+names** as THEIA and the brand's values. THEIA holds Theya, every product file holds one brand (modes `default` / `dark`), so the
+plan's limit of 10 modes per collection does not matter.
 
 ```bash
 npm run figma:product -- ember            # build/figma/product-ember.js: creates and updates
@@ -86,7 +83,8 @@ earlier run created in another spelling is renamed.
 Tried on 2026-12-27 on a copy of PlateCovery's screens (36 screens, 4213 layers, dark):
 all Theme and typography variables, the radii a brand changes and all 775 styled texts
 moved to the product, inside component instances too; colours, fonts, weights and sizes
-stayed as in the original file. Paddings, gaps and density stay with THEIA on purpose.
+stayed as in the original file. The working file was swapped the same day, with the
+same result. Paddings, gaps and density stay with THEIA on purpose.
 The Swap library button can stay grey for a minute in a big file: wait.
 
 ## Shadows
