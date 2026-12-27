@@ -40,7 +40,7 @@ function PhoneScreen() {
 /** Live Theya components on the phone screen. Width comes from className. */
 export const Phone: Story = {
   render: (args) => (
-    <DeviceFrame {...args} className="w-[300px]">
+    <DeviceFrame {...args} className="w-[min(300px,calc(100vw-2rem))]">
       <PhoneScreen />
     </DeviceFrame>
   ),
@@ -50,7 +50,7 @@ export const Phone: Story = {
 export const PhoneOnCanvas: Story = {
   parameters: { globals: { brand: 'dusk' } },
   render: (args) => (
-    <DeviceFrame {...args} screen="canvas" className="w-[300px]">
+    <DeviceFrame {...args} screen="canvas" className="w-[min(300px,calc(100vw-2rem))]">
       <div className="flex h-full flex-col px-6 pb-6 pt-16">
         <p className="m-0 font-landing text-heading-l">Everything you meant to read, in one place</p>
         <p className="m-0 mt-3 font-body text-body-m text-[var(--color-text-text-subtle)]">Save from any app. Find it by a word you remember.</p>
@@ -82,7 +82,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="flex flex-wrap items-end justify-center gap-6">
       {[200, 260, 320].map((w) => (
-        <DeviceFrame key={w} style={{ width: w }}>
+        <DeviceFrame key={w} style={{ width: `min(${w}px, calc(100vw - 2rem))` }}>
           <div className="size-full bg-[var(--color-bg-primary-bg-primary-subtle)]" />
         </DeviceFrame>
       ))}
