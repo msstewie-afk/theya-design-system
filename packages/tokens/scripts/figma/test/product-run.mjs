@@ -36,6 +36,7 @@ const figma = {
   getLocalEffectStylesAsync: async () => [...styles],
 };
 const run = (file) => new Function('figma', `return (async () => {\n${readFileSync(join(FIG, file), 'utf8')}\n})();`)(figma);
+const slugged = (s) => s.toLowerCase().replace(/\s+/g, '-');
 let failed = 0;
 const expect = (ok, what) => { console.log(ok ? 'ok  ' : 'FAIL', what); if (!ok) failed++; };
 
@@ -56,4 +57,12 @@ v.setValueForMode(theme.modes[0].modeId, { r: 1, g: 0, b: 1, a: 1 });
 const drift = await run(`product-${brand}-check.js`);
 expect(!drift.ok && drift.Theme.diff.join() === v.name, 'a colour changed by hand is reported');
 expect((await run(`product-${brand}.js`)).Theme.updated === 1, 'and restored by the next run');
+// Names are THEIA's, letter by letter: Swap library matches nothing else.
+const names = JSON.parse(readFileSync(join(FIG, '../../scripts/figma/theia-names.json'), 'utf8'));
+expect(cols.filter((c) => names[c.name]).every((c) => vars.filter((x) => x.variableCollectionId === c.id).every((x) => names[c.name].includes(x.name))), 'size and typography names are spelled as in THEIA');
+const typo = vars.find((x) => /^Heading\//.test(x.name));
+const proper = typo.name;
+typo.name = slugged(proper);
+const renamed = await run(`product-${brand}.js`);
+expect(typo.name === proper && renamed['Semantic Typography Variables'].created === 0, 'an old spelling is renamed, not duplicated');
 process.exit(failed ? 1 : 0);

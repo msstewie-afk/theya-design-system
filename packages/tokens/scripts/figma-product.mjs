@@ -58,6 +58,15 @@ function resolve(key, name, mode, seen = []) {
   return { value: r.value, brand: r.brand || prefix === '@brand:' };
 }
 
+// The payload spells names in lower case with dashes; Swap library needs THEIA's own spelling.
+const THEIA = JSON.parse(readFileSync(join(ROOT, 'scripts/figma/theia-names.json'), 'utf8'));
+const slug = (s) => s.toLowerCase().replace(/\s+/g, '-');
+function theiaName(collection, name) {
+  const hit = THEIA[collection].find((n) => slug(n) === name);
+  if (!hit) throw new Error(`${collection}: "${name}" is not in scripts/figma/theia-names.json. Add its exact name from THEIA.`);
+  return hit;
+}
+
 const theme = {};
 for (const name of Object.keys(P.collections['2.'].vars)) {
   const a = resolve('2.', name, brand).value;
@@ -69,7 +78,7 @@ for (const key of ['4.', '5.', '6.']) {
   const vars = {};
   for (const name of Object.keys(P.collections[key].vars)) {
     const r = resolve(key, name, brand);
-    if (r.brand) vars[name] = r.value;
+    if (r.brand) vars[theiaName(P.collectionNames[key], name)] = r.value;
   }
   others[P.collectionNames[key]] = vars;
 }
