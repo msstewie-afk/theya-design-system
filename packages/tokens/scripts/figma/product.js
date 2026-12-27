@@ -17,14 +17,15 @@ const scopes = (n) => {
   if (g === 'bg') return ['FRAME_FILL', 'SHAPE_FILL'];
   if (g === 'elevation' || g === 'focus') return ['EFFECT_COLOR'];
   if (g === 'code' || n === 'brand/brand' || n === 'brand/values-panel') return ['ALL_FILLS'];
-  if (/radius/.test(n)) return ['CORNER_RADIUS'];
-  if (/weight/.test(n)) return ['FONT_WEIGHT'];
-  if (/font-family|\/font$/.test(n)) return ['FONT_FAMILY'];
-  if (/line-height/.test(n)) return ['LINE_HEIGHT'];
-  if (/letter-spacing/.test(n)) return ['LETTER_SPACING'];
-  if (/size/.test(n)) return ['FONT_SIZE'];
+  if (/radius/i.test(n)) return ['CORNER_RADIUS'];
+  if (/weight/i.test(n)) return ['FONT_WEIGHT'];
+  if (/font-family|\/font$/i.test(n)) return ['FONT_FAMILY'];
+  if (/line[- ]height/i.test(n)) return ['LINE_HEIGHT'];
+  if (/letter[- ]spacing/i.test(n)) return ['LETTER_SPACING'];
+  if (/size/i.test(n)) return ['FONT_SIZE'];
   return [];
 };
+const slug = (s) => s.toLowerCase().replace(/\s+/g, '-');
 const report = { brand: DATA.brand, ok: true };
 const cols = await figma.variables.getLocalVariableCollectionsAsync();
 const vars = await figma.variables.getLocalVariablesAsync();
@@ -42,6 +43,14 @@ async function write(colName, modes, entries) {
   for (const [name, val] of entries) {
     const at = Array.isArray(val) ? val : modes.map(() => val);
     let v = own.get(name);
+    // The same variable under another spelling is renamed: its key, and the layers bound to it, stay.
+    const old = v ? undefined : [...own.values()].find((x) => slug(x.name) === slug(name));
+    if (old) {
+      (r.renamed ||= []).push(old.name + ' -> ' + name);
+      own.delete(old.name);
+      v = old;
+      if (DATA.check) report.ok = false; else v.name = name;
+    }
     if (!v) {
       report.ok = !DATA.check && report.ok;
       r.created++;

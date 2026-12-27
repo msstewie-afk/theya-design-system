@@ -74,6 +74,10 @@ To dress a product's screens in the theme:
    published libraries only: variables local to the screens' file are not swapped.
 3. When a profile changes, run the script again and publish.
 
+Names in the size and typography collections come from `theia-names.json`, spelled as in
+THEIA (`Heading/Heading 3XL/Font`): the swap matches them letter by letter. A variable an
+earlier run created in another spelling is renamed.
+
 Tested on 2026-12-27 in an empty file: 300 Theme variables in two modes, 35 size
 and typography variables and 6 effect styles, all equal to the code. Step 2 has
 not been tried on real screens yet. Open question for that trial: whether the swap also
