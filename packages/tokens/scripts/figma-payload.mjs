@@ -162,7 +162,12 @@ const BRAND_FILE = join(ROOT, 'build/css/profiles.json');
 // The THEIA file's plan allows 10 modes per collection, so only the brands in
 // FIGMA_BRANDS reach Figma (default/dark + two modes each). Мария 06.12.2026:
 // ember (PlateCovery) and ash (FUME); the landing themes stay code-only.
-const FIGMA_BRANDS = ['ember', 'ash'];
+//
+// --brand=<name> builds the payload for that one brand instead, into
+// build/figma/payload-<name>.json: the input of a product's own file
+// (figma-product.mjs), where the mode limit does not matter.
+const ONE_BRAND = (process.argv.find((a) => a.startsWith('--brand=')) || '').slice(8);
+const FIGMA_BRANDS = ONE_BRAND ? [ONE_BRAND] : ['ember', 'ash'];
 const brands = JSON.parse(readFileSync(BRAND_FILE, 'utf8')).profiles.filter((b) => FIGMA_BRANDS.includes(b.name));
 const BRAND_NAMES = brands.map((b) => b.name);
 // Same naming as scripts/figma/lib.js cssName(): Figma variable path -> CSS variable.
@@ -372,9 +377,10 @@ const payload = {
   // Effect styles rebuilt by sync from the shadow layers above (written with "2.").
   effects,
 };
-const out = join(ROOT, 'build/figma/payload.json');
+const file = `build/figma/payload${ONE_BRAND ? '-' + ONE_BRAND : ''}.json`;
+const out = join(ROOT, file);
 mkdirSync(dirname(out), { recursive: true });
 writeFileSync(out, JSON.stringify(payload));
 const counts = Object.fromEntries(Object.entries(payload.collections).map(([k, c]) => [k, Object.keys(c.vars).length]));
-console.log('build/figma/payload.json', counts);
+console.log(file, counts);
 for (const [b, set] of Object.entries(unmatched)) console.log(`brand ${b}: no Figma variable for`, [...set].join(' '));
