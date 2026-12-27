@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "Checkbox",
+  "import": "@theya/shadcn",
+  "role": "turn an option on or off, applied when the form is saved; or pick several",
+  "useWhen": [
+    "An option inside a form with a Save / Submit button",
+    "Several independent choices",
+    "Agreeing to terms"
+  ],
+  "avoidWhen": [
+    {
+      "when": "A setting that takes effect immediately, with no Save",
+      "instead": "Switch"
+    },
+    {
+      "when": "One of a few exclusive options",
+      "instead": "RadioGroup"
+    }
+  ],
+  "combinesWith": [
+    "CheckboxGroup",
+    "Fieldset"
+  ],
+  "replaces": [
+    "Switch inside a form that is saved",
+    "<input type=\"checkbox\">"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "oneOf": [
+          "label prop",
+          "aria-label",
+          "a Label with htmlFor"
+        ],
+        "why": "WCAG 4.1.2"
+      }
+    ]
+  },
+  "rules": [
+    "switch-in-saved-form",
+    "no-custom-control",
+    "control-needs-name"
+  ]
+}

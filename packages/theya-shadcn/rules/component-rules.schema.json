@@ -1,0 +1,124 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Theya component rules",
+  "description": "Machine-readable use rules for one Theya component (issue #198). Kept next to the component as <name>.rules.json; read by agents and by scripts/check-product-ui.mjs.",
+  "type": "object",
+  "required": [
+    "component",
+    "role",
+    "useWhen",
+    "avoidWhen",
+    "a11y",
+    "rules"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "component": {
+      "type": "string",
+      "description": "Exported component name"
+    },
+    "parts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "import": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "description": "What the component is for, in one line"
+    },
+    "useWhen": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "avoidWhen": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "when",
+          "instead"
+        ],
+        "properties": {
+          "when": {
+            "type": "string"
+          },
+          "instead": {
+            "type": "string"
+          },
+          "rule": {
+            "type": "string",
+            "description": "id in rules/catalogue.json that catches this"
+          }
+        }
+      }
+    },
+    "combinesWith": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "replaces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What this component should be used instead of"
+    },
+    "a11y": {
+      "type": "object",
+      "properties": {
+        "required": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "prop": {
+                "type": "string"
+              },
+              "on": {
+                "type": "string"
+              },
+              "oneOf": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "why": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "string"
+        },
+        "rule": {
+          "type": "string"
+        }
+      }
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "ids in rules/catalogue.json that apply to this component"
+    }
+  },
+  "additionalProperties": false
+}

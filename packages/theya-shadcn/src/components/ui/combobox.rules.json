@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "Combobox",
+  "import": "@theya/shadcn",
+  "role": "choose one or several values from a long list by typing",
+  "useWhen": [
+    "Long lists people search: countries, users, tags",
+    "Several values (multiple)"
+  ],
+  "avoidWhen": [
+    {
+      "when": "4 or fewer options",
+      "instead": "RadioGroup"
+    },
+    {
+      "when": "5–15 short options nobody types",
+      "instead": "Select"
+    }
+  ],
+  "combinesWith": [
+    "Field",
+    "Label"
+  ],
+  "replaces": [
+    "a text input with a hand-made dropdown"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "oneOf": [
+          "a Label/Field",
+          "aria-label"
+        ],
+        "why": "WCAG 4.1.2"
+      }
+    ]
+  },
+  "layout": {
+    "width": "widthSize=\"fit\" for short known options; full width only for long free values",
+    "rule": "field-width-fit"
+  },
+  "rules": [
+    "field-width-fit",
+    "no-custom-control"
+  ]
+}

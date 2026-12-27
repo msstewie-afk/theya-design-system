@@ -1,0 +1,42 @@
+{
+  "$comment": "Combination rules for product code (issue #198). Each id is implemented in scripts/check-product-ui.mjs and referenced from the components' *.rules.json.",
+  "rules": {
+    "select-short-list": {
+      "severity": "warn",
+      "message": "{component} with {n} options: a short exclusive list reads better as radios, all visible at once.",
+      "instead": "RadioGroup + Radio",
+      "source": "product-ui-rules.md · Forms; agent 9 Lumendesk findings",
+      "except": "Sort, filter, page-size, period and view pickers in toolbars stay compact dropdowns."
+    },
+    "switch-in-saved-form": {
+      "severity": "warn",
+      "message": "Switch inside a form that is submitted: options applied on Save are checkboxes; a switch promises an immediate effect.",
+      "instead": "Checkbox",
+      "source": "product-ui-rules.md · Forms"
+    },
+    "link-not-button": {
+      "severity": "warn",
+      "message": "A button that navigates: going somewhere is a link (opens in a new tab, shows the URL, announced as a link).",
+      "instead": "Link, or Button asChild around the router link",
+      "source": "agent 9 Lumendesk findings"
+    },
+    "no-custom-control": {
+      "severity": "error",
+      "message": "A hand-made {what}: Theya has this control with keyboard, focus and states done.",
+      "instead": "{instead}",
+      "source": "product-ui-rules.md · Custom controls"
+    },
+    "field-width-fit": {
+      "severity": "warn",
+      "message": "{component} stretched to the column with short known options: the field should be about as wide as its longest option.",
+      "instead": "widthSize=\"fit\" (on SelectTrigger with fitOptions; on Combobox as a prop)",
+      "source": "product-ui-rules.md · Form fields: width follows the content"
+    },
+    "control-needs-name": {
+      "severity": "error",
+      "message": "{component} without a name: give it a label, aria-label or a Label with htmlFor.",
+      "instead": "label prop",
+      "source": "WCAG 4.1.2; component a11y.required"
+    }
+  }
+}
