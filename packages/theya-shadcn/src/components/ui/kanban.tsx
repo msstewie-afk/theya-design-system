@@ -309,7 +309,7 @@ export function Kanban<T extends KanbanItem>({
   const activeItem = itemById(activeId);
 
   return (
-    <div role="region" aria-label={label} className={cn('min-w-0', className)} {...props}>
+    <div data-slot="kanban" role="region" aria-label={label} className={cn('min-w-0', className)} {...props}>
       <DndContext
         sensors={sensors}
         collisionDetection={closestCorners}
@@ -374,7 +374,7 @@ export interface KanbanCardProps extends Omit<React.ComponentProps<'div'>, 'titl
 /** The standard card look for Kanban items. Keep interactive controls out of it — the whole card is the drag handle. */
 export function KanbanCard({ title, description, eyebrow, footer, className, ...props }: KanbanCardProps) {
   return (
-    <div
+    <div data-slot="kanban-card"
       className={cn(
         'flex flex-col gap-2 rounded-[var(--size-border-radius-border-radius-lg)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-3 shadow-elevation-sm',
         className,

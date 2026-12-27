@@ -171,7 +171,7 @@ export function File({
   }
 
   return (
-    <div ref={rootRef} className={cn(variant === 'card' ? 'flex w-full' : 'inline-flex', className)}>
+    <div data-slot="file" ref={rootRef} className={cn(variant === 'card' ? 'flex w-full' : 'inline-flex', className)}>
       <input
         ref={inputRef}
         type="file"

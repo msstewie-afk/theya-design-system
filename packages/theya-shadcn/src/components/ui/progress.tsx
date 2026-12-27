@@ -41,7 +41,7 @@ export function Progress({ className, value = 0, indeterminate = false, segments
 
   if (steps && !indeterminate) {
     return (
-      <ProgressPrimitive.Root value={pct} data-segments={steps} className={cn('flex h-1.5 w-full gap-1 rtl:-scale-x-100', className)} {...props}>
+      <ProgressPrimitive.Root data-slot="progress" value={pct} data-segments={steps} className={cn('flex h-1.5 w-full gap-1 rtl:-scale-x-100', className)} {...props}>
         {Array.from({ length: steps }, (_, i) => (
           <span key={i} className={cn('h-full flex-1 overflow-hidden rounded-full forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]', TRACK)}>
             <span
@@ -59,7 +59,7 @@ export function Progress({ className, value = 0, indeterminate = false, segments
   }
 
   return (
-    <ProgressPrimitive.Root
+    <ProgressPrimitive.Root data-slot="progress"
       value={indeterminate ? null : pct}
       className={cn('relative h-1.5 w-full rtl:-scale-x-100 overflow-hidden rounded-full forced-colors:border forced-colors:border-solid forced-colors:border-[CanvasText]', TRACK, className)}
       {...props}

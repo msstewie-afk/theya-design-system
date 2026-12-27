@@ -27,7 +27,7 @@ export function Field({
   ...props
 }: React.ComponentProps<'div'> & { invalid?: boolean; required?: boolean; disabled?: boolean }) {
   return (
-    <div
+    <div data-slot="field"
       data-invalid={invalid || undefined}
       data-required={required || undefined}
       data-disabled={disabled || undefined}
@@ -38,14 +38,14 @@ export function Field({
 }
 
 export function FieldDescription({ className, ...props }: React.ComponentProps<'p'>) {
-  return <p className={cn('font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props} />;
+  return <p data-slot="field-description" className={cn('font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props} />;
 }
 
 export function FieldError({ className, children, ...props }: React.ComponentProps<'p'>) {
   if (!children) return null;
   return (
     // The icon, like TextField's own message: the error doesn't rest on the red alone (WCAG 1.4.1).
-    <p role="alert" className={cn('flex items-start gap-1 font-body text-body-s font-medium text-[var(--color-text-text-danger)]', className)} {...props}>
+    <p data-slot="field-error" role="alert" className={cn('flex items-start gap-1 font-body text-body-s font-medium text-[var(--color-text-text-danger)]', className)} {...props}>
       <FieldErrorIcon className="mt-0.5 shrink-0 text-[var(--color-icon-icon-danger)]" />
       <span>{children}</span>
     </p>

@@ -40,7 +40,7 @@ export const Password = forwardRef<HTMLInputElement, PasswordProps>(function Pas
   const hasError = Boolean(error);
 
   return (
-    <TextField
+    <TextField data-slot="password"
       ref={ref}
       type={visible ? 'text' : 'password'}
       autoComplete={autoComplete}

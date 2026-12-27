@@ -37,7 +37,7 @@ export const ContextMenuSub = ContextMenuPrimitive.Sub;
 export function ContextMenuContent({ className, collisionPadding = 16, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Content>) {
   return (
     <ContextMenuPrimitive.Portal>
-      <ContextMenuPrimitive.Content
+      <ContextMenuPrimitive.Content data-slot="context-menu-content"
         collisionPadding={collisionPadding}
         data-bloom=""
         className={cn(
@@ -63,7 +63,7 @@ export interface ContextMenuItemProps extends React.ComponentProps<typeof Contex
 
 export function ContextMenuItem({ className, inset, tone = 'neutral', children, ...props }: ContextMenuItemProps) {
   return (
-    <ContextMenuPrimitive.Item
+    <ContextMenuPrimitive.Item data-slot="context-menu-item"
       className={cn(
         'relative flex min-h-[calc(var(--size-density-density-item-py)_*_2_+_1.25rem)] cursor-default select-none items-center gap-2',
         'rounded-[var(--size-border-radius-border-radius-md)] px-3 py-[var(--size-density-density-item-py)]',
@@ -84,7 +84,7 @@ export function ContextMenuItem({ className, inset, tone = 'neutral', children, 
 
 export function ContextMenuCheckboxItem({ className, children, checked, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.CheckboxItem>) {
   return (
-    <ContextMenuPrimitive.CheckboxItem
+    <ContextMenuPrimitive.CheckboxItem data-slot="context-menu-checkbox-item"
       checked={checked}
       className={cn(
         'relative flex cursor-default select-none items-center gap-2',
@@ -108,7 +108,7 @@ export function ContextMenuCheckboxItem({ className, children, checked, ...props
 
 export function ContextMenuRadioItem({ className, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.RadioItem>) {
   return (
-    <ContextMenuPrimitive.RadioItem
+    <ContextMenuPrimitive.RadioItem data-slot="context-menu-radio-item"
       className={cn(
         'relative flex cursor-default select-none items-center gap-2',
         'rounded-[var(--size-border-radius-border-radius-md)] py-[var(--size-density-density-item-py)] ps-8 pe-3',
@@ -130,11 +130,11 @@ export function ContextMenuRadioItem({ className, children, ...props }: React.Co
 }
 
 export function ContextMenuLabel({ className, inset, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Label> & { inset?: boolean }) {
-  return <ContextMenuPrimitive.Label className={cn('px-3 pb-1 pt-1.5 font-body text-body-xs font-medium text-[var(--color-text-text-subtler)]', inset && 'ps-8', className)} {...props} />;
+  return <ContextMenuPrimitive.Label data-slot="context-menu-label" className={cn('px-3 pb-1 pt-1.5 font-body text-body-xs font-medium text-[var(--color-text-text-subtler)]', inset && 'ps-8', className)} {...props} />;
 }
 
 export function ContextMenuSeparator({ className, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.Separator>) {
-  return <ContextMenuPrimitive.Separator className={cn('-mx-1 my-1 h-px bg-[var(--color-border-border-subtler)]', className)} {...props} />;
+  return <ContextMenuPrimitive.Separator data-slot="context-menu-separator" className={cn('-mx-1 my-1 h-px bg-[var(--color-border-border-subtler)]', className)} {...props} />;
 }
 
 export function ContextMenuShortcut({ className, ...props }: React.ComponentProps<'kbd'>) {
@@ -143,12 +143,12 @@ export function ContextMenuShortcut({ className, ...props }: React.ComponentProp
 
 /** Non-interactive content pinned to an item's right edge (a count, a status). Not a button: an item's content is presentational, so a control inside it is lost to screen readers and the keyboard; give the action its own item. */
 export function ContextMenuTrailing({ className, ...props }: React.ComponentProps<'span'>) {
-  return <span className={cn('ms-auto flex shrink-0 items-center gap-2', className)} {...props} />;
+  return <span data-slot="context-menu-trailing" className={cn('ms-auto flex shrink-0 items-center gap-2', className)} {...props} />;
 }
 
 export function ContextMenuSubTrigger({ className, inset, children, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.SubTrigger> & { inset?: boolean }) {
   return (
-    <ContextMenuPrimitive.SubTrigger
+    <ContextMenuPrimitive.SubTrigger data-slot="context-menu-sub-trigger"
       className={cn(
         'flex cursor-default select-none items-center rounded-[var(--size-border-radius-border-radius-md)]',
         'px-3 py-[var(--size-density-density-item-py)] font-body text-body-m outline-none',
@@ -168,7 +168,7 @@ export function ContextMenuSubTrigger({ className, inset, children, ...props }: 
 export function ContextMenuSubContent({ className, collisionPadding = 16, ...props }: React.ComponentProps<typeof ContextMenuPrimitive.SubContent>) {
   return (
     <ContextMenuPrimitive.Portal>
-      <ContextMenuPrimitive.SubContent
+      <ContextMenuPrimitive.SubContent data-slot="context-menu-sub-content"
         collisionPadding={collisionPadding}
         data-bloom=""
         className={cn(

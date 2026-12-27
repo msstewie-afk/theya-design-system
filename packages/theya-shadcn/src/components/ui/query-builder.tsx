@@ -177,7 +177,7 @@ export function QueryBuilder({
   const atLimit = maxConditions != null && state.conditions.length >= maxConditions;
 
   return (
-    <div ref={rootRef} role="group" aria-label={ariaLabel} className={cn('@container flex flex-col gap-3', className)}>
+    <div data-slot="query-builder" ref={rootRef} role="group" aria-label={ariaLabel} className={cn('@container flex flex-col gap-3', className)}>
       {state.conditions.length > 1 && (
         <div className="flex items-center gap-2 font-body text-body-s text-[var(--color-text-text-subtler)]">
           <span>{t.queryBuilder.match}</span>

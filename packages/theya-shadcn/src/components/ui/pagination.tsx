@@ -16,15 +16,15 @@ import { useTheyaI18n } from '../../lib/i18n';
  */
 export function Pagination({ className, ...props }: React.ComponentProps<'nav'>) {
   const { t } = useTheyaI18n();
-  return <nav role="navigation" aria-label={t.pagination.label} className={cn('flex w-full justify-center', className)} {...props} />;
+  return <nav data-slot="pagination" role="navigation" aria-label={t.pagination.label} className={cn('flex w-full justify-center', className)} {...props} />;
 }
 
 export function PaginationContent({ className, ...props }: React.ComponentProps<'ul'>) {
-  return <ul className={cn('flex flex-row flex-wrap items-center justify-center gap-0.5 sm:gap-1', className)} {...props} />;
+  return <ul data-slot="pagination-content" className={cn('flex flex-row flex-wrap items-center justify-center gap-0.5 sm:gap-1', className)} {...props} />;
 }
 
 export function PaginationItem(props: React.ComponentProps<'li'>) {
-  return <li {...props} />;
+  return <li data-slot="pagination-item" {...props} />;
 }
 
 export interface PaginationLinkProps extends React.ComponentProps<'a'> {
@@ -54,7 +54,7 @@ export function PaginationLink({
 }) {
   const Comp = asChild ? Slot : 'a';
   return (
-    <Comp
+    <Comp {...(asChild ? {} : { 'data-slot': 'pagination-link' })}
       aria-current={isActive ? 'page' : undefined}
       href={disabled ? undefined : href}
       role={disabled ? 'link' : undefined}
@@ -82,7 +82,7 @@ export function PaginationLink({
 export function PaginationPrevious({ className, children, asChild, ...props }: PaginationLinkProps) {
   const { t } = useTheyaI18n();
   return (
-    <PaginationLink asChild={asChild} wide aria-label={t.pagination.previousPage} className={cn('gap-1', className)} {...props}>
+    <PaginationLink data-slot="pagination-previous" asChild={asChild} wide aria-label={t.pagination.previousPage} className={cn('gap-1', className)} {...props}>
       {children ?? (
         <>
           <NavArrowLeft width={16} height={16} aria-hidden="true" className="rtl:-scale-x-100" />
@@ -96,7 +96,7 @@ export function PaginationPrevious({ className, children, asChild, ...props }: P
 export function PaginationNext({ className, children, asChild, ...props }: PaginationLinkProps) {
   const { t } = useTheyaI18n();
   return (
-    <PaginationLink asChild={asChild} wide aria-label={t.pagination.nextPage} className={cn('gap-1', className)} {...props}>
+    <PaginationLink data-slot="pagination-next" asChild={asChild} wide aria-label={t.pagination.nextPage} className={cn('gap-1', className)} {...props}>
       {children ?? (
         <>
           <span className="max-sm:sr-only">{t.pagination.next}</span>
@@ -110,7 +110,7 @@ export function PaginationNext({ className, children, asChild, ...props }: Pagin
 export function PaginationEllipsis({ className, ...props }: React.ComponentProps<'span'>) {
   const { t } = useTheyaI18n();
   return (
-    <span className={cn('flex size-8 items-center justify-center text-[var(--color-text-text-subtler)]', className)} {...props}>
+    <span data-slot="pagination-ellipsis" className={cn('flex size-8 items-center justify-center text-[var(--color-text-text-subtler)]', className)} {...props}>
       <MoreHoriz width={16} height={16} aria-hidden="true" />
       <span className="sr-only">{t.pagination.more}</span>
     </span>
