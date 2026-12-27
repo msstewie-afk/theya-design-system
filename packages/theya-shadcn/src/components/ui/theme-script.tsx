@@ -31,5 +31,5 @@ export function ThemeScript({ defaultTheme = 'light', nonce }: ThemeScriptProps)
     `var d=localStorage.getItem(${JSON.stringify(DENSITY_STORAGE_KEY)});` +
     `if(d==='compact'||d==='comfortable')h.setAttribute('data-density',d)` +
     `}catch(e){if(${fallback})h.setAttribute('data-theme','dark')}})()`;
-  return <script nonce={nonce} dangerouslySetInnerHTML={{ __html: code }} />;
+  return <script data-slot="theme-script" nonce={nonce} dangerouslySetInnerHTML={{ __html: code }} />;
 }

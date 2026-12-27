@@ -40,7 +40,7 @@ function SecretField({
   const [revealed, setRevealed] = useState(defaultRevealed);
 
   return (
-    <div
+    <div data-slot="secret-field"
       className={cn(
         // Grows when a long key wraps (phones); the buttons stay on the first line
         // (Maria, 2026-11-06), not centered on two. One line still reads as a 40px field:

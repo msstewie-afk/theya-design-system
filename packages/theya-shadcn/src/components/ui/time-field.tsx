@@ -184,7 +184,7 @@ export function TimeField({
 
   return (
     <>
-      <Combobox
+      <Combobox data-slot="time-field"
         options={options}
         value={current}
         onValueChange={handleValueChange as (value: string) => void}

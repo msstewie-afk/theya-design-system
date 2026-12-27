@@ -487,7 +487,7 @@ export function RichTextEditor({
   }) ?? 0;
 
   return (
-    <div className={cn('flex flex-col gap-1', className)}>
+    <div data-slot="rich-text-editor" className={cn('flex flex-col gap-1', className)}>
       {label && (
         <Label id={labelId} onClick={() => editor?.commands.focus()}>
           {label}

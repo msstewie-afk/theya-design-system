@@ -16,7 +16,7 @@ export const HoverCardTrigger = HoverCardPrimitive.Trigger;
 export function HoverCardContent({ className, align = 'start', sideOffset = 8, collisionPadding = 16, ...props }: React.ComponentProps<typeof HoverCardPrimitive.Content>) {
   return (
     <HoverCardPrimitive.Portal>
-      <HoverCardPrimitive.Content
+      <HoverCardPrimitive.Content data-slot="hover-card-content"
         align={align}
         sideOffset={sideOffset}
         // Trigger-edge aligned, 16px from the screen edge (phone page gutter).

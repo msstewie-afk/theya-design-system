@@ -76,7 +76,7 @@ export function CheckboxGroup({
 
   return (
     <GroupStateContext.Provider value={{ checkedNames: current, setChecked, disabled, size, invalid }}>
-      <fieldset
+      <fieldset data-slot="checkbox-group"
         disabled={disabled}
         className={className}
         aria-labelledby={label ? legendId : undefined}

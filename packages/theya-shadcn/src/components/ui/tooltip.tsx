@@ -57,7 +57,7 @@ export function TooltipContent({
   const toneClass = TONE_CLASS[tone];
   return (
     <TooltipPrimitive.Portal>
-      <TooltipPrimitive.Content
+      <TooltipPrimitive.Content data-slot="tooltip-content"
         sideOffset={sideOffset}
         collisionPadding={collisionPadding}
         className={cn(

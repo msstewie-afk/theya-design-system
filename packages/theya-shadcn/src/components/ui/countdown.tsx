@@ -204,7 +204,7 @@ export function Countdown({
 
   if (parts.done && completed !== undefined) {
     return (
-      <span ref={completedRef} className={className} {...props}>
+      <span data-slot="countdown" ref={completedRef} className={className} {...props}>
         {completed}
       </span>
     );
@@ -219,7 +219,7 @@ export function Countdown({
     const lead = units.find((u) => parts[u] > 0) ?? 'seconds';
     const ring = RING_PX[size ?? 'md'];
     return (
-      <span
+      <span data-slot="countdown"
         role="timer"
         aria-atomic="true"
         data-appearance="ring"
@@ -260,7 +260,7 @@ export function Countdown({
 
   if (appearance === 'blocks') {
     return (
-      <span role="timer" aria-atomic="true" className={cn('inline-flex items-start gap-2', className)} {...props}>
+      <span data-slot="countdown" role="timer" aria-atomic="true" className={cn('inline-flex items-start gap-2', className)} {...props}>
         {sr}
         {units.map((unit) => (
           <span key={unit} aria-hidden className={tileVariants({ size })}>
@@ -290,7 +290,7 @@ export function Countdown({
   }
 
   return (
-    <span role="timer" aria-atomic="true" className={cn('tabular-nums', toneClass, className)} {...props}>
+    <span data-slot="countdown" role="timer" aria-atomic="true" className={cn('tabular-nums', toneClass, className)} {...props}>
       {sr}
       <span aria-hidden>{text}</span>
     </span>

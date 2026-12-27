@@ -58,7 +58,7 @@ export interface BadgeProps extends React.ComponentProps<'span'> {
 export function Badge({ className, tone = 'neutral', appearance = 'tonal', size = 'sm', asChild = false, ...props }: BadgeProps) {
   const Comp = asChild ? Slot : 'span';
   return (
-    <Comp
+    <Comp {...(asChild ? {} : { 'data-slot': 'badge' })}
       className={cn(
         'inline-flex w-fit shrink-0 items-center whitespace-nowrap rounded-full border border-solid',
         'font-body font-medium outline-none [&_svg]:pointer-events-none',

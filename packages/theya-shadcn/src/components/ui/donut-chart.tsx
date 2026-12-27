@@ -101,7 +101,7 @@ export function DonutChart({
   if (loading) {
     const legendItems = data.length > 0 ? data.length : 3;
     return (
-      <div className={cn('@container/donut w-full', className)} aria-busy="true">
+      <div data-slot="donut-chart" className={cn('@container/donut w-full', className)} aria-busy="true">
         <div className={cn('relative z-[2] flex flex-col items-center gap-3', layout === 'horizontal' && '@min-[22rem]/donut:flex-row @min-[22rem]/donut:gap-5')}>
           <div
             className={cn('relative w-full', layout === 'horizontal' && '@min-[22rem]/donut:w-[var(--donut-size)] @min-[22rem]/donut:shrink-0')}
@@ -135,7 +135,7 @@ export function DonutChart({
   }
 
   return (
-    <div className={cn('@container/donut w-full', className)} role="img" aria-label={summary}>
+    <div data-slot="donut-chart" className={cn('@container/donut w-full', className)} role="img" aria-label={summary}>
       <div className={cn('relative z-[2] flex flex-col items-center gap-3', layout === 'horizontal' && '@min-[22rem]/donut:flex-row @min-[22rem]/donut:gap-5')}>
         <div
           className={cn('relative w-full', layout === 'horizontal' && '@min-[22rem]/donut:w-[var(--donut-size)] @min-[22rem]/donut:shrink-0')}

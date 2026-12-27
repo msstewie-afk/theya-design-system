@@ -18,7 +18,7 @@ export const CollapsibleTrigger = CollapsiblePrimitive.Trigger;
 
 export function CollapsibleContent({ className, ...props }: React.ComponentProps<typeof CollapsiblePrimitive.Content>) {
   return (
-    <CollapsiblePrimitive.Content
+    <CollapsiblePrimitive.Content data-slot="collapsible-content"
       className={cn(
         'overflow-hidden transition-[height] duration-moderate ease-enter motion-reduce:transition-none',
         'data-[state=closed]:h-0 data-[state=open]:h-[var(--radix-collapsible-content-height)]',

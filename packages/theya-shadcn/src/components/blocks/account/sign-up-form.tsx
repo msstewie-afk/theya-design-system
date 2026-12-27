@@ -50,7 +50,7 @@ export function SignUpForm({ appName = 'Theya', onSubmit, onSso, signInHref = '#
   const short = password.length > 0 && password.length < MIN_PASSWORD;
 
   return (
-    <AuthFrame className={className}>
+    <AuthFrame data-slot="sign-up-form" className={className}>
       <AuthHeader appName={appName} title={`Create your ${appName} account`}>
         {'Already have one? '}
         <Link href={signInHref} className={authLink}>

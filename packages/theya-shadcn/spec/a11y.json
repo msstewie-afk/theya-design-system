@@ -384,8 +384,8 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 166,
-        "verified": 1
+        "n/a": 164,
+        "verified": 3
       },
       "patternCounts": {
         "n/a": 67,
@@ -4154,6 +4154,7 @@
         "interactive",
         "labelled",
         "overlay",
+        "shortcuts",
         "status",
         "textInput"
       ],
@@ -4180,7 +4181,7 @@
         "1.4.13": "n/a",
         "2.1.1": "verified",
         "2.1.2": "verified",
-        "2.1.4": "n/a",
+        "2.1.4": "verified",
         "2.2.1": "n/a",
         "2.2.2": "n/a",
         "2.3.1": "library",
@@ -9310,7 +9311,8 @@
         "composite",
         "interactive",
         "labelled",
-        "overlay"
+        "overlay",
+        "shortcuts"
       ],
       "wcag": {
         "1.1.1": "verified",
@@ -9335,7 +9337,7 @@
         "1.4.13": "n/a",
         "2.1.1": "verified",
         "2.1.2": "verified",
-        "2.1.4": "n/a",
+        "2.1.4": "verified",
         "2.2.1": "n/a",
         "2.2.2": "n/a",
         "2.3.1": "library",

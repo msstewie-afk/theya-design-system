@@ -57,7 +57,7 @@ export function CompletionScreen({ title = "You're all set", description, orderN
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   return (
-    <section aria-labelledby={titleId} className={cn('mx-auto flex w-full max-w-xl flex-col gap-6', className)}>
+    <section data-slot="completion-screen" aria-labelledby={titleId} className={cn('mx-auto flex w-full max-w-xl flex-col gap-6', className)}>
       <div className="flex flex-col items-center gap-3 text-center">
         <span aria-hidden="true" className="grid size-14 place-items-center rounded-full bg-[var(--color-bg-success-bg-success-subtle)] text-[var(--color-icon-icon-success)] [&_svg]:size-7">
           <CheckCircle />

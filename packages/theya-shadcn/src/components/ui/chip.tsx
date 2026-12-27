@@ -223,7 +223,7 @@ export function Chip({
   const displayIcon = showSelectedCheck ? <Check /> : icon;
 
   return (
-    <Comp
+    <Comp {...(asChild ? {} : { 'data-slot': 'chip' })}
       id={isPressable ? contentId : undefined}
       data-pressed={isSelected ? true : undefined}
       data-toggled={toggled ? '' : undefined}
