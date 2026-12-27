@@ -384,6 +384,7 @@ export function ProductTour({
             </PopoverPrimitive.Anchor>
             <PopoverPrimitive.Portal>
               <PopoverPrimitive.Content
+                data-slot="product-tour"
                 {...dialogProps}
                 side={current.side ?? 'bottom'}
                 align={current.align ?? 'center'}

@@ -97,7 +97,7 @@ export function Stepper({
   if (safeCurrent !== initialCurrent.current) moved.current = true;
 
   return (
-    <ol
+    <ol data-slot="stepper"
       ref={listRef}
       role="list"
       aria-label={ariaLabel}

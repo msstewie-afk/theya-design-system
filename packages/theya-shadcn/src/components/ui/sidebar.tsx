@@ -79,7 +79,7 @@ export function SidebarProvider({ defaultCollapsed = false, children }: { defaul
 
   return (
     <SidebarContext.Provider value={{ collapsed, setCollapsed, mobileOpen, setMobileOpen }}>
-      <div
+      <div data-slot="sidebar-provider"
         data-collapsed={collapsed ? '' : undefined}
         style={{ '--rail-w': collapsed ? '64px' : 'var(--size-width-width-sidebar)' } as React.CSSProperties}
         className="contents"
@@ -108,7 +108,7 @@ export function Sidebar({ inverse, size = 'md', className, children, ...props }:
   const { mobileOpen, setMobileOpen } = ctx;
   return (
     <>
-      <aside
+      <aside data-slot="sidebar"
         id="theya-sidebar-rail"
         data-theme={inverse ? 'dark' : undefined}
         className={cn(
@@ -140,7 +140,7 @@ export function Sidebar({ inverse, size = 'md', className, children, ...props }:
 
 export function SidebarHeader({ className, ...props }: React.ComponentProps<'div'>) {
   const { collapsed } = useSidebar();
-  return <div className={cn('flex h-14 items-center gap-2 px-4', collapsed && 'justify-center px-0', className)} {...props} />;
+  return <div data-slot="sidebar-header" className={cn('flex h-14 items-center gap-2 px-4', collapsed && 'justify-center px-0', className)} {...props} />;
 }
 
 /**
@@ -175,7 +175,7 @@ export function SidebarBrand({ className, children, ...props }: React.ComponentP
   // collapsed state (WCAG 2.1.1), important since it's cookie-persisted.
   if (collapsed) {
     return (
-      <button
+      <button data-slot="sidebar-brand"
         type="button"
         aria-label={t.sidebar.expand}
         aria-expanded={false}
@@ -199,7 +199,7 @@ export function SidebarBrand({ className, children, ...props }: React.ComponentP
   }
 
   return (
-    <div className={cn('flex min-w-0 items-center gap-2', className)} {...props}>
+    <div data-slot="sidebar-brand" className={cn('flex min-w-0 items-center gap-2', className)} {...props}>
       {mark}
       <span className="min-w-0 break-words font-body text-body-m font-semibold text-[var(--color-text-text)]">{children}</span>
     </div>
@@ -213,7 +213,7 @@ export const SidebarCollapse = forwardRef<HTMLButtonElement, React.ComponentProp
   const { collapsed, setCollapsed } = useSidebar();
   if (collapsed) return null;
   return (
-    <button
+    <button data-slot="sidebar-collapse"
       ref={ref}
       type="button"
       aria-label={t.sidebar.collapse}
@@ -247,7 +247,7 @@ export const SidebarCollapse = forwardRef<HTMLButtonElement, React.ComponentProp
 export function SectionNav({ size = 'md', className, ...props }: React.ComponentProps<'nav'> & { size?: SidebarSize; 'aria-label': string }) {
   return (
     <SidebarContext.Provider value={{ ...STANDALONE, size }}>
-      <nav className={cn('flex flex-col', className)} {...props} />
+      <nav data-slot="section-nav" className={cn('flex flex-col', className)} {...props} />
     </SidebarContext.Provider>
   );
 }
@@ -255,7 +255,7 @@ export function SectionNav({ size = 'md', className, ...props }: React.Component
 export function SidebarNav({ className, 'aria-label': ariaLabel, ...props }: React.ComponentProps<'nav'>) {
   const { t } = useTheyaI18n();
   if (ariaLabel === undefined) ariaLabel = t.sidebar.main;
-  return <nav aria-label={ariaLabel} className={cn('flex-1 overflow-y-auto px-3 py-1', className)} {...props} />;
+  return <nav data-slot="sidebar-nav" aria-label={ariaLabel} className={cn('flex-1 overflow-y-auto px-3 py-1', className)} {...props} />;
 }
 
 export function SidebarSection({
@@ -267,7 +267,7 @@ export function SidebarSection({
 }: React.ComponentProps<'div'> & { label?: string; action?: ReactNode }) {
   const { collapsed } = useItemContext();
   return (
-    <div className={className} {...props}>
+    <div data-slot="sidebar-section" className={className} {...props}>
       {label && !collapsed && (
         <div className="flex items-center gap-1 px-2 pb-1.5 pt-4">
           {/* Uppercase section heading in the main text colour, darker than the items (issue #131). */}
@@ -387,7 +387,7 @@ export function SidebarItem({ icon, badge, badgeTone = 'neutral', actions, actio
   // absolutely positioned over the link's trailing edge, hidden until the row
   // is hovered/focused or the menu itself is open (data-[state=open]).
   return (
-    <div className="group/item relative">
+    <div data-slot="sidebar-item" className="group/item relative">
       {link}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
@@ -418,5 +418,5 @@ export function SidebarItem({ icon, badge, badgeTone = 'neutral', actions, actio
 }
 
 export function SidebarFooter({ className, ...props }: React.ComponentProps<'div'>) {
-  return <div className={cn('p-3', className)} {...props} />;
+  return <div data-slot="sidebar-footer" className={cn('p-3', className)} {...props} />;
 }

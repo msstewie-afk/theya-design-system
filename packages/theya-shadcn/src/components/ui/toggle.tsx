@@ -87,7 +87,7 @@ export interface ToggleProps
 function Toggle({ className, appearance, size, iconOnly, children, ...props }: ToggleProps) {
   const square = iconOnly ?? isIconOnlyContent(children);
   return (
-    <TogglePrimitive.Root
+    <TogglePrimitive.Root data-slot="toggle"
       data-icon-only={square ? '' : undefined}
       className={cn(toggleVariants({ appearance, size, iconOnly: square }), className)}
       {...props}

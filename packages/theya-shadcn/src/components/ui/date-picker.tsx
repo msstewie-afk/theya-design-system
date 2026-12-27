@@ -136,7 +136,7 @@ export function DatePicker({
   const showClearControl = showClear && !disabled && Boolean(selected);
 
   return (
-    <div className={cn('relative', className)}>
+    <div data-slot="date-picker" className={cn('relative', className)}>
       <Popover sheet open={open} onOpenChange={onOpenChange}>
         <PopoverTrigger asChild>
           <button

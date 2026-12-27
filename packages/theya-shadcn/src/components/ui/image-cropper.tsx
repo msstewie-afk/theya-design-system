@@ -249,7 +249,7 @@ export function ImageCropper({
   const round = shape === 'circle';
 
   return (
-    <div className={cn('flex flex-col gap-3', className)} {...props}>
+    <div data-slot="image-cropper" className={cn('flex flex-col gap-3', className)} {...props}>
       <div
         ref={containerRef}
         role="group"

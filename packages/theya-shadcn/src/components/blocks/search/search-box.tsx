@@ -158,7 +158,7 @@ export function SearchBox({
   };
 
   return (
-    <div
+    <div data-slot="search-box"
       ref={rootRef}
       role="search"
       className={cn('relative w-full max-w-xl', className)}

@@ -53,7 +53,7 @@ export function AvatarGroup({ children, max, size = 'sm', className, ...props }:
   const overflow = items.length - shown.length;
 
   return (
-    <div role="group" className={cn('flex items-center', GAP[size], className)} {...props}>
+    <div data-slot="avatar-group" role="group" className={cn('flex items-center', GAP[size], className)} {...props}>
       {shown.map((child, i) =>
         cloneElement(child, {
           key: child.key ?? i,

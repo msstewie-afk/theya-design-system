@@ -40,7 +40,7 @@ export function SearchNoResults({ query, scope, elsewhere = [], didYouMean, popu
   const indent = hideTitle ? '' : 'ps-14';
   const where = scope ? TYPE_META[scope].many.toLowerCase() : null;
   return (
-    <div className={cn('flex max-w-2xl flex-col gap-6', className)}>
+    <div data-slot="search-no-results" className={cn('flex max-w-2xl flex-col gap-6', className)}>
       <div className={cn('flex items-start gap-4', hideTitle && !didYouMean && !(scope && others.length) && 'hidden')}>
         <span aria-hidden="true" className={cn(hideTitle && 'hidden', 'grid size-10 shrink-0 place-items-center rounded-full bg-[var(--color-bg-neutral-bg-neutral-subtle)] text-[var(--color-icon-icon-subtle)] [&_svg]:size-5')}>
           <Search />
