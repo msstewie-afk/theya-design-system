@@ -11,7 +11,7 @@ const brand = process.argv[2] ?? 'ember';
 
 let n = 0;
 const id = (p) => `${p}:${++n}`;
-const cols = [], vars = [], styles = [];
+const cols = [], vars = [], styles = [], texts = [];
 const figma = {
   variables: {
     createVariableCollection(name) {
@@ -34,6 +34,10 @@ const figma = {
   },
   createEffectStyle() { const s = { id: id('S'), name: '', effects: [] }; styles.push(s); return s; },
   getLocalEffectStylesAsync: async () => [...styles],
+  createTextStyle() { const s = { id: id('T'), name: '', textCase: 'ORIGINAL', textDecoration: 'NONE', boundVariables: {}, setBoundVariable(k, v) { s.boundVariables[k] = { id: v.id }; } }; texts.push(s); return s; },
+  getLocalTextStylesAsync: async () => [...texts],
+  listAvailableFontsAsync: async () => [...new Set(vars.filter((v) => /\/Font$/.test(v.name)).map((v) => Object.values(v.valuesByMode)[0]))].flatMap((family) => ['Thin', 'ExtraLight', 'Light', 'Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold', 'Black', 'Italic'].map((style) => ({ fontName: { family, style } }))),
+  loadFontAsync: async () => {},
 };
 const run = (file) => new Function('figma', `return (async () => {\n${readFileSync(join(FIG, file), 'utf8')}\n})();`)(figma);
 const slugged = (s) => s.toLowerCase().replace(/\s+/g, '-');
@@ -59,6 +63,7 @@ expect(!drift.ok && drift.Theme.diff.join() === v.name, 'a colour changed by han
 expect((await run(`product-${brand}.js`)).Theme.updated === 1, 'and restored by the next run');
 // Names are THEIA's, letter by letter: Swap library matches nothing else.
 const names = JSON.parse(readFileSync(join(FIG, '../../scripts/figma/theia-names.json'), 'utf8'));
+expect(texts.length === Object.keys(names.textStyles).length && texts.every((s) => ['fontFamily', 'fontSize', 'lineHeight', 'letterSpacing'].every((k) => s.boundVariables[k])), "THEIA's text styles, on variables");
 expect(cols.filter((c) => names[c.name]).every((c) => vars.filter((x) => x.variableCollectionId === c.id).every((x) => names[c.name].includes(x.name))), 'size and typography names are spelled as in THEIA');
 const typo = vars.find((x) => /^Heading\//.test(x.name));
 const proper = typo.name;
