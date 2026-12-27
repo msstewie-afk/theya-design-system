@@ -291,7 +291,10 @@ export function DataGridToolbar<TData>({
       className={cn(
         // One box for both states: same padding, border, minimum height and
         // the scroll gutter on the box, so the bar never jumps a pixel.
-        'flex min-h-[calc(2px+16px+40px)] items-center overflow-x-auto px-4 py-2',
+        // The bar's checkbox sits over the rows' boxes (issue #253): from md the
+        // selector cells are px-5, so md:pl-5; below md the stacked rows pull
+        // their box in with -ms-2 (issue #112), and so does the bar.
+        'flex min-h-[calc(2px+16px+40px)] items-center overflow-x-auto px-4 py-2 md:pl-5 max-md:[&_[role=checkbox]]:-ms-2',
         active ? 'gap-2' : 'gap-3',
         !embedded && 'rounded-[var(--size-border-radius-border-radius-2xl)] border',
         active
