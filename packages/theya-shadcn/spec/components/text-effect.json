@@ -3,7 +3,7 @@
   "name": "TextEffect",
   "file": "ui/text-effect",
   "import": "import { TextEffect } from '@theya/shadcn/ui/text-effect';",
-  "status": "beta",
+  "status": "stable",
   "category": "Motion",
   "whenToUse": [
     "A hero headline or one key word on a landing page: letters rising in (`split`), a code-like reveal (`scramble`), a soft highlight (`shimmer`), rotating phrases (`typewriter`)."

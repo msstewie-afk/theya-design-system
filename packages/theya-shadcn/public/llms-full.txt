@@ -331,7 +331,7 @@ Also accepts the props of: DialogProps, HTMLAttributes, DialogContentProps, Dism
 
 `import { AnimatedIcon } from '@theya/shadcn/ui/animated-icon';`
 
-Status: beta · Category: Motion
+Status: stable · Category: Motion
 Docs: ./?path=/docs/motion-animatedicon--docs
 
 **When to use**
@@ -1118,7 +1118,7 @@ Docs: ./?path=/docs/charts-barchart--docs
 
 `import { BottomNav, BottomNavItem } from '@theya/shadcn/ui/bottom-nav';`
 
-Status: beta · Category: Navigation
+Status: stable · Category: Navigation
 Docs: ./?path=/docs/navigation-bottomnav--docs
 
 **When to use**
@@ -3439,7 +3439,7 @@ Docs: ./?path=/docs/date-time-datetimepicker--docs
 
 `import { DensityToggle } from '@theya/shadcn/ui/density-toggle';`
 
-Status: beta · Category: Actions
+Status: stable · Category: Actions
 Docs: ./?path=/docs/actions-densitytoggle--docs
 
 **When to use**
@@ -4251,7 +4251,7 @@ Also accepts the props of: HTMLAttributes.
 
 `import { Fab, FabSpeedDial } from '@theya/shadcn/ui/fab';`
 
-Status: beta · Category: Actions
+Status: stable · Category: Actions
 Docs: ./?path=/docs/actions-fab--docs
 
 **When to use**
@@ -6632,7 +6632,7 @@ Also accepts the props of: ButtonHTMLAttributes, HTMLAttributes, RadioGroupProps
 
 `import { OrbitCarousel } from '@theya/shadcn/ui/orbit-carousel';`
 
-Status: beta · Category: Motion
+Status: stable · Category: Motion
 Docs: ./?path=/docs/motion-orbitcarousel--docs
 
 **When to use**
@@ -8999,7 +8999,7 @@ Docs: ./?path=/docs/charts-sparkline--docs
 
 `import { Spinner } from '@theya/shadcn/ui/spinner';`
 
-Status: beta · Category: Status & Feedback
+Status: stable · Category: Status & Feedback
 Docs: ./?path=/docs/status-feedback-spinner--docs
 
 **When to use**
@@ -9376,7 +9376,7 @@ Also accepts the props of: ButtonHTMLAttributes, HTMLAttributes, OlHTMLAttribute
 
 `import { StickyActionBar } from '@theya/shadcn/ui/sticky-action-bar';`
 
-Status: beta · Category: Actions
+Status: stable · Category: Actions
 Docs: ./?path=/docs/actions-stickyactionbar--docs
 
 **When to use**
@@ -9441,7 +9441,7 @@ Also accepts the props of: HTMLAttributes.
 
 `import { SuccessCheck } from '@theya/shadcn/ui/success-check';`
 
-Status: beta · Category: Status & Feedback
+Status: stable · Category: Status & Feedback
 Docs: ./?path=/docs/status-feedback-successcheck--docs
 
 **When to use**
@@ -9492,7 +9492,7 @@ Also accepts the props of: HTMLAttributes, SVGAttributes, ButtonHTMLAttributes.
 
 `import { SurfaceEffect } from '@theya/shadcn/ui/surface-effect';`
 
-Status: beta · Category: Motion
+Status: stable · Category: Motion
 Docs: ./?path=/docs/motion-surfaceeffect--docs
 
 **When to use**
@@ -10093,7 +10093,7 @@ Also accepts the props of: HTMLAttributes.
 
 `import { TextEffect } from '@theya/shadcn/ui/text-effect';`
 
-Status: beta · Category: Motion
+Status: stable · Category: Motion
 Docs: ./?path=/docs/motion-texteffect--docs
 
 **When to use**
@@ -11028,7 +11028,7 @@ Also accepts the props of: HTMLAttributes.
 
 `import { TruncatedText } from '@theya/shadcn/ui/truncated-text';`
 
-Status: beta · Category: Labels
+Status: stable · Category: Labels
 Docs: ./?path=/docs/labels-truncatedtext--docs
 
 **When to use**

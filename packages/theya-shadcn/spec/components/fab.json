@@ -3,7 +3,7 @@
   "name": "Fab",
   "file": "ui/fab",
   "import": "import { Fab, FabSpeedDial } from '@theya/shadcn/ui/fab';",
-  "status": "beta",
+  "status": "stable",
   "category": "Actions",
   "whenToUse": [
     "The one main action of a screen that must stay reachable while scrolling, mostly on mobile: “New message”, “Add gallery”.",

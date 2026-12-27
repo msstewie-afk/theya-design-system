@@ -5,7 +5,7 @@ const Tile = ({ children }: { children: React.ReactNode }) => (
 );
 
 export const orbitCarouselGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: ['A showcase on a landing page: case studies, product shots, a few campaign cards.'],
   whenNotToUse: [
     { text: 'Content people browse or compare in the product', instead: 'Carousel' },

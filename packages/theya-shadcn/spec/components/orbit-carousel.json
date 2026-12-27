@@ -3,7 +3,7 @@
   "name": "OrbitCarousel",
   "file": "ui/orbit-carousel",
   "import": "import { OrbitCarousel } from '@theya/shadcn/ui/orbit-carousel';",
-  "status": "beta",
+  "status": "stable",
   "category": "Motion",
   "whenToUse": [
     "A showcase on a landing page: case studies, product shots, a few campaign cards."

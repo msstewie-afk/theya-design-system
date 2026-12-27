@@ -3,7 +3,7 @@ import { C, type ComponentGuidelines } from '../../docs/guidelines';
 import { Fab } from './fab';
 
 export const fabGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: ['The one main action of a screen that must stay reachable while scrolling, mostly on mobile: “New message”, “Add gallery”.', <>Extended (with <C>label</C>) when the icon alone isn’t obvious.</>],
   whenNotToUse: [
     { text: 'Secondary or destructive actions' },

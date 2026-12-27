@@ -3,7 +3,7 @@
   "name": "SurfaceEffect",
   "file": "ui/surface-effect",
   "import": "import { SurfaceEffect } from '@theya/shadcn/ui/surface-effect';",
-  "status": "beta",
+  "status": "stable",
   "category": "Motion",
   "whenToUse": [
     "Feature and pricing cards on a landing page: a glow under the pointer (`spotlight`), a light running round the border of the plan you recommend (`beam`), a gentle `tilt`, `shine` or `lift` on hover.",

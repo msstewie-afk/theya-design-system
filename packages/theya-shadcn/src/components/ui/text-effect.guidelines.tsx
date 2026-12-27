@@ -2,7 +2,7 @@ import { C, type ComponentGuidelines } from '../../docs/guidelines';
 import { TextEffect } from './text-effect';
 
 export const textEffectGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: [
     <>A hero headline or one key word on a landing page: letters rising in (<C>split</C>), a code-like reveal (<C>scramble</C>), a soft highlight (<C>shimmer</C>), rotating phrases (<C>typewriter</C>).</>,
   ],

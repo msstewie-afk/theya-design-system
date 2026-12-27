@@ -4,7 +4,7 @@ import { TruncatedText } from './truncated-text';
 const ROW = 'flex w-56 flex-col gap-0.5 rounded-[var(--size-border-radius-border-radius-md)] border border-solid border-[var(--color-border-border-subtle)] px-3 py-2 font-body text-body-m';
 
 export const truncatedTextGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: [
     'Long user data on one line where wrapping would break the layout: file names, portal addresses, list-row descriptions, a chosen value in a trigger.',
     'Your own cells and rows in a table or list that truncate.',
