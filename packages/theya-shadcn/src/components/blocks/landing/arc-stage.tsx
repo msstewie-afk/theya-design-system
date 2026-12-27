@@ -13,7 +13,7 @@ export interface ArcStageProps extends Omit<ComponentProps<'div'>, 'children'> {
   defaultIndex?: number;
   onIndexChange?: (index: number) => void;
   /**
-   * Move to the next item every so many ms (PlateCovery: 7000). 0 = only
+   * Move to the next item every so many ms (for example 7000). 0 = only
    * when `index` changes. Stops while `paused`, while the tab is hidden,
    * and with reduced motion.
    */

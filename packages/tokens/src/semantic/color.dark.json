@@ -141,7 +141,7 @@
       },
       "text-on-media": {
         "value": "{color.white}",
-        "comment": "Text over a photo or video (on its own scrim): the same in light and dark, because media stays dark in both. Unlike text-on-dark it is not used on status fills, so a theme can tint it (ash: cream). Maria, 02.12.2026 (FUME T2.6)."
+        "comment": "Text over a photo or video (on its own scrim): the same in light and dark, because media stays dark in both. Unlike text-on-dark it is not used on status fills, so a theme can tint it (ash: cream). Maria, 02.12.2026."
       },
       "text-subtle-on-media": {
         "value": "{color.slate.slate-100}",

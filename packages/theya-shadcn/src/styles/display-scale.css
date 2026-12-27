@@ -37,7 +37,7 @@
     container-display-narrow / -wide   720 / 1440 px
 
   The values live in @theya/tokens (src/display/display.json →
-  build/css/display.css, --display-*; moved 2026-12-01 for FUME T2.6), so an
+  build/css/display.css, --display-*; moved 2026-12-01), so an
   app on tokens alone gets the same scale. This file maps them onto the
   Tailwind --text-* utilities. Figma carries them in the "8. Breakpoint"
   collection, modes 360 / 768 / 1440. Change both together.

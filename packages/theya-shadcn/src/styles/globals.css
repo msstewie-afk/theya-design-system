@@ -69,7 +69,7 @@
 /* MapView: MapLibre's stylesheet plus token overrides, see the file header. */
 @import './map.css';
 
-/* Layout grid (FUME T4): .layout-grid and its items, opt-in. See the file header. */
+/* Layout grid: .layout-grid and its items, opt-in. See the file header. */
 @import './layout-grid.css';
 
 /* Gradient canvas (gr-01): data-canvas="gradient", glass, buttons on it.
@@ -255,7 +255,7 @@
   --transition-duration-moderate: var(--motion-duration-moderate); /* 200ms */
   --transition-duration-slow: var(--motion-duration-slow); /* 300ms */
   --transition-duration-slower: var(--motion-duration-slower); /* 450ms: landing reveals (Motion presets) */
-  /* Landing only, never for UI feedback (PlateCovery hero, 23.11): */
+  /* Landing only, never for UI feedback (23.11): */
   --transition-duration-journey: var(--motion-duration-journey); /* 1600ms: an object travelling a long path (a plate along an arc) */
   --transition-duration-ambient: var(--motion-duration-ambient); /* 16s: one loop of a ground that breathes (AmbientBlobs) */
   /* Easing: names for the four curves already used across components (2026-09-27).
