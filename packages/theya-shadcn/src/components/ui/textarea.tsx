@@ -213,7 +213,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
   // value. Found by the Preferences password test, 2026-10-01.
   if (!label) {
     return (
-      <div className={messageEl ? 'flex flex-col gap-1 w-full' : 'contents'}>
+      <div data-slot="text-area" className={messageEl ? 'flex flex-col gap-1 w-full' : 'contents'}>
         {field}
         {messageEl}
       </div>
@@ -224,7 +224,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
   // field on a phone.
   if (labelPosition === 'left') {
     return (
-      <div className="flex flex-col items-start gap-1 sm:flex-row sm:gap-0">
+      <div data-slot="text-area" className="flex flex-col items-start gap-1 sm:flex-row sm:gap-0">
         {labelEl}
         <div className="flex w-full flex-col gap-1 flex-1 min-w-0">
           {field}
@@ -235,7 +235,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
   }
 
   return (
-    <div className="flex flex-col items-start gap-1 w-full">
+    <div data-slot="text-area" className="flex flex-col items-start gap-1 w-full">
       {labelEl}
       <div className="flex flex-col gap-1 w-full">
         {field}

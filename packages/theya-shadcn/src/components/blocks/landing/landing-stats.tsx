@@ -149,7 +149,12 @@ export function BeforeAfter({ rows, beforeLabel, afterLabel, taskLabel, caption,
   const cell = 'border-0 border-t border-solid border-[var(--color-border-border-subtler)] px-3 py-4 align-baseline sm:px-6 sm:py-5';
   const after = 'bg-[var(--color-bg-primary-bg-primary-subtle)]';
   return (
-    <div className="w-full overflow-x-auto rounded-[var(--size-border-radius-border-radius-4xl)] border border-solid border-[var(--color-border-border-subtle)]">
+    // The box scrolls sideways when the table is wider than a phone (320px), so
+    // it is a tab stop, like Table's own container (WCAG 2.1.1).
+    <div
+      tabIndex={0}
+      className="w-full overflow-x-auto rounded-[var(--size-border-radius-border-radius-4xl)] border border-solid border-[var(--color-border-border-subtle)] outline-none focus-visible:focus-ring"
+    >
       <table data-slot="before-after" className={cn('w-full border-collapse text-start', className)} {...props}>
         {caption && <caption className="sr-only">{caption}</caption>}
         <thead>

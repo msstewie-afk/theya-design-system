@@ -86,7 +86,7 @@ export function StatusTracker({
     state === 'done' ? 'Everything is done' : state === 'failed' ? `Stopped at “${step.label}”` : `${step.label} — step ${current + 1} of ${steps.length}`;
 
   return (
-    <div className={cn('@container flex w-full flex-col gap-6', className)}>
+    <div data-slot="status-tracker" className={cn('@container flex w-full flex-col gap-6', className)}>
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 flex-col gap-1">
           <h1 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{title}</h1>

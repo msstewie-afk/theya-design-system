@@ -88,7 +88,7 @@ export function Command({ className, label, shouldFilter = true, loading = false
 
   return (
     <CommandContext.Provider value={{ search, setSearch, matches, loading, label, listRef, activeValue, setActiveValue, listId, itemCount, statusNode }}>
-      <div className={cn('flex h-full w-full flex-col overflow-hidden rounded-[var(--size-border-radius-border-radius-xl)] bg-[var(--color-bg-surface-bg-surface-overlay)] text-[var(--color-text-text)]', className)} {...props}>
+      <div data-slot="command" className={cn('flex h-full w-full flex-col overflow-hidden rounded-[var(--size-border-radius-border-radius-xl)] bg-[var(--color-bg-surface-bg-surface-overlay)] text-[var(--color-text-text)]', className)} {...props}>
         {children}
         <div ref={setStatusNode} role="status" aria-live="polite" className="sr-only" />
       </div>
@@ -177,7 +177,7 @@ export function CommandInput({ className, value, onValueChange, ...props }: Comm
   return (
     // ps-5 + gap-3: the search icon sits at 20 from the edge and the text starts at 48,
     // in line with item icons (8 group + 12 item) and labels (Мария 15.12.2026).
-    <div className="flex h-12 items-center gap-3 border-b border-solid border-[var(--color-border-border-subtler)] ps-5 pe-4">
+    <div data-slot="command-input" className="flex h-12 items-center gap-3 border-b border-solid border-[var(--color-border-border-subtler)] ps-5 pe-4">
       <Search width={16} height={16} className="shrink-0 text-[var(--color-icon-icon-subtle)]" aria-hidden="true" />
       <input
         // "search" in name keeps iCloud Passwords from offering credentials
@@ -274,7 +274,7 @@ export function CommandEmpty({ className, children, ...props }: React.ComponentP
     <>
       {/* Visual only: the same text goes to Command's status region below,
           outside the listbox (a status inside it would be an invalid child). */}
-      <div aria-hidden="true" className={cn('py-8 text-center font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props}>
+      <div data-slot="command-empty" aria-hidden="true" className={cn('py-8 text-center font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props}>
         {children}
       </div>
       {statusNode && settled && createPortal(children, statusNode)}
@@ -287,7 +287,7 @@ export function CommandLoading({ className, children, ...props }: React.Componen
   const { loading } = useCommandContext('CommandLoading');
   if (!loading) return null;
   return (
-    <div role="status" aria-live="polite" className={cn('flex items-center justify-center gap-2 py-8 font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props}>
+    <div data-slot="command-loading" role="status" aria-live="polite" className={cn('flex items-center justify-center gap-2 py-8 font-body text-body-s text-[var(--color-text-text-subtler)]', className)} {...props}>
       {children ?? (
         <>
           <Spinner className="size-3.5 text-[var(--color-icon-icon-primary)]" />
@@ -310,7 +310,7 @@ export function CommandGroup({ className, heading, children, ...props }: Command
   // valid ARIA shape and lets screen readers announce the section.
   const headingId = useId();
   return (
-    <div
+    <div data-slot="command-group"
       role="group"
       aria-labelledby={heading != null ? headingId : undefined}
       // p-2 and a 2px gap between items; the heading sits 12 below the group top and 8 above
@@ -326,7 +326,7 @@ export function CommandGroup({ className, heading, children, ...props }: Command
 
 export function CommandSeparator({ className, ...props }: React.ComponentProps<'div'>) {
   // Decorative, and role="separator" isn't an allowed child of a listbox.
-  return <div aria-hidden="true" className={cn('-mx-1 my-1 h-px bg-[var(--color-border-border-subtler)]', className)} {...props} />;
+  return <div data-slot="command-separator" aria-hidden="true" className={cn('-mx-1 my-1 h-px bg-[var(--color-border-border-subtler)]', className)} {...props} />;
 }
 
 export interface CommandItemProps extends Omit<React.ComponentProps<'div'>, 'value' | 'onClick' | 'onSelect'> {
@@ -359,7 +359,7 @@ export function CommandItem({ className, value, keywords, onSelect, disabled, ic
   const isHighlighted = ctx.activeValue === itemValue;
 
   return (
-    <div
+    <div data-slot="command-item"
       role="option"
       id={commandItemId(ctx.listId, itemValue)}
       aria-selected={isHighlighted}
@@ -400,14 +400,14 @@ export function CommandItem({ className, value, keywords, onSelect, disabled, ic
 }
 
 export function CommandShortcut({ className, ...props }: React.ComponentProps<'span'>) {
-  return <span className={cn('ms-auto font-mono text-[0.6875rem] tracking-widest text-[var(--color-text-text-subtler)]', className)} {...props} />;
+  return <span data-slot="command-shortcut" className={cn('ms-auto font-mono text-[0.6875rem] tracking-widest text-[var(--color-text-text-subtler)]', className)} {...props} />;
 }
 
 /** Keyboard-hint footer — ↑/↓ Navigate, ↵ Select, Esc Close by default. Pass `children` to customize (e.g. add ⌘↵ "Open in new tab" for a link-like palette). */
 export function CommandFooter({ className, children, ...props }: React.ComponentProps<'div'>) {
   const { t } = useTheyaI18n();
   return (
-    <div
+    <div data-slot="command-footer"
       className={cn(
         'flex items-center gap-3 border-t border-solid border-[var(--color-border-border-subtler)]',
         'px-4 py-2 font-body text-body-xs text-[var(--color-text-text-subtler)]',

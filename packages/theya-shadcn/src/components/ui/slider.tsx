@@ -83,7 +83,7 @@ function Slider({
   };
 
   return (
-    <SliderPrimitive.Root
+    <SliderPrimitive.Root data-slot="slider"
       value={values}
       onValueChange={(v) => change(v, false)}
       onValueCommit={onValueCommit}

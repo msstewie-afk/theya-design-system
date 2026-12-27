@@ -94,7 +94,7 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
   };
 
   return (
-    <div className={cn('flex min-h-full w-full flex-col bg-[var(--color-bg-surface-bg-surface-base)]', className)}>
+    <div data-slot="checkout" className={cn('flex min-h-full w-full flex-col bg-[var(--color-bg-surface-bg-surface-base)]', className)}>
       {/* Enclosed: brand + reassurance + one way out, no app navigation. */}
       <header className="flex items-center justify-between gap-4 border-b border-solid border-[var(--color-border-border-subtle)] px-6 py-4">
         {/* Reassurance under the brand, not squeezed between it and the way out. */}
