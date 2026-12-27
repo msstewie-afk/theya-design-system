@@ -75,8 +75,10 @@ function installHelpers() {
   // so the finding can be tied to a design-system component. Off for stories.
   const inSlot = (el) => {
     if (!window.__a11yAutoSlots || !el || !el.closest) return '';
-    const s = el.closest('[data-slot]');
-    return s ? ` ⟨${s.getAttribute('data-slot')}⟩` : ' ⟨product⟩';
+    // A wrapper component whose root is another component's root names itself
+    // with data-component; it wins over the inner data-slot on the same element.
+    const s = el.closest('[data-component], [data-slot]');
+    return s ? ` ⟨${s.getAttribute('data-component') || s.getAttribute('data-slot')}⟩` : ' ⟨product⟩';
   };
   const describe = (el) => {
     const n = name(el).slice(0, 40);

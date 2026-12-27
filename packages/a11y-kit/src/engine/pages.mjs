@@ -24,6 +24,8 @@
  *   2.1.1 / 2.1.2, 1.4.12, 1.4.4, 1.4.10.
  * A finding on an element inside a `data-slot` is attributed to that
  * component ("design system"); one outside any slot belongs to the product.
+ * A wrapper whose root is another component's root (CopyButton on Button)
+ * names itself with `data-component`, which wins over the inner `data-slot`.
  * The browser checks mark each element they name with ⟨slot⟩ or ⟨product⟩
  * (window.__a11yAutoSlots); a 2.4.11 line names both the focused element
  * and what covers it, and is attributed to every slot it names.
@@ -46,7 +48,7 @@ const arg = (name) => {
 const has = (name) => process.argv.includes(name);
 const list = (v) => (v ? String(v).split(',').map((s) => s.trim()).filter(Boolean) : null);
 
-/** data-slot value → component file names, read from the design system's source. */
+/** data-slot / data-component value → component file names, read from the design system's source. */
 function slotMap(dir) {
   const map = new Map();
   if (!dir || !fs.existsSync(dir)) return map;
@@ -57,8 +59,8 @@ function slotMap(dir) {
       else if (/\.tsx$/.test(e.name) && !/\.(stories|guidelines|test)\.tsx$/.test(e.name)) {
         const src = fs.readFileSync(f, 'utf8');
         const comp = e.name.replace(/\.tsx$/, '').replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase());
-        // JSX (data-slot="x", data-slot={'x'}) and props objects ('data-slot': 'x').
-        for (const m of src.matchAll(/data-slot(?:=["'{`]+|["']?\s*:\s*["'`])([a-z0-9-]+)["'`}]/g)) {
+        // JSX (data-slot="x", data-slot={'x'}) and props objects ('data-slot': 'x'); same for data-component.
+        for (const m of src.matchAll(/data-(?:slot|component)(?:=["'{`]+|["']?\s*:\s*["'`])([a-z0-9-]+)["'`}]/g)) {
           if (!map.has(m[1])) map.set(m[1], new Set());
           map.get(m[1]).add(comp);
         }
@@ -85,8 +87,8 @@ async function axePage(page, axePath, ignore) {
       const sc = v.tags.filter((t) => /^wcag\d{3,4}$/.test(t)).map((t) => t.slice(4).split('').join('.').replace(/^(\d)\.(\d)\.(\d)\.(\d)$/, '$1.$2.$3$4'));
       for (const n of v.nodes) {
         const el = document.querySelector(n.target[n.target.length - 1]);
-        const slotEl = el && el.closest('[data-slot]');
-        out.push({ rule: v.id, impact: v.impact, sc, target: n.target.join(' '), slot: slotEl ? slotEl.getAttribute('data-slot') : null, summary: (n.failureSummary || '').split('\n').slice(1, 2).join('').trim() });
+        const slotEl = el && el.closest('[data-component], [data-slot]');
+        out.push({ rule: v.id, impact: v.impact, sc, target: n.target.join(' '), slot: slotEl ? slotEl.getAttribute('data-component') || slotEl.getAttribute('data-slot') : null, summary: (n.failureSummary || '').split('\n').slice(1, 2).join('').trim() });
       }
     }
     return out;
