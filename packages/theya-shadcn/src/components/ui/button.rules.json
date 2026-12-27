@@ -1,0 +1,39 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "Button",
+  "import": "@theya/shadcn",
+  "role": "do something: submit, open, delete, start",
+  "useWhen": [
+    "An action that changes something or opens a dialog/menu"
+  ],
+  "avoidWhen": [
+    {
+      "when": "Going to another page or URL",
+      "instead": "Link (or Button asChild around a router link when it must look like a button)",
+      "rule": "link-not-button"
+    }
+  ],
+  "combinesWith": [
+    "ButtonGroup",
+    "Dialog footer",
+    "PageHeader actions"
+  ],
+  "replaces": [
+    "a styled <div onClick>"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "oneOf": [
+          "visible text",
+          "aria-label (icon-only)"
+        ],
+        "why": "WCAG 4.1.2"
+      }
+    ]
+  },
+  "rules": [
+    "link-not-button",
+    "no-custom-control"
+  ]
+}

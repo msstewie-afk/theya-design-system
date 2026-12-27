@@ -1,0 +1,54 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "Select",
+  "import": "@theya/shadcn",
+  "role": "choose one value from a list too long to show at once",
+  "useWhen": [
+    "One choice from 6 or more options",
+    "Options whose labels are short and known in advance"
+  ],
+  "avoidWhen": [
+    {
+      "when": "5 or fewer options that fit on screen",
+      "instead": "RadioGroup",
+      "rule": "select-short-list"
+    },
+    {
+      "when": "A long list people search (countries, time zones)",
+      "instead": "Combobox"
+    },
+    {
+      "when": "Several values",
+      "instead": "Combobox multiple or a CheckboxGroup"
+    }
+  ],
+  "combinesWith": [
+    "Field",
+    "Label",
+    "FieldDescription",
+    "FieldError"
+  ],
+  "replaces": [
+    "a native <select>"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "oneOf": [
+          "a Label/Field around it",
+          "aria-label on SelectTrigger"
+        ],
+        "why": "WCAG 1.3.1, 4.1.2: the field needs a name"
+      }
+    ]
+  },
+  "layout": {
+    "width": "widthSize=\"fit\" with fitOptions: as wide as the longest option, not the form column",
+    "rule": "field-width-fit"
+  },
+  "rules": [
+    "select-short-list",
+    "field-width-fit",
+    "no-custom-control"
+  ]
+}

@@ -14,7 +14,10 @@
     "LANDING.md",
     "LANDING.ru.md",
     "public/llms.txt",
-    "public/llms-full.txt"
+    "public/llms-full.txt",
+    "rules",
+    "scripts/check-product-ui.mjs",
+    "src/components/ui/*.rules.json"
   ],
   "exports": {
     "./ui/*": "./src/components/ui/*.tsx",
@@ -76,7 +79,9 @@
     "a11y:voiceover:dry": "node a11y/voiceover/dry-run.mjs",
     "api:check": "node scripts/build-spec.mjs --check && node scripts/build-api.mjs --check && node scripts/build-a11y.mjs --check && node scripts/build-a11y-coverage.mjs --check && node ../a11y-kit/bin/a11y-kit.mjs registry --check && node scripts/check-client.mjs && node scripts/check-rtl.mjs && node scripts/check-css-vars.mjs && node scripts/check-raw-values.mjs",
     "figma:docs": "node scripts/figma-docs.mjs",
-    "figma:visual": "node scripts/figma-visual-diff.mjs"
+    "figma:visual": "node scripts/figma-visual-diff.mjs",
+    "check:product-ui": "node scripts/check-product-ui.mjs",
+    "test:product-ui": "node --test scripts/check-product-ui.test.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",
@@ -183,5 +188,8 @@
     "react": "^18.3.0 || ^19.0.0",
     "react-dom": "^18.3.0 || ^19.0.0",
     "tailwindcss": "^4.0.0"
+  },
+  "bin": {
+    "theya-check-ui": "scripts/check-product-ui.mjs"
   }
 }

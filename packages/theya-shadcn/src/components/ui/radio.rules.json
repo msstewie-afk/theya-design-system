@@ -1,0 +1,50 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "RadioGroup",
+  "parts": [
+    "Radio"
+  ],
+  "import": "@theya/shadcn",
+  "role": "choose exactly one of a few options, all visible",
+  "useWhen": [
+    "One choice from 2–5 options",
+    "Options people should compare side by side"
+  ],
+  "avoidWhen": [
+    {
+      "when": "6 or more options",
+      "instead": "Select or Combobox"
+    },
+    {
+      "when": "An on/off setting",
+      "instead": "Checkbox (applied on Save) or Switch (applies at once)"
+    }
+  ],
+  "combinesWith": [
+    "Fieldset with a legend",
+    "Radio with label and description"
+  ],
+  "replaces": [
+    "Select with a short list",
+    "<input type=\"radio\">"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "oneOf": [
+          "Fieldset legend",
+          "aria-label / aria-labelledby on RadioGroup"
+        ],
+        "why": "WCAG 1.3.1: the group needs a name"
+      },
+      {
+        "prop": "label",
+        "on": "Radio",
+        "why": "each option is named"
+      }
+    ]
+  },
+  "rules": [
+    "no-custom-control"
+  ]
+}

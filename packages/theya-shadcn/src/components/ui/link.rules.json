@@ -1,0 +1,30 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "Link",
+  "import": "@theya/shadcn",
+  "role": "go somewhere: another page, a section, a URL",
+  "useWhen": [
+    "Navigation inside text or lists"
+  ],
+  "avoidWhen": [
+    {
+      "when": "An action (save, delete, open a dialog)",
+      "instead": "Button"
+    }
+  ],
+  "replaces": [
+    "a Button styled as a link that navigates",
+    "a bare <a> with hand-made link styles"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "prop": "href",
+        "why": "a link without href is not a link (WCAG 4.1.2)"
+      }
+    ]
+  },
+  "rules": [
+    "link-not-button"
+  ]
+}

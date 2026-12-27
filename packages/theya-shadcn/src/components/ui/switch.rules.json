@@ -1,0 +1,43 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "Switch",
+  "import": "@theya/shadcn",
+  "role": "turn a setting on or off with immediate effect",
+  "useWhen": [
+    "A setting that applies the moment it is flipped (notifications on, dark mode)"
+  ],
+  "avoidWhen": [
+    {
+      "when": "An option inside a form applied on Save / Submit",
+      "instead": "Checkbox",
+      "rule": "switch-in-saved-form"
+    },
+    {
+      "when": "Choosing between two named options",
+      "instead": "RadioGroup or ToggleGroup"
+    }
+  ],
+  "combinesWith": [
+    "a settings list row with a label and description"
+  ],
+  "replaces": [
+    "<button role=\"switch\">"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "oneOf": [
+          "label prop",
+          "aria-label",
+          "a Label with htmlFor"
+        ],
+        "why": "WCAG 4.1.2"
+      }
+    ]
+  },
+  "rules": [
+    "switch-in-saved-form",
+    "no-custom-control",
+    "control-needs-name"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "$schema": "../../../rules/component-rules.schema.json",
+  "component": "TextField",
+  "import": "@theya/shadcn",
+  "role": "type a short single-line value",
+  "useWhen": [
+    "Names, emails, numbers, search"
+  ],
+  "avoidWhen": [
+    {
+      "when": "Long free text",
+      "instead": "Textarea"
+    },
+    {
+      "when": "A value from a known list",
+      "instead": "Select, Combobox or RadioGroup"
+    }
+  ],
+  "combinesWith": [
+    "Field",
+    "Label",
+    "FieldDescription",
+    "FieldError"
+  ],
+  "replaces": [
+    "<input> with hand-made field styles"
+  ],
+  "a11y": {
+    "required": [
+      {
+        "oneOf": [
+          "label prop / Field label",
+          "aria-label"
+        ],
+        "why": "WCAG 1.3.1, 4.1.2"
+      }
+    ]
+  },
+  "layout": {
+    "width": "fixed-length values get their length (year, postcode); names share one generous width; long text can be wide",
+    "rule": "field-width-fit"
+  },
+  "rules": [
+    "no-custom-control"
+  ]
+}
