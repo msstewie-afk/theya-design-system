@@ -28,7 +28,7 @@
 | 1.4.13 Content on Hover or Focus | AA | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states + a11y-states (всплывающее по наведению и фокусу) или ручная проверка | a11y-states | автоматически | 34 (13) | 0 | 0 | 0 | 133 (55) |
 | 2.1.1 Keyboard | A | axe-core (test-runner, светлая и тёмная) + play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto, a11y-states | автоматически | 118 (59) | 0 | 0 | 0 | 48 (9) |
 | 2.1.2 No Keyboard Trap | A | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto | автоматически | 119 (59) | 0 | 0 | 0 | 48 (9) |
-| 2.1.4 Character Key Shortcuts | A | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 1 (1) | 0 | 0 | 0 | 166 (67) |
+| 2.1.4 Character Key Shortcuts | A | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 3 (1) | 0 | 0 | 0 | 164 (67) |
 | 2.2.1 Timing Adjustable | A | ручная проверка | a11y-code | вручную | 8 (8) | 0 | 0 | 0 | 159 (60) |
 | 2.2.2 Pause, Stop, Hide | A | чтение кода (защита motion-safe) + ручная проверка | a11y-code | частично | 14 (4) | 0 | 0 | 0 | 152 (64) |
 | 2.3.1 Three Flashes or Below Threshold | A | продукт с опорой на библиотеку (раскладки, ориентация) | — | — | — | — | — | — | — |
