@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { resetFocus } from '../../../test/keyboard';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { Book, Copy, Folder, Import, Lock, Search, Group, Sparks } from 'iconoir-react';
-import { Avatar, AvatarFallback } from '../../ui/avatar';
+import { Avatar, AvatarImage } from '../../ui/avatar';
 import { CountUp } from '../../ui/count-up';
 import { BookmarksPreview, DemoFeatureVisual } from './demo-data';
 import { BentoGrid, BentoItem, FeatureCard, LandingCard, LinkCard, MediaCard, QuoteCard, StatCard, StoryCard, type LandingCardHover, type LandingCardSurface } from './landing-cards';
@@ -34,9 +34,10 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
-const initials = (s: string) => (
+/* People are shown by a photo, never by initials (Maria). */
+const face = (n: string) => (
   <Avatar size="md" outline="none">
-    <AvatarFallback>{s}</AvatarFallback>
+    <AvatarImage src={`asset-examples/photos/team-${n}-face.webp`} alt="" />
   </Avatar>
 );
 
@@ -167,9 +168,9 @@ export const Quotes: Story = {
   render: () => (
     <Section title="What readers say">
       <div className="grid gap-4 lg:grid-cols-3 lg:gap-6">
-        <QuoteCard quote="I used to have 200 tabs open “to read later”. Now I have zero and I actually read." name="Mira Novak" title="Product designer" avatar={initials('MN')} />
-        <QuoteCard serif surface="sunken" quote="The search finds things I only half remember. That alone is worth it." name="Daniel Ross" title="PhD student" avatar={initials('DR')} />
-        <QuoteCard surface="inverse" quote="We moved the whole team over in a day. Shared folders replaced a wiki page nobody updated." name="Yuki Sato" title="Engineering manager, Quartz" avatar={initials('YS')} />
+        <QuoteCard quote="I used to have 200 tabs open “to read later”. Now I have zero and I actually read." name="Mira Novak" title="Product designer" avatar={face('05')} />
+        <QuoteCard serif surface="sunken" quote="The search finds things I only half remember. That alone is worth it." name="Daniel Ross" title="PhD student" avatar={face('08')} />
+        <QuoteCard surface="inverse" quote="We moved the whole team over in a day. Shared folders replaced a wiki page nobody updated." name="Yuki Sato" title="Engineering manager, Quartz" avatar={face('01')} />
       </div>
     </Section>
   ),
