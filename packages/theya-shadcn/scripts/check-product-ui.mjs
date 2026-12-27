@@ -49,7 +49,7 @@ const walk = (p) => {
 };
 targets.forEach((t) => walk(resolve(t)));
 
-const SHORT_LIST = 5; // options up to this count: radios
+const SHORT_LIST = 4; // up to 4 options: radios; 5 and more may stay a dropdown (Мария, 27.12)
 const FIT_LIST = 15; // options up to this count with short labels: width follows content
 const NAVIGATES = /\b(navigate|router\.(push|replace)|history\.push|location\.(href|assign|replace)|window\.open)\b/;
 const RAW_CONTROLS = {

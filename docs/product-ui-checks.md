@@ -24,7 +24,7 @@ An agent picking a control reads the candidates' `useWhen` / `avoidWhen` before 
 
 | Rule | Catches | Instead |
 |---|---|---|
-| `select-short-list` | Select or Combobox with 2–5 static options (toolbar sort / filter / view pickers excepted) | RadioGroup |
+| `select-short-list` | Select or Combobox with 2–4 static options (5 and more may stay a dropdown) (toolbar sort / filter / view pickers excepted) | RadioGroup |
 | `switch-in-saved-form` | Switch inside a `<form>` | Checkbox |
 | `link-not-button` | Button whose onClick navigates (`navigate`, `router.push`, `location`, `window.open`) | Link, or Button asChild around the router link |
 | `no-custom-control` | `<input type=checkbox/radio/range>`, `<select>`, `role="switch/checkbox/combobox/…"` on plain elements, a clickable `<div>` | the Theya component |
@@ -52,7 +52,7 @@ Add one line to a product's gate (Lumendesk `docs/directives`, PlateCovery, the 
 
 screen-check can add the JSON findings to its report as a "Composition" section next to the a11y and layout findings.
 
-On Theya's own blocks (149 files) the first run found 1 real case: CancellationFlow asks "Why are you cancelling?" with a 5-option Select, which reads better as radios. Its SearchBox listbox is the component itself, not a product screen.
+On Theya's own blocks (149 files) the only finding is SearchBox's own listbox, which is the component itself, not a product screen. (CancellationFlow's 5-option reason Select stays: from 5 options a dropdown is fine, Maria 27.12.)
 
 ## Notes for a Theya post
 

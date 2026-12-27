@@ -7,12 +7,12 @@
   "import": "@theya/shadcn",
   "role": "choose exactly one of a few options, all visible",
   "useWhen": [
-    "One choice from 2–5 options",
+    "One choice from 2–4 options",
     "Options people should compare side by side"
   ],
   "avoidWhen": [
     {
-      "when": "6 or more options",
+      "when": "5 or more options",
       "instead": "Select or Combobox"
     },
     {

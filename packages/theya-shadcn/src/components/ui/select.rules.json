@@ -4,12 +4,12 @@
   "import": "@theya/shadcn",
   "role": "choose one value from a list too long to show at once",
   "useWhen": [
-    "One choice from 6 or more options",
+    "One choice from 5 or more options",
     "Options whose labels are short and known in advance"
   ],
   "avoidWhen": [
     {
-      "when": "5 or fewer options that fit on screen",
+      "when": "4 or fewer options",
       "instead": "RadioGroup",
       "rule": "select-short-list"
     },
