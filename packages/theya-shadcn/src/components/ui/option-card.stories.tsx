@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
-import { Building, Droplet, Egg, Fish, Flask, GlassHalf, Home, MediaImage, MediaImageList, Prohibition, Shop } from 'iconoir-react';
+import { Building, Clock, Egg, Fish, GlassHalf, Leaf, Home, MediaImage, MediaImageList, Prohibition, Shop } from 'iconoir-react';
 import { OptionCardGroup, OptionCard } from './option-card';
 import type { OptionCardGroupSingleProps } from './option-card';
 import { optionCardGuidelines } from './option-card.guidelines';
@@ -117,22 +117,22 @@ export const Disabled: Story = {
   ),
 };
 
-/** The PlateCovery onboarding question, as a multiple choice. */
-function HealthConditions({ onChange }: { onChange?: (value: string[]) => void }) {
+/** Mealwise (a dinner planner) onboarding question, as a multiple choice. */
+function DinnerPreferences({ onChange }: { onChange?: (value: string[]) => void }) {
   return (
     <div className="flex w-full max-w-md flex-col gap-3">
       {/* The group itself is named by this line; a fieldset around it would
           name the same thing twice. */}
-      <p id="conditions-label" className="m-0 font-body text-body-m font-medium text-[var(--color-text-text)]">
-        Anything we should take into account?
+      <p id="preferences-label" className="m-0 font-body text-body-m font-medium text-[var(--color-text-text)]">
+        How do you like your dinners?
       </p>
-      <OptionCardGroup type="multiple" aria-labelledby="conditions-label" onValueChange={onChange}>
-        <OptionCard value="diabetes" title="Diabetes or prediabetes" description="We'll show carbs per serving." icon={<Droplet />} />
-        <OptionCard value="ckd" title="Kidney disease (CKD)" description="We'll flag potassium and phosphorus." icon={<Flask />} />
-        <OptionCard value="lactose" title="Lactose intolerance" description="We'll offer lactose-free swaps." icon={<GlassHalf />} />
-        <OptionCard value="more-protein" title="More protein" description="Doctor's advice. We'll show protein per serving." icon={<Egg />} excludes={['less-protein']} />
-        <OptionCard value="less-protein" title="Less protein" description="Doctor's advice. We'll keep portions modest." icon={<Fish />} excludes={['more-protein']} />
-        <OptionCard value="none" title="None of these" description="Recipes without extra notes." icon={<Prohibition />} exclusive />
+      <OptionCardGroup type="multiple" aria-labelledby="preferences-label" onValueChange={onChange}>
+        <OptionCard value="vegetarian" title="Vegetarian" description="We'll leave out meat and fish." icon={<Leaf />} />
+        <OptionCard value="quick" title="Quick on weeknights" description="We'll keep Monday to Friday under 30 minutes." icon={<Clock />} />
+        <OptionCard value="dairy-free" title="Dairy-free" description="We'll offer swaps for milk and cheese." icon={<GlassHalf />} />
+        <OptionCard value="hearty" title="Hearty portions" description="We'll plan bigger servings." icon={<Egg />} excludes={['light']} />
+        <OptionCard value="light" title="Light portions" description="We'll keep servings modest." icon={<Fish />} excludes={['hearty']} />
+        <OptionCard value="none" title="None of these" description="Any recipe goes." icon={<Prohibition />} exclusive />
       </OptionCardGroup>
     </div>
   );
@@ -142,12 +142,12 @@ function HealthConditions({ onChange }: { onChange?: (value: string[]) => void }
  * `type="multiple"`: several cards on at once, each a checkbox (square
  * indicator with a check). Tab moves between cards, Space toggles. "None of
  * these" is `exclusive`: it clears the others and goes off when one of them
- * comes on. More / Less protein `excludes` each other.
+ * comes on. Hearty / Light portions `excludes` each other.
  */
 export const MultipleChoice: Story = {
   name: 'Multiple choice',
   parameters: { controls: { disable: true } },
-  render: () => <HealthConditions />,
+  render: () => <DinnerPreferences />,
 };
 
 /** Interaction test for Multiple choice: keyboard, checkbox roles, exclusive and excludes. */
@@ -160,7 +160,7 @@ export const TestMultiple: Story = {
       const [value, setValue] = useState<string[]>([]);
       return (
         <div className="flex flex-col gap-3">
-          <HealthConditions onChange={setValue} />
+          <DinnerPreferences onChange={setValue} />
           <output data-testid="value">{value.join(',')}</output>
         </div>
       );
@@ -169,37 +169,37 @@ export const TestMultiple: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    const group = within(canvas.getByRole('group', { name: 'Anything we should take into account?' }));
+    const group = within(canvas.getByRole('group', { name: 'How do you like your dinners?' }));
     const box = (name: string) => group.getByRole('checkbox', { name });
     const value = canvas.getByTestId('value');
     await expect(group.queryAllByRole('radio')).toHaveLength(0);
-    await expect(box('Diabetes or prediabetes')).toHaveAccessibleDescription("We'll show carbs per serving.");
+    await expect(box('Vegetarian')).toHaveAccessibleDescription("We'll leave out meat and fish.");
     // Keyboard: Tab to the first card, Space on; Tab, Space: two on.
-    box('Diabetes or prediabetes').focus();
+    box('Vegetarian').focus();
     await userEvent.keyboard(' ');
     await userEvent.tab();
-    await expect(box('Kidney disease (CKD)')).toHaveFocus();
+    await expect(box('Quick on weeknights')).toHaveFocus();
     await userEvent.keyboard(' ');
-    await expect(box('Diabetes or prediabetes')).toHaveAttribute('aria-checked', 'true');
-    await expect(box('Kidney disease (CKD)')).toHaveAttribute('aria-checked', 'true');
-    await expect(value).toHaveTextContent('diabetes,ckd');
+    await expect(box('Vegetarian')).toHaveAttribute('aria-checked', 'true');
+    await expect(box('Quick on weeknights')).toHaveAttribute('aria-checked', 'true');
+    await expect(value).toHaveTextContent('vegetarian,quick');
     // Enter doesn't toggle a checkbox.
     await userEvent.keyboard('{Enter}');
-    await expect(box('Kidney disease (CKD)')).toHaveAttribute('aria-checked', 'true');
-    // excludes: Less protein turns More protein off.
-    await userEvent.click(box('More protein'));
-    await userEvent.click(box('Less protein'));
-    await expect(box('More protein')).toHaveAttribute('aria-checked', 'false');
-    await expect(value).toHaveTextContent('diabetes,ckd,less-protein');
+    await expect(box('Quick on weeknights')).toHaveAttribute('aria-checked', 'true');
+    // excludes: Light portions turns Hearty portions off.
+    await userEvent.click(box('Hearty portions'));
+    await userEvent.click(box('Light portions'));
+    await expect(box('Hearty portions')).toHaveAttribute('aria-checked', 'false');
+    await expect(value).toHaveTextContent('vegetarian,quick,light');
     // exclusive: None of these clears the rest...
     await userEvent.click(box('None of these'));
     await expect(value).toHaveTextContent(/^none$/);
     // ...and goes off when another card comes on.
-    await userEvent.click(box('Lactose intolerance'));
+    await userEvent.click(box('Dairy-free'));
     await expect(box('None of these')).toHaveAttribute('aria-checked', 'false');
-    await expect(value).toHaveTextContent(/^lactose$/);
+    await expect(value).toHaveTextContent(/^dairy-free$/);
     // Space again turns a card off.
-    box('Lactose intolerance').focus();
+    box('Dairy-free').focus();
     await userEvent.keyboard(' ');
     await waitFor(() => expect(value).toHaveTextContent(/^$/));
   },
@@ -235,8 +235,8 @@ export const TestAlignment: Story = {
   parameters: { controls: { disable: true } },
   render: () => (
     <div className="w-[390px] max-w-full px-4">
-      <OptionCardGroup type="multiple" aria-label="Conditions">
-        <OptionCard value="protein" title="More protein" description="Doctor's advice." icon={<Fish />} />
+      <OptionCardGroup type="multiple" aria-label="Preferences">
+        <OptionCard value="hearty" title="Hearty portions" description="Bigger servings." icon={<Fish />} />
         <OptionCard value="long" title="A long title that wraps onto a second line in a phone column" description="Two-line title." icon={<Egg />} />
       </OptionCardGroup>
       <OptionCardGroup defaultValue="a" aria-label="Plan" className="mt-4">

@@ -57,7 +57,7 @@ export const Columns: Story = {
 const PHOTO = 'asset-examples/photos/hands-dough.webp';
 
 /**
- * A collection block (FUME T4): the photo runs from the screen edge through
+ * A collection block: the photo runs from the screen edge through
  * the margin over 7 columns, the cards take the other 5. On a phone the photo
  * runs edge to edge above the cards.
  */
@@ -93,7 +93,7 @@ export const BleedSplit: Story = {
 };
 
 /**
- * A theme's own grid: ash (FUME) has 18 columns from 1024 px and 6 from 768 px
+ * A theme's own grid: ash has 18 columns from 1024 px and 6 from 768 px
  * (its profile's `grid`). A collection block: photo 8 columns, cards 10, no
  * gap between them, mirrored on the next row.
  */

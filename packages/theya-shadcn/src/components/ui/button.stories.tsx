@@ -273,7 +273,7 @@ export const WithBadge: Story = {
 };
 
 /**
- * A cart counter on an icon button (FUME T3): a square badge takes its corners
+ * A cart counter on an icon button: a square badge takes its corners
  * from the theme's radius (square in a radius-0 theme), and at 0 it is not
  * rendered — pass `badge={count || undefined}`.
  */

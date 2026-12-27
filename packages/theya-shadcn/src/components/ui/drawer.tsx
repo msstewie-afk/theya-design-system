@@ -182,7 +182,7 @@ export function DrawerHeader({ className, onPointerDown, ...props }: React.Compo
         // pr-6); the description runs the full width (T17).
         'flex flex-col gap-1 px-6 pb-4 pt-3 text-left select-text',
         // Followed by a body: 4px here + the body's 8px = 12px from the
-        // description to the first field (T17, PlateCovery). The gap is taken
+        // description to the first field (T17). The gap is taken
         // off the header, not the body: the body scrolls and would clip the
         // first field's focus ring without its top padding.
         '[&:has(+[data-slot=drawer-body])]:pb-1',
