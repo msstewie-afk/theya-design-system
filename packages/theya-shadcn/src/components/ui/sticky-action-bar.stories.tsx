@@ -63,7 +63,7 @@ export const UnsavedChanges: Story = {
         <form className="flex flex-col gap-5 p-6" onSubmit={(e) => e.preventDefault()}>
           <h2 className="font-heading text-heading-xs text-[var(--color-text-text)]">Gallery settings</h2>
           {(Object.keys(initial) as (keyof typeof initial)[]).map((key) => (
-            <TextField key={key} label={key[0].toUpperCase() + key.slice(1)} widthSize="full" value={values[key]} onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))} />
+            <TextField key={key} label={key[0].toUpperCase() + key.slice(1)} widthSize="full" type={key === 'email' ? 'email' : undefined} autoComplete={key === 'email' ? 'email' : undefined} value={values[key]} onChange={(e) => setValues((v) => ({ ...v, [key]: e.target.value }))} />
           ))}
         </form>
         <StickyActionBar open={dirty} message="You have unsaved changes">
