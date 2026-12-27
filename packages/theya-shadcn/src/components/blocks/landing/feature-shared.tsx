@@ -24,6 +24,11 @@ export function longTitleClass(title: ReactNode): string | undefined {
   return textOf(title).length > 27 ? 'heading-long' : undefined;
 }
 
+/** Letters in the longest word of a title, for the `display-fit-word` utility (--fit-chars). */
+export function longestWord(title: ReactNode): number {
+  return Math.max(1, ...textOf(title).split(/\s+/).map((w) => w.length));
+}
+
 /** The plain text of a title, through wrapping elements such as `<span id>`. */
 function textOf(node: ReactNode): string {
   if (typeof node === 'string' || typeof node === 'number') return String(node);

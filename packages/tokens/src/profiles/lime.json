@@ -11,6 +11,7 @@
   "headingFontLandingOnly": true,
   "headingStretch": "130%",
   "headingStretchMobile": "90%",
+  "letterWidth": 0.64,
   "headingStretchSmall": "90%",
   "headingSmallBody": true,
   "bigHeadingScale": 0.85,

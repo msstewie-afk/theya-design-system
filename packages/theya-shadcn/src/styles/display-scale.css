@@ -259,17 +259,30 @@
 }
 
 /* A one-word product name in the hero (Hero nameFit): at most the heading
-   size, and never wider than its column. 0.64 em is the average
-   letter width for the widest theme face (lime's extended Anybody). */
+   size, and never wider than its column. --theme-letter-width is the average
+   letter width of the theme's big title face in em (lime's extended Anybody
+   0.64); the default is a generous one for a regular face. */
 @utility hero-name-fit-2xl {
-  font-size: min(var(--text-heading-2xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  font-size: min(var(--text-heading-2xl), calc(100cqi / (var(--hero-name-chars, 8) * var(--theme-letter-width, 0.56))));
   line-height: 1.05;
 }
 @utility hero-name-fit-3xl {
-  font-size: min(var(--text-heading-3xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  font-size: min(var(--text-heading-3xl), calc(100cqi / (var(--hero-name-chars, 8) * var(--theme-letter-width, 0.56))));
   line-height: 1.05;
 }
 @utility hero-name-fit-display {
-  font-size: min(var(--text-display-xl), calc(100cqi / (var(--hero-name-chars, 8) * 0.64)));
+  font-size: min(var(--text-display-xl), calc(100cqi / (var(--hero-name-chars, 8) * var(--theme-letter-width, 0.56))));
   line-height: 1.05;
+}
+
+/* A big display title on a phone: at most the display size, and never so big
+   that its longest word (--fit-chars letters) is wider than the page column,
+   which cut the word at 320px (WCAG 1.4.10). --fit-letter: the face's average
+   letter width in em, for a face other than the theme's own (display-heavy
+   capitals: 0.68). From 640px up it is a no-op. */
+@utility display-fit-word {
+  @media (width < 40rem) {
+    font-size: min(var(--text-display-xl), calc((100vw - 2 * var(--display-gutter)) / (var(--fit-chars, 8) * var(--fit-letter, var(--theme-letter-width, 0.56)))));
+    line-height: 1.05;
+  }
 }
