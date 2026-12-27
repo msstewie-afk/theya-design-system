@@ -15,7 +15,7 @@ English version: [figma-queue.md](./figma-queue.md).
 
 | С версии | Область | Что | Что нужно |
 |---|---|---|---|
-| 2026-12-27 | Файлы тем продуктов (агент 1) | `npm run figma:product -- <бренд>` записывает одну тему в отдельный файл Figma продукта: имена переменных как в THEIA, значения бренда, светлая и тёмная. | Swap library проверен на копии экранов PlateCovery: работает, вид не изменился. Дальше: подменить в рабочих файлах, потом режимы `ember` / `ash` можно убрать из THEIA. |
+| 2026-12-27 | Режимы Theme (агент 1) | В THEIA остались только `default` / `dark`; бренды живут в файлах продуктов (`npm run figma:product -- <бренд>`). | Мария: опубликовать THEIA. Агент 2: после этого в листах и ревью нет режимов `ember` / `ash`; бренд проверяется в файле продукта. |
 | 2026-12-11 | Combobox `multiple` (сначала Figma, Мария 11.12) | Поле в одну строку: чипы, которые помещаются, затем чип +N (Chip primary filled sm); минимум один чип, в узком поле обрезается многоточием; при вводе чипы сворачиваются сильнее, чтобы для запроса оставалось ~80 px; у +N доступное имя («ещё 3: А, Б, В») и подсказка; Backspace в пустом запросе снимает последнее значение, в том числе скрытое. В открытом списке пункты на своих местах: выбранные — bg-primary-subtle, галочка слева и × справа как подсказка; переключает вся строка (`role="option"`, `aria-selected`), кнопки внутри пункта нет. Сейчас поле переносится, а выбранные пункты пропадают из списка. Figma: варианты Combobox multiple filled, Combobox/Option, Combobox/Content (multiple), лист на странице Select. | Код: Combobox (`combobox.tsx`, истории, a11y в обеих темах). |
 | 0.8.0 | Сетка колонок (агент 1; дописал агент 4 при релизе) | Токены `--layout-grid-columns/-gap/-margin/-max` (4/8/12 колонок; в ash 18 от 1024 px), `LayoutGrid`, `gap="none"`. | Агенту 2: `figma-run sync`; сетки Layout grid в фреймах страниц по токенам. |
 | 0.8.0 | Светлые островки (агент 1; дописал агент 4 при релизе) | `[data-theme="light"]` внутри тёмной страницы даёт светлые значения токенов; SectionPanel `contentTheme="light"`; ImageGround в тёмной теперь светлый. | Агенту 2: светлый режим внутри тёмного фрейма — переключение режима переменных на фрейме. |
@@ -50,6 +50,7 @@ English version: [figma-queue.md](./figma-queue.md).
 
 | Дата | Версия | Что | Figma |
 |---|---|---|---|
+| 2026-12-27 | не выпущено | Темы продуктов (агент 1): рабочий файл PlateCovery переведён на свой файл темы, 36 экранов, вид не изменился. Режимы `ember`, `ember dark`, `ash`, `ash dark` удалены из Theme; значения Theya не изменились ни в одной коллекции. Страница Color system: убрана колонка образцов «Ember · Ash» (241 строка), обновлено вступление | Theme; Color system `6675:386` |
 | 2026-12-16 | не выпущено (#110) | Issue #103: BadgeIndicator tone=primary (24 варианта: bg-primary + text-on-dark, outlined primary-subtle + border-primary; тёмный текст в тёмной теме — только в коде, как у danger); StatusDot 8 px, StatusDot/Label отступ md 12 / sm 8; примитив gray-a050 (5%), Theme bg-neutral-subtler в dark → gray-a050, ember dark / ash dark 5% | BadgeIndicator, StatusDot, Theme |
 | 2026-12-16 | не выпущено (#111) | Issue #104: Command — пункты 40 (py size10), радиус lg, отступ иконки 12; группа padding 8, gap 2; заголовок pt 12 / pb 6; строка ввода ps 20, gap 12 (иконка поиска на 20, текст на 48). Всё на переменных size | Command |
 | 2026-12-16 | не выпущено (#108) | Новый BulletChart (issue #102): страница BulletChart после Sparkline — набор tone × size × ranges (16 вариантов), переключатели showTarget / showProjection / showFigures; дорожка bg-neutral-subtle + рамка, значение icon-{tone}, прогноз 30% + пунктир, цель — линия text с кольцом цвета фона, зоны с разделителями и подписями, цифры: значение над подписью. Все цвета на переменных | BulletChart |
@@ -96,6 +97,6 @@ English version: [figma-queue.md](./figma-queue.md).
 
 ## Принятые расхождения
 
-- Бренд-режимы в Figma: только default, ember и ash (Мария 06.12.2026). Тариф даёт 10 режимов на коллекцию; dusk, iris, lagoon, lime и ochre — только в коде (`FIGMA_BRANDS` в `packages/tokens/scripts/figma-payload.mjs`).
+- Бренды — не режимы THEIA (Мария 27.12.2026): в Theme есть `default` и `dark`, а у каждого продукта свой файл Figma с его брендом под теми же именами переменных. Уже есть: PlateCovery (ember), FUME (ash). Подробнее: «Product files» в `packages/tokens/scripts/figma/README.md`.
 - Компоненты анимации (CountUp, Marquee, Reveal, SurfaceEffect, TextEffect) не рисуются. Решение Марии от 06.10.
 - UrlTabs — не отдельный компонент в Figma: выглядит как TabsList / TabsTrigger.

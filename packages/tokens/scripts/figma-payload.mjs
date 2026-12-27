@@ -159,16 +159,18 @@ for (const [k, v] of Object.entries(flatten(read('src/semantic/typography.json')
 // - Radius roles with no variable of their own (--theme-radius-field /
 //   -button) live in "9." too, with Theya's fallback from the components.
 const BRAND_FILE = join(ROOT, 'build/css/profiles.json');
-// The THEIA file's plan allows 10 modes per collection, so only the brands in
-// FIGMA_BRANDS reach Figma (default/dark + two modes each). Мария 06.12.2026:
-// ember (PlateCovery) and ash (FUME); the landing themes stay code-only.
+// THEIA holds Theya only, default and dark (Мария 27.12.2026): each brand lives
+// in its product's own Figma file, under the same variable names.
+// --brand=<name> builds that brand's payload, build/figma/payload-<name>.json:
+// the input of figma-product.mjs.
 //
-// --brand=<name> builds the payload for that one brand instead, into
-// build/figma/payload-<name>.json: the input of a product's own file
-// (figma-product.mjs), where the mode limit does not matter.
+// SHAPE_BRANDS decide which variables sit under "brand/" in Theme and how many
+// shadow layers a step has. THEIA had modes for these two until 27.12.2026, and
+// its variables keep that shape: components are bound to them. Without a
+// --brand their values are dropped before the payload is written.
 const ONE_BRAND = (process.argv.find((a) => a.startsWith('--brand=')) || '').slice(8);
-const FIGMA_BRANDS = ONE_BRAND ? [ONE_BRAND] : ['ember', 'ash'];
-const brands = JSON.parse(readFileSync(BRAND_FILE, 'utf8')).profiles.filter((b) => FIGMA_BRANDS.includes(b.name));
+const SHAPE_BRANDS = ONE_BRAND ? [ONE_BRAND] : ['ember', 'ash'];
+const brands = JSON.parse(readFileSync(BRAND_FILE, 'utf8')).profiles.filter((b) => SHAPE_BRANDS.includes(b.name));
 const BRAND_NAMES = brands.map((b) => b.name);
 // Same naming as scripts/figma/lib.js cssName(): Figma variable path -> CSS variable.
 const cssOf = (key, name) => {
@@ -196,7 +198,7 @@ const colorModes = (() => {
       if (ref !== colorSem[n][theme === 'light' ? 'default' : 'dark']) colorSem[n][mode] = ref;
     }
   }
-  return ['default', 'dark', ...BRAND_NAMES.flatMap((b) => [b, b + ' dark'])];
+  return ['default', 'dark', ...(ONE_BRAND ? [ONE_BRAND, ONE_BRAND + ' dark'] : [])];
 })();
 
 // "9. Brand".
@@ -313,9 +315,8 @@ for (const step of SHADOW_STEPS) {
   });
 }
 
-// Brand variables live in "2." (named Theme) since 2026-11-14 (Maria): one
-// mode switch (ember, ember dark…) changes colours, fonts, radii and text steps
-// together. Each goes under "brand/" with Theya's value in default and dark and
+// Brand variables live in "2." (named Theme) since 2026-11-14 (Maria), so one
+// collection carries a theme's colours, fonts, radii and text steps together. Each goes under "brand/" with Theya's value in default and dark and
 // the brand's in <brand> and <brand> dark; the "@brand:" aliases of "4.", "5."
 // and "6." point there (lib.js aliasTarget). brandVars keeps the per-brand shape.
 for (const [n, v] of Object.entries(brandVars)) {
@@ -323,6 +324,8 @@ for (const [n, v] of Object.entries(brandVars)) {
   for (const b of BRAND_NAMES) if (v[b] !== undefined && JSON.stringify(v[b]) !== JSON.stringify(v.theya)) { out[b] = v[b]; out[b + ' dark'] = v[b]; }
   colorSem['brand/' + n] = out;
 }
+// Only the modes the target file has (see SHAPE_BRANDS).
+for (const v of Object.values(colorSem)) for (const m of Object.keys(v)) if (!colorModes.includes(m)) delete v[m];
 
 // Figma collection names. Payload keys ("1." … "9.") are short ids used by the
 // scripts and figma-run --only; the names in the file carry no number since

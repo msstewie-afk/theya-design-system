@@ -16,7 +16,7 @@ A line in the queue, [`docs/figma-queue.md`](../figma-queue.md) (and `.ru.md`), 
 | 2 | **Tokens.** After the release: build tokens, then the three-part check: `pnpm --filter @theya/tokens build && pnpm --filter @theya/tokens figma:parts`, then `build/figma/check-*.js` through `use_figma`. If it is not ok, `sync-*.js` (`-2-brand` before `-1-3-4-5-6-7` on a first sync), then check again until it is ok. This covers variables, brand values (Theme, `brand/`), shadow layers and the Elevation styles. A script over 50 000 characters is cut into a delta (only the changed variables), as on 13–14.11. | agent 2 | `tokens synced` |
 | 3 | **Components.** Each component line by hand or with `use_figma`: sizes, padding, radii bound to variables (never raw numbers), descriptions that say the rule. What Figma cannot hold (an OpenType feature, a CSS-only behaviour) goes in the component description and stays open for Мария if it needs a hand in Figma. | agent 2 | `drawn` |
 | 4 | **Verify.** Read the changed nodes back (properties, bindings) in the same run. Where a reference story exists, `scripts/figma-visual-diff.mjs` against it. The agent cannot download Figma screenshots (the proxy blocks Figma assets), so the look is checked in step 5. | agent 2 | `verified` |
-| 5 | **Review.** Мария looks at the nodes in Figma, in the modes that matter (ember, dark). | Мария | `reviewed` |
+| 5 | **Review.** Мария looks at the nodes in Figma, in light and dark, and in the product's file when a brand is affected. | Мария | `reviewed` |
 | 6 | **Close.** The line moves to "Done" with the date and node ids, or to "Accepted differences" with the reason. | agent 2 | `closed` |
 
 Several lines share steps 2, 4 and 5 (one token sync, one review).
