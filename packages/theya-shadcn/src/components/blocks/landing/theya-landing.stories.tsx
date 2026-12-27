@@ -245,12 +245,6 @@ const AGENT_PARTS = [
   { title: 'An MCP server', text: 'An agent asks for a component or a token and gets Theya’s answer instead of guessing.' },
 ];
 
-const CHILDREN = [
-  { name: 'Eos', what: 'the dawn' },
-  { name: 'Helios', what: 'the sun' },
-  { name: 'Selene', what: 'the moon' },
-];
-
 /** The whole page. Choose a sky in the hero: the light and the live component's theme change together. */
 export const Page: Story = {
   name: 'Page',
@@ -325,11 +319,12 @@ export const Page: Story = {
           </div>
         </Section>
 
-        <Section id="products" title="Made with Theya" text="Two products, two different skies.">
+        <Section id="products" title="One system, different products" text="Two invented products on the same components. Only the theme changes.">
+          {/* Invented products only: this page is a demo, so it names no real ones (Maria 27.12). */}
           <div className="grid gap-6 lg:grid-cols-2">
             {[
-              { brand: 'ember', theme: 'light', name: 'PlateCovery', text: 'Recipes for the weeks after bowel surgery, sorted by recovery stage.', image: 'plate-cutout-salmon', fit: 'object-contain p-6' },
-              { brand: 'ash', theme: 'dark', name: 'FUME', text: 'A candle workshop: handmade candles and evening classes.', image: 'still-cinnamon-smoke', fit: 'object-cover' },
+              { brand: 'ember', theme: 'light', name: 'Mealwise', text: 'A dinner planner: what to cook tonight from what is already in the fridge.', image: 'plate-cutout-salmon', fit: 'object-contain p-6' },
+              { brand: 'ash', theme: 'dark', name: 'Cassia Row', text: 'A small spice shop: whole spices, ground to order and posted the same day.', image: 'still-cinnamon-smoke', fit: 'object-cover' },
             ].map((p) => (
               <div key={p.name} data-brand={p.brand} data-theme={p.theme} className="text-[var(--color-text-text)]">
                 <LandingCard surface="sunken" className="flex h-full flex-col overflow-hidden p-0">
@@ -345,31 +340,6 @@ export const Page: Story = {
             ))}
           </div>
         </Section>
-
-        {/* The painting takes the left half when the new photo of it is ready. */}
-        <section aria-labelledby="name-title" data-scale="display" className="section-display !pt-0">
-          <div className="container-display grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
-            <div className="flex aspect-[4/5] max-h-[40rem] w-full items-center justify-center rounded-[var(--size-border-radius-border-radius-4xl)] border border-dashed border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface-sunken)] p-8">
-              <p className="m-0 max-w-[24ch] text-center font-body text-body-m text-[var(--color-text-text-subtle)]">Place for Maria’s painting: a woman with a flute, in blue</p>
-            </div>
-            <div className="flex flex-col gap-8">
-              <h2 id="name-title" className="m-0 font-landing text-heading-2xl">
-                Named after the goddess of the clear sky
-              </h2>
-              <p className="m-0 max-w-[46ch] font-body text-body-l text-[var(--color-text-text-subtle)]">
-                In Greek myth Theia gives sight and light. Her three children take turns in the sky, and their names run through the examples in Theya.
-              </p>
-              <dl className="m-0 grid grid-cols-3 gap-6">
-                {CHILDREN.map((c) => (
-                  <div key={c.name} className="flex flex-col gap-1">
-                    <dt className="font-landing text-heading-s">{c.name}</dt>
-                    <dd className="m-0 font-body text-body-m text-[var(--color-text-text-subtle)]">{c.what}</dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          </div>
-        </section>
 
         <CtaBand
           className="bg-[var(--color-bg-surface-bg-surface-sunken)]"
