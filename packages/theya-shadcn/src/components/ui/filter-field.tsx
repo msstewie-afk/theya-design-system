@@ -474,7 +474,7 @@ export function FilterField({
         closePopover();
       }}
     >
-      <PopoverAnchor asChild>
+      <PopoverAnchor data-slot="filter-field" asChild>
         <div
           ref={fieldRef}
           data-disabled={disabled || undefined}

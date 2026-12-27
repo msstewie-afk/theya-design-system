@@ -80,7 +80,7 @@ export function PasswordStrengthMeter({ value, rules: rulesProp, className }: Pa
   }, [value, rules]);
 
   return (
-    <div className={cn('flex flex-col gap-3 w-full', className)}>
+    <div data-slot="password-strength-meter" className={cn('flex flex-col gap-3 w-full', className)}>
       <div className="flex items-center gap-2">
         <div
           role="progressbar"

@@ -39,7 +39,7 @@ function SelectValue({ className, ...props }: React.ComponentProps<typeof Select
   // HERE too, that content can't shrink to fit the trigger, so truncate
   // on the inner text span had no constrained parent to truncate against.
   return (
-    <SelectPrimitive.Value
+    <SelectPrimitive.Value data-slot="select-value"
       className={cn('flex min-w-0 flex-1 items-center overflow-hidden', className)}
       {...props}
     />
@@ -70,7 +70,7 @@ function SelectTrigger({ className, widthSize = 'md', fitOptions, error, childre
   const fit = widthSize === 'fit' && !!fitOptions?.length;
   const heightSize = useContext(SelectSizeContext);
   return (
-    <SelectPrimitive.Trigger
+    <SelectPrimitive.Trigger data-slot="select-trigger"
       data-error={error || undefined}
       aria-invalid={error || undefined}
       className={cn(
@@ -171,7 +171,7 @@ function SelectContent({
   }, []);
   return (
     <SelectPrimitive.Portal>
-      <SelectPrimitive.Content
+      <SelectPrimitive.Content data-slot="select-content"
         ref={nameAfterTrigger}
         data-bloom=""
         position={position}
@@ -210,7 +210,7 @@ function SelectContent({
 
 function SelectLabel({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Label>) {
   return (
-    <SelectPrimitive.Label
+    <SelectPrimitive.Label data-slot="select-label"
       className={cn(
         'px-3 pb-[var(--size-margin-margin-4xs)] pt-[var(--size-margin-margin-xs)]',
         // Was a hardcoded 10px with no token at all — the only group-label
@@ -239,7 +239,7 @@ export interface SelectItemProps extends React.ComponentProps<typeof SelectPrimi
 function SelectItem({ className, children, icon, iconSize = 'sm', tone, badge, description, ...props }: SelectItemProps) {
   const heightSize = useContext(SelectSizeContext);
   return (
-    <SelectPrimitive.Item
+    <SelectPrimitive.Item data-slot="select-item"
       className={cn(
         'relative flex w-full cursor-default select-none items-center gap-2',
         'rounded-[var(--size-border-radius-border-radius-md)]',
@@ -295,7 +295,7 @@ function SelectItem({ className, children, icon, iconSize = 'sm', tone, badge, d
 
 function SelectSeparator({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.Separator>) {
   return (
-    <SelectPrimitive.Separator
+    <SelectPrimitive.Separator data-slot="select-separator"
       className={cn('-mx-1 my-1 h-px bg-[var(--color-border-border-subtler)]', className)}
       {...props}
     />
@@ -304,7 +304,7 @@ function SelectSeparator({ className, ...props }: React.ComponentProps<typeof Se
 
 function SelectScrollUpButton({ className, ...props }: React.ComponentProps<typeof SelectPrimitive.ScrollUpButton>) {
   return (
-    <SelectPrimitive.ScrollUpButton
+    <SelectPrimitive.ScrollUpButton data-slot="select-scroll-up-button"
       className={cn(
         'flex cursor-default items-center justify-center py-1 bg-[var(--color-bg-surface-bg-surface-overlay)]',
         className,
@@ -321,7 +321,7 @@ function SelectScrollDownButton({
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.ScrollDownButton>) {
   return (
-    <SelectPrimitive.ScrollDownButton
+    <SelectPrimitive.ScrollDownButton data-slot="select-scroll-down-button"
       className={cn(
         'flex cursor-default items-center justify-center py-1 bg-[var(--color-bg-surface-bg-surface-overlay)]',
         className,

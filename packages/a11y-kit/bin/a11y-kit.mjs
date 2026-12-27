@@ -7,6 +7,8 @@
  *   a11y-kit calibrate-axe [rule…]     one known violation per axe rule, run the way CI runs axe → axeCalibrationOut
  *   a11y-kit tree|auto|states|forced --url <storybook> [--only <title>] [--ci] [--shard i/n] [--fixtures] [--group title]
  *                                      the engine checks against a built Storybook (see each file in src/engine)
+ *   a11y-kit pages --base <url> [--routes /,/a] [--themes light,dark] [--out f] [--ci]
+ *                                      page mode: the same checks on a product's pages, findings tied to components by data-slot
  *   a11y-kit contrast <fg> <bg> [--base <surface>] [--theme light|dark|all] [--brand <b,…>|all]
  *                                      WCAG contrast of two colours or tokens, from the design system's CSS (review.tokens)
  *   a11y-kit tokens [--ci]                               every configured token pair (review.tokens.pairs) in every theme and brand → tokensOut
@@ -72,7 +74,7 @@ import { renderContext, checkFindings, renderComment, issueBody, fingerprint, pr
 }
 
 // The engine checks run on their own: `a11y-kit tree|auto|states|forced --url … [--only …] [--ci] [--fixtures]`.
-const ENGINE = ['tree', 'auto', 'states', 'forced', 'code'];
+const ENGINE = ['tree', 'auto', 'states', 'forced', 'code', 'pages'];
 if (ENGINE.includes(process.argv[2])) {
   const which = process.argv.splice(2, 1)[0];
   await import(`../src/engine/${which}.mjs`);

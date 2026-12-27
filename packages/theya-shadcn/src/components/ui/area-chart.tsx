@@ -144,7 +144,7 @@ export function AreaChart({
   const lastLabelIndex = rows.length - 1;
 
   return (
-    <div
+    <div data-slot="area-chart"
       ref={ref}
       role="img"
       aria-label={summary}

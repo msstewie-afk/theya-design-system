@@ -660,6 +660,12 @@ for (const profile of profiles) {
     // And its width: a condensed or extended heading face (iris, lime).
     shared.set('--theme-serif-stretch', 'var(--theya-heading-stretch, normal)');
   }
+  // `letterWidth`: the average letter width of the big title face in em, for
+  // titles fitted to their column (hero-name-fit-*, display-fit-word).
+  if (profile.letterWidth !== undefined) {
+    if (!(profile.letterWidth >= 0.3 && profile.letterWidth <= 1)) problems.push(`${profile.name}: letterWidth must be an em width like 0.64`);
+    else shared.set('--theme-letter-width', String(profile.letterWidth));
+  }
   // `headingStretchMobile`: the width under 640px. A wide face (lime 130%)
   // pushed the header and long words past a 360px screen.
   if (profile.headingStretchMobile) {

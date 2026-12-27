@@ -33,6 +33,20 @@ Nothing in the contract is renamed or removed in one step.
 2. **Warn.** `theya-theme` prints `token X is deprecated — use Y; it goes away in Z` for a theme file that still uses the old name, and builds it with the new one.
 3. **Remove** — no earlier than the version in `removeIn`, at least one minor after the deprecation. While Theya is 0.x that release is a minor; after 1.0 it is a major ([RELEASING.md](RELEASING.md), Deprecation). `contract:check` refuses the removal before `removeIn`, and refuses a removal that was never deprecated.
 
+## 1.0 and after (Maria, 27.12.2026)
+
+**What 1.0 freezes.** Every component has a status in `spec/index.json` (from its guidelines):
+
+- `stable` — its props, prop values, defaults, exports and the tokens it reads are the contract above. After 1.0 they change only in a major.
+- `beta` — experimental. It may change in a minor; the changeset says what to change. A `beta` component becomes `stable` in a minor, once its API has held for a release.
+- `deprecated` — see "How something goes away".
+
+**Look versus behaviour.** Tuning how a component looks by default (sizes, spacing, radii, colours, type) is not a break: it ships in a minor, and its changeset starts with **Changed look:** so a product can check its screens. A break is a change to the API (above) or to behaviour (focus, keyboard, what an event reports, what is announced), and that is a major after 1.0.
+
+**Support.** When a new major ships, the previous major gets critical and security fixes for 6 months, released as patches from a `release/<major>.x` branch.
+
+**When 1.0 ships.** After the Lumendesk case runs on 0.14 without its local overrides (agent 9 confirms in issue #199). Until then: the upgrade notes in [docs/migration/](docs/migration/), and each `beta` component reviewed for promotion.
+
 ## For teams that use Theya
 
 - Depend on a range: `"@theya-ds/tokens": "^0.8.0"`, `"@theya-ds/shadcn": "^0.8.0"`.
@@ -58,6 +72,6 @@ Every change:
 3. **Checks before publishing,** in this order:
    - `npm run build` in `packages/tokens` (includes `contract:check`) and `pnpm api:check` in `packages/theya-shadcn`;
    - the outside-team smoke test: pack both packages, install them into an empty app, run `npx theya-theme` on a sample theme with `--out`, `--json` and `--dtcg`, and import `@theya-ds/shadcn/styles/globals.css` in a build. A failure here blocks the release.
-4. **Publish** to npm (`@theya-ds/*`) with `NPM_TOKEN`; the tag and the GitHub release carry the CHANGELOG entries.
+4. **Publish** to npm (`@theya-ds/*`) with `release.yml`: Trusted Publishing, and the `publish-npm` step waits for Maria's approval in the `npm` environment; the tag and the GitHub release carry the CHANGELOG entries.
 5. **Tell the products.** A minor with deprecations or any major: a short note in each product's `theya_requests` (ours) and in the GitHub release (everyone else): what is deprecated, what replaces it, when it goes away.
 6. **Issues.** When Maria says "посмотрите Issues", the agent whose zone a new issue is in answers it there and, if it is accepted, puts a task on the board. Releases close the issues they resolve.

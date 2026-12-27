@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { coveredLetters } from '../../../test/letter-overlap';
@@ -90,7 +91,8 @@ export const OverHeadline: Story = {
   parameters: { layout: 'padded' },
   render: () => (
     <div className="mx-auto max-w-3xl pb-10 pt-[clamp(5rem,10vw,8rem)]">
-      <h2 className="m-0 font-display-heavy text-display-xl uppercase leading-[0.9] text-[var(--color-text-text)]">
+      {/* --fit-letter 1: on a phone the word leaves room for the stamp past its last letter. */}
+      <h2 style={{ '--fit-chars': 6, '--fit-letter': 1 } as CSSProperties} className="display-fit-word m-0 font-display-heavy text-display-xl uppercase leading-[0.9] text-[var(--color-text-text)]">
         Burger
         {/* A zero-width anchor after the last letter, one cap height tall: em offsets follow the headline. */}
         <span className="relative inline-block h-[0.7em] w-0 align-baseline">

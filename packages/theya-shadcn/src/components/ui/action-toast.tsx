@@ -85,7 +85,7 @@ export function actionToast({
     // A fragment, not a wrapper: the title stays the toast title's own text.
     <>
       {title}
-      <span aria-hidden="true" className="theya-action-toast-bar" style={{ animationDuration: `${duration}ms` }} />
+      <span data-slot="action-toast" aria-hidden="true" className="theya-action-toast-bar" style={{ animationDuration: `${duration}ms` }} />
     </>,
     {
       description,

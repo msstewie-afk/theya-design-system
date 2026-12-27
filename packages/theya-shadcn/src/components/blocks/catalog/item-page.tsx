@@ -54,7 +54,7 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
   const longText = description.length > 2;
 
   return (
-    <article className={cn('@container flex w-full flex-col gap-5 sm:gap-8', className)} aria-labelledby={`${uid}-title`}>
+    <article data-slot="item-page" className={cn('@container flex w-full flex-col gap-5 sm:gap-8', className)} aria-labelledby={`${uid}-title`}>
       {breadcrumbs.length > 0 && (
         <Breadcrumb>
           <BreadcrumbList>

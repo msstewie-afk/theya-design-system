@@ -47,6 +47,39 @@ and ochre stay in code only):
   Theya's value the part's own step; the component's text node binds them, so
   the text style stays and the size follows the mode.
 
+## Product files
+
+A product's theme can also live in a Figma file of its own, with the **same
+variable names** as THEIA and the brand's values. This has no mode limit: THEIA
+holds Theya, every product file holds one brand (modes `default` / `dark`).
+
+```bash
+npm run figma:product -- ember            # build/figma/product-ember.js: creates and updates
+npm run figma:product -- ember --check    # build/figma/product-ember-check.js: read-only diff
+```
+
+Any profile works (`ember`, `ash`, `iris`…). Run the generated script in the
+**product's** file, never in THEIA, with `use_figma` or the plugin console. It
+creates `Theme` (every variable, literal values), the few size and typography
+variables a brand changes, and the `Elevation/*` styles; it never deletes.
+
+To dress a product's screens in the theme:
+
+1. Publish the product file as a library (Assets → Libraries → Publish).
+2. In the file with the product's screens, open Libraries, choose THEIA → **Swap
+   library** and pick the product library. Figma swaps styles, components and
+   variables by matching name
+   ([Swap libraries](https://help.figma.com/hc/en-us/articles/4404856784663-Swap-style-and-component-libraries)).
+   Components are not in the product file, so they stay with THEIA. It works between
+   published libraries only: variables local to the screens' file are not swapped.
+3. When a profile changes, run the script again and publish.
+
+Tested on 2026-12-27 in an empty file: 300 Theme variables in two modes, 35 size
+and typography variables and 6 effect styles, all equal to the code. Step 2 has
+not been tried on real screens yet. Open question for that trial: whether the swap also
+reaches the variables inside instances of THEIA components, or only the layers
+drawn in the file.
+
 ## Shadows
 
 Effect styles have no modes, so each layer of `--elevation-xs … xl, edge-up`
@@ -86,6 +119,7 @@ value is missing or differs.
   `clamp()` results of `packages/theya-shadcn/src/styles/display-scale.css`, which
   is not a token file yet. Change both together.
 - `../figma-run.mjs` concatenates payload + `lib.js` + action into one script.
+- `../figma-product.mjs` and `product.js` build a product's own file (see Product files).
 - `lib.js` holds the shared helpers: slug matching (Figma groups use spaces, code uses
   dashes), alias resolution, value comparison and WEB codeSyntax names.
 - `check.js` is read-only.

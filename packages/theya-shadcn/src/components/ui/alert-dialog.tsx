@@ -54,7 +54,7 @@ export const AlertDialogPortal = AlertDialogPrimitive.Portal;
 // track its exit animation; as a plain function this dropped it under React 18.
 export const AlertDialogOverlay = forwardRef<React.ElementRef<typeof AlertDialogPrimitive.Overlay>, React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay>>(function AlertDialogOverlay({ className, ...props }, ref) {
   return (
-    <AlertDialogPrimitive.Overlay
+    <AlertDialogPrimitive.Overlay data-slot="alert-dialog-overlay"
       ref={ref}
       className={cn(
         'fixed inset-0 z-overlay bg-[var(--color-bg-surface-bg-scrim)] backdrop-blur-[1px]',
@@ -77,7 +77,7 @@ export function AlertDialogContent({
   return (
     <AlertDialogPortal>
       <AlertDialogOverlay />
-      <AlertDialogPrimitive.Content
+      <AlertDialogPrimitive.Content data-slot="alert-dialog-content"
         data-close={showCloseButton ? '' : undefined}
         className={cn(
           'group/alert fixed left-1/2 top-1/2 z-modal grid w-[calc(100%-2rem)] max-w-md max-h-[calc(100svh-2rem)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overflow-x-hidden',
@@ -128,7 +128,7 @@ export function AlertDialogHeader({ className, showDivider, gap = 'md', ...props
   const layout = useContext(AlertDialogLayoutContext);
   const resolved = showDivider ?? layout.showHeaderDivider;
   return (
-    <div
+    <div data-slot="alert-dialog-header"
       data-alert-header=""
       data-divider={resolved ? '' : undefined}
       className={cn(
@@ -156,7 +156,7 @@ export function AlertDialogFooter({ className, showDivider, gap = 'md', ...props
   const layout = useContext(AlertDialogLayoutContext);
   const resolved = showDivider ?? layout.showFooterDivider;
   return (
-    <div
+    <div data-slot="alert-dialog-footer"
       className={cn(
         'relative flex flex-col-reverse px-6 pb-6 sm:flex-row sm:justify-end',
         // Right after a header that has its own divider: one line, not two.
@@ -177,7 +177,7 @@ export function AlertDialogTitle({ className, size, ...props }: React.ComponentP
   const layout = useContext(AlertDialogLayoutContext);
   const resolved = size ?? layout.titleSize;
   return (
-    <AlertDialogPrimitive.Title
+    <AlertDialogPrimitive.Title data-slot="alert-dialog-title"
       className={cn(
         'font-body font-medium leading-tight text-[var(--color-text-text)]',
         resolved === 'md' && 'text-heading-s',
@@ -196,7 +196,7 @@ export interface AlertDialogBodyProps extends React.ComponentProps<'div'> {
 
 export function AlertDialogBody({ className, showDivider, ...props }: AlertDialogBodyProps) {
   return (
-    <div
+    <div data-slot="alert-dialog-body"
       className={cn(
         'relative flex flex-col gap-4 px-6 py-4',
         showDivider && "after:absolute after:inset-x-6 after:bottom-0 after:h-px after:bg-[var(--color-border-border-subtler)] after:content-['']",
@@ -208,7 +208,7 @@ export function AlertDialogBody({ className, showDivider, ...props }: AlertDialo
 }
 
 export function AlertDialogDescription({ className, ...props }: React.ComponentProps<typeof AlertDialogPrimitive.Description>) {
-  return <AlertDialogPrimitive.Description className={cn('font-body text-body-s leading-[var(--size-size20)] text-[var(--color-text-text-subtler)]', className)} {...props} />;
+  return <AlertDialogPrimitive.Description data-slot="alert-dialog-description" className={cn('font-body text-body-s leading-[var(--size-size20)] text-[var(--color-text-text-subtler)]', className)} {...props} />;
 }
 
 /** The confirming action. Defaults to a danger-tone Button and closes the dialog. */

@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, userEvent, within } from '@storybook/test';
 import { Doodle, SectionEdge, TickerStrip, BackdropWord, type DoodleShape, type SectionEdgeShape } from './landing-flourishes';
@@ -117,7 +118,7 @@ export const InAPage: Story = {
       <TickerStrip items={['Free for your first 500 links', 'No card needed', 'Import in one click']} />
       <section data-scale="display" data-fit="screen" aria-labelledby="iap-title" className="section-display relative overflow-hidden [--site-header-height:2.25rem]">
         <div className="container-display relative flex flex-col items-center gap-8 text-center">
-          <h1 id="iap-title" className="m-0 font-display-heavy text-display-xl uppercase leading-[0.9] text-[var(--color-text-text)]">
+          <h1 id="iap-title" style={{ '--fit-chars': 9, '--fit-letter': 0.68 } as CSSProperties} className="display-fit-word m-0 font-display-heavy text-display-xl uppercase leading-[0.9] text-[var(--color-text-text)]">
             Links that
             <br />
             hit like lightning

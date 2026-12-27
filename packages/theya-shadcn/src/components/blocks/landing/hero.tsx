@@ -1,7 +1,7 @@
 import type { ComponentProps, CSSProperties, ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Wordmark } from './wordmark';
-import { longTitleClass, titleFontClass, type TitleFont } from './feature-shared';
+import { longestWord, longTitleClass, titleFontClass, type TitleFont } from './feature-shared';
 
 export type HeroLayout = 'centered' | 'split' | 'inset' | 'statement' | 'wordmark';
 
@@ -238,11 +238,28 @@ export function Hero({
           </div>
         )}
         <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[var(--color-bg-surface-bg-surface-sunken)] via-[color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_55%,transparent)] via-35% to-transparent to-70%" />
-        <div className="container-display-wide w-full pb-[var(--display-section-padding)]">
-          {eyebrow && <div className="mb-6 caption-mono text-[var(--color-text-text-subtle)]">{eyebrow}</div>}
-          <Title data-slot="hero-title" className="m-0 max-w-[14ch] text-balance font-display text-display-xl text-[var(--color-text-text)]">
-            {title}
-          </Title>
+        <div className="container-display-wide w-full min-w-0 pb-[var(--display-section-padding)]">
+          {/* The scrim above fades out at 70% of the scene, and a tall title rises past it.
+              This soft pool follows the eyebrow and the title, however tall they are, and
+              leaves the rest of the picture bright (contrast scan 27.12: 1.45:1 in Ember). */}
+          <div className="relative w-fit max-w-full">
+            {media && (
+              <div
+                aria-hidden
+                data-slot="hero-text-pool"
+                className="pointer-events-none absolute -bottom-[50%] -end-[12%] -start-[70%] -top-[85%] -z-10 bg-[radial-gradient(closest-side,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_70%,transparent)_0%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_66%,transparent)_50%,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_40%,transparent)_78%,transparent_100%)]"
+              />
+            )}
+            {eyebrow && <div className="mb-6 caption-mono text-[var(--color-text-text)]">{eyebrow}</div>}
+            <Title
+              data-slot="hero-title"
+              // On a phone the longest word sets the size, so a wide face never runs off the screen.
+              style={{ '--fit-chars': longestWord(title) } as CSSProperties}
+              className="display-fit-word m-0 max-w-[14ch] text-balance font-display text-display-xl text-[var(--color-text-text)]"
+            >
+              {title}
+            </Title>
+          </div>
           <div className="mt-8 flex flex-col gap-8 sm:flex-row sm:items-end sm:justify-between">
             {description && <p className="m-0 max-w-[32rem] font-body text-body-l text-pretty text-[var(--color-text-text-subtle)]">{description}</p>}
             {actions && <div className="flex shrink-0 gap-3 max-sm:flex-col max-sm:self-stretch">{actions}</div>}

@@ -21,7 +21,7 @@ export const ThemeToggle = forwardRef<HTMLButtonElement, React.ComponentPropsWit
   const isDark = resolvedTheme === 'dark';
 
   return (
-    <button
+    <button data-slot="theme-toggle"
       ref={ref}
       type="button"
       // Names the action, so it also says the current state: "Switch to
