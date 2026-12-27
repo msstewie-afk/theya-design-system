@@ -14,7 +14,7 @@ import { LogoStrip } from './logo-strip';
 import { SectionPanel } from './section-panel';
 import { SiteHeader } from './site-header';
 import { CountUp } from '../../ui/count-up';
-import { Avatar, AvatarFallback } from '../../ui/avatar';
+import { Avatar, AvatarImage } from '../../ui/avatar';
 import { StatsRow } from './landing-stats';
 import { CtaBand, FaqSection, TestimonialCase } from './landing-sections';
 
@@ -129,7 +129,7 @@ export const Bookmarks: Story = {
               role="Head of research, Northwind"
               avatar={
                 <Avatar>
-                  <AvatarFallback>LB</AvatarFallback>
+                  <AvatarImage src="asset-examples/photos/team-09-face.webp" alt="" />
                 </Avatar>
               }
               media={<img src="asset-examples/silk/2.webp" alt="" />}

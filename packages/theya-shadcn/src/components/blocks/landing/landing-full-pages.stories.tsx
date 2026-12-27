@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { ArrowRight, ArrowUpRight } from 'iconoir-react';
-import { Avatar, AvatarFallback } from '../../ui/avatar';
+import { Avatar, AvatarImage } from '../../ui/avatar';
 import { Button } from '../../ui/button';
 import { LayoutGrid, LayoutGridItem } from '../../ui/layout-grid';
 import { SiteFooter } from '../navigation/site-footer';
@@ -167,7 +167,7 @@ export const Restrained: Story = {
               role="Teacher, writes every evening"
               avatar={
                 <Avatar>
-                  <AvatarFallback>AR</AvatarFallback>
+                  <AvatarImage src="asset-examples/photos/team-10-face.webp" alt="" />
                 </Avatar>
               }
             />
@@ -234,6 +234,8 @@ export const Presentational: Story = {
         Skip to content
       </a>
       <header className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-[var(--display-gutter)] py-5">
+        {/* A soft dark band behind the bar, so its links read over a bright picture. */}
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-40 bg-[linear-gradient(to_bottom,color-mix(in_srgb,var(--color-bg-surface-bg-surface-sunken)_88%,transparent),transparent)]" />
         <span className="caption-mono">Halden</span>
         <nav aria-label="Main">
           <ul className="m-0 flex list-none gap-6 p-0">

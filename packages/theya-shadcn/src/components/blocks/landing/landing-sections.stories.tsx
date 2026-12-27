@@ -3,7 +3,7 @@ import { resetFocus, tabTo } from '../../../test/keyboard';
 import { testOnly } from '../../../lib/test-only';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { ArrowRight } from 'iconoir-react';
-import { Avatar, AvatarFallback } from '../../ui/avatar';
+import { Avatar, AvatarFallback, AvatarImage } from '../../ui/avatar';
 import { Button } from '../../ui/button';
 import { HeroAccent } from './hero';
 import { CtaBand, FaqSection, TestimonialCase } from './landing-sections';
@@ -40,7 +40,7 @@ export const Testimonial: Story = {
           role="Head of research, Northwind"
           avatar={
             <Avatar>
-              <AvatarFallback>LB</AvatarFallback>
+              <AvatarImage src="asset-examples/photos/team-09-face.webp" alt="" />
             </Avatar>
           }
           media={<img src="asset-examples/silk/2.webp" alt="" />}

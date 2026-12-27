@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
 import { AppleMac, Google } from 'iconoir-react';
-import { Avatar, AvatarFallback } from '../../ui/avatar';
+import { Avatar, AvatarImage } from '../../ui/avatar';
 import { Badge } from '../../ui/badge';
 import { Button } from '../../ui/button';
 import { CountUp } from '../../ui/count-up';
@@ -203,7 +203,7 @@ export const AppRestrained: Story = {
               role="Six weeks after surgery"
               avatar={
                 <Avatar>
-                  <AvatarFallback>AK</AvatarFallback>
+                  <AvatarImage src="asset-examples/photos/team-05-face.webp" alt="" />
                 </Avatar>
               }
               media={<img src="asset-examples/silk/2.webp" alt="" />}
