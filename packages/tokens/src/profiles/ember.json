@@ -1,5 +1,5 @@
 {
-  "description": "Ember: warm orange primary on a warm off-white page, white cards, dark warm text; Playfair Display headings (lining figures; display-s tracked +0.4px, Theya's -1px made its letters touch); soft radii (cards 18px); warm shadows (the tint re-hued to the neutral hue); dark warning re-hued to amber, as light warning is, so it doesn't read as the primary; landing only: display type in Playfair Display 900, and a bright persimmon gradient canvas with dark ink (PlateCovery hero, 21.11)",
+  "description": "Ember: warm orange primary on a warm off-white page, white cards, dark warm text; Playfair Display headings (lining figures; display-s tracked +0.4px, Theya's -1px made its letters touch); soft radii (cards 18px); warm shadows (the tint re-hued to the neutral hue); dark warning re-hued to amber, as light warning is, so it doesn't read as the primary; landing only: display type in Playfair Display 900, and a bright persimmon gradient canvas with dark ink (21.11)",
   "primary": "#c2410c",
   "neutral": {
     "hue": 60,

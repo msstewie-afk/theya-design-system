@@ -15,7 +15,7 @@ export interface AmbientBlobsProps extends Omit<ComponentProps<'div'>, 'children
   blobs?: AmbientBlob[];
   /**
    * The blobs' color. `light` (default): white at 14%, for a gradient or
-   * colored ground, dark or bright (PlateCovery's persimmon: white 10–14%).
+   * colored ground, dark or bright (on a persimmon ground: white 10–14%).
    * `primary`: the theme's primary at 16%, for a plain page.
    */
   tone?: 'light' | 'primary';
@@ -66,7 +66,7 @@ export function AmbientBlobs({ blobs = DEFAULT_BLOBS, tone = 'light', loop = fal
       className={cn('pointer-events-none absolute inset-0 -z-1 overflow-hidden', className)}
       style={
         {
-          // raw-ok: white 14% is the light blob of PlateCovery's reference (white 10–14% on any ground); no token at this alpha.
+          // raw-ok: white 14% is the light blob of the reference (white 10–14% on any ground); no token at this alpha.
           '--blob-color': tone === 'primary' ? 'color-mix(in oklab, var(--color-bg-primary-bg-primary) 16%, transparent)' : 'rgb(255 255 255 / 0.14)',
           ...style,
         } as CSSProperties

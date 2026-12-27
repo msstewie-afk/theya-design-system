@@ -45,7 +45,7 @@ const onDarkButton =
   'border-[var(--color-border-border-on-dark)] bg-[color-mix(in_srgb,var(--color-slate-slate-900)_60%,transparent)] text-[var(--color-text-text-on-dark)] backdrop-blur-sm hover:bg-[color-mix(in_srgb,var(--color-slate-slate-900)_72%,transparent)] [&_svg]:text-[var(--color-icon-icon-on-dark)]! focus-visible:focus-ring-on-primary!';
 
 /**
- * MediaStage — the first screen's media field (FUME T2.5): full width, 4:5
+ * MediaStage — the first screen's media field: full width, 4:5
  * on a phone and 21:9 from 768 px, between 420 px and 78vh tall. A picture,
  * a video or slides, with a caption over a dark scrim.
  *

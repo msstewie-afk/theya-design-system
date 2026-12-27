@@ -11,7 +11,7 @@ import { warnDeprecated } from '../../../lib/deprecation';
  * - `display-serif` — Theya's own display serif (EB Garamond), whatever the theme.
  * `sans` and `serif` are the old names of the same two values, kept so
  * existing pages do not break. `sans` read as "a sans-serif" and led agents
- * to pick `serif` on a serif theme (PlateCovery, 21.11).
+ * to pick `serif` on a serif theme (21.11).
  */
 export type TitleFont = 'theme' | 'display-serif' | /** @deprecated use 'theme' */ 'sans' | /** @deprecated use 'display-serif' */ 'serif';
 

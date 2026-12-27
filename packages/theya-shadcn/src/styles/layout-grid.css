@@ -1,5 +1,5 @@
 /*
-  Layout grid (FUME T4, 2026-12-06). Opt-in: nothing changes until an
+  Layout grid (2026-12-06). Opt-in: nothing changes until an
   element carries .layout-grid, and every variable is namespaced
   (--layout-grid-*, --col-*), so a product's own grid variables don't clash.
 

@@ -312,29 +312,29 @@ export const OnBrightGradient: Story = {
     <SectionPanel tone="gradient" shape="bleed" padding="none">
       <Hero
         layout="split"
-        eyebrow="Recipes for recovery"
+        eyebrow="Dinner planner"
         title="Mealwise"
         titleSize="display"
-        subtitle="What to eat after surgery, in one app, planned for every stage."
+        subtitle="What to cook tonight, in one app, from what you already have."
         points={[
           <>
-            <strong>Three stages.</strong> The menu grows with you, week by week.
+            <strong>Your fridge first.</strong> Recipes start from what is at home.
           </>,
           <>
-            <strong>Clinical guidance.</strong> Portions and textures follow published diets.
+            <strong>A week in one go.</strong> Plan the evenings you cook, leave the rest.
           </>,
           <>
             <strong>Grams and steps.</strong> Every recipe weighed and timed.
           </>,
         ]}
         actions={<StoreButtons appStore="#app-store" googlePlay="#google-play" />}
-        note="Talk to your care team before changing what you eat."
+        note="Free on iPhone and Android."
         media={
           <DeviceFrame className="mx-auto w-[280px]">
             <div className="flex h-full flex-col gap-3 px-4 pb-4 pt-12">
-              <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">Stage 2 · Expanding</p>
+              <p className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">Tuesday</p>
               <p className="m-0 font-landing text-heading-m">Today</p>
-              {['Oat porridge with banana', 'Soft white fish, mashed potato', 'Rice pudding'].map((dish, i) => (
+              {['Oat porridge with banana', 'White fish, mashed potato', 'Rice pudding'].map((dish, i) => (
                 <div key={dish} className="rounded-[var(--size-border-radius-border-radius-xl)] bg-[var(--color-bg-surface-bg-surface)] p-3 shadow-elevation-xs">
                   <p className="m-0 font-body text-body-xs text-[var(--color-text-text-subtle)]">{['Breakfast', 'Lunch', 'Dessert'][i]}</p>
                   <p className="m-0 font-body text-body-s font-semibold">{dish}</p>
