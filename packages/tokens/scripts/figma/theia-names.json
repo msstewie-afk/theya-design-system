@@ -1,5 +1,5 @@
 {
-  "$comment": "Exact variable names in THEIA (read 2026-12-27). Figma's Swap library matches names letter by letter, while the payload holds simplified ones (lower case, dashes). Theme needs no list: its names are the same in both. Read them again if someone renames these collections in THEIA.",
+  "$comment": "Exact variable names in THEIA (read 2026-12-27). Figma's Swap library matches names letter by letter, while the payload holds simplified ones (lower case, dashes). Theme needs no list: its names are the same in both. Read them again if someone renames these collections in THEIA. textStyles: THEIA's text styles by exact name (\"stong\" is spelled so there), each on the variables of its base; weight / spacing name another variable, italic uses the font's italic.",
   "Size Semantic Variables": [
     "border radius/border-radius-sm",
     "border radius/border-radius-md",
@@ -163,5 +163,185 @@
     "Body/XS/Letter Spacing",
     "Body/XS/Letter Spacing UpperCase",
     "Body/XS/Paragraph Spacing"
-  ]
+  ],
+  "textStyles": {
+    "Headline/3XL": {
+      "base": "Heading/Heading 3XL"
+    },
+    "Headline/2XL": {
+      "base": "Heading/Heading 2XL"
+    },
+    "Headline/XL": {
+      "base": "Heading/Heading XL"
+    },
+    "Headline/L": {
+      "base": "Heading/Heading L"
+    },
+    "Headline/M": {
+      "base": "Heading/Heading M"
+    },
+    "Headline/S": {
+      "base": "Heading/Heading S"
+    },
+    "Headline/XS": {
+      "base": "Heading/Heading XS"
+    },
+    "Headline/2XS": {
+      "base": "Heading/Heading 2XS",
+      "case": "UPPER"
+    },
+    "Headline/3XS": {
+      "base": "Heading/Heading 3XS",
+      "case": "UPPER"
+    },
+    "Display/S": {
+      "base": "Display/Display S"
+    },
+    "Eyebrow/M": {
+      "base": "Eyebrow/Eyebrow M",
+      "case": "UPPER"
+    },
+    "Eyebrow/S": {
+      "base": "Eyebrow/Eyebrow S",
+      "case": "UPPER"
+    },
+    "Button/L": {
+      "base": "Button/L"
+    },
+    "Button/M": {
+      "base": "Button/M"
+    },
+    "Button/S": {
+      "base": "Button/S"
+    },
+    "Body/XL": {
+      "base": "Body/XL"
+    },
+    "Body/XL italic": {
+      "base": "Body/XL",
+      "italic": true
+    },
+    "Body/XL underline": {
+      "base": "Body/XL",
+      "weight": "Body/XL/Weight Strong",
+      "decoration": "UNDERLINE"
+    },
+    "Body/XL emphasize": {
+      "base": "Body/XL",
+      "weight": "Body/XL/Weight Emphasize"
+    },
+    "Body/XL strong": {
+      "base": "Body/XL",
+      "weight": "Body/XL/Weight Strong"
+    },
+    "Body/XL uppercase": {
+      "base": "Body/XL",
+      "case": "UPPER",
+      "spacing": "Body/XL/Letter Spacing UpperCase"
+    },
+    "Body/L": {
+      "base": "Body/L"
+    },
+    "Body/L italic": {
+      "base": "Body/L",
+      "italic": true
+    },
+    "Body/L underline": {
+      "base": "Body/L",
+      "weight": "Body/L/Weight Strong",
+      "decoration": "UNDERLINE"
+    },
+    "Body/L emphasize": {
+      "base": "Body/L",
+      "weight": "Body/L/Weight Emphasize"
+    },
+    "Body/L strong": {
+      "base": "Body/L",
+      "weight": "Body/L/Weight Strong"
+    },
+    "Body/L uppercase": {
+      "base": "Body/L",
+      "case": "UPPER",
+      "spacing": "Body/L/Letter Spacing UpperCase"
+    },
+    "Body/M": {
+      "base": "Body/M"
+    },
+    "Body/M medium": {
+      "base": "Body/M",
+      "weight": "weight/medium"
+    },
+    "Body/M italic": {
+      "base": "Body/M",
+      "italic": true
+    },
+    "Body/M underline": {
+      "base": "Body/M",
+      "weight": "Body/M/Weight Strong",
+      "decoration": "UNDERLINE"
+    },
+    "Body/M emphasize": {
+      "base": "Body/M",
+      "weight": "Body/M/Weight Emphasize"
+    },
+    "Body/M strong": {
+      "base": "Body/M",
+      "weight": "Body/M/Weight Strong"
+    },
+    "Body/M uppercase": {
+      "base": "Body/M",
+      "case": "UPPER",
+      "weight": "Body/S/Weight"
+    },
+    "Body/S": {
+      "base": "Body/S"
+    },
+    "Body/S italic": {
+      "base": "Body/S",
+      "italic": true
+    },
+    "Body/S underline": {
+      "base": "Body/S",
+      "weight": "Body/S/Weight Strong",
+      "decoration": "UNDERLINE"
+    },
+    "Body/S emphasize": {
+      "base": "Body/S",
+      "weight": "Body/S/Weight Emphasize"
+    },
+    "Body/S strong": {
+      "base": "Body/S",
+      "weight": "Body/S/Weight Strong"
+    },
+    "Body/S uppercase": {
+      "base": "Body/S",
+      "case": "UPPER",
+      "spacing": "Body/S/Letter Spacing UpperCase"
+    },
+    "Body/XS": {
+      "base": "Body/XS"
+    },
+    "Body/XS italic": {
+      "base": "Body/XS"
+    },
+    "Body/XS underline": {
+      "base": "Body/XS",
+      "weight": "Body/XS/Weight Strong",
+      "decoration": "UNDERLINE"
+    },
+    "Body/XS emphasize": {
+      "base": "Body/XS",
+      "weight": "Body/XS/Weight Emphasize"
+    },
+    "Body/XS stong": {
+      "base": "Body/XS",
+      "weight": "Body/XS/Weight Strong"
+    },
+    "Body/XS uppercase": {
+      "base": "Body/XS",
+      "case": "UPPER",
+      "spacing": "Body/XS/Letter Spacing UpperCase",
+      "weight": "Body/XS/Weight Emphasize"
+    }
+  }
 }

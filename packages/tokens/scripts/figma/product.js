@@ -89,4 +89,31 @@ for (const [name, layers] of Object.entries(DATA.effects)) {
   st.effects = layers.map(([x, y, blur, spread, color]) => figma.variables.setBoundVariableForEffect(
     { type: 'DROP_SHADOW', color: { r: 0, g: 0, b: 0, a: 0.1 }, offset: { x, y }, radius: blur, spread, visible: true, blendMode: 'NORMAL', showShadowBehindNode: false }, 'color', made[color]));
 }
+// Text styles, by the same names as in THEIA, on the typography variables above.
+const WEIGHTS = { 100: 'thin', 200: 'extralight', 300: 'light', 400: 'regular', 500: 'medium', 600: 'semibold', 700: 'bold', 800: 'extrabold', 900: 'black' };
+const fonts = {};
+for (const { fontName: f } of await figma.listAvailableFontsAsync()) (fonts[f.family] ||= {})[f.style.toLowerCase().replace(/[\s-]/g, '')] = f;
+const text = await figma.getLocalTextStylesAsync();
+const tx = (report.textStyles = { created: 0, updated: 0, same: 0 });
+const shown = (n) => made[n] && Object.values(made[n].valuesByMode)[0];
+for (const [name, [base, weight, spacing, textCase, decoration, italic]] of Object.entries(DATA.textStyles)) {
+  const names = { fontFamily: base + '/Font', fontSize: base + '/Size', lineHeight: base + '/Line Height', letterSpacing: spacing || base + '/Letter Spacing', paragraphSpacing: base + '/Paragraph Spacing', ...(italic ? {} : { fontWeight: weight || base + '/Weight' }) };
+  const bind = Object.entries(names).filter(([, n]) => made[n]);
+  let st = text.find((s) => s.name === name);
+  if (st && st.textCase === (textCase || 'ORIGINAL') && st.textDecoration === (decoration || 'NONE') && bind.every(([k, n]) => st.boundVariables?.[k]?.id === made[n].id)) { tx.same++; continue; }
+  if (DATA.check) { report.ok = false; tx.updated++; continue; }
+  const family = shown(names.fontFamily), faces = fonts[family];
+  if (!faces) { report.ok = false; (tx.noFont ||= []).push(name + ': ' + family); continue; }
+  const n = shown(names.fontWeight ?? base + '/Weight');
+  // Theya's own fonts have off-hundred weights (Geologica's regular is 275): the weight variable with that value names the face.
+  const w = Object.values(WEIGHTS).find((x) => shown('weight/' + x) === n) ?? WEIGHTS[n];
+  const face = (italic && (faces.italic ?? faces.regularitalic)) || faces[w] || faces.regular || Object.values(faces)[0];
+  if (!italic && !faces[w]) (tx.noWeight ||= []).push(`${name}: ${family} ${w}`);
+  await figma.loadFontAsync(face);
+  if (st) tx.updated++; else { st = figma.createTextStyle(); st.name = name; tx.created++; }
+  st.fontName = face;
+  st.textCase = textCase || 'ORIGINAL';
+  st.textDecoration = decoration || 'NONE';
+  for (const [k, n] of bind) st.setBoundVariable(k, made[n]);
+}
 return report;

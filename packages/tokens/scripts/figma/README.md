@@ -60,29 +60,34 @@ npm run figma:product -- ember --check    # build/figma/product-ember-check.js: 
 
 Any profile works (`ember`, `ash`, `iris`…). Run the generated script in the
 **product's** file, never in THEIA, with `use_figma` or the plugin console. It
-creates `Theme` (every variable, literal values), the few size and typography
-variables a brand changes, and the `Elevation/*` styles; it never deletes.
+creates `Theme` (every variable, literal values), the radii, all typography
+variables, THEIA's text styles on them, and the `Elevation/*` styles; it never deletes.
 
 To dress a product's screens in the theme:
 
-1. Publish the product file as a library (Assets → Libraries → Publish).
-2. In the file with the product's screens, open Libraries, choose THEIA → **Swap
-   library** and pick the product library. Figma swaps styles, components and
-   variables by matching name
-   ([Swap libraries](https://help.figma.com/hc/en-us/articles/4404856784663-Swap-style-and-component-libraries)).
-   Components are not in the product file, so they stay with THEIA. It works between
-   published libraries only: variables local to the screens' file are not swapped.
-3. When a profile changes, run the script again and publish.
+1. Publish the product file as a library (Assets → Libraries → Publish). A file in
+   Drafts cannot be published: move it to a project first.
+2. In the file with the product's screens, add the product library: Assets →
+   Libraries → Add to file. A duplicated file loses its libraries: add THEIA too.
+3. Libraries → This file → **THEIA** → **Swap library** → choose the product library.
+   Figma does not pair the collections by itself: choose the same name by hand for
+   Theme, Semantic Typography Variables, Primitive Typography and Size Semantic
+   Variables, and leave the others empty (they are the same in every product). Inside a
+   collection it matches variables by name. Keep "Swap default styles and collections in
+   instances" on, or the layers inside components stay with THEIA. Components show
+   "None found" and stay with THEIA.
+4. Set the mode on the page (`default` or `dark`).
+5. When a profile changes, run the script again and publish.
 
 Names in the size and typography collections come from `theia-names.json`, spelled as in
 THEIA (`Heading/Heading 3XL/Font`): the swap matches them letter by letter. A variable an
 earlier run created in another spelling is renamed.
 
-Tested on 2026-12-27 in an empty file: 300 Theme variables in two modes, 35 size
-and typography variables and 6 effect styles, all equal to the code. Step 2 has
-not been tried on real screens yet. Open question for that trial: whether the swap also
-reaches the variables inside instances of THEIA components, or only the layers
-drawn in the file.
+Tried on 2026-12-27 on a copy of PlateCovery's screens (36 screens, 4213 layers, dark):
+all Theme and typography variables, the radii a brand changes and all 775 styled texts
+moved to the product, inside component instances too; colours, fonts, weights and sizes
+stayed as in the original file. Paddings, gaps and density stay with THEIA on purpose.
+The Swap library button can stay grey for a minute in a big file: wait.
 
 ## Shadows
 

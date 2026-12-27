@@ -11,10 +11,13 @@
 // What the file gets:
 // - "Theme", modes default / dark: every variable of THEIA's Theme with the
 //   brand's value, as a literal (the file needs no primitives).
-// - from "Size Semantic Variables", "Primitive Typography" and "Semantic
-//   Typography Variables": only the variables whose value comes from a brand
-//   variable in THEIA. The rest is the same in every product and stays with the
-//   library.
+// - from "Size Semantic Variables": only the variables whose value comes from a
+//   brand variable in THEIA (radii). The rest is the same in every product and
+//   stays with the library.
+// - all of "Semantic Typography Variables", the fonts and weights of "Primitive
+//   Typography", and THEIA's text styles bound to them. Swap library follows a
+//   text style, not the variables inside it: without its own styles a product
+//   would keep THEIA's headings (found on PlateCovery's screens, 27.12).
 // - the effect styles "Elevation/*", each layer bound to its Theme colour.
 //
 // Reads build/figma/payload-<brand>.json (figma-payload.mjs --brand=<brand>).
@@ -78,7 +81,9 @@ for (const key of ['4.', '5.', '6.']) {
   const vars = {};
   for (const name of Object.keys(P.collections[key].vars)) {
     const r = resolve(key, name, brand);
-    if (r.brand) vars[theiaName(P.collectionNames[key], name)] = r.value;
+    // Every typography variable goes along: the text styles below stand on them.
+    const always = key === '6.' || (key === '5.' && !name.startsWith('italic/'));
+    if (r.brand || always) vars[theiaName(P.collectionNames[key], name)] = r.value;
   }
   others[P.collectionNames[key]] = vars;
 }
@@ -100,6 +105,8 @@ const data = {
   check,
   theme: tree(theme),
   others: Object.fromEntries(Object.entries(others).map(([k, v]) => [k, tree(v)])),
+  // [base, weight, spacing, case, decoration, italic]: positions, to stay under the size limit.
+  textStyles: Object.fromEntries(Object.entries(THEIA.textStyles).map(([n, s]) => [n, [s.base, s.weight ?? 0, s.spacing ?? 0, s.case ?? 0, s.decoration ?? 0, s.italic ? 1 : 0]])),
   effects: Object.fromEntries(Object.entries(P.effects).map(([k, ls]) => [k, ls.map((l) => [l.x, l.y, l.blur, l.spread, l.color])])),
 };
 const body = readFileSync(join(ROOT, 'scripts/figma/product.js'), 'utf8').replace(/^\s*\/\/.*\n/gm, '');
