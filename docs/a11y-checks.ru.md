@@ -1,6 +1,6 @@
 # Проверки доступности
 
-Генерируется `a11y-kit registry` из реестра набора и метаданных правил axe-core 4.12.1. Не править руками. Проверок: 115.
+Генерируется `a11y-kit registry` из реестра набора и метаданных правил axe-core 4.12.1. Не править руками. Проверок: 119.
 
 **Стадия**: code (код, без браузера), component (собранный Storybook), page (страницы продукта), manual (человек), pr (агент-ревьюер: мнение, сборку не роняет). **Глубина**: full — чистый результат подтверждает критерий для того, что отрисовано; part — одну его сторону; gate — находка делает ячейку красной, чистый результат сам ничего не доказывает; advisory — подсказка человеку, никогда не роняет. **Запуск**: для правил axe — запускается ли правило без явного включения по имени. **Калибровка**: на чём проверка доказана (axe: калибровка по правилу; свои проверки: калибровочные сториз, которые она должна поймать и пропустить). «—» — ещё не доказано.
 
@@ -33,6 +33,7 @@
 | `axe.td-has-header` | 1.3.1 | component | part | experimental | not run: not executed with this configuration | ds | Non-empty <td> elements in larger <table> must have an associated table header |
 | `axe.td-headers-attr` | 1.3.1 | component | part | default | caught | ds | Table cell headers attributes must refer to other <th> elements in the same table |
 | `axe.th-has-data-cells` | 1.3.1 | component | part | default | review only | ds | Table headers in a data table must refer to data cells |
+| `pages.axe-page` | 1.3.1, 2.4.1, 2.4.2, 3.1.1 | page | part | — | — | product | axe on a product's own pages, WCAG A/AA rules plus the page-level ones a story can't show (one main landmark, region, h1, bypass, document title, html lang, heading order); findings tied to the design-system component by the nearest data-slot. |
 | `tree.field-label` | 1.3.1, 3.3.2 | component | part | — | — | ds | Every form field gets its name from an associated label. |
 | `tree.radio-group` | 1.3.1 | component | part | — | — | ds | Every radio is inside a radio group. |
 | `tree.table-headers` | 1.3.1 | component | part | — | — | ds | Every table has column or row headers. |
@@ -40,6 +41,7 @@
 | `tree.snapshot` | 1.3.2, 4.1.2 | component | part | — | — | ds | Records each story's accessibility tree in reading order; a change shows up as a diff in review, and a stale screen-reader pass is detected from it. |
 | `manual.review` | 1.3.3, 1.4.5, 2.4.6, 2.5.7, 3.2.1, 3.3.3, 3.3.7, 3.3.8, 2.1.4, 2.3.1, 2.5.1, 2.5.2, 1.4.13, 2.4.11 | manual | full | — | — | ds | A person reads the component, its docs and examples against the criterion; the verdict goes to the manual register. |
 | `axe.css-orientation-lock` | 1.3.4 | page | part | experimental | page level: looks at the whole page; the scan root is an element | product | CSS Media queries must not lock display orientation |
+| `auto.input-purpose` | 1.3.5 | component | part | — | Defect: an email field and a labelled name field without autocomplete; Defect: a phone field that turns autofill off; Clean: purpose fields with autocomplete, and fields with no WCAG purpose | ds | Rendered text fields whose type, label, aria-label, name or id names a WCAG input purpose (email, tel, given-name, family-name, name, username, street-address, address-level2, postal-code, country-name, organization, bday) carry autocomplete, and email/tel fields don't turn it off. Comboboxes are skipped: they bring their own suggestions. Catches what the code gate misses when a composed component passes the props down. |
 | `axe.autocomplete-valid` | 1.3.5 | component | part | default | caught | ds | autocomplete attribute must be used correctly |
 | `code.input-purpose` | 1.3.5 | code | gate | — | code:1.3.5-fail.tsx; code:1.3.5-pass.tsx | ds | Fields whose type, name or id names a personal-data purpose carry an autoComplete token; email/tel fields don't turn it off. |
 | `auto.link-color` | 1.4.1 | component | gate | — | Defect: a link in text told apart by colour only; Defect: a link at 3:1 against the text, nothing on hover; Clean: underlined, bold, and 3:1 with an underline on hover; Defect: a link in a sentence longer than three words | ds | A link inside a run of text is set apart by more than colour: an underline, border, weight, style, background or icon; or 3:1 against the text around it plus a cue on hover (F73, G183). Theya rule (Мария, 2026-11-26): such a link is at most three words. |
@@ -76,8 +78,10 @@
 | `states.focus-management` | 2.4.3 | component | part | — | Defect: Escape drops focus instead of returning it; Defect: focus doesn | ds | Focus moves into an opened popup and returns to its trigger when it closes. |
 | `axe.area-alt` | 2.4.4, 4.1.2 | component | part | default | caught | ds | Active <area> elements must have alternative text |
 | `axe.link-name` | 2.4.4, 4.1.2 | component | part | default | caught | ds | Links must have discernible text |
+| `auto.focus-pixels` | 2.4.7 | component | advisory | — | Defect: a focus ring the colour of the page | ds | For each Tab stop (first 12), a screenshot of the element and 8px around it, focused and blurred. Reported when fewer pixels than half the element's outline change by 1.1:1 or more, i.e. focus draws almost nothing on screen; the count at 3:1 (what 2.4.13 AAA would ask) is printed for information. Complements auto.focus-visible, which compares computed styles. |
 | `auto.focus-visible` | 2.4.7 | component | full | — | ACT oj04fd | ds | Tab through the story: every stop looks different focused and blurred (outline, box-shadow, border, background). |
 | `forced.focus` | 2.4.7 | component | part | — | Defect: controls and an icon drawn only with fills; ACT oj04fd Failed 1 | ds | With forced colors, every Tab stop looks different focused and blurred, from screenshots. |
+| `pages.browser` | 2.4.7, 2.4.11, 2.1.1, 2.1.2, 1.4.12, 1.4.4, 1.4.10 | page | part | — | — | product | The component engine's browser checks run on a product page (Tab pass, keyboard walk, text spacing, 200% text, reflow at 320); every element named carries ⟨slot⟩ or ⟨product⟩. |
 | `auto.focus-not-obscured` | 2.4.11 | component | gate | — | Defect: sticky bar hides the focused button; Clean: sticky bar with scroll-padding | ds | In the Tab pass, the focused element isn't entirely under a sticky or fixed box (hit-test on five points). |
 | `code.pointer-gestures` | 2.5.1 | code | part | — | code:2.5.1-fail.tsx; code:2.5.1-pass.tsx | ds | Multipoint or path-based gesture handling (touches.length > 1, gesture libraries, touchmove tracking) only in files that also have a click or keyboard path. |
 | `code.pointer-cancellation` | 2.5.2 | code | part | — | code:2.5.2-fail.tsx; code:2.5.2-pass.tsx | library | No action fired on pointerdown, mousedown or touchstart (handlers that only prevent default, focus or set visual state pass). |
@@ -134,41 +138,41 @@
 | 1.2.3 Audio Description or Media Alternative (Prerecorded) | A | product | вручную | — | — | manual.product |
 | 1.2.4 Captions (Live) | AA | product | вручную | — | — | manual.product |
 | 1.2.5 Audio Description (Prerecorded) | AA | product | вручную | — | — | manual.product |
-| 1.3.1 Info and Relationships | A | ds | частично | `axe.aria-required-children`, `axe.aria-required-parent`, `axe.definition-list`, `axe.dlitem`, `axe.list`, `axe.listitem`, `axe.td-headers-attr` | `tree.table-headers`, `tree.radio-group`, `tree.field-label`, `axe.aria-hidden-body`, `axe.p-as-heading`, `axe.table-fake-caption`, `axe.td-has-header`, `axe.th-has-data-cells` | manual.screen-reader |
+| 1.3.1 Info and Relationships | A | ds | частично | `axe.aria-required-children`, `axe.aria-required-parent`, `axe.definition-list`, `axe.dlitem`, `axe.list`, `axe.listitem`, `axe.td-headers-attr` | `tree.table-headers`, `tree.radio-group`, `tree.field-label`, `pages.axe-page`, `axe.aria-hidden-body`, `axe.p-as-heading`, `axe.table-fake-caption`, `axe.td-has-header`, `axe.th-has-data-cells` | manual.screen-reader |
 | 1.3.2 Meaningful Sequence | A | ds | частично | — | `tree.snapshot`, `code.reordering` | manual.screen-reader |
 | 1.3.3 Sensory Characteristics | A | product | вручную | — | — | manual.review |
 | 1.3.4 Orientation | AA | library | частично | — | `axe.css-orientation-lock` | manual.product |
-| 1.3.5 Identify Input Purpose | AA | ds | частично | `code.input-purpose`, `axe.autocomplete-valid` | — | — |
+| 1.3.5 Identify Input Purpose | AA | ds | частично | `code.input-purpose`, `auto.input-purpose`, `axe.autocomplete-valid` | — | — |
 | 1.4.1 Use of Color | A | ds | частично | `forced.checked-state`, `auto.link-color`, `axe.link-in-text-block` | — | — |
 | 1.4.2 Audio Control | A | product | частично | — | `axe.no-autoplay-audio` | manual.product |
 | 1.4.3 Contrast (Minimum) | AA | ds | частично | `axe.color-contrast` | `tokens.pairs` | — |
-| 1.4.4 Resize Text | AA | ds | автоматически | — | `auto.resize-text`, `axe.meta-viewport` | — |
+| 1.4.4 Resize Text | AA | ds | автоматически | — | `auto.resize-text`, `pages.browser`, `axe.meta-viewport` | — |
 | 1.4.5 Images of Text | AA | product | вручную | — | — | manual.review |
-| 1.4.10 Reflow | AA | ds | автоматически | `auto.reflow-320` | `suite.reflow-360` | — |
+| 1.4.10 Reflow | AA | ds | автоматически | `auto.reflow-320` | `suite.reflow-360`, `pages.browser` | — |
 | 1.4.11 Non-text Contrast | AA | ds | частично | `forced.control-edge` | `tokens.pairs` | — |
-| 1.4.12 Text Spacing | AA | ds | автоматически | `axe.avoid-inline-spacing` | `auto.text-spacing` | — |
+| 1.4.12 Text Spacing | AA | ds | автоматически | `axe.avoid-inline-spacing` | `auto.text-spacing`, `pages.browser` | — |
 | 1.4.13 Content on Hover or Focus | AA | ds | автоматически | `states.hover-content` | — | manual.review |
-| 2.1.1 Keyboard | A | ds | частично | `auto.keyboard-reach`, `states.keyboard` | `axe.frame-focusable-content`, `axe.scrollable-region-focusable`, `axe.server-side-image-map` | — |
-| 2.1.2 No Keyboard Trap | A | ds | автоматически | `auto.no-trap` | — | — |
+| 2.1.1 Keyboard | A | ds | частично | `auto.keyboard-reach`, `states.keyboard` | `pages.browser`, `axe.frame-focusable-content`, `axe.scrollable-region-focusable`, `axe.server-side-image-map` | — |
+| 2.1.2 No Keyboard Trap | A | ds | автоматически | `auto.no-trap` | `pages.browser` | — |
 | 2.1.4 Character Key Shortcuts | A | ds | частично | `code.character-shortcuts` | — | manual.review |
 | 2.2.1 Timing Adjustable | A | ds | частично | `code.timing` | `axe.meta-refresh` | manual.product |
 | 2.2.2 Pause, Stop, Hide | A | ds | частично | `code.moving-content`, `axe.blink`, `axe.marquee` | — | manual.product |
 | 2.3.1 Three Flashes or Below Threshold | A | library | частично | `code.flashes` | — | manual.review |
-| 2.4.1 Bypass Blocks | A | product | частично | — | `axe.bypass` | manual.product |
-| 2.4.2 Page Titled | A | product | частично | — | `axe.document-title` | manual.product |
+| 2.4.1 Bypass Blocks | A | product | частично | — | `pages.axe-page`, `axe.bypass` | manual.product |
+| 2.4.2 Page Titled | A | product | частично | — | `pages.axe-page`, `axe.document-title` | manual.product |
 | 2.4.3 Focus Order | A | ds | частично | `auto.focus-order`, `states.focus-management` | — | — |
 | 2.4.4 Link Purpose (In Context) | A | ds | частично | `axe.area-alt`, `axe.link-name` | — | — |
 | 2.4.5 Multiple Ways | AA | product | вручную | — | — | manual.product |
 | 2.4.6 Headings and Labels | AA | ds | вручную | — | — | manual.review |
-| 2.4.7 Focus Visible | AA | ds | автоматически | `auto.focus-visible`, `forced.focus` | — | — |
-| 2.4.11 Focus Not Obscured (Minimum) | AA | ds | частично | `auto.focus-not-obscured` | — | manual.review |
+| 2.4.7 Focus Visible | AA | ds | автоматически | `auto.focus-visible`, `forced.focus` | `pages.browser` | — |
+| 2.4.11 Focus Not Obscured (Minimum) | AA | ds | частично | `auto.focus-not-obscured` | `pages.browser` | manual.review |
 | 2.5.1 Pointer Gestures | A | ds | частично | `code.pointer-gestures` | — | manual.review |
 | 2.5.2 Pointer Cancellation | A | library | частично | `code.pointer-cancellation` | — | manual.review |
 | 2.5.3 Label in Name | A | ds | автоматически | `auto.label-in-name` | `axe.label-content-name-mismatch` | — |
 | 2.5.4 Motion Actuation | A | library | вручную | — | — | manual.product |
 | 2.5.7 Dragging Movements | AA | ds | частично | `code.dragging` | — | manual.review |
 | 2.5.8 Target Size (Minimum) | AA | ds | частично | `axe.target-size` | — | — |
-| 3.1.1 Language of Page | A | product | частично | — | `axe.html-has-lang`, `axe.html-lang-valid`, `axe.html-xml-lang-mismatch` | manual.product |
+| 3.1.1 Language of Page | A | product | частично | — | `pages.axe-page`, `axe.html-has-lang`, `axe.html-lang-valid`, `axe.html-xml-lang-mismatch` | manual.product |
 | 3.1.2 Language of Parts | AA | product | частично | `axe.valid-lang` | — | manual.product |
 | 3.2.1 On Focus | A | ds | частично | `auto.on-focus` | — | manual.review |
 | 3.2.2 On Input | A | ds | частично | `states.on-input` | — | — |

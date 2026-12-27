@@ -109,7 +109,7 @@ export const LabelInNameInapplicable2: Story = {
   render: () => (
     <div>
       <div>E-mail</div>
-      <input type="email" aria-label="E-mail" defaultValue="Contact" />
+      <input type="email" aria-label="E-mail" autoComplete="email" defaultValue="Contact" />
     </div>
   ),
   parameters: expect({}),
