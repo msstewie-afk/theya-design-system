@@ -27,33 +27,33 @@ const meta: Meta = {
 export default meta;
 type Story = StoryObj;
 
-/** A phone screen drawn with Theya: a recipe list, a stage, a shopping list. */
-function Screen({ kind }: { kind: 'today' | 'stage' | 'list' }) {
+/** A phone screen drawn with Theya: a recipe list, a week plan, a shopping list. */
+function Screen({ kind }: { kind: 'today' | 'week' | 'list' }) {
   const rows =
     kind === 'today'
       ? [
-          ['Rice congee with ginger', '25 min', 'Soft'],
-          ['Poached chicken, carrots', '30 min', 'Soft'],
-          ['Banana oat smoothie', '5 min', 'Liquid'],
+          ['Lemon rice with greens', '25 min', 'Easy'],
+          ['Roast chicken, carrots', '40 min', 'Oven'],
+          ['Tomato soup, toast', '15 min', 'Easy'],
         ]
-      : kind === 'stage'
+      : kind === 'week'
         ? [
-            ['Week 1–2', 'Clear and full liquids', 'Now'],
-            ['Week 3–4', 'Soft, low fibre', 'Next'],
-            ['Week 5+', 'Back to your usual food', ''],
+            ['Monday', 'Lemon rice with greens', 'Tonight'],
+            ['Tuesday', 'Tomato soup, toast', 'Next'],
+            ['Wednesday', 'Leftovers, new sauce', ''],
           ]
         : [
             ['White rice', '500 g', ''],
             ['Chicken breast', '2', ''],
             ['Carrots', '4', ''],
           ];
-  const title = kind === 'today' ? 'Today' : kind === 'stage' ? 'Your stage' : 'Shopping list';
+  const title = kind === 'today' ? 'Today' : kind === 'week' ? 'Your week' : 'Shopping list';
   return (
     <div
       data-surface="card"
       className="mx-auto w-full max-w-[18rem] overflow-hidden rounded-[2rem] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-4 shadow-[var(--shadow-lg,0_12px_32px_-12px_rgb(0_0_0/0.25))]"
     >
-      <p className="m-0 caption-mono text-[var(--color-text-text-subtle)]">PlateCovery</p>
+      <p className="m-0 caption-mono text-[var(--color-text-text-subtle)]">Mealwise</p>
       <p className="m-0 mt-1 font-landing text-heading-s text-[var(--color-text-text)]">{title}</p>
       <ul className="m-0 mt-3 flex list-none flex-col gap-2 p-0">
         {rows.map(([a, b, c]) => (
@@ -66,7 +66,7 @@ function Screen({ kind }: { kind: 'today' | 'stage' | 'list' }) {
               <span className="block font-body text-body-xs text-[var(--color-text-text-subtle)]">{b}</span>
             </span>
             {c && (
-              <Badge size="sm" appearance="tonal" tone={c === 'Now' ? 'primary' : 'neutral'}>
+              <Badge size="sm" appearance="tonal" tone={c === 'Tonight' ? 'primary' : 'neutral'}>
                 {c}
               </Badge>
             )}
@@ -78,7 +78,7 @@ function Screen({ kind }: { kind: 'today' | 'stage' | 'list' }) {
 }
 
 /** A screen on a colored ground, the atlas's mosaic tile. */
-function Tile({ hue, kind, className }: { hue: LandingCardHue; kind: 'today' | 'stage' | 'list'; className?: string }) {
+function Tile({ hue, kind, className }: { hue: LandingCardHue; kind: 'today' | 'week' | 'list'; className?: string }) {
   return (
     <LandingCard surface="tonal" hue={hue} className={`flex items-center justify-center p-6 ${className ?? ''}`}>
       <Screen kind={kind} />
@@ -102,15 +102,15 @@ function StoreButtons() {
 const SCENARIOS = [
   {
     hue: 'primary' as const,
-    kind: 'stage' as const,
-    title: 'A plan for each stage',
-    text: 'Tell the app where you are in recovery, and it shows only the recipes that fit: liquids first, then soft food, then your usual meals.',
+    kind: 'week' as const,
+    title: 'A plan for the week',
+    text: 'Say how many evenings you cook and for how many people. The app fills the week and leaves room for leftovers.',
   },
   {
     hue: 'secondary' as const,
     kind: 'today' as const,
-    title: 'Three gentle meals a day',
-    text: 'Short recipes with plain ingredients, cooking times and what to swap when something does not agree with you.',
+    title: 'Dinner from what you have',
+    text: 'Tick what is in the fridge and get short recipes with cooking times and what to swap when something is missing.',
   },
   {
     hue: 'success' as const,
@@ -126,8 +126,7 @@ const SCENARIOS = [
  * up on scroll, three scenarios in a sticky stack, numbers, a story, the
  * questions, a closing call and a footer that stands on a cut wordmark.
  * Budget: smooth scroll, reveals, one sticky scene; no preloader, WebGL or
- * custom cursor. The starting point for the PlateCovery site; the copy is a
- * placeholder.
+ * custom cursor. The product is invented; the copy is a placeholder.
  */
 export const AppRestrained: Story = {
   name: 'App, restrained',
@@ -135,22 +134,22 @@ export const AppRestrained: Story = {
     <div className="bg-[var(--color-bg-surface-bg-surface)]">
       <SiteHeader
         skipToId="main-app"
-        logo={<span className="font-landing text-heading-s text-[var(--color-text-text)]">PlateCovery</span>}
+        logo={<span className="font-landing text-heading-s text-[var(--color-text-text)]">Mealwise</span>}
         actions={<Button>Get the app</Button>}
       />
       <main id="main-app" tabIndex={-1} className="outline-none">
         <Hero
           layout="split"
           className="pt-12 lg:pt-16"
-          eyebrow={<span className="caption-mono text-[var(--color-text-text-subtle)]">Recipes for recovery</span>}
-          title={<TextEffect effect="split">Gentle food for the weeks after surgery</TextEffect>}
-          description="Recipes sorted by recovery stage, with times, swaps and a shopping list. Check with your care team what fits your recovery."
+          eyebrow={<span className="caption-mono text-[var(--color-text-text-subtle)]">Dinner planner</span>}
+          title={<TextEffect effect="split">Dinner from what is already in the fridge</TextEffect>}
+          description="Recipes sorted by what you have at home, with times, swaps and a shopping list for the rest."
           actions={<StoreButtons />}
           note="Free on iPhone and Android"
           media={
-            <div className="grid grid-cols-2 gap-3" aria-label="PlateCovery screens: today’s recipes, recovery stages and a shopping list" role="img">
+            <div className="grid grid-cols-2 gap-3" aria-label="Mealwise screens: today’s recipes, a week plan and a shopping list" role="img">
               <Tile hue="primary" kind="today" className="row-span-2" />
-              <Tile hue="warning" kind="stage" />
+              <Tile hue="warning" kind="week" />
               <Tile hue="success" kind="list" />
             </div>
           }
@@ -158,7 +157,7 @@ export const AppRestrained: Story = {
         <section data-scale="display" className="section-display" aria-label="Why">
           <div className="container-display">
             <ScrollHighlight className="m-0 max-w-[22ch] font-landing text-heading-2xl">
-              Eating well after surgery should not mean reading forums at midnight.
+              Deciding what to cook should not take longer than cooking it.
             </ScrollHighlight>
           </div>
         </section>
@@ -184,9 +183,9 @@ export const AppRestrained: Story = {
               items={[
                 {
                   value: <CountUp to={240} suffix="+" />,
-                  label: 'recipes, sorted by stage',
+                  label: 'recipes, sorted by ingredient',
                 },
-                { value: '3', label: 'stages, from liquids to usual food' },
+                { value: '3', label: 'taps from the fridge to a recipe' },
                 {
                   value: <CountUp to={15} suffix=" min" />,
                   label: 'average cooking time',
@@ -198,9 +197,9 @@ export const AppRestrained: Story = {
         <section data-scale="display" className="section-display !pt-0" aria-label="A story">
           <div className="container-display">
             <TestimonialCase
-              quote="The first weeks I was afraid to eat anything. Having a short list of what fits my stage took that fear away."
+              quote="I used to stand at the open fridge every evening. Now I know what is for dinner before I get home."
               name="Anna K."
-              role="Six weeks after surgery"
+              role="Cooks for four"
               avatar={
                 <Avatar>
                   <AvatarImage src="asset-examples/photos/team-05-face.webp" alt="" />
@@ -214,12 +213,12 @@ export const AppRestrained: Story = {
           title="Questions"
           items={[
             {
-              question: 'Is this medical advice?',
-              answer: 'No. The recipes follow common recovery guidance; your surgeon or dietitian decides what fits you.',
+              question: 'Do I have to enter everything I have?',
+              answer: 'No. Three or four ingredients are enough to get the first ideas.',
             },
             {
-              question: 'Which surgeries is it for?',
-              answer: 'Bowel surgery, for now. Each recipe says which stage it fits.',
+              question: 'Can I leave out foods I don’t eat?',
+              answer: 'Yes. Set it once and those recipes stop appearing.',
             },
             {
               question: 'Does it cost anything?',
@@ -227,20 +226,20 @@ export const AppRestrained: Story = {
             },
           ]}
         />
-        <CtaBand title="Start with today’s three meals" actions={<StoreButtons />} note="Free on iPhone and Android." />
+        <CtaBand title="Start with tonight’s dinner" actions={<StoreButtons />} note="Free on iPhone and Android." />
       </main>
       {/* The footer stands on the cut wordmark: one ground for both. */}
       <div className="bg-[var(--color-bg-surface-bg-surface-sunken)]">
         <SiteFooter
-          appName="PlateCovery"
-          logo={<span className="font-landing text-heading-s text-[var(--color-text-text)]">PlateCovery</span>}
-          tagline="Gentle food for recovery."
+          appName="Mealwise"
+          logo={<span className="font-landing text-heading-s text-[var(--color-text-text)]">Mealwise</span>}
+          tagline="Dinner from what you have."
           columns={[
             {
               title: 'App',
               links: [
                 { label: 'Recipes', href: '#recipes' },
-                { label: 'Stages', href: '#stages' },
+                { label: 'Week plan', href: '#week' },
                 { label: 'Pricing', href: '#pricing' },
               ],
             },
@@ -262,7 +261,7 @@ export const AppRestrained: Story = {
         />
         <div className="container-display-wide">
           <Wordmark crop="bottom" aria-hidden className="text-[var(--color-text-text)]">
-            PlateCovery
+            Mealwise
           </Wordmark>
         </div>
       </div>
