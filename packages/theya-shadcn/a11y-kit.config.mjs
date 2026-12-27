@@ -89,6 +89,16 @@ const config = {
     },
     styles: ['src/styles'],
   },
+  // Page mode (a11y-kit pages): the checks on a product's own pages. Here the pilot app
+  // (apps/pilot, `npm run dev` there, port 5190); findings inside a data-slot are tied
+  // to the Theya component that declares it.
+  pages: {
+    base: 'http://localhost:5190',
+    routes: ['/', '/g/golden-hour', '/g/first-light', '/g/moonrise-over-othrys'],
+    themes: ['light', 'dark'],
+    slots: 'src/components',
+    out: 'a11y/pages.json',
+  },
   // The audit (packages/a11y-kit/review/auditor.md): stale reviews in a11y/manual.json and
   // the matrix's untested / partial cells; answers go back into a11y/manual.json.
   audit: {

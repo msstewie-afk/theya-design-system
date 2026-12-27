@@ -66,6 +66,7 @@
     "a11y": "node scripts/build-spec.mjs && node scripts/build-a11y.mjs",
     "a11y:auto": "node scripts/a11y-auto.mjs --url http://localhost:6008 && node scripts/build-a11y.mjs",
     "a11y:tree": "node scripts/a11y-tree.mjs --url http://localhost:6008 && node scripts/build-a11y.mjs",
+    "a11y:pages": "node ../a11y-kit/bin/a11y-kit.mjs pages",
     "a11y:states": "node scripts/a11y-states.mjs --url http://localhost:6008 && node scripts/build-a11y.mjs",
     "a11y:code": "node scripts/a11y-code.mjs && node scripts/build-a11y.mjs",
     "a11y:sr-queue": "node scripts/a11y-sr-queue.mjs",
