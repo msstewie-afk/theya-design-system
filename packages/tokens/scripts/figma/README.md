@@ -76,7 +76,9 @@ To dress a product's screens in the theme:
 
 Tested on 2026-12-27 in an empty file: 300 Theme variables in two modes, 35 size
 and typography variables and 6 effect styles, all equal to the code. Step 2 has
-not been tried on real screens yet.
+not been tried on real screens yet. Open question for that trial: whether the swap also
+reaches the variables inside instances of THEIA components, or only the layers
+drawn in the file.
 
 ## Shadows
 
