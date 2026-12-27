@@ -652,19 +652,26 @@ async function focusPixels(page, steps) {
     const off = (await page.screenshot({ clip, animations: 'disabled' })).toString('base64');
     const m = await page.evaluate(async ([a, b]) => {
       const img = async (d) => { const bm = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()); const c = new OffscreenCanvas(bm.width, bm.height); const g = c.getContext('2d'); g.drawImage(bm, 0, 0); return g.getImageData(0, 0, bm.width, bm.height).data; };
+      const bm0 = await createImageBitmap(await (await fetch(`data:image/png;base64,${a}`)).blob());
+      const W = bm0.width;
       const [p, q] = [await img(a), await img(b)];
       const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
       const lum = (d, i) => 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]);
-      let strong = 0, seen = 0, any = 0, max = 1;
+      let strong = 0, seen = 0, any = 0, max = 1, x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
       for (let i = 0; i < p.length; i += 4) {
         const l1 = lum(p, i), l2 = lum(q, i);
         const r = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
         if (r > 1.02) any++;
-        if (r >= 1.1) seen++;
+        if (r >= 1.1) {
+          seen++;
+          const px = (i / 4) % W, py = Math.floor(i / 4 / W);
+          if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+        }
         if (r >= 3) strong++;
         if (r > max) max = r;
       }
-      return { strong, seen, any, max };
+      const changed = x1 < 0 ? null : { w: x1 - x0 + 1, h: y1 - y0 + 1 };
+      return { strong, seen, any, max, changed };
     }, [on, off]);
     const perimeter = Math.round(2 * (box.w + box.h));
     if (process.env.A11Y_FOCUS_PIXELS_LOG) await appendFile(process.env.A11Y_FOCUS_PIXELS_LOG, JSON.stringify({ story: page.url(), desc: s.desc, perimeter, ...m }) + '\n');
@@ -672,7 +679,11 @@ async function focusPixels(page, steps) {
     // the element's outline is the floor; the 3:1 count is what 2.4.13 (AAA) would
     // ask and is reported for information, not judged.
     const caret = /^(input|textarea)\b/.test(s.desc) ? '; a text field: its caret may be the cue, review' : '';
-    if (m.seen < perimeter / 2) out.push(`2.4.7 pixels: ${s.desc}: only ${m.seen}px change visibly on focus (≥1.1:1; half the outline is ~${Math.round(perimeter / 2)}px); ${m.strong}px at ≥3:1, strongest ${m.max.toFixed(2)}:1${caret}`);
+    // A big control can show focus on a part of itself (the switch in a long
+    // labelled row, the checkbox on a photo tile): judge it by the outline of what
+    // changed, if that is at least control-sized (16px each way).
+    const part = m.changed && m.changed.w >= 16 && m.changed.h >= 16 && m.seen >= (m.changed.w + m.changed.h);
+    if (m.seen < perimeter / 2 && !part) out.push(`2.4.7 pixels: ${s.desc}: only ${m.seen}px change visibly on focus (≥1.1:1; half the outline is ~${Math.round(perimeter / 2)}px); ${m.strong}px at ≥3:1, strongest ${m.max.toFixed(2)}:1${caret}`);
     await page.evaluate((id) => { const el = document.querySelector(`[data-a11y-auto-id="${id}"]`); if (el) el.focus(); }, s.id);
   }
   return out;

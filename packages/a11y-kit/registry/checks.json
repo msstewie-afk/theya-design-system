@@ -707,7 +707,7 @@
       ],
       "depth": "advisory",
       "where": "ds",
-      "how": "For each Tab stop (first 12), a screenshot of the element and 8px around it, focused and blurred. Reported when fewer pixels than half the element's outline change by 1.1:1 or more, i.e. focus draws almost nothing on screen; the count at 3:1 (what 2.4.13 AAA would ask) is printed for information. Complements auto.focus-visible, which compares computed styles.",
+      "how": "For each Tab stop (first 12), a screenshot of the element and 8px around it, focused and blurred. Reported when fewer pixels than half the element's outline change by 1.1:1 or more, i.e. focus draws almost nothing on screen (a big control that shows focus on a part of itself, such as the switch in a long labelled row, is judged by the outline of what changed); the count at 3:1 (what 2.4.13 AAA would ask) is printed for information. Complements auto.focus-visible, which compares computed styles.",
       "calibration": [
         "Defect: a focus ring the colour of the page"
       ]
