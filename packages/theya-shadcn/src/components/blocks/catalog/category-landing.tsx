@@ -9,7 +9,7 @@ import { ItemCard } from './item-card';
 import { ItemIcon } from './item-icon';
 import type { CatalogIconKey, CatalogItem } from './types';
 import { Link } from '../../ui/link';
-import { useTheyaI18n } from '../../../lib/i18n';
+import { countNoun, nounForm, useTheyaI18n, type CountNoun } from '../../../lib/i18n';
 
 export interface CategoryTile {
   id: string;
@@ -36,7 +36,8 @@ export interface CategoryLandingProps {
   popular?: { category: string; items: CatalogItem[]; total: number; href: string };
   picks?: CuratedPick[];
   getHref?: (item: CatalogItem) => string;
-  noun?: { one: string; many: string };
+  /** What the catalog counts; the locale's word for "product" by default. */
+  noun?: CountNoun;
   className?: string;
 }
 
@@ -50,10 +51,12 @@ const linkClass =
  * everything at once. Shelves are short and end in a "View all" — the full
  * list lives on the list page with filters.
  */
-export function CategoryLanding({ title, description, total, allHref, categories, popular, picks = [], getHref, noun = { one: 'product', many: 'products' }, className }: CategoryLandingProps) {
-  const { locale } = useTheyaI18n();
+export function CategoryLanding({ title, description, total, allHref, categories, popular, picks = [], getHref, noun: nounProp, className }: CategoryLandingProps) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
+  const noun = nounProp ?? T.noun;
   const uid = useId();
-  const count = (n: number) => `${new Intl.NumberFormat(locale).format(n)} ${n === 1 ? noun.one : noun.many}`;
+  const count = (n: number) => countNoun(noun, n, locale);
 
   return (
     <div data-slot="category-landing" className={cn('@container flex w-full flex-col gap-10', className)}>
@@ -63,14 +66,14 @@ export function CategoryLanding({ title, description, total, allHref, categories
           {description && <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">{description}</p>}
         </div>
         <Link href={allHref} size="md" className={linkClass}>
-          {`View all ${count(total)}`}
+          {T.viewAll(count(total))}
           <NavArrowRight aria-hidden="true" className="rtl:-scale-x-100" />
         </Link>
       </header>
 
       <section aria-labelledby={`${uid}-cat`} className="flex flex-col gap-4">
         <h2 id={`${uid}-cat`} className="font-body text-body-l font-semibold text-[var(--color-text-text)]">
-          Browse by category
+          {T.browse}
         </h2>
         <ul className="grid grid-cols-1 gap-3 @md:grid-cols-2 @3xl:grid-cols-3 @5xl:grid-cols-6">
           {categories.map((c) => (
@@ -93,11 +96,11 @@ export function CategoryLanding({ title, description, total, allHref, categories
         <section aria-labelledby={`${uid}-pop`} className="flex flex-col gap-4">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 id={`${uid}-pop`} className="font-body text-body-l font-semibold text-[var(--color-text-text)]">
-              {`Popular in ${popular.category}`}
+              {T.popularIn(popular.category)}
             </h2>
             <Link href={popular.href} size="md" className={linkClass}>
-              {`View all ${popular.total}`}
-              <span className="sr-only">{` ${popular.category} ${popular.total === 1 ? noun.one : noun.many}`}</span>
+              {T.viewAll(new Intl.NumberFormat(locale).format(popular.total))}
+              <span className="sr-only">{T.viewAllIn(popular.category, nounForm(noun, popular.total, locale))}</span>
               <NavArrowRight aria-hidden="true" className="rtl:-scale-x-100" />
             </Link>
           </div>
@@ -115,9 +118,9 @@ export function CategoryLanding({ title, description, total, allHref, categories
         <section aria-labelledby={`${uid}-picks`} className="flex flex-col gap-4">
           <div className="flex flex-col gap-1">
             <h2 id={`${uid}-picks`} className="font-body text-body-l font-semibold text-[var(--color-text-text)]">
-              Editor's picks
+              {T.picks}
             </h2>
-            <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">Chosen by our team. Not paid placements.</p>
+            <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">{T.picksNote}</p>
           </div>
           <ul className="grid gap-4 @3xl:grid-cols-3">
             {picks.map(({ item, note }) => (

@@ -165,7 +165,7 @@ export function TeamMemberList({
     if (v && invites.some((i) => i.email.toLowerCase() === v)) return T.errorInvited;
     if (!strict) return null;
     if (!v) return T.errorEmpty;
-    return emailProblem(value) ?? null;
+    return emailProblem(value, t.account.emailErrors) ?? null;
   };
 
   const submit = (e: FormEvent) => {

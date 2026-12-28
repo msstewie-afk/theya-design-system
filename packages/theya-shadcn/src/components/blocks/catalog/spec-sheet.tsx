@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '../../ui/description-list';
 import { HelpIcon } from '../../ui/help-icon';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface Spec {
   label: string;
@@ -34,6 +35,7 @@ export interface SpecSheetProps {
  */
 export function SpecSheet({ groups, initialCount = 8, className }: SpecSheetProps) {
   const [all, setAll] = useState(initialCount === 0);
+  const T = useTheyaI18n().t.catalog.specs;
   const contentId = useId();
   const total = groups.reduce((n, g) => n + g.specs.length, 0);
   let budget = all ? Infinity : initialCount;
@@ -54,7 +56,7 @@ export function SpecSheet({ groups, initialCount = 8, className }: SpecSheetProp
                     <DescriptionTerm>
                       <span className="inline-flex items-center gap-1">
                         {s.label}
-                        {s.hint && <HelpIcon label={`About ${s.label}`}>{s.hint}</HelpIcon>}
+                        {s.hint && <HelpIcon label={T.about(s.label)}>{s.hint}</HelpIcon>}
                       </span>
                     </DescriptionTerm>
                     <DescriptionDetails className="tabular-nums">
@@ -76,7 +78,7 @@ export function SpecSheet({ groups, initialCount = 8, className }: SpecSheetProp
           aria-controls={contentId}
           className="self-start rounded-[var(--size-border-radius-border-radius-sm)] font-body text-body-m font-medium text-[var(--color-text-text-link)] underline-offset-4 outline-none hover:underline focus-visible:focus-ring"
         >
-          {all ? 'Show fewer' : `Show all ${total} specifications`}
+          {all ? T.fewer : T.all(total)}
         </button>
       )}
     </div>

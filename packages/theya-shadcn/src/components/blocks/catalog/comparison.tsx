@@ -10,7 +10,7 @@ import { Switch } from '../../ui/switch';
 import { ItemCard, formatInstalls, formatItemPrice, formatRating } from './item-card';
 import { ItemIcon } from './item-icon';
 import type { CatalogItem } from './types';
-import { useTheyaI18n } from '../../../lib/i18n';
+import { countNoun, useTheyaI18n, type TheyaMessages } from '../../../lib/i18n';
 
 /** Selection state for "Compare": an ordered list of ids, capped at `max`. */
 export function useCompareSelection(max = 4, initial: string[] = []) {
@@ -43,6 +43,7 @@ export interface CompareBarProps {
  * CompareFlow moves it to the results list.
  */
 export function CompareBar({ items, max = 4, onRemove, onClear, onCompare, className }: CompareBarProps) {
+  const T = useTheyaI18n().t.catalog;
   const hintId = useId();
   const rootRef = useRef<HTMLElement>(null);
   // The tray sticks to the bottom over the grid: reserve its height so a
@@ -64,16 +65,16 @@ export function CompareBar({ items, max = 4, onRemove, onClear, onCompare, class
   useEffect(() => {
     // 700 ms, as in DataGridToolbar: the count follows a checkbox toggle, and VoiceOver in Safari
     // drops a polite message that arrives while it is still reading "ticked, <name>, checkbox".
-    if (items.length && items.length !== lastCount.current) announce(`${items.length} of ${max} selected for comparison`, 'polite', { delay: 700 });
+    if (items.length && items.length !== lastCount.current) announce(T.comparison.selected(items.length, max), 'polite', { delay: 700 });
     lastCount.current = items.length;
-  }, [items.length, max]);
+  }, [items.length, max, T]);
   const ready = items.length >= 2;
-  const hint = !ready ? 'Pick at least 2 to compare.' : items.length >= max ? `That's the maximum of ${max}. Remove one to add another.` : `You can add up to ${max}.`;
+  const hint = !ready ? T.comparison.pickTwo : items.length >= max ? T.comparison.full(max) : T.comparison.canAdd(max);
   if (!items.length) return null;
   return (
     <section data-slot="compare-bar"
       ref={rootRef}
-      aria-label="Comparison"
+      aria-label={T.comparison.label}
       className={cn(
         'sticky bottom-4 z-10 flex flex-col gap-3 rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-3 shadow-elevation-md',
         className,
@@ -86,7 +87,7 @@ export function CompareBar({ items, max = 4, onRemove, onClear, onCompare, class
           if (!item)
             return (
               <li key={`empty-${i}`} aria-hidden="true" className="hidden h-10 items-center justify-center rounded-[var(--size-border-radius-border-radius-lg)] border border-dashed border-[var(--color-border-border)] font-body text-body-s text-[var(--color-text-text-subtler)] @3xl:flex">
-                Empty slot
+                {T.comparison.emptySlot}
               </li>
             );
           return (
@@ -100,7 +101,7 @@ export function CompareBar({ items, max = 4, onRemove, onClear, onCompare, class
                 size="sm"
                 iconOnly
                 leftIcon={<Xmark />}
-                aria-label={`Remove ${item.name} from comparison`}
+                aria-label={T.comparison.remove(item.name)}
                 onClick={() => {
                   removedAt.current = i;
                   onRemove(item.id);
@@ -117,11 +118,11 @@ export function CompareBar({ items, max = 4, onRemove, onClear, onCompare, class
           {hint}
         </p>
         <Button appearance="ghost" tone="secondary" size="md" onClick={onClear}>
-          Clear
+          {T.comparison.clear}
         </Button>
         {/* softDisabled, not disabled: it stays focusable and the hint tells why. */}
         <Button data-compare-button="" appearance="filled" tone="primary" size="md" softDisabled={!ready} aria-describedby={hintId} onClick={onCompare}>
-          {`Compare (${items.length})`}
+          {T.comparison.open(items.length)}
         </Button>
       </div>
     </section>
@@ -137,26 +138,27 @@ interface CompareRow {
   group?: string;
 }
 
-function usageLabel(items: CatalogItem[]): string {
-  const noun = items[0]?.usageNoun ?? 'installs';
+function usageLabel(items: CatalogItem[], fallback: string): string {
+  const noun = items[0]?.usageNoun ?? fallback;
   return noun.charAt(0).toUpperCase() + noun.slice(1);
 }
 
-function buildRows(items: CatalogItem[], locale: string): CompareRow[] {
+function buildRows(items: CatalogItem[], locale: string, T: TheyaMessages['catalog']): CompareRow[] {
+  const label = T.comparison.rows;
   const dateFmt = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' });
   const platforms = [...new Set(items.flatMap((i) => i.compatibility))].sort();
   return [
-    { id: 'price', label: 'Price', key: (i) => String(i.price), render: (i) => formatItemPrice(i.price, locale) },
-    { id: 'rating', label: 'Rating', key: (i) => String(i.rating), render: (i) => `${formatRating(i.rating, locale)} of 5 (${new Intl.NumberFormat(locale).format(i.reviewCount)} reviews)` },
+    { id: 'price', label: label.price, key: (i) => String(i.price), render: (i) => formatItemPrice(i.price, locale, T) },
+    { id: 'rating', label: label.rating, key: (i) => String(i.rating), render: (i) => T.comparison.ratingOf(formatRating(i.rating, locale), T.reviews(i.reviewCount, new Intl.NumberFormat(locale).format(i.reviewCount))) },
     // The row is named after what the items count ("Subscribers"), from the first item.
-    { id: 'installs', label: usageLabel(items), key: (i) => String(i.installs), render: (i) => formatInstalls(i.installs, locale) },
-    { id: 'category', label: 'Category', key: (i) => i.category, render: (i) => i.category },
-    { id: 'vendor', label: 'Developer', key: (i) => i.vendor, render: (i) => i.vendor },
-    { id: 'added', label: 'Added', key: (i) => i.added, render: (i) => dateFmt.format(new Date(i.added)) },
+    { id: 'installs', label: usageLabel(items, T.installs), key: (i) => String(i.installs), render: (i) => formatInstalls(i.installs, locale) },
+    { id: 'category', label: label.category, key: (i) => i.category, render: (i) => i.category },
+    { id: 'vendor', label: label.vendor, key: (i) => i.vendor, render: (i) => i.vendor },
+    { id: 'added', label: label.added, key: (i) => i.added, render: (i) => dateFmt.format(new Date(i.added)) },
     ...platforms.map<CompareRow>((p) => ({
       id: `works-${p}`,
       label: p,
-      group: 'Works with',
+      group: T.worksWith,
       key: (i) => String(i.compatibility.includes(p)),
       render: (i) => <Supported on={i.compatibility.includes(p)} />,
     })),
@@ -164,16 +166,17 @@ function buildRows(items: CatalogItem[], locale: string): CompareRow[] {
 }
 
 function Supported({ on }: { on: boolean }) {
+  const { t } = useTheyaI18n();
   return on ? (
     <span className="inline-flex text-[var(--color-icon-icon-success)]">
       <Check className="size-5" aria-hidden="true" />
-      <span className="sr-only">Yes</span>
+      <span className="sr-only">{t.catalog.comparison.yes}</span>
     </span>
   ) : (
     // icon-subtle, not -subtler: the dash is the only visible "No" (3:1, WCAG 1.4.11).
     <span className="inline-flex text-[var(--color-icon-icon-subtle)]">
       <Minus className="size-5" aria-hidden="true" />
-      <span className="sr-only">No</span>
+      <span className="sr-only">{t.catalog.comparison.no}</span>
     </span>
   );
 }
@@ -210,8 +213,9 @@ export function ComparisonTable({ items, getHref, onRemove, className }: Compari
     if (buttons?.length) buttons[Math.min(i, buttons.length - 1)].focus();
     else region?.focus();
   }, [items]);
-  const { locale } = useTheyaI18n();
-  const rows = useMemo(() => buildRows(items, locale), [items, locale]);
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
+  const rows = useMemo(() => buildRows(items, locale, T), [items, locale, T]);
   const differs = (r: CompareRow) => new Set(items.map(r.key)).size > 1;
   const shown = rows.filter((r) => !onlyDifferences || differs(r));
   const firstGroupRow = shown.find((r) => r.group)?.id;
@@ -221,13 +225,13 @@ export function ComparisonTable({ items, getHref, onRemove, className }: Compari
       <div className="flex items-center justify-end gap-2">
         <Switch id={diffId} checked={onlyDifferences} onCheckedChange={setOnlyDifferences} />
         <label htmlFor={diffId} className="cursor-pointer font-body text-body-m text-[var(--color-text-text)]">
-          Only differences
+          {T.comparison.onlyDifferences}
         </label>
       </div>
       {/* Focusable scroll region (keyboard users can scroll it); the ring sits on its frame. */}
-      <div ref={regionRef} role="region" aria-label="Comparison table" tabIndex={0} className="relative overflow-x-auto rounded-[var(--size-border-radius-border-radius-lg)] outline-none focus-visible:focus-ring">
+      <div ref={regionRef} role="region" aria-label={T.comparison.table} tabIndex={0} className="relative overflow-x-auto rounded-[var(--size-border-radius-border-radius-lg)] outline-none focus-visible:focus-ring">
         <table className="w-full table-fixed border-collapse font-body" style={{ minWidth: `${10 + items.length * 13}rem` }}>
-          <caption className="sr-only">{`Comparing ${items.map((i) => i.name).join(', ')}`}</caption>
+          <caption className="sr-only">{T.comparison.caption(items.map((i) => i.name).join(', '))}</caption>
           <colgroup>
             <col className="w-40" />
             {items.map((i) => (
@@ -250,7 +254,7 @@ export function ComparisonTable({ items, getHref, onRemove, className }: Compari
                           size="sm"
                           iconOnly
                           leftIcon={<Xmark />}
-                          aria-label={`Remove ${item.name} from comparison`}
+                          aria-label={T.comparison.remove(item.name)}
                           onClick={() => {
                             removedAt.current = i;
                             onRemove(item.id);
@@ -304,7 +308,7 @@ export function ComparisonTable({ items, getHref, onRemove, className }: Compari
       </div>
       {/* Always mounted, so turning on "Only differences" with nothing left to show is announced. */}
       <p aria-live="polite" className="font-body text-body-m text-[var(--color-text-text-subtle)] empty:hidden">
-        {onlyDifferences && shown.length === 0 ? 'These items match on every attribute.' : ''}
+        {onlyDifferences && shown.length === 0 ? T.comparison.allMatch : ''}
       </p>
     </div>
   );
@@ -327,6 +331,8 @@ export interface CompareFlowProps {
  * when the tray empties, focus moves to the results list.
  */
 export function CompareFlow({ items, max = 4, initialSelection, getHref, className }: CompareFlowProps) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
   const sel = useCompareSelection(max, initialSelection);
   const [view, setView] = useState<'browse' | 'compare'>('browse');
   const rootRef = useRef<HTMLDivElement>(null);
@@ -401,10 +407,10 @@ export function CompareFlow({ items, max = 4, initialSelection, getHref, classNa
                 setView('browse');
               }}
             >
-              Back to results
+              {T.comparison.back}
             </Button>
             <h2 ref={headingRef} tabIndex={-1} className="rounded-[var(--size-border-radius-border-radius-sm)] font-body text-heading-s font-semibold text-[var(--color-text-text)] outline-none">
-              {`Comparing ${selected.length} products`}
+              {T.comparison.caption(countNoun(T.noun, selected.length, locale))}
             </h2>
           </div>
           <ComparisonTable items={selected} getHref={getHref} onRemove={sel.remove} />

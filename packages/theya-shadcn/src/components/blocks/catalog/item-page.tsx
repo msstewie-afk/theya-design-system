@@ -49,7 +49,8 @@ export interface ItemPageProps {
  * text folds), specifications and reviews, with in-page links to each.
  */
 export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [], description = [], specs = [], reviews = [], reviewSummary, onWriteReview, trialDays, onInstall, className }: ItemPageProps) {
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
   const [showFull, setShowFull] = useState(false);
   const uid = useId();
   const ids = { overview: `${uid}-overview`, specs: `${uid}-specs`, reviews: `${uid}-reviews` };
@@ -86,24 +87,24 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
               <h1 id={`${uid}-title`} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">
                 {item.name}
               </h1>
-              <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">by {item.vendor}</p>
+              <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">{T.item.by(item.vendor)}</p>
               <Link href={`#${ids.reviews}`} size="sm" className="mt-1 inline-flex items-center gap-1">
                 <RatingStar fill={1} size="sm" />
-                {`${formatRating(item.rating, locale)} · ${new Intl.NumberFormat(locale).format(item.reviewCount)} reviews`}
+                {`${formatRating(item.rating, locale)} · ${T.reviews(item.reviewCount, new Intl.NumberFormat(locale).format(item.reviewCount))}`}
               </Link>
             </div>
           </div>
 
           <div className="flex flex-col gap-1">
-            <p className="font-body text-heading-s font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price, locale)}</p>
-            {trialDays && item.price > 0 && <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{`Free for ${trialDays} days, then billed monthly. Cancel anytime.`}</p>}
+            <p className="font-body text-heading-s font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price, locale, T)}</p>
+            {trialDays && item.price > 0 && <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{T.item.trial(trialDays)}</p>}
           </div>
           <Button appearance="filled" tone="primary" size="xl" fullWidth onClick={onInstall}>
-            {item.price > 0 && trialDays ? 'Start free trial' : 'Install'}
+            {item.price > 0 && trialDays ? T.item.startTrial : T.item.install}
           </Button>
 
           <div className="flex flex-col gap-2">
-            <p className="font-body text-body-s font-medium text-[var(--color-text-text-subtle)]">Works with</p>
+            <p className="font-body text-body-s font-medium text-[var(--color-text-text-subtle)]">{T.worksWith}</p>
             <p className="font-body text-body-m text-[var(--color-text-text)]">{item.compatibility.join(', ')}</p>
           </div>
           {highlights.length > 0 && (
@@ -117,18 +118,18 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
             </ul>
           )}
           <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">
-            {formatUsage(item, locale)}
+            {formatUsage(item, locale, T)}
             <DotSeparator />
             {item.category}
           </p>
         </div>
       </div>
 
-      <nav aria-label="On this page" className="flex flex-wrap gap-x-6 gap-y-2 border-b border-solid border-[var(--color-border-border-subtler)] pb-3">
+      <nav aria-label={T.item.onThisPage} className="flex flex-wrap gap-x-6 gap-y-2 border-b border-solid border-[var(--color-border-border-subtler)] pb-3">
         {[
-          { id: ids.overview, label: 'Overview', show: description.length > 0 },
-          { id: ids.specs, label: 'Specifications', show: specs.length > 0 },
-          { id: ids.reviews, label: `Reviews (${new Intl.NumberFormat(locale).format(item.reviewCount)})`, show: reviews.length > 0 },
+          { id: ids.overview, label: T.item.overview, show: description.length > 0 },
+          { id: ids.specs, label: T.item.specs, show: specs.length > 0 },
+          { id: ids.reviews, label: T.item.reviewsCount(new Intl.NumberFormat(locale).format(item.reviewCount)), show: reviews.length > 0 },
         ]
           .filter((l) => l.show)
           .map((l) => (
@@ -141,7 +142,7 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
       {description.length > 0 && (
         <section id={ids.overview} aria-labelledby={`${ids.overview}-h`} className="flex max-w-3xl scroll-mt-6 flex-col gap-4">
           <h2 id={`${ids.overview}-h`} className={SECTION_TITLE}>
-            Overview
+            {T.item.overview}
           </h2>
           <div id={`${ids.overview}-body`} className="flex flex-col gap-4">
             {(showFull || !longText ? description : description.slice(0, 2)).map((d, i) => (
@@ -159,7 +160,7 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
               aria-controls={`${ids.overview}-body`}
               className="self-start rounded-[var(--size-border-radius-border-radius-sm)] font-body text-body-m font-medium text-[var(--color-text-text-link)] underline-offset-4 outline-none hover:underline focus-visible:focus-ring"
             >
-              {showFull ? 'Show less' : 'Read the full description'}
+              {showFull ? T.showLess : T.item.readFull}
             </button>
           )}
         </section>
@@ -170,7 +171,7 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
           <Separator />
           <section id={ids.specs} aria-labelledby={`${ids.specs}-h`} className="flex max-w-3xl scroll-mt-6 flex-col gap-4">
             <h2 id={`${ids.specs}-h`} className={SECTION_TITLE}>
-              Specifications
+              {T.item.specs}
             </h2>
             <SpecSheet groups={specs} />
           </section>
@@ -191,20 +192,21 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
 
 /** Large image with a row of thumbnails — every extra image is visible as a thumbnail, never only behind dots. */
 function Gallery({ images, name }: { images: { src: string; alt: string }[]; name: string }) {
+  const T = useTheyaI18n().t.catalog.item;
   const [index, setIndex] = useState(0);
   if (!images.length) return <div aria-hidden="true" className="aspect-video rounded-[var(--size-border-radius-border-radius-3xl)] bg-[var(--color-bg-neutral-bg-neutral-subtle)]" />;
   const go = (i: number) => setIndex((i + images.length) % images.length);
   return (
-    <div className="flex min-w-0 flex-col gap-3" role="group" aria-roledescription="gallery" aria-label={`${name} screenshots`}>
+    <div className="flex min-w-0 flex-col gap-3" role="group" aria-roledescription={T.gallery} aria-label={T.screenshots(name)}>
       <div className="relative overflow-hidden rounded-[var(--size-border-radius-border-radius-3xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-neutral-bg-neutral-subtle)]">
         <img src={images[index].src} alt={images[index].alt} className="aspect-video w-full object-cover" />
         {images.length > 1 && (
           <>
-            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label="Previous screenshot" leftIcon={<NavArrowLeft className="rtl:-scale-x-100" />} onClick={() => go(index - 1)} className="absolute start-3 top-1/2 -translate-y-1/2" />
-            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label="Next screenshot" leftIcon={<NavArrowRight className="rtl:-scale-x-100" />} onClick={() => go(index + 1)} className="absolute end-3 top-1/2 -translate-y-1/2" />
+            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label={T.previous} leftIcon={<NavArrowLeft className="rtl:-scale-x-100" />} onClick={() => go(index - 1)} className="absolute start-3 top-1/2 -translate-y-1/2" />
+            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label={T.next} leftIcon={<NavArrowRight className="rtl:-scale-x-100" />} onClick={() => go(index + 1)} className="absolute end-3 top-1/2 -translate-y-1/2" />
           </>
         )}
-        <p aria-live="polite" className="sr-only">{`Screenshot ${index + 1} of ${images.length}: ${images[index].alt}`}</p>
+        <p aria-live="polite" className="sr-only">{T.screenshotOf(index + 1, images.length, images[index].alt)}</p>
       </div>
       {images.length > 1 && (
         <div className="relative flex gap-2 overflow-x-auto pb-1">
@@ -212,7 +214,7 @@ function Gallery({ images, name }: { images: { src: string; alt: string }[]; nam
             <button
               key={img.src + i}
               type="button"
-              aria-label={`Screenshot ${i + 1}: ${img.alt}`}
+              aria-label={T.screenshot(i + 1, img.alt)}
               aria-current={i === index ? 'true' : undefined}
               onClick={() => setIndex(i)}
               className={cn(

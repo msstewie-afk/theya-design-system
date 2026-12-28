@@ -16,4 +16,4 @@ export interface AccessTokensProps {
     onCreate?: (name: string) => string | Promise<string>;
     onRevoke?: (key: AccessToken) => void;
 }
-export declare function AccessTokens({ title, description, keys: keysProp, onCreate, onRevoke }: AccessTokensProps): import("react").JSX.Element;
+export declare function AccessTokens({ title: titleProp, description: descriptionProp, keys: keysProp, onCreate, onRevoke }: AccessTokensProps): import("react").JSX.Element;

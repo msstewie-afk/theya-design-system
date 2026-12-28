@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { TextField } from '../../ui/text-field';
 import { FieldErrorIcon } from '../../ui/field-error-icon';
 import { StatusDot } from '../../ui/status-dot';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface FooterColumn {
   title: string;
@@ -33,7 +34,9 @@ export interface FooterNewsletter {
   onSubscribe?: (email: string) => void | Promise<void>;
 }
 
-function NewsletterForm({ title, description, action = 'Subscribe', note, success = 'Thanks — check your inbox to confirm.', onSubscribe }: FooterNewsletter) {
+function NewsletterForm({ title, description, action, note, success, onSubscribe }: FooterNewsletter) {
+  const { t } = useTheyaI18n();
+  const T = t.apps.navigation;
   const uid = useId();
   const [state, setState] = useState<'idle' | 'sending' | 'done'>('idle');
   const [error, setError] = useState<string>();
@@ -56,7 +59,7 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
     e.preventDefault();
     const email = String(new FormData(e.currentTarget).get('email') ?? '').trim();
     // The browser's own check (type="email", required) runs first; this is for a blank paste.
-    if (!email) return fail('Enter your email address.');
+    if (!email) return fail(T.enterEmail);
     setError(undefined);
     setState('sending');
     try {
@@ -64,7 +67,7 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
       setState('done');
     } catch (err) {
       setState('idle');
-      fail(err instanceof Error && err.message ? err.message : "That didn't go through. Try again in a moment.");
+      fail(err instanceof Error && err.message ? err.message : T.failed);
     }
   };
   return (
@@ -89,14 +92,14 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
             which also shows under the field — is read out when it fills in.
             The key re-mounts the text, so a repeated error is read again. */}
         <p role="status" className={cn('m-0 font-body text-body-m font-medium text-[var(--color-text-text)]', state !== 'done' && 'sr-only')}>
-          <span key={attempt}>{state === 'done' ? success : (error ?? '')}</span>
+          <span key={attempt}>{state === 'done' ? (success ?? T.subscribed) : (error ?? '')}</span>
         </p>
         {state !== 'done' && (
           <form ref={formRef} onSubmit={submit} className="flex flex-col gap-2">
             {/* The label sits above the row and the error under it (not inside
                 TextField), so the button lines up with the input itself. */}
             <label htmlFor={`${uid}-email`} className="flex items-center gap-1 self-start font-body text-[var(--color-text-text)]">
-              Email
+              {t.account.email}
               <span className="leading-none text-[var(--color-text-text-danger)]" aria-hidden="true">
                 *
               </span>
@@ -119,7 +122,7 @@ function NewsletterForm({ title, description, action = 'Subscribe', note, succes
               </div>
               {/* xl = 40px, the field's height. */}
               <Button type="submit" size="xl" loading={state === 'sending'} className="shrink-0 @max-md:w-full">
-                {action}
+                {action ?? T.subscribe}
               </Button>
             </div>
             {(error || note) && (
@@ -214,6 +217,7 @@ export function SiteFooter({
   className,
   contentClassName,
 }: SiteFooterProps) {
+  const T = useTheyaI18n().t.apps.navigation;
   const uid = useId();
   const current = languages.find((l) => l.value === language);
   return (
@@ -253,7 +257,7 @@ export function SiteFooter({
             )}
           </div>
 
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-x-6 gap-y-8 @2xl:grid-cols-4">
+          <nav aria-label={T.footer} className="grid grid-cols-2 gap-x-6 gap-y-8 @2xl:grid-cols-4">
             {columns.map((col, i) => (
               <div key={col.title} className="flex flex-col gap-3">
                 <h2 id={`${uid}-${i}`} className="font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]">
@@ -286,7 +290,7 @@ export function SiteFooter({
             {languages.length > 1 && (
               <div className="flex items-center gap-2">
                 <span id={`${uid}-lang`} className="font-body text-body-s text-[var(--color-text-text-subtle)]">
-                  Language
+                  {T.language}
                 </span>
                 <Select value={language} onValueChange={onLanguageChange} heightSize="sm">
                   {/* Trigger: flag + two letters, as wide as that needs. The list shows full names. */}
@@ -321,7 +325,7 @@ export function SiteFooter({
                   <li key={s.network}>
                     <a
                       href={s.href}
-                      aria-label={`${appName} on ${SOCIAL[s.network].label}`}
+                      aria-label={T.social(appName, SOCIAL[s.network].label)}
                       className="grid size-8 place-items-center rounded-[var(--size-border-radius-border-radius-lg)] text-[var(--color-icon-icon-subtle)] outline-none hover:bg-[var(--color-bg-neutral-bg-neutral-subtle)] hover:text-[var(--color-icon-icon)] focus-visible:focus-ring [&_svg]:size-4"
                     >
                       {SOCIAL[s.network].icon}

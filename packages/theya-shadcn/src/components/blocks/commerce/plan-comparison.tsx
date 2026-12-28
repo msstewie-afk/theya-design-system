@@ -57,7 +57,8 @@ export interface PlanComparisonProps {
  * its own width the table becomes one tab per plan.
  */
 export function PlanComparison({ plans, features, defaultPeriod = 'yearly', currency = 'USD', onSelect, currentPlanId, className }: PlanComparisonProps) {
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
+  const T = t.commerce.plans;
   const [period, setPeriod] = useState<BillingPeriod>(defaultPeriod);
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   // The plan cards stick to the top while the feature rows scroll under them:
@@ -84,23 +85,23 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
         fullWidth
         disabled={isCurrent}
         onClick={() => onSelect?.(p.id, period)}
-        aria-label={isCurrent ? `${p.name}: current plan` : `Choose ${p.name}, ${formatMoney(price(p), currency, locale)} per month, billed ${period}`}
+        aria-label={isCurrent ? T.currentOf(p.name) : T.chooseFor(p.name, formatMoney(price(p), currency, locale), period === 'yearly')}
       >
-        {isCurrent ? 'Current plan' : `Choose ${p.name}`}
+        {isCurrent ? T.current : T.choose(p.name)}
       </Button>
     );
   };
 
   const periodToggle = (
-    <ToggleGroup type="single" appearance="outlined" value={period} onValueChange={(v) => v && setPeriod(v as BillingPeriod)} aria-label="Billing period">
-      <ToggleGroupItem value="monthly">Monthly</ToggleGroupItem>
+    <ToggleGroup type="single" appearance="outlined" value={period} onValueChange={(v) => v && setPeriod(v as BillingPeriod)} aria-label={T.period}>
+      <ToggleGroupItem value="monthly">{T.monthly}</ToggleGroupItem>
       <ToggleGroupItem value="yearly">
-        Yearly
+        {T.yearly}
         {/* Filled, not tonal: a tinted badge on the selected item's tinted
             fill lost contrast in dark. */}
         {maxSaving > 0 && (
           <Badge tone="success" appearance="filled" className="ms-2">
-            Save up to {maxSaving}%
+            {T.save(new Intl.NumberFormat(locale, { style: 'percent' }).format(maxSaving / 100))}
           </Badge>
         )}
       </ToggleGroupItem>
@@ -121,7 +122,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
           card fills its column exactly and the row lines below start and
           end on the card's edges. */}
       <table className="-mx-3 hidden w-[calc(100%+1.5rem)] table-fixed border-separate border-spacing-x-3 border-spacing-y-0 font-body @3xl:table">
-        <caption className="sr-only">{`Plan comparison, prices per month billed ${period}`}</caption>
+        <caption className="sr-only">{T.caption(period === 'yearly')}</caption>
         <colgroup>
           <col className="w-[22%]" />
           {plans.map((p) => (
@@ -139,7 +140,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
           </tr>
           <tr>
             <th ref={stickyRowRef} scope="col" className="sticky top-0 z-[1] bg-[var(--color-bg-surface-bg-surface-base)] p-0 text-start align-bottom">
-              <span className="sr-only">Feature</span>
+              <span className="sr-only">{T.feature}</span>
             </th>
             {plans.map((p) => (
               <th key={p.id} scope="col" className="sticky top-0 z-[1] h-px bg-[var(--color-bg-surface-bg-surface-base)] px-0 pb-4 text-start align-top font-normal">
@@ -156,7 +157,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
                       <span className="font-body text-body-l font-semibold text-[var(--color-text-text)]">{p.name}</span>
                       {p.recommended && (
                         <Badge tone="primary" appearance="filled">
-                          Recommended
+                          {T.recommended}
                         </Badge>
                       )}
                     </div>
@@ -177,7 +178,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
               <div className="flex items-center justify-end gap-2">
                 <Switch id={diffId} checked={onlyDifferences} onCheckedChange={setOnlyDifferences} />
                 <label htmlFor={diffId} className="cursor-pointer font-body text-body-m text-[var(--color-text-text)]">
-                  Only differences
+                  {T.onlyDifferences}
                 </label>
               </div>
             </td>
@@ -191,7 +192,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
                 <th scope="row" className="border-t border-solid border-[var(--color-border-border-subtler)] py-3 pe-4 text-start align-top font-normal">
                   <span className="inline-flex items-center gap-1 font-body text-body-m text-[var(--color-text-text)]">
                     {f.label}
-                    {f.hint && <HelpIcon label={`About ${f.label}`}>{f.hint}</HelpIcon>}
+                    {f.hint && <HelpIcon label={T.about(f.label)}>{f.hint}</HelpIcon>}
                   </span>
                 </th>
                 {plans.map((p) => (
@@ -207,7 +208,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
 
       {/* Phone: a tab per plan. */}
       <Tabs defaultValue={plans.find((p) => p.recommended)?.id ?? plans[0]?.id} className="@3xl:hidden">
-        <TabsList aria-label="Plans">
+        <TabsList aria-label={T.plans}>
           {plans.map((p) => (
             <TabsTrigger key={p.id} value={p.id}>
               {p.name}
@@ -237,26 +238,28 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
 }
 
 function PlanPrice({ plan, period, currency, tonal }: { plan: ComparedPlan; period: BillingPeriod; currency: string; tonal?: boolean }) {
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
+  const T = t.commerce.plans;
   const perMonth = period === 'yearly' ? plan.yearly : plan.monthly;
   const subtle = tonal ? 'text-[var(--color-text-text-subtler-on-tonal)]' : 'text-[var(--color-text-text-subtler)]';
   return (
     <div className="flex flex-col">
       <span className="font-body text-[var(--color-text-text)]">
         <span className="text-heading-m font-semibold tabular-nums">{formatMoney(perMonth, currency, locale)}</span>
-        <span className={cn('text-body-s', subtle)}> / month</span>
+        <span className={cn('text-body-s', subtle)}>{T.perMonth}</span>
       </span>
-      <span className={cn('font-body text-body-s', subtle)}>{period === 'yearly' ? `${formatMoney(perMonth * 12, currency, locale)} billed yearly` : 'Billed monthly, cancel anytime'}</span>
+      <span className={cn('font-body text-body-s', subtle)}>{period === 'yearly' ? T.billedYearly(formatMoney(perMonth * 12, currency, locale)) : T.billedMonthly}</span>
     </div>
   );
 }
 
 function FeatureValue({ value, strong }: { value: string | boolean | undefined; strong: boolean }) {
+  const T = useTheyaI18n().t.commerce.plans;
   if (value === true)
     return (
       <span className="inline-flex text-[var(--color-icon-icon-success)]">
         <Check className="size-5" aria-hidden="true" />
-        <span className="sr-only">Included</span>
+        <span className="sr-only">{T.included}</span>
       </span>
     );
   if (value === false || value === undefined)
@@ -264,7 +267,7 @@ function FeatureValue({ value, strong }: { value: string | boolean | undefined; 
       // icon-subtle, not -subtler: the dash is the only visible "Not included" (3:1, WCAG 1.4.11).
       <span className="inline-flex text-[var(--color-icon-icon-subtle)]">
         <Minus className="size-5" aria-hidden="true" />
-        <span className="sr-only">Not included</span>
+        <span className="sr-only">{T.notIncluded}</span>
       </span>
     );
   return <span className={cn('font-body text-body-m tabular-nums', strong ? 'font-medium text-[var(--color-text-text)]' : 'text-[var(--color-text-text-subtle)]')}>{value}</span>;

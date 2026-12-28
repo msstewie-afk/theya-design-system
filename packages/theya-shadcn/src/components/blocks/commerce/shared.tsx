@@ -73,9 +73,10 @@ export interface OrderSummaryProps extends Omit<React.ComponentProps<'section'>,
  * nobody has to reach the last step to find out what they'll pay. Sits in
  * the side column of Cart and Checkout; sticky on wide screens.
  */
-export function OrderSummary({ lines, totals, currency = 'USD', title = 'Order summary', taxLabel = 'Tax', hideLines = false, className, children, ...props }: OrderSummaryProps) {
+export function OrderSummary({ lines, totals, currency = 'USD', title, taxLabel, hideLines = false, className, children, ...props }: OrderSummaryProps) {
   const headingId = useId();
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
+  const T = t.commerce.summary;
   const money = (n: number) => formatMoney(n, currency, locale);
   return (
     <section
@@ -86,7 +87,7 @@ export function OrderSummary({ lines, totals, currency = 'USD', title = 'Order s
       {...props}
     >
       <h2 id={headingId} className="font-body text-body-l font-semibold text-[var(--color-text-text)]">
-        {title}
+        {title ?? T.title}
       </h2>
       {!hideLines && lines.length > 0 && (
         <ul className="flex flex-col gap-3">
@@ -106,12 +107,12 @@ export function OrderSummary({ lines, totals, currency = 'USD', title = 'Order s
       )}
       {!hideLines && lines.length > 0 && <Separator />}
       <dl className="flex flex-col gap-2 font-body text-body-m">
-        <SummaryRow term="Subtotal" value={money(totals.subtotal)} />
-        {totals.discount > 0 && <SummaryRow term="Discount" value={`−${money(totals.discount)}`} valueClassName="text-[var(--color-text-text-success)]" />}
-        <SummaryRow term={taxLabel} value={money(totals.tax)} />
+        <SummaryRow term={T.subtotal} value={money(totals.subtotal)} />
+        {totals.discount > 0 && <SummaryRow term={T.discount} value={`−${money(totals.discount)}`} valueClassName="text-[var(--color-text-text-success)]" />}
+        <SummaryRow term={taxLabel ?? T.tax} value={money(totals.tax)} />
         {/* The rule above Total is the row's own border: a <dl> may only
             hold dt/dd groups, so no Separator element in here. */}
-        <SummaryRow term="Total" value={money(totals.total)} strong />
+        <SummaryRow term={T.total} value={money(totals.total)} strong />
       </dl>
       {children}
     </section>

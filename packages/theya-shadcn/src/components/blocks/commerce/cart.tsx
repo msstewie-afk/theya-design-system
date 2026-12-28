@@ -11,7 +11,7 @@ import { NumberField } from '../../ui/number-field';
 import { TextField } from '../../ui/text-field';
 import { actionToast } from '../../ui/action-toast';
 import { OrderSummary, computeTotals, formatMoney, withDots, type OrderLine, type OrderTotals } from './shared';
-import { useTheyaI18n } from '../../../lib/i18n';
+import { fillNode, useTheyaI18n } from '../../../lib/i18n';
 
 export interface CartLine extends OrderLine {
   /** Lines bought one at a time (a plan, a photo book) hide the quantity field. */
@@ -59,8 +59,8 @@ const ROW_CONTROL: Record<RowControl, string> = {
   move: '[data-cart-control="move"]',
 };
 
-const demoPromo = (code: string, subtotal: number): PromoResult =>
-  code.trim().toUpperCase() === 'WELCOME10' ? { discount: Math.round(subtotal * 10) / 100 } : { error: `“${code.trim()}” isn't a valid code. Check the spelling, or the date it expires.` };
+const demoPromo = (code: string, subtotal: number, invalid: (code: string) => string): PromoResult =>
+  code.trim().toUpperCase() === 'WELCOME10' ? { discount: Math.round(subtotal * 10) / 100 } : { error: invalid(code.trim()) };
 
 /**
  * The cart as a working list, not a dead end: quantities update the totals
@@ -69,7 +69,8 @@ const demoPromo = (code: string, subtotal: number): PromoResult =>
  * it doesn't send people off hunting for codes, and the full cost — tax
  * included — is visible before checkout.
  */
-export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 0, taxLabel = 'Tax', currency = 'USD', validatePromo = demoPromo, onCheckout, onBrowse, className }: CartProps) {
+export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 0, taxLabel, currency = 'USD', validatePromo, onCheckout, onBrowse, className }: CartProps) {
+  const T = useTheyaI18n().t.commerce.cart;
   const [lines, setLines] = useState(initialLines);
   const [saved, setSaved] = useState(initialSaved);
   const [promoOpen, setPromoOpen] = useState(false);
@@ -118,7 +119,7 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
     pendingFocus.current = { kind: 'row', list: 'lines', index, control };
     setLines((ls) => ls.filter((l) => l.id !== line.id));
     actionToast({
-      title: `${line.name} removed`,
+      title: T.removed(line.name),
       onUndo: () => setLines((ls) => [...ls.slice(0, index), line, ...ls.slice(index)]),
     });
   };
@@ -140,11 +141,11 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
     // The error shows under the field, but focus stays on Apply: announce it
     // too, or a screen reader user hears nothing (WCAG 4.1.3).
     if (!promoCode.trim()) {
-      setPromoError('Enter a promo code.');
-      announce('Enter a promo code.');
+      setPromoError(T.enterPromo);
+      announce(T.enterPromo);
       return;
     }
-    const result = validatePromo(promoCode, subtotal);
+    const result = validatePromo ? validatePromo(promoCode, subtotal) : demoPromo(promoCode, subtotal, T.invalidPromo);
     if ('error' in result) {
       setPromoError(result.error);
       announce(result.error);
@@ -154,13 +155,13 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
     setPromo({ code, rate: subtotal ? result.discount / subtotal : 0 });
     setPromoError(undefined);
     setPromoOpen(false);
-    setPromoStatus(`Code ${code} applied`);
+    setPromoStatus(T.codeApplied.replace('{}', code));
     // The field and Apply button unmount; land on the control that takes
     // their place.
     pendingFocus.current = { kind: 'remove-code' };
   };
   const removePromo = () => {
-    if (promo) setPromoStatus(`Code ${promo.code} removed`);
+    if (promo) setPromoStatus(T.codeRemoved(promo.code));
     setPromo(null);
     pendingFocus.current = { kind: 'promo-link' };
   };
@@ -174,12 +175,12 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
         tabIndex={-1}
         className={cn('outline-none', className)}
         icon={<CartIcon />}
-        title="Your cart is empty"
-        description="Plans, prints and add-ons you pick show up here."
+        title={T.emptyTitle}
+        description={T.emptyHint}
         action={
           onBrowse && (
             <Button appearance="filled" tone="primary" onClick={onBrowse}>
-              Browse plans
+              {T.browse}
             </Button>
           )
         }
@@ -193,7 +194,7 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
         <section aria-labelledby={headingId} className="flex flex-col gap-3">
           {/* tabIndex={-1}: focus fallback when the last line is removed. */}
           <h2 ref={headingRef} id={headingId} tabIndex={-1} className="font-body text-heading-s font-semibold text-[var(--color-text-text)] outline-none">
-            {`Cart (${lines.length})`}
+            {T.title(lines.length)}
           </h2>
           {lines.length ? (
             <ul data-cart-list="lines" className="flex flex-col">
@@ -202,7 +203,7 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
                   {line.quantityEditable && (
                     <div data-cart-control="quantity" className="flex items-center gap-2">
                       <Label htmlFor={`${line.id}-qty`} className="text-body-s text-[var(--color-text-text-subtle)]">
-                        Qty
+                        {T.quantity}
                       </Label>
                       <NumberField
                         id={`${line.id}-qty`}
@@ -213,33 +214,33 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
                         widthSize="full"
                         heightSize="sm"
                         className="w-28"
-                        decrementLabel={`Fewer ${line.name}`}
-                        incrementLabel={`More ${line.name}`}
+                        decrementLabel={T.fewer(line.name)}
+                        incrementLabel={T.more(line.name)}
                       />
                     </div>
                   )}
-                  <Button appearance="ghost" tone="secondary" size="sm" leftIcon={<Bookmark />} onClick={() => saveForLater(line, i)} onKeyDown={ignoreHeldKey} data-cart-control="save" aria-label={`Save for later: ${line.name}`}>
-                    Save for later
+                  <Button appearance="ghost" tone="secondary" size="sm" leftIcon={<Bookmark />} onClick={() => saveForLater(line, i)} onKeyDown={ignoreHeldKey} data-cart-control="save" aria-label={T.saveItem(line.name)}>
+                    {T.save}
                   </Button>
-                  <Button appearance="ghost" tone="danger" size="sm" leftIcon={<Trash />} onClick={() => remove(line, i)} onKeyDown={ignoreHeldKey} data-cart-control="remove" aria-label={`Remove ${line.name}`}>
-                    Remove
+                  <Button appearance="ghost" tone="danger" size="sm" leftIcon={<Trash />} onClick={() => remove(line, i)} onKeyDown={ignoreHeldKey} data-cart-control="remove" aria-label={T.removeItem(line.name)}>
+                    {T.remove}
                   </Button>
                 </CartRow>
               ))}
             </ul>
           ) : (
-            <p className="font-body text-body-m text-[var(--color-text-text-subtler)]">Nothing in the cart right now. Move a saved item back to buy it.</p>
+            <p className="font-body text-body-m text-[var(--color-text-text-subtler)]">{T.none}</p>
           )}
         </section>
 
         {saved.length > 0 && (
-          <section aria-label="Saved for later" className="flex flex-col gap-3">
-            <h2 className="font-body text-body-l font-semibold text-[var(--color-text-text)]">{`Saved for later (${saved.length})`}</h2>
+          <section aria-label={T.saved} className="flex flex-col gap-3">
+            <h2 className="font-body text-body-l font-semibold text-[var(--color-text-text)]">{T.savedCount(saved.length)}</h2>
             <ul data-cart-list="saved" className="flex flex-col">
               {saved.map((line, i) => (
                 <CartRow key={line.id} line={line} currency={currency} first={i === 0}>
-                  <Button appearance="outlined" tone="secondary" size="sm" onClick={() => moveToCart(line, i)} onKeyDown={ignoreHeldKey} data-cart-control="move" aria-label={`Move to cart: ${line.name}`}>
-                    Move to cart
+                  <Button appearance="outlined" tone="secondary" size="sm" onClick={() => moveToCart(line, i)} onKeyDown={ignoreHeldKey} data-cart-control="move" aria-label={T.moveItem(line.name)}>
+                    {T.move}
                   </Button>
                 </CartRow>
               ))}
@@ -258,15 +259,15 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
           {promo ? (
             <p className="flex items-center justify-between gap-2 font-body text-body-s text-[var(--color-text-text-subtle)]">
               <span>
-                Code <span className="font-mono text-[var(--color-text-text)]">{promo.code}</span> applied
+                {fillNode(T.codeApplied, <span className="font-mono text-[var(--color-text-text)]">{promo.code}</span>)}
               </span>
               <Button ref={removeCodeRef} appearance="ghost" tone="secondary" size="sm" onClick={removePromo} onKeyDown={ignoreHeldKey}>
-                Remove code
+                {T.removeCode}
               </Button>
             </p>
           ) : promoOpen ? (
             <div className="flex flex-col gap-2">
-              <Label htmlFor={promoId}>Promo code</Label>
+              <Label htmlFor={promoId}>{T.promo}</Label>
               <div className="flex items-start gap-2">
                 <TextField
                   id={promoId}
@@ -289,7 +290,7 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
                   className="font-mono"
                 />
                 <Button appearance="outlined" tone="secondary" onClick={applyPromo} onKeyDown={ignoreHeldKey}>
-                  Apply
+                  {T.apply}
                 </Button>
               </div>
             </div>
@@ -307,28 +308,28 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
               // link-on-tonal: plain text-link is under 4.5:1 on the summary panel in dark.
               className="self-start rounded-[var(--size-border-radius-border-radius-sm)] font-body text-body-s font-medium text-[var(--color-text-text-link-on-tonal)] outline-none hover:text-[var(--color-text-text)] focus-visible:focus-ring"
             >
-              Have a promo code?
+              {T.havePromo}
             </button>
           )}
         </div>
         <Button appearance="filled" tone="primary" size="xl" fullWidth disabled={!lines.length} onClick={() => onCheckout?.(lines, totals)}>
-          Continue to checkout
+          {T.checkout}
         </Button>
-        <p className="text-center font-body text-body-s text-[var(--color-text-text-subtler)]">You won't be charged until you review the order.</p>
+        <p className="text-center font-body text-body-s text-[var(--color-text-text-subtler)]">{T.noCharge}</p>
       </OrderSummary>
     </div>
   );
 }
 
 function CartRow({ line, currency, first, children }: { line: CartLine; currency: string; first: boolean; children: React.ReactNode }) {
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
   return (
     <li className={cn('flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between', !first && 'border-t border-solid border-[var(--color-border-border-subtler)]')}>
       <div className="min-w-0">
         <p className="font-body text-body-m font-medium text-[var(--color-text-text)]">{line.name}</p>
         {line.detail && <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{withDots(line.detail)}</p>}
         <p className="mt-1 font-body text-body-s tabular-nums text-[var(--color-text-text-subtle)]">
-          {line.quantity > 1 ? withDots(`${formatMoney(line.unitPrice, currency, locale)} each · ${formatMoney(line.unitPrice * line.quantity, currency, locale)}`) : formatMoney(line.unitPrice, currency, locale)}
+          {line.quantity > 1 ? withDots(`${t.commerce.cart.each(formatMoney(line.unitPrice, currency, locale))} · ${formatMoney(line.unitPrice * line.quantity, currency, locale)}`) : formatMoney(line.unitPrice, currency, locale)}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2 sm:justify-end">{children}</div>
