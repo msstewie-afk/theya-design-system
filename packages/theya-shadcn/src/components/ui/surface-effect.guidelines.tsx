@@ -4,7 +4,7 @@ import { SurfaceEffect } from './surface-effect';
 const CARD = 'rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-4 text-body-m';
 
 export const surfaceEffectGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: [
     <>Feature and pricing cards on a landing page: a glow under the pointer (<C>spotlight</C>), a light running round the border of the plan you recommend (<C>beam</C>), a gentle <C>tilt</C>, <C>shine</C> or <C>lift</C> on hover.</>,
     <>A picture with a second one under it, shown through a circle at the pointer (<C>reveal</C>): the color under black and white, the sketch under the render.</>,

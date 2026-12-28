@@ -2,7 +2,7 @@ import { C, type ComponentGuidelines } from '../../docs/guidelines';
 import { DensityToggle } from './density-toggle';
 
 export const densityToggleGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: [
     'Products with data-heavy screens (tables, admin forms), where some people want more rows on screen and others want larger targets.',
     <>A single dense region on a regular page: control it with <C>value</C> / <C>onValueChange</C> and put <C>data-density</C> on that region.</>,

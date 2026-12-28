@@ -2,7 +2,7 @@ import { type ComponentGuidelines } from '../../docs/guidelines';
 import { Spinner } from './spinner';
 
 export const spinnerGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: [
     'A short wait inside a control or a small area: a button that is saving, a list that is loading, a file being read.',
   ],

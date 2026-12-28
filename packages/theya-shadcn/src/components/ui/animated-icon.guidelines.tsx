@@ -3,7 +3,7 @@ import { Button } from './button';
 import { BellAnimated, SettingsAnimated, TrashAnimated } from './animated-icon';
 
 export const animatedIconGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: [
     'A small cue that answers an action: Copy turns into a tick, a menu button folds into ×, a refresh arrow turns.',
     'A hint on hover for a few key icon buttons (notifications, settings, delete).',

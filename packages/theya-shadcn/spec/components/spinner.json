@@ -3,7 +3,7 @@
   "name": "Spinner",
   "file": "ui/spinner",
   "import": "import { Spinner } from '@theya/shadcn/ui/spinner';",
-  "status": "beta",
+  "status": "stable",
   "category": "Status & Feedback",
   "description": "The loading spinner (CSS Loaders' Meridian, MIT): an arc that grows and shrinks\nwhile the ring turns. Button's `loading`, Combobox, Autocomplete, Command and\nDropzone use it; use it for any other small \"working…\" state.\n\nSized and coloured like an icon (1.5em square, `currentColor`) — set `size-*` and a\ntext colour. Decorative: give the busy region `aria-busy`, or put a `role=\"status\"`\nlabel next to it. With reduced motion the arc stops and slowly fades in and out.",
   "whenToUse": [

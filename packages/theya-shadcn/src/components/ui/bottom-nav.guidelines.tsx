@@ -3,7 +3,7 @@ import { C, type ComponentGuidelines } from '../../docs/guidelines';
 import { BottomNav, BottomNavItem } from './bottom-nav';
 
 export const bottomNavGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: ['The top-level destinations of a phone app: 3–5 of them, each reachable from anywhere.'],
   whenNotToUse: [
     { text: 'Two destinations', instead: 'Tabs' },

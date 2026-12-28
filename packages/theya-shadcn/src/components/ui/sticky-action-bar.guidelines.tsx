@@ -12,7 +12,7 @@ function BarMock({ message, children }: { message: string; children: React.React
 }
 
 export const stickyActionBarGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: ['Save / Discard at the end of a long form, kept in view while scrolling.', <>Bulk actions for a selection (<C>variant="floating"</C>) — appears when something is selected.</>, 'The primary button of a mobile screen.'],
   whenNotToUse: [
     { text: 'Short forms where the buttons are already in view' },

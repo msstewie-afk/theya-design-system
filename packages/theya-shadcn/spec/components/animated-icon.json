@@ -3,7 +3,7 @@
   "name": "AnimatedIcon",
   "file": "ui/animated-icon",
   "import": "import { AnimatedIcon } from '@theya/shadcn/ui/animated-icon';",
-  "status": "beta",
+  "status": "stable",
   "category": "Motion",
   "description": "Any animated icon by name — handy when the icon comes from data. Import the named component (e.g. CopyAnimated) otherwise.",
   "whenToUse": [

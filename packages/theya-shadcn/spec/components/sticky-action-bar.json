@@ -3,7 +3,7 @@
   "name": "StickyActionBar",
   "file": "ui/sticky-action-bar",
   "import": "import { StickyActionBar } from '@theya/shadcn/ui/sticky-action-bar';",
-  "status": "beta",
+  "status": "stable",
   "category": "Actions",
   "whenToUse": [
     "Save / Discard at the end of a long form, kept in view while scrolling.",

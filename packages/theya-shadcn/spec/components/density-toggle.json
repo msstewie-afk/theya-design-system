@@ -3,7 +3,7 @@
   "name": "DensityToggle",
   "file": "ui/density-toggle",
   "import": "import { DensityToggle } from '@theya/shadcn/ui/density-toggle';",
-  "status": "beta",
+  "status": "stable",
   "category": "Actions",
   "description": "Segmented compact / default / comfortable switch. Exactly one option is\nalways on: Radix single ToggleGroup lets a press on the active item clear\nthe value, which is ignored here.",
   "whenToUse": [

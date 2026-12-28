@@ -5,7 +5,7 @@ import { SuccessCheck } from './success-check';
 const ROW = 'flex items-center gap-2 font-body text-body-m text-[var(--color-text-text)] [&>svg]:size-5 [&>svg]:text-[var(--color-icon-icon-success)]';
 
 export const successCheckGuidelines: ComponentGuidelines = {
-  status: 'beta',
+  status: 'stable',
   whenToUse: [
     'The moment something succeeds: a success Alert or Toast, a finished step, a "Saved" confirmation.',
     'Next to text that says what succeeded.',

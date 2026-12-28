@@ -3,7 +3,7 @@
   "name": "SuccessCheck",
   "file": "ui/success-check",
   "import": "import { SuccessCheck } from '@theya/shadcn/ui/success-check';",
-  "status": "beta",
+  "status": "stable",
   "category": "Status & Feedback",
   "description": "A success icon that draws itself: the ring first, then the tick (Kinetics'\nSuccess Check, MIT). Use it where a success state appears — a success Alert,\na finished step, a \"Saved\" confirmation; the Toaster uses it for\n`toast.success`. It plays once, when it mounts; remount it (a new `key`) to\nplay it again. With reduced motion it is simply shown.\n\nSized and coloured like an Iconoir icon: 1.5em square, `currentColor`.\nDecorative (aria-hidden) — the text next to it carries the message.",
   "whenToUse": [
