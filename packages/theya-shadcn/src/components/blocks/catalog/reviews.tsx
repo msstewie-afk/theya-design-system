@@ -9,6 +9,8 @@ import { Label } from '../../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { Separator } from '../../ui/separator';
 import { DotSeparator } from '../../ui/dot-separator';
+import { formatRating } from './item-card';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface Review {
   id: string;
@@ -62,6 +64,7 @@ function Stars({ value }: { value: number }) {
  * shown review.
  */
 export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, headingClassName, className }: ReviewsProps) {
+  const { locale } = useTheyaI18n();
   const [star, setStar] = useState<number | null>(null);
   const [sort, setSort] = useState<ReviewSort>('relevant');
   const [visible, setVisible] = useState(pageSize);
@@ -106,9 +109,9 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
 
       <div className="grid gap-6 @container sm:grid-cols-[12rem_minmax(0,1fr)]">
         <div className="flex flex-col gap-1">
-          <p className="font-body text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">{average.toFixed(1)}</p>
+          <p className="font-body text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">{formatRating(average, locale)}</p>
           <Stars value={average} />
-          <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`${count.toLocaleString('en-US')} ${count === 1 ? 'review' : 'reviews'}`}</p>
+          <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`${new Intl.NumberFormat(locale).format(count)} ${count === 1 ? 'review' : 'reviews'}`}</p>
         </div>
         {/* Each bar is a filter button. */}
         <div role="group" aria-label="Filter by rating" className="flex flex-col gap-2">
@@ -138,7 +141,7 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
                   <span className="block h-full rounded-full bg-[var(--color-icon-icon-rating)]" style={{ width: `${(n / maxBar) * 100}%` }} />
                 </span>
                 <span className="text-end font-body text-body-s tabular-nums text-[var(--color-text-text-subtle)]">
-                  {n.toLocaleString('en-US')}
+                  {new Intl.NumberFormat(locale).format(n)}
                   <span className="sr-only">{n === 1 ? ' review' : ' reviews'}</span>
                 </span>
               </button>

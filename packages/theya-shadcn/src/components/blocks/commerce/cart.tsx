@@ -11,6 +11,7 @@ import { NumberField } from '../../ui/number-field';
 import { TextField } from '../../ui/text-field';
 import { actionToast } from '../../ui/action-toast';
 import { OrderSummary, computeTotals, formatMoney, withDots, type OrderLine, type OrderTotals } from './shared';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface CartLine extends OrderLine {
   /** Lines bought one at a time (a plan, a photo book) hide the quantity field. */
@@ -320,13 +321,14 @@ export function Cart({ lines: initialLines, saved: initialSaved = [], taxRate = 
 }
 
 function CartRow({ line, currency, first, children }: { line: CartLine; currency: string; first: boolean; children: React.ReactNode }) {
+  const { locale } = useTheyaI18n();
   return (
     <li className={cn('flex flex-col gap-3 py-4 sm:flex-row sm:items-start sm:justify-between', !first && 'border-t border-solid border-[var(--color-border-border-subtler)]')}>
       <div className="min-w-0">
         <p className="font-body text-body-m font-medium text-[var(--color-text-text)]">{line.name}</p>
         {line.detail && <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{withDots(line.detail)}</p>}
         <p className="mt-1 font-body text-body-s tabular-nums text-[var(--color-text-text-subtle)]">
-          {line.quantity > 1 ? withDots(`${formatMoney(line.unitPrice, currency)} each · ${formatMoney(line.unitPrice * line.quantity, currency)}`) : formatMoney(line.unitPrice, currency)}
+          {line.quantity > 1 ? withDots(`${formatMoney(line.unitPrice, currency, locale)} each · ${formatMoney(line.unitPrice * line.quantity, currency, locale)}`) : formatMoney(line.unitPrice, currency, locale)}
         </p>
       </div>
       <div className="flex flex-wrap items-center gap-2 sm:justify-end">{children}</div>

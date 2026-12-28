@@ -10,6 +10,7 @@ import { EmptyState } from '../../ui/empty-state';
 import { Label } from '../../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { actionToast } from '../../ui/action-toast';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface SavedItem {
   id: string;
@@ -44,11 +45,12 @@ type Sort = 'recent' | 'price-asc' | 'price-desc';
  * confirmed — it's cheap to redo, so it shouldn't cost a dialog.
  */
 export function SavedItems({ items: initial, primaryAction, onRemove, currency = 'USD', className }: SavedItemsProps) {
+  const { locale } = useTheyaI18n();
   const [items, setItems] = useState(initial);
   const [selected, setSelected] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>('recent');
   const uid = useId();
-  const money = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  const money = (n: number) => new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
   const sorted = useMemo(() => {
     const list = [...items];

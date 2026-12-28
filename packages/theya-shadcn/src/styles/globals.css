@@ -331,6 +331,16 @@
    shadcn variable alias layer
    Points shadcn's expected variable names at Theya's tokens.
    ========================================================== */
+/* Text with its own direction (dir="auto") that still aligns with the page:
+   an English title in an Arabic page sits on the right. In the components
+   layer, so any text-* alignment utility wins. */
+@layer components {
+  .text-match-parent {
+    text-align: -webkit-match-parent;
+    text-align: match-parent;
+  }
+}
+
 @layer base {
   /* A light island on a dark page resolves the aliases again, to light. */
   :root,

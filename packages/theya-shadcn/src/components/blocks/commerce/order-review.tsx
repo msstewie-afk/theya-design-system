@@ -8,6 +8,7 @@ import { Button } from '../../ui/button';
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '../../ui/description-list';
 import { Separator } from '../../ui/separator';
 import { OrderSummary, formatMoney, withDots, type OrderLine, type OrderTotals } from './shared';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface ReviewSection {
   id: string;
@@ -38,6 +39,7 @@ export interface OrderReviewProps {
  * amount: "Pay $448.80".
  */
 export function OrderReview({ sections, lines, totals, currency = 'USD', taxLabel, onPlaceOrder, placing = false, legal, className }: OrderReviewProps) {
+  const { locale } = useTheyaI18n();
   const headingId = useId();
   return (
     <div data-slot="order-review" className={cn('grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start', className)}>
@@ -79,7 +81,7 @@ export function OrderReview({ sections, lines, totals, currency = 'USD', taxLabe
 
       <OrderSummary lines={lines} totals={totals} currency={currency} taxLabel={taxLabel} className="lg:sticky lg:top-6">
         <Button appearance="filled" tone="primary" size="xl" fullWidth leftIcon={<Lock />} loading={placing} onClick={onPlaceOrder}>
-          {`Pay ${formatMoney(totals.total, currency)}`}
+          {`Pay ${formatMoney(totals.total, currency, locale)}`}
         </Button>
         {legal && <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{legal}</p>}
       </OrderSummary>

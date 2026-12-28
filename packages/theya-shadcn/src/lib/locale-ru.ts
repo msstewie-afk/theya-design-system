@@ -403,6 +403,7 @@ export const ru: TheyaMessages = {
     allDay: 'Весь день',
     allDayEvent: (title) => `${title}, весь день`,
     eventLabel: (title, time) => `${title}, ${time}`,
+    eventCount: (n) => `${n} ${plural(n, 'событие', 'события', 'событий')}`,
     more: (n) => `ещё ${n}`,
     moreOn: (day) => ` — ${day}`,
     noEvents: 'Нет событий',

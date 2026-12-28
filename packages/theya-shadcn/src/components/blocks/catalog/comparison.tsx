@@ -7,9 +7,10 @@ import { announce } from '../../../lib/announce';
 import { useScrollPadding } from '../../../lib/scroll-padding';
 import { Button } from '../../ui/button';
 import { Switch } from '../../ui/switch';
-import { ItemCard, formatInstalls, formatItemPrice } from './item-card';
+import { ItemCard, formatInstalls, formatItemPrice, formatRating } from './item-card';
 import { ItemIcon } from './item-icon';
 import type { CatalogItem } from './types';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 /** Selection state for "Compare": an ordered list of ids, capped at `max`. */
 export function useCompareSelection(max = 4, initial: string[] = []) {
@@ -136,20 +137,19 @@ interface CompareRow {
   group?: string;
 }
 
-const dateFmt = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-
 function usageLabel(items: CatalogItem[]): string {
   const noun = items[0]?.usageNoun ?? 'installs';
   return noun.charAt(0).toUpperCase() + noun.slice(1);
 }
 
-function buildRows(items: CatalogItem[]): CompareRow[] {
+function buildRows(items: CatalogItem[], locale: string): CompareRow[] {
+  const dateFmt = new Intl.DateTimeFormat(locale, { month: 'short', day: 'numeric', year: 'numeric' });
   const platforms = [...new Set(items.flatMap((i) => i.compatibility))].sort();
   return [
-    { id: 'price', label: 'Price', key: (i) => String(i.price), render: (i) => formatItemPrice(i.price) },
-    { id: 'rating', label: 'Rating', key: (i) => String(i.rating), render: (i) => `${i.rating.toFixed(1)} of 5 (${i.reviewCount.toLocaleString('en-US')} reviews)` },
+    { id: 'price', label: 'Price', key: (i) => String(i.price), render: (i) => formatItemPrice(i.price, locale) },
+    { id: 'rating', label: 'Rating', key: (i) => String(i.rating), render: (i) => `${formatRating(i.rating, locale)} of 5 (${new Intl.NumberFormat(locale).format(i.reviewCount)} reviews)` },
     // The row is named after what the items count ("Subscribers"), from the first item.
-    { id: 'installs', label: usageLabel(items), key: (i) => String(i.installs), render: (i) => formatInstalls(i.installs) },
+    { id: 'installs', label: usageLabel(items), key: (i) => String(i.installs), render: (i) => formatInstalls(i.installs, locale) },
     { id: 'category', label: 'Category', key: (i) => i.category, render: (i) => i.category },
     { id: 'vendor', label: 'Developer', key: (i) => i.vendor, render: (i) => i.vendor },
     { id: 'added', label: 'Added', key: (i) => i.added, render: (i) => dateFmt.format(new Date(i.added)) },
@@ -210,7 +210,8 @@ export function ComparisonTable({ items, getHref, onRemove, className }: Compari
     if (buttons?.length) buttons[Math.min(i, buttons.length - 1)].focus();
     else region?.focus();
   }, [items]);
-  const rows = useMemo(() => buildRows(items), [items]);
+  const { locale } = useTheyaI18n();
+  const rows = useMemo(() => buildRows(items, locale), [items, locale]);
   const differs = (r: CompareRow) => new Set(items.map(r.key)).size > 1;
   const shown = rows.filter((r) => !onlyDifferences || differs(r));
   const firstGroupRow = shown.find((r) => r.group)?.id;

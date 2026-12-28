@@ -4,6 +4,7 @@ import { useId } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { SectionHead } from './feature-shared';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface BlogPost {
   id: string;
@@ -28,6 +29,7 @@ export interface BlogTeaserProps extends Omit<ComponentProps<'section'>, 'title'
   posts: BlogPost[];
   /** "All articles" — a link to the blog. */
   action?: ReactNode;
+  /** Date format; the provider's locale by default. */
   locale?: string;
 }
 
@@ -37,8 +39,10 @@ export interface BlogTeaserProps extends Omit<ComponentProps<'section'>, 'title'
  * title). Three across on a wide screen; on a phone the cards sit in a
  * row you swipe through, with the next one peeking in.
  */
-export function BlogTeaser({ eyebrow, title, description, posts, action, locale = 'en-US', className, ...props }: BlogTeaserProps) {
+export function BlogTeaser({ eyebrow, title, description, posts, action, locale: localeProp, className, ...props }: BlogTeaserProps) {
   const uid = useId();
+  const { locale: contextLocale } = useTheyaI18n();
+  const locale = localeProp ?? contextLocale;
   const fmt = new Intl.DateTimeFormat(locale, { year: 'numeric', month: 'short', day: 'numeric' });
   return (
     <section data-slot="blog-teaser" data-scale="display" aria-labelledby={`${uid}-title`} className={cn('section-display', className)} {...props}>

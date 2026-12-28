@@ -75,8 +75,8 @@ const DEFAULT_EVENTS: ActivityEvent[] = [
   { id: 'e8', at: '2026-07-11T08:03:00Z', action: 'Updated account settings', category: 'settings', actor: 'Thea Marlow', ip: '203.0.113.9' },
 ];
 
-// A fixed locale and UTC: server and client render the same text.
-const TIME = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+// UTC: server and client render the same text.
+const TIME_FORMAT: Intl.DateTimeFormatOptions = { timeZone: 'UTC', year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' };
 const utcDay = (d: Date) => Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
 const localDay = (d: Date) => Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
 
@@ -93,7 +93,8 @@ export function ActivityHistory({
   loading = false,
   searchPlaceholder,
 }: ActivityHistoryProps) {
-  const { t } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
+  const time = useMemo(() => new Intl.DateTimeFormat(locale, TIME_FORMAT), [locale]);
   const T = t.activityHistory;
   const ids = useId();
   const heading = title ?? T.title;
@@ -237,7 +238,7 @@ export function ActivityHistory({
                 return (
                   <TableRow key={e.id}>
                     <TableCell className="whitespace-nowrap align-top text-body-m text-[var(--color-text-text-subtler)] max-sm:ms-10 max-sm:text-body-s max-sm:font-normal">
-                      <time dateTime={e.at}>{TIME.format(new Date(e.at))}</time>
+                      <time dateTime={e.at}>{time.format(new Date(e.at))}</time>
                     </TableCell>
                     <TableCell label={false} className="align-top max-sm:order-first">
                       <span className="flex items-start gap-3">

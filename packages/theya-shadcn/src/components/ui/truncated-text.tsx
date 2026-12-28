@@ -117,9 +117,12 @@ export function TruncatedText({ className, asChild = false, side = 'top', lines 
             ref={ref}
             data-slot="truncated-text"
             data-truncated={cut || undefined}
+            // The text's own direction decides which end is cut: an English title in
+            // an Arabic page loses its end, not its start. It still aligns with the page.
+            dir="auto"
             // A tab stop only when cut and nothing around it can take focus.
             tabIndex={cut && ownFocus ? 0 : undefined}
-            className={cn('block min-w-0', lines === 2 ? 'line-clamp-2 break-words' : 'truncate', cut && ownFocus && 'rounded-[var(--size-border-radius-border-radius-sm)] outline-none focus-visible:focus-ring', className)}
+            className={cn('text-match-parent block min-w-0', lines === 2 ? 'line-clamp-2 break-words' : 'truncate', cut && ownFocus && 'rounded-[var(--size-border-radius-border-radius-sm)] outline-none focus-visible:focus-ring', className)}
             {...props}
           >
             {children}

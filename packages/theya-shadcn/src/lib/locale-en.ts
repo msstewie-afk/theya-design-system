@@ -386,6 +386,7 @@ export const en = {
     allDay: 'All day',
     allDayEvent: (title: string) => `${title}, all day`,
     eventLabel: (title: string, time: string) => `${title}, ${time}`,
+    eventCount: (n: number) => `${n} ${plural(n, 'event', 'events')}`,
     more: (n: number) => `+${n} more`,
     moreOn: (day: string) => ` on ${day}`,
     noEvents: 'No events',

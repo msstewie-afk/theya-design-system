@@ -6,6 +6,7 @@ import { cn } from '../../../lib/utils';
 import { OptionCard, OptionCardGroup } from '../../ui/option-card';
 import { Radio, RadioGroup } from '../../ui/radio';
 import { formatMoney } from './shared';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface PricedOption {
   value: string;
@@ -51,6 +52,7 @@ export interface PricedOptionsProps {
  * default so nobody pays more by not looking.
  */
 export function PricedOptions({ legend, description, options, value, defaultValue, onValueChange, currency = 'USD', priceMode = 'extra', appearance = 'cards', columns = 1, className }: PricedOptionsProps) {
+  const { locale } = useTheyaI18n();
   const cheapest = options.reduce((a, b) => (b.price < a.price ? b : a), options[0])?.value;
   const [inner, setInner] = useState(defaultValue ?? cheapest);
   const selected = value ?? inner;
@@ -58,7 +60,7 @@ export function PricedOptions({ legend, description, options, value, defaultValu
   const descriptionId = useId();
   const uid = useId();
   const priceText = (o: PricedOption) => {
-    const amount = `${formatMoney(o.price, currency)}${o.priceUnit ? ` ${o.priceUnit}` : ''}`;
+    const amount = `${formatMoney(o.price, currency, locale)}${o.priceUnit ? ` ${o.priceUnit}` : ''}`;
     return priceMode === 'total' ? amount : o.price === 0 ? 'Included' : `+${amount}`;
   };
   const change = (v: string) => {

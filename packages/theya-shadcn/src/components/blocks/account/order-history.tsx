@@ -10,6 +10,7 @@ import { Label } from '../../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { TextField } from '../../ui/text-field';
 import type { StatusTone } from '../../ui/status-dot';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export type OrderStatus = 'completed' | 'processing' | 'failed' | 'refunded' | 'cancelled';
 
@@ -53,12 +54,13 @@ const STATUS: Record<OrderStatus, { label: string; tone: StatusTone }> = {
  * on the row; search covers order numbers and item names.
  */
 export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD', className }: OrderHistoryProps) {
+  const { locale } = useTheyaI18n();
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<OrderStatus | 'all'>('all');
   const [open, setOpen] = useState<string[]>([]);
   const [visible, setVisible] = useState(pageSize);
   const uid = useId();
-  const money = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n);
+  const money = (n: number) => new Intl.NumberFormat(locale, { style: 'currency', currency }).format(n);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();

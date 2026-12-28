@@ -389,6 +389,7 @@ export const de: TheyaMessages = {
     allDay: 'Ganztägig',
     allDayEvent: (title) => `${title}, ganztägig`,
     eventLabel: (title, time) => `${title}, ${time}`,
+    eventCount: (n) => `${n} ${plural(n, 'Termin', 'Termine')}`,
     more: (n) => `+${n} weitere`,
     moreOn: (day) => ` am ${day}`,
     noEvents: 'Keine Termine',

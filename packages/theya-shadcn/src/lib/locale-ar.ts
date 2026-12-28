@@ -356,6 +356,7 @@ export const ar: TheyaMessages = {
     allDay: 'طوال اليوم',
     allDayEvent: (title) => `${title}، طوال اليوم`,
     eventLabel: (title, time) => `${title}، ${time}`,
+    eventCount: (n) => plural(n, { one: 'حدث واحد', two: 'حدثان', few: 'أحداث', many: 'حدثًا' }),
     more: (n) => `+${n} أخرى`,
     moreOn: (day) => ` في ${day}`,
     noEvents: 'لا توجد أحداث',

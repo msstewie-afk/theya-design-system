@@ -6,20 +6,29 @@ import { Card, CardContent } from '../../ui/card';
 import { Checkbox } from '../../ui/checkbox';
 import { RatingStar } from '../../ui/rating';
 import { DotSeparator } from '../../ui/dot-separator';
+import { formatMoney } from '../commerce/shared';
 import { ItemIcon } from './item-icon';
 import type { CatalogItem } from './types';
+import { useTheyaI18n } from '../../../lib/i18n';
 
-export function formatInstalls(n: number): string {
+export function formatInstalls(n: number, locale = 'en-US'): string {
+  // English keeps the lower-case "38.8k"; other languages write it their own way ("38.800", "38,8 тыс.").
+  if (!locale.startsWith('en')) return new Intl.NumberFormat(locale, { notation: 'compact', maximumFractionDigits: n >= 10000 ? 0 : 1 }).format(n);
   return n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
 }
 
 /** "38.8k installs", or the item's own noun ("38.8k subscribers"). */
-export function formatUsage(item: Pick<CatalogItem, 'installs' | 'usageNoun'>): string {
-  return `${formatInstalls(item.installs)} ${item.usageNoun ?? 'installs'}`;
+export function formatUsage(item: Pick<CatalogItem, 'installs' | 'usageNoun'>, locale = 'en-US'): string {
+  return `${formatInstalls(item.installs, locale)} ${item.usageNoun ?? 'installs'}`;
 }
 
-export function formatItemPrice(price: number): string {
-  return price === 0 ? 'Free' : `$${price} / mo`;
+/** One decimal, in the reader's number format ("4.8", "4,8"). */
+export function formatRating(rating: number, locale = 'en-US'): string {
+  return new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(rating);
+}
+
+export function formatItemPrice(price: number, locale = 'en-US'): string {
+  return price === 0 ? 'Free' : `${formatMoney(price, 'USD', locale)} / mo`;
 }
 
 export interface ItemCardProps {
@@ -52,27 +61,28 @@ const ASPECT = { '1/1': 'aspect-square', '4/3': 'aspect-[4/3]', '3/4': 'aspect-[
  */
 export function ItemCard({ item, layout = 'grid', href = '#', compare, image, imageAspect = '4/3', imageFit = 'cover', className }: ItemCardProps) {
   const compareId = useId();
+  const { locale } = useTheyaI18n();
   const rating = (
     <span className="inline-flex items-center gap-1">
       <RatingStar fill={1} size="sm" />
-      <span className="font-medium text-[var(--color-text-text)]">{item.rating.toFixed(1)}</span>
-      <span>({item.reviewCount.toLocaleString('en-US')})</span>
+      <span className="font-medium text-[var(--color-text-text)]">{formatRating(item.rating, locale)}</span>
+      <span>({new Intl.NumberFormat(locale).format(item.reviewCount)})</span>
     </span>
   );
   const meta = (
     <p className="flex flex-wrap items-center font-body text-body-s text-[var(--color-text-text-subtle)]">
-      <span className="sr-only">{`Rated ${item.rating.toFixed(1)} out of 5 from ${item.reviewCount} reviews. `}</span>
+      <span className="sr-only">{`Rated ${formatRating(item.rating, locale)} out of 5 from ${item.reviewCount} reviews. `}</span>
       <span aria-hidden="true" className="inline-flex items-center">
         {rating}
       </span>
       <DotSeparator />
-      {formatUsage(item)}
+      {formatUsage(item, locale)}
     </p>
   );
   // Own line: appended to the line above it wrapped mid-list and left a
   // dangling dot at the start of the second line.
   const works = <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{`Works with ${item.compatibility.join(', ')}`}</p>;
-  const price = <span className="shrink-0 font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price)}</span>;
+  const price = <span className="shrink-0 font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price, locale)}</span>;
   const compareBox = compare && (
     // relative z-[1]: above the card's stretched link, so it gets the click.
     <div className="relative z-[1] flex items-center gap-2">

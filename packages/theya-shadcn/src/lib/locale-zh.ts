@@ -342,6 +342,7 @@ export const zh: TheyaMessages = {
     allDay: '全天',
     allDayEvent: (title) => `${title}，全天`,
     eventLabel: (title, time) => `${title}，${time}`,
+    eventCount: (n) => `${n} 个日程`,
     more: (n) => `还有 ${n} 项`,
     moreOn: (day) => `（${day}）`,
     noEvents: '没有日程',
