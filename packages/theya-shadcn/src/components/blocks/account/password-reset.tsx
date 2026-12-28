@@ -11,6 +11,7 @@ import { emailProblem } from '../../../lib/email';
 import { announce } from '../../../lib/announce';
 import { AuthFrame, AuthHeader, MIN_PASSWORD, passwordProblem } from './auth-shared';
 import { Link } from '../../ui/link';
+import { fillNode, useTheyaI18n } from '../../../lib/i18n';
 
 export type ResetStep = 'request' | 'sent' | 'expired' | 'reset' | 'done';
 
@@ -36,6 +37,8 @@ export interface PasswordResetProps {
  * one for the same address.
  */
 export function PasswordReset({ appName = 'Theya', initialStep = 'request', defaultEmail = '', onRequest, onReset, signInHref = '#sign-in', resendAfter = 30, className }: PasswordResetProps) {
+  const A = useTheyaI18n().t.account;
+  const T = A.reset;
   const uid = useId();
   const [step, setStep] = useState<ResetStep>(initialStep);
   const [email, setEmail] = useState(defaultEmail);
@@ -62,7 +65,7 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
   }, [wait]);
 
   const send = () => {
-    const problem = email.trim() ? emailProblem(email.trim()) : 'Enter your email.';
+    const problem = email.trim() ? emailProblem(email.trim(), A.emailErrors) : A.enterEmail;
     setEmailError(problem);
     if (problem) {
       document.getElementById(`${uid}-email`)?.focus();
@@ -71,28 +74,20 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
     onRequest?.(email.trim());
     setWait(resendAfter);
     // A resend stays on the same step, so no heading takes focus: say it (WCAG 4.1.3).
-    if (step === 'sent') announce(`Link sent again to ${email.trim()}.`);
+    if (step === 'sent') announce(T.sentAgain(email.trim()));
     setStep('sent');
-  };
-
-  const titles: Record<ResetStep, string> = {
-    request: 'Reset your password',
-    sent: 'Check your email',
-    expired: 'This link has expired',
-    reset: 'Set a new password',
-    done: 'Password changed',
   };
 
   const back = (
     <Link href={signInHref} size="md" className="self-center font-medium">
-      Back to sign in
+      {T.back}
     </Link>
   );
 
   return (
     <AuthFrame data-slot="password-reset" className={className}>
       <div ref={headingRef} className="[&_h1]:outline-none">
-        <AuthHeader appName={appName} title={titles[step]} />
+        <AuthHeader appName={appName} title={T.titles[step]} />
       </div>
       <Card>
         <CardContent className="flex flex-col gap-4">
@@ -105,9 +100,9 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
                 send();
               }}
             >
-              <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">Enter the email you sign in with. We’ll send a link to set a new password.</p>
+              <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">{T.intro}</p>
               <div className="flex flex-col gap-2">
-                <Label htmlFor={`${uid}-email`}>Email</Label>
+                <Label htmlFor={`${uid}-email`}>{A.email}</Label>
                 <TextField
                   id={`${uid}-email`}
                   type="email"
@@ -118,13 +113,13 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
                   error={emailError}
                   onChange={(e) => {
                     setEmail(e.target.value);
-                    if (emailError) setEmailError(e.target.value.trim() ? emailProblem(e.target.value.trim()) : 'Enter your email.');
+                    if (emailError) setEmailError(e.target.value.trim() ? emailProblem(e.target.value.trim(), A.emailErrors) : A.enterEmail);
                   }}
-                  onBlur={() => email.trim() && setEmailError(emailProblem(email.trim()))}
+                  onBlur={() => email.trim() && setEmailError(emailProblem(email.trim(), A.emailErrors))}
                 />
               </div>
               <Button type="submit" appearance="filled" tone="primary" size="2xl" className="w-full">
-                Send reset link
+                {T.send}
               </Button>
             </form>
           )}
@@ -134,22 +129,20 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
               <div className="flex items-start gap-3">
                 <Mail aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--color-icon-icon-primary)]" />
                 <p className="font-body text-body-m text-[var(--color-text-text)]">
-                  {'If an account exists for '}
-                  <strong className="font-semibold">{email}</strong>
-                  {', a link to reset the password is on its way. It works for 1 hour.'}
+                  {fillNode(T.sent, <strong className="font-semibold">{email}</strong>)}
                 </p>
               </div>
-              <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">No email after a few minutes? Check the spam folder, or send it again.</p>
+              <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{T.noEmail}</p>
               <div className="flex flex-wrap gap-2">
                 <Button appearance="outlined" tone="secondary" size="md" softDisabled={wait > 0} onClick={send} aria-describedby={`${uid}-wait`}>
-                  Resend link
+                  {T.resend}
                 </Button>
                 <Button appearance="ghost" tone="secondary" size="md" onClick={() => setStep('request')}>
-                  Use a different email
+                  {T.otherEmail}
                 </Button>
               </div>
               <p id={`${uid}-wait`} className="font-body text-body-s text-[var(--color-text-text-subtler)]" aria-live="off">
-                {wait > 0 ? `You can resend in ${wait} s.` : 'You can resend now.'}
+                {wait > 0 ? T.wait(wait) : T.ready}
               </p>
             </>
           )}
@@ -158,17 +151,16 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
             <>
               <div className="flex items-start gap-3">
                 <WarningTriangle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--color-icon-icon-warning)]" />
-                <p className="font-body text-body-m text-[var(--color-text-text)]">Reset links work for 1 hour and only once. Get a new one — it takes a minute.</p>
+                <p className="font-body text-body-m text-[var(--color-text-text)]">{T.expired}</p>
               </div>
               {/* The address goes under the button, not in it: an email can be any length. */}
               <div className="flex flex-col gap-2">
                 <Button appearance="filled" tone="primary" size="2xl" className="w-full" onClick={() => (email ? send() : setStep('request'))} aria-describedby={email ? `${uid}-to` : undefined}>
-                  Send a new link
+                  {T.sendNew}
                 </Button>
                 {email && (
                   <p id={`${uid}-to`} className="text-center font-body text-body-s text-[var(--color-text-text-subtle)]">
-                    {'To '}
-                    <span className="break-all font-medium text-[var(--color-text-text)]">{email}</span>
+                    {fillNode(T.to, <span className="break-all font-medium text-[var(--color-text-text)]">{email}</span>)}
                   </p>
                 )}
               </div>
@@ -181,7 +173,7 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
               className="flex flex-col gap-4"
               onSubmit={(e) => {
                 e.preventDefault();
-                const problem = passwordProblem(password);
+                const problem = passwordProblem(password, A);
                 setPasswordError(problem);
                 if (problem) {
                   document.getElementById(`${uid}-password`)?.focus();
@@ -193,30 +185,29 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
             >
               {email && (
                 <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">
-                  {'For '}
-                  <strong className="font-semibold text-[var(--color-text-text)]">{email}</strong>
+                  {fillNode(T.for, <strong className="font-semibold text-[var(--color-text-text)]">{email}</strong>)}
                 </p>
               )}
               {/* For password managers: the account this password belongs to. */}
               <input type="email" name="username" autoComplete="username" value={email} readOnly hidden />
               <div className="flex flex-col gap-2">
-                <Label htmlFor={`${uid}-password`}>New password</Label>
+                <Label htmlFor={`${uid}-password`}>{T.newPassword}</Label>
                 <Password
                   id={`${uid}-password`}
                   autoComplete="new-password"
                   widthSize="full"
                   value={password}
-                  description={passwordError ? undefined : password && password.length < MIN_PASSWORD ? `${MIN_PASSWORD - password.length} more characters` : `At least ${MIN_PASSWORD} characters.`}
+                  description={passwordError ? undefined : password && password.length < MIN_PASSWORD ? A.passwordMissing(MIN_PASSWORD - password.length) : A.passwordRule(MIN_PASSWORD)}
                   error={passwordError}
                   onChange={(e) => {
                     setPassword(e.target.value);
-                    if (passwordError) setPasswordError(passwordProblem(e.target.value));
+                    if (passwordError) setPasswordError(passwordProblem(e.target.value, A));
                   }}
-                  onBlur={() => password && setPasswordError(passwordProblem(password))}
+                  onBlur={() => password && setPasswordError(passwordProblem(password, A))}
                 />
               </div>
               <Button type="submit" appearance="filled" tone="primary" size="2xl" className="w-full">
-                Save new password
+                {T.save}
               </Button>
             </form>
           )}
@@ -225,10 +216,10 @@ export function PasswordReset({ appName = 'Theya', initialStep = 'request', defa
             <>
               <div className="flex items-start gap-3">
                 <CheckCircle aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-[var(--color-icon-icon-success)]" />
-                <p className="font-body text-body-m text-[var(--color-text-text)]">Your password is changed. Other devices were signed out, just in case.</p>
+                <p className="font-body text-body-m text-[var(--color-text-text)]">{T.done}</p>
               </div>
               <Button asChild appearance="filled" tone="primary" size="2xl" className="w-full">
-                <a href={signInHref}>Sign in</a>
+                <a href={signInHref}>{A.signIn}</a>
               </Button>
             </>
           )}

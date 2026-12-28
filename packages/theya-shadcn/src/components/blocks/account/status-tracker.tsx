@@ -10,6 +10,7 @@ import { Button } from '../../ui/button';
 import { Progress } from '../../ui/progress';
 import { Timeline, TimelineDescription, TimelineItem, TimelineTitle } from '../../ui/timeline';
 import type { TimelineTone } from '../../ui/timeline';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface TrackerStep {
   id: string;
@@ -50,11 +51,7 @@ export interface StatusTrackerProps {
   className?: string;
 }
 
-const STATE_BADGE = {
-  running: { label: 'In progress', tone: 'info' },
-  failed: { label: 'Stopped', tone: 'danger' },
-  done: { label: 'Completed', tone: 'success' },
-} as const;
+const STATE_TONE = { running: 'info', failed: 'danger', done: 'success' } as const;
 
 /**
  * The page for one long operation — an archive import, an export, an order being
@@ -80,10 +77,11 @@ export function StatusTracker({
   doneActions,
   className,
 }: StatusTrackerProps) {
+  const T = useTheyaI18n().t.account.tracker;
   const uid = useId();
   const step = steps[Math.min(current, steps.length - 1)];
   const headline =
-    state === 'done' ? 'Everything is done' : state === 'failed' ? `Stopped at “${step.label}”` : `${step.label} — step ${current + 1} of ${steps.length}`;
+    state === 'done' ? T.allDone : state === 'failed' ? T.stoppedAt(step.label) : T.now(step.label, current + 1, steps.length);
 
   return (
     <div data-slot="status-tracker" className={cn('@container flex w-full flex-col gap-6', className)}>
@@ -92,11 +90,11 @@ export function StatusTracker({
           <h1 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{title}</h1>
           <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">
             <span className="font-mono">{reference}</span>
-            {` · Started ${startedLabel}`}
+            {` · ${T.started(startedLabel)}`}
           </p>
         </div>
-        <Badge tone={STATE_BADGE[state].tone} size="md">
-          {STATE_BADGE[state].label}
+        <Badge tone={STATE_TONE[state]} size="md">
+          {T.states[state]}
         </Badge>
       </header>
 
@@ -109,11 +107,11 @@ export function StatusTracker({
           {state === 'running' && (
             <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">
               {[step.description, eta].filter(Boolean).join('. ')}
-              {'. You can close this page — we’ll email you when it’s done.'}
+              {`. ${T.leave}`}
             </p>
           )}
         </div>
-        {state === 'running' && progress !== undefined && <Progress value={progress} aria-label={`${step.label} progress`} />}
+        {state === 'running' && progress !== undefined && <Progress value={progress} aria-label={T.progress(step.label)} />}
         {/* Announces step changes and the final result. */}
         <p role="status" className="sr-only">
           {headline}
@@ -144,7 +142,7 @@ export function StatusTracker({
                 <div className="min-w-0">
                   <p className={cn('font-body text-body-m', status === 'upcoming' ? 'text-[var(--color-text-text-subtle)]' : 'font-medium text-[var(--color-text-text)]')}>
                     {s.label}
-                    <span className="sr-only">{` — ${status === 'current' ? 'in progress' : status === 'failed' ? 'failed' : status === 'done' ? 'done' : 'not started'}`}</span>
+                    <span className="sr-only">{` — ${T.stepStates[status]}`}</span>
                   </p>
                 </div>
               </li>
@@ -154,7 +152,7 @@ export function StatusTracker({
 
         {state === 'running' && onCancel && (
           <Button appearance="ghost" tone="secondary" size="md" className="self-start" onClick={onCancel}>
-            Cancel
+            {T.cancel}
           </Button>
         )}
       </section>
@@ -171,14 +169,14 @@ export function StatusTracker({
                 the full text kept as the accessible name. */}
             <div className="mt-2 flex flex-wrap gap-2">
               {onRetry && (
-                <Button appearance="filled" tone="primary" size="md" onClick={onRetry} className="max-w-full" title={`Retry from “${step.label}”`}>
-                  <span className="min-w-0 truncate">{`Retry from “${step.label}”`}</span>
+                <Button appearance="filled" tone="primary" size="md" onClick={onRetry} className="max-w-full" title={T.retry(step.label)}>
+                  <span className="min-w-0 truncate">{T.retry(step.label)}</span>
                 </Button>
               )}
               {supportHref && (
                 <Button asChild appearance="outlined" tone="secondary" size="md" className="max-w-full">
-                  <a href={supportHref} title={`Contact support (quote ${reference})`}>
-                    <span className="min-w-0 truncate">{`Contact support (quote ${reference})`}</span>
+                  <a href={supportHref} title={T.support(reference)}>
+                    <span className="min-w-0 truncate">{T.support(reference)}</span>
                   </a>
                 </Button>
               )}
@@ -192,7 +190,7 @@ export function StatusTracker({
       {events.length > 0 && (
         <section aria-labelledby={`${uid}-log`} className="flex flex-col gap-3">
           <h2 id={`${uid}-log`} className="font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]">
-            Activity
+            {T.activity}
           </h2>
           <Timeline>
             {events.map((e) => (
