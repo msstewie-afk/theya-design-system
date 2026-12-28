@@ -61,6 +61,9 @@
       "text-text-on-media": "#f2eadd",
       "text-text-subtle-on-media": "#d6c9b4"
     },
+    "componentVars": {
+      "--status-dot-warning": "#a65700"
+    },
     "vars": {
       "bar": "#1c1814",
       "bar-text": "#efe8dc",
@@ -100,6 +103,7 @@
       "sample": "#ff9e8a"
     },
     "componentVars": {
+      "--status-dot-warning": "#d17119",
       "--switch-thumb-on": "#736e69",
       "--switch-check": "#fff"
     }
