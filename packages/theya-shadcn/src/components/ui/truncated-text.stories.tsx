@@ -104,3 +104,18 @@ export const TestInteractions: Story = {
     await waitFor(() => expect(document.querySelector('[data-slot=truncated-text][data-state$=open]')).not.toBeNull());
   },
 };
+
+/** An English title on an Arabic page: cut at its own end, aligned with the page. */
+export const TestRtlPage: Story = {
+  render: () => (
+    <div dir="rtl" lang="ar" className="w-40">
+      <TruncatedText>Quarterly planning with the whole studio</TruncatedText>
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const text = within(canvasElement).getByText(/^Quarterly/);
+    await expect(text.scrollWidth).toBeGreaterThan(text.clientWidth);
+    await expect(getComputedStyle(text).direction).toBe('ltr');
+    await expect(getComputedStyle(text).textAlign).toBe('right');
+  }),
+};

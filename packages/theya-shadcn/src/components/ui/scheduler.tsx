@@ -767,7 +767,7 @@ function MonthGrid({
             <div
               key={d.toISOString()}
               role="group"
-              aria-label={`${fmt.dayLong.format(d)}${list.length ? `, ${list.length} ${list.length === 1 ? 'event' : 'events'}` : ''}`}
+              aria-label={`${fmt.dayLong.format(d)}${list.length ? `, ${t.scheduler.eventCount(list.length)}` : ''}`}
               className={cn(
                 'flex min-w-0 flex-col gap-0.5 border-solid border-[var(--color-border-border-subtler)] p-1',
                 i % 7 !== 0 && 'border-s',
@@ -796,7 +796,8 @@ function MonthGrid({
                   className="px-1 py-0.5 text-body-xs"
                 >
                   <TruncatedText>
-                    {!e.allDay && <span className="tabular-nums">{fmt.time.format(e.start)} </span>}
+                    {/* bdi: the time's "AM" (Arabic ص) must not decide the title's direction. */}
+                    {!e.allDay && <><bdi className="tabular-nums">{fmt.time.format(e.start)}</bdi>{' '}</>}
                     <span className="font-medium">{e.title}</span>
                   </TruncatedText>
                 </EventChip>

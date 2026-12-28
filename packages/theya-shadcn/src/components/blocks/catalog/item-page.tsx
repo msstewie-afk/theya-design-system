@@ -10,11 +10,12 @@ import { DotSeparator } from '../../ui/dot-separator';
 import { RatingStar } from '../../ui/rating';
 import { Separator } from '../../ui/separator';
 import { ItemIcon } from './item-icon';
-import { formatItemPrice, formatUsage } from './item-card';
+import { formatItemPrice, formatRating, formatUsage } from './item-card';
 import { Reviews, type Review, type ReviewsProps } from './reviews';
 import { SpecSheet, type SpecGroup } from './spec-sheet';
 import type { CatalogItem } from './types';
 import { Link } from '../../ui/link';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 /**
  * Page hierarchy (patterns convention): page title text-heading-s (20px),
@@ -48,6 +49,7 @@ export interface ItemPageProps {
  * text folds), specifications and reviews, with in-page links to each.
  */
 export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [], description = [], specs = [], reviews = [], reviewSummary, onWriteReview, trialDays, onInstall, className }: ItemPageProps) {
+  const { locale } = useTheyaI18n();
   const [showFull, setShowFull] = useState(false);
   const uid = useId();
   const ids = { overview: `${uid}-overview`, specs: `${uid}-specs`, reviews: `${uid}-reviews` };
@@ -87,13 +89,13 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
               <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">by {item.vendor}</p>
               <Link href={`#${ids.reviews}`} size="sm" className="mt-1 inline-flex items-center gap-1">
                 <RatingStar fill={1} size="sm" />
-                {`${item.rating.toFixed(1)} · ${item.reviewCount.toLocaleString('en-US')} reviews`}
+                {`${formatRating(item.rating, locale)} · ${new Intl.NumberFormat(locale).format(item.reviewCount)} reviews`}
               </Link>
             </div>
           </div>
 
           <div className="flex flex-col gap-1">
-            <p className="font-body text-heading-s font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price)}</p>
+            <p className="font-body text-heading-s font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price, locale)}</p>
             {trialDays && item.price > 0 && <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{`Free for ${trialDays} days, then billed monthly. Cancel anytime.`}</p>}
           </div>
           <Button appearance="filled" tone="primary" size="xl" fullWidth onClick={onInstall}>
@@ -115,7 +117,7 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
             </ul>
           )}
           <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">
-            {formatUsage(item)}
+            {formatUsage(item, locale)}
             <DotSeparator />
             {item.category}
           </p>
@@ -126,7 +128,7 @@ export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [],
         {[
           { id: ids.overview, label: 'Overview', show: description.length > 0 },
           { id: ids.specs, label: 'Specifications', show: specs.length > 0 },
-          { id: ids.reviews, label: `Reviews (${item.reviewCount.toLocaleString('en-US')})`, show: reviews.length > 0 },
+          { id: ids.reviews, label: `Reviews (${new Intl.NumberFormat(locale).format(item.reviewCount)})`, show: reviews.length > 0 },
         ]
           .filter((l) => l.show)
           .map((l) => (

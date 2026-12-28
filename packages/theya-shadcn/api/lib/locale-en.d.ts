@@ -700,6 +700,7 @@ export declare const en: {
         allDay: string;
         allDayEvent: (title: string) => string;
         eventLabel: (title: string, time: string) => string;
+        eventCount: (n: number) => string;
         more: (n: number) => string;
         moreOn: (day: string) => string;
         noEvents: string;
@@ -1609,6 +1610,7 @@ export declare const enLocale: {
             allDay: string;
             allDayEvent: (title: string) => string;
             eventLabel: (title: string, time: string) => string;
+            eventCount: (n: number) => string;
             more: (n: number) => string;
             moreOn: (day: string) => string;
             noEvents: string;

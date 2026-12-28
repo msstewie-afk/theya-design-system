@@ -9,6 +9,7 @@ import { ItemCard } from './item-card';
 import { ItemIcon } from './item-icon';
 import type { CatalogIconKey, CatalogItem } from './types';
 import { Link } from '../../ui/link';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface CategoryTile {
   id: string;
@@ -50,8 +51,9 @@ const linkClass =
  * list lives on the list page with filters.
  */
 export function CategoryLanding({ title, description, total, allHref, categories, popular, picks = [], getHref, noun = { one: 'product', many: 'products' }, className }: CategoryLandingProps) {
+  const { locale } = useTheyaI18n();
   const uid = useId();
-  const count = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? noun.one : noun.many}`;
+  const count = (n: number) => `${new Intl.NumberFormat(locale).format(n)} ${n === 1 ? noun.one : noun.many}`;
 
   return (
     <div data-slot="category-landing" className={cn('@container flex w-full flex-col gap-10', className)}>

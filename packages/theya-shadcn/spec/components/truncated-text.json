@@ -108,6 +108,10 @@
       {
         "name": "TestInteractions",
         "id": "labels-truncatedtext--test-interactions"
+      },
+      {
+        "name": "TestRtlPage",
+        "id": "labels-truncatedtext--test-rtl-page"
       }
     ]
   }

@@ -5,6 +5,7 @@ import type { ReactNode } from 'react';
 import { cn } from '../../../lib/utils';
 import { Separator } from '../../ui/separator';
 import { DotSeparator } from '../../ui/dot-separator';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 /**
  * Pieces shared by the Commerce patterns (Cart, Checkout, OrderReview…):
@@ -74,7 +75,8 @@ export interface OrderSummaryProps extends Omit<React.ComponentProps<'section'>,
  */
 export function OrderSummary({ lines, totals, currency = 'USD', title = 'Order summary', taxLabel = 'Tax', hideLines = false, className, children, ...props }: OrderSummaryProps) {
   const headingId = useId();
-  const money = (n: number) => formatMoney(n, currency);
+  const { locale } = useTheyaI18n();
+  const money = (n: number) => formatMoney(n, currency, locale);
   return (
     <section
       aria-labelledby={headingId}

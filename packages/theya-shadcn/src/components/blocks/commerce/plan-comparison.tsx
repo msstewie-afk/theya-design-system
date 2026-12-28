@@ -12,6 +12,7 @@ import { Switch } from '../../ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs';
 import { ToggleGroup, ToggleGroupItem } from '../../ui/toggle-group';
 import { formatMoney } from './shared';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export type BillingPeriod = 'monthly' | 'yearly';
 
@@ -56,6 +57,7 @@ export interface PlanComparisonProps {
  * its own width the table becomes one tab per plan.
  */
 export function PlanComparison({ plans, features, defaultPeriod = 'yearly', currency = 'USD', onSelect, currentPlanId, className }: PlanComparisonProps) {
+  const { locale } = useTheyaI18n();
   const [period, setPeriod] = useState<BillingPeriod>(defaultPeriod);
   const [onlyDifferences, setOnlyDifferences] = useState(false);
   // The plan cards stick to the top while the feature rows scroll under them:
@@ -82,7 +84,7 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
         fullWidth
         disabled={isCurrent}
         onClick={() => onSelect?.(p.id, period)}
-        aria-label={isCurrent ? `${p.name}: current plan` : `Choose ${p.name}, ${formatMoney(price(p), currency)} per month, billed ${period}`}
+        aria-label={isCurrent ? `${p.name}: current plan` : `Choose ${p.name}, ${formatMoney(price(p), currency, locale)} per month, billed ${period}`}
       >
         {isCurrent ? 'Current plan' : `Choose ${p.name}`}
       </Button>
@@ -235,15 +237,16 @@ export function PlanComparison({ plans, features, defaultPeriod = 'yearly', curr
 }
 
 function PlanPrice({ plan, period, currency, tonal }: { plan: ComparedPlan; period: BillingPeriod; currency: string; tonal?: boolean }) {
+  const { locale } = useTheyaI18n();
   const perMonth = period === 'yearly' ? plan.yearly : plan.monthly;
   const subtle = tonal ? 'text-[var(--color-text-text-subtler-on-tonal)]' : 'text-[var(--color-text-text-subtler)]';
   return (
     <div className="flex flex-col">
       <span className="font-body text-[var(--color-text-text)]">
-        <span className="text-heading-m font-semibold tabular-nums">{formatMoney(perMonth, currency)}</span>
+        <span className="text-heading-m font-semibold tabular-nums">{formatMoney(perMonth, currency, locale)}</span>
         <span className={cn('text-body-s', subtle)}> / month</span>
       </span>
-      <span className={cn('font-body text-body-s', subtle)}>{period === 'yearly' ? `${formatMoney(perMonth * 12, currency)} billed yearly` : 'Billed monthly, cancel anytime'}</span>
+      <span className={cn('font-body text-body-s', subtle)}>{period === 'yearly' ? `${formatMoney(perMonth * 12, currency, locale)} billed yearly` : 'Billed monthly, cancel anytime'}</span>
     </div>
   );
 }

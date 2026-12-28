@@ -10,6 +10,7 @@ import { Card } from '../../ui/card';
 import { CountUp } from '../../ui/count-up';
 import { ToggleGroup, ToggleGroupItem } from '../../ui/toggle-group';
 import { SectionHead } from './feature-shared';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export type PricingPeriod = 'monthly' | 'yearly';
 
@@ -74,13 +75,15 @@ export function PricingSection({
   defaultPeriod = 'yearly',
   periodSwitch = true,
   currency = 'USD',
-  locale = 'en-US',
+  locale: localeProp,
   onSelect,
   footnote,
   className,
   ...props
 }: PricingSectionProps) {
   const uid = useId();
+  const { locale: contextLocale } = useTheyaI18n();
+  const locale = localeProp ?? contextLocale;
   const [period, setPeriod] = useState<PricingPeriod>(defaultPeriod);
   const anyIntro = plans.some((p) => p.featuresIntro);
   // The prices count from the previous period's values, not from zero.
