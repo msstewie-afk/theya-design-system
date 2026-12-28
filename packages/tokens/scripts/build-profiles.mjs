@@ -428,9 +428,15 @@ for (const profile of profiles) {
     // sits too close to the primary hue.
     // One yellow for every theme (Maria 28.12): warning always comes from Theya's
     // yellow and orange ramps. Themes' own yellows went olive in the dark steps.
+    // A theme may take another step of those ramps, never another colour: Ember
+    // and Ochre (dark) take the light theme's amber for the warning fill, because
+    // Theya's terracotta is the same colour as their primary.
     // Checked for Theya's own themes; a product's theme may still set it.
-    if (!EXTERNAL && (profile[mode]?.status?.warning || Object.keys(profile[mode]?.tokens ?? {}).some((t) => t.includes('warning'))))
-      problems.push(`${profile.name} (${mode}): sets its own warning colours; every theme uses Theya's yellow`);
+    if (!EXTERNAL) {
+      const steps = new Set(['yellow', 'orange'].flatMap((f) => Object.values(rampOf(f)).map((v) => v.toLowerCase())));
+      const own = Object.entries(profile[mode]?.tokens ?? {}).filter(([t, v]) => t.includes('warning') && !steps.has(String(v).toLowerCase()));
+      if (profile[mode]?.status?.warning || own.length) problems.push(`${profile.name} (${mode}): sets its own warning colours; every theme uses Theya's yellow and orange steps`);
+    }
     for (const [status, { hue, chroma = 1 }] of Object.entries(profile[mode]?.status ?? {})) {
       if (!STATUSES.includes(status)) problems.push(`${profile.name} (${mode}): unknown status ${status}`);
       for (const [token, value] of built) {
