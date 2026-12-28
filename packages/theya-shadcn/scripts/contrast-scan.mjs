@@ -406,6 +406,11 @@ await Promise.all(
         await settle();
         // A toast still sliding in after its mount (Sonner sets data-mounted first).
         await page.waitForTimeout(400);
+        // A colour transition caught half-way gives a colour no user rests on
+        // (Dropzone's background between states, #306): end the running ones
+        // and make any that start during the measurement jump to their end.
+        await page.addStyleTag({ content: '*,*::before,*::after{transition-duration:0s!important;transition-delay:0s!important}' });
+        await page.evaluate(() => { for (const a of document.getAnimations()) if (a instanceof CSSTransition) a.finish(); }).catch(() => {});
         const found = await page.evaluate(scan, NONTEXT);
         if (!NONTEXT) found.push(...(await measurePixels(page)));
         for (const f of found) results.push({ story: s.id, title: s.title, theme, brand, mode, ...f });
