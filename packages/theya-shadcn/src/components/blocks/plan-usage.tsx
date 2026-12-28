@@ -218,7 +218,7 @@ export function PlanUsage({
                 <span className="flex h-[1lh] items-center font-body text-body-l leading-tight">
                   <Badge tone="neutral">
                     <GraphUp aria-hidden="true" />
-                    <span>{fillNode(T.metered, <span className="tabular-nums">{quotas.length}</span>)}</span>
+                    {fillNode(T.metered, <span className="tabular-nums">{quotas.length}</span>)}
                   </Badge>
                 </span>
               )
