@@ -133,6 +133,7 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
 
   return (
     <Tabs
+      data-component="payment-method"
       value={method}
       onValueChange={(v) => {
         setMethod(v as PaymentMethodId);

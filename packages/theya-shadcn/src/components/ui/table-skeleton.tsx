@@ -39,7 +39,7 @@ export function TableSkeletonRows({ rows = 6, columns }: { rows?: number; column
   return (
     <>
       {Array.from({ length: rows }).map((_, r) => (
-        <TableRow key={r} aria-hidden="true" className="hover:bg-transparent">
+        <TableRow key={r} data-component="table-skeleton-rows" aria-hidden="true" className="hover:bg-transparent">
           {specs.map((s, c) => (
             <TableCell key={c} className={cn(s.align === 'right' && 'text-end')}>
               <Skeleton

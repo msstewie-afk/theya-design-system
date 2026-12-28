@@ -94,7 +94,7 @@ export function ItemCard({ item, layout = 'grid', href = '#', compare, image, im
     );
 
   return (
-    <Card action={{ type: 'link', href, ariaLabel: `${item.name} by ${item.vendor}` }} className={cn('flex h-full flex-col', className)}>
+    <Card data-component="item-card" action={{ type: 'link', href, ariaLabel: `${item.name} by ${item.vendor}` }} className={cn('flex h-full flex-col', className)}>
       {/* Full-bleed on top; the radius is the card's minus its 1px border. */}
       {layout === 'grid' && picture(cn('w-full rounded-t-[calc(var(--size-border-radius-border-radius-2xl)-1px)]', ASPECT[imageAspect]))}
       <CardContent className={cn('flex flex-1 gap-3', layout === 'grid' ? 'flex-col' : 'flex-col sm:flex-row sm:items-start')}>

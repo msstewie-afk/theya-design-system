@@ -106,6 +106,7 @@ export function AccountMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        data-component="account-menu"
         aria-label={`Account: ${user.name}${current ? `, ${current.name}` : ''}${attention ? `, ${attention} ${attention === 1 ? 'item needs' : 'items need'} attention` : ''}`}
         className={cn(
           'group relative flex h-fit cursor-pointer items-center gap-2 rounded-[var(--size-border-radius-border-radius-xl)] p-1 pe-2 text-start outline-none',
