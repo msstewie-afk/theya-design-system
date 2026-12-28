@@ -36,9 +36,9 @@
 import { createContext, createElement, Fragment, useContext, useEffect, useLayoutEffect, useMemo, type ReactNode } from 'react';
 import { DirectionProvider } from '@radix-ui/react-direction';
 import type { Locale as DateFnsLocale } from 'date-fns';
-import { en, type TheyaMessages } from './locale-en';
+import { en, type CountNoun, type TheyaMessages } from './locale-en';
 
-export type { TheyaMessages };
+export type { CountNoun, TheyaMessages };
 export { en };
 
 type DeepPartial<T> = {
@@ -124,6 +124,19 @@ export function TheyaLocaleProvider({ locale, messages, dateLocale, dir, syncDoc
 /** The active locale and strings; English defaults outside a provider. */
 export function useTheyaI18n(): TheyaI18n {
   return useContext(I18nContext);
+}
+
+/** The noun's form for `n` in this language: "товар", "товара", "товаров". A form the noun lacks falls back to `many`. */
+export function nounForm(noun: CountNoun, n: number, locale: string): string {
+  const rule = new Intl.PluralRules(locale).select(n);
+  return (rule === 'one' || rule === 'two' || rule === 'few' ? noun[rule] : undefined) ?? noun.many;
+}
+
+/** A formatted number with its noun: "1,204 products". Arabic one and two are the noun alone. */
+export function countNoun(noun: CountNoun, n: number, locale: string): string {
+  const form = nounForm(noun, n, locale);
+  if (locale.startsWith('ar') && ((n === 1) || (n === 2 && noun.two))) return form;
+  return `${new Intl.NumberFormat(locale).format(n)} ${form}`;
 }
 
 /**

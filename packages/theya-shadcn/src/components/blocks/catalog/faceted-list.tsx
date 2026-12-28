@@ -14,21 +14,16 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Separator } from '../../ui/separator';
 import { TextField } from '../../ui/text-field';
 import { ToggleGroup, ToggleGroupItem } from '../../ui/toggle-group';
+import { formatMoney } from '../commerce/shared';
 import { ItemCard } from './item-card';
 import type { CatalogItem } from './types';
+import { countNoun, nounForm, useTheyaI18n, type CountNoun } from '../../../lib/i18n';
 
 type ListFacet = 'category' | 'vendor' | 'compatibility';
 type SortKey = 'relevance' | 'rating' | 'installs' | 'price-asc' | 'newest';
 
-const SORT_LABEL: Record<SortKey, string> = {
-  relevance: 'Most relevant',
-  rating: 'Highest rated',
-  installs: 'Most popular',
-  'price-asc': 'Price: low to high',
-  newest: 'Newest',
-};
+const SORT_KEYS: SortKey[] = ['relevance', 'rating', 'installs', 'price-asc', 'newest'];
 
-const FACET_LABEL: Record<ListFacet, string> = { category: 'Category', vendor: 'Vendor', compatibility: 'Works with' };
 /** Values shown before "Show N more". */
 const TRUNCATE_AT = 5;
 /** Facet group headings: the caps label style of table headers, so they don't blend with the options. */
@@ -54,7 +49,8 @@ type PendingFocus = { from: HTMLElement; to: { chip: number } | { heading: true 
 export interface FacetedListProps {
   items: CatalogItem[];
   /** Noun for the count; defaults to { one: 'product', many: 'products' }. */
-  noun?: { one: string; many: string };
+  /** What the list counts; the locale's word for "product" by default. */
+  noun?: CountNoun;
   /** Items per "Show more". */
   pageSize?: number;
   getHref?: (item: CatalogItem) => string;
@@ -91,7 +87,10 @@ function matches(item: CatalogItem, f: Filters, skip?: keyof Filters): boolean {
  * the last chip) it goes to the section heading. When the last "Show N
  * more" disappears, focus moves to the first newly shown result.
  */
-export function FacetedList({ items, noun = { one: 'product', many: 'products' }, pageSize = 9, getHref, className }: FacetedListProps) {
+export function FacetedList({ items, noun: nounProp, pageSize = 9, getHref, className }: FacetedListProps) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
+  const noun = nounProp ?? T.noun;
   const [filters, setFilters] = useState<Filters>(EMPTY);
   const [sort, setSort] = useState<SortKey>('relevance');
   const [layout, setLayout] = useState<'grid' | 'list'>('grid');
@@ -138,9 +137,9 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
   const lastResults = useRef(results.length);
   useEffect(() => {
     // 700 ms: the count follows a facet checkbox toggle (see Comparison / DataGridToolbar).
-    if (results.length !== lastResults.current) announce(`${results.length} ${results.length === 1 ? noun.one : noun.many}`, 'polite', { delay: 700 });
+    if (results.length !== lastResults.current) announce(countNoun(noun, results.length, locale), 'polite', { delay: 700 });
     lastResults.current = results.length;
-  }, [results.length, noun]);
+  }, [results.length, noun, locale]);
 
   const update = (next: Partial<Filters>) => {
     setFilters((f) => ({ ...f, ...next }));
@@ -153,9 +152,9 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
 
   const chips: { key: string; label: string; remove: () => void }[] = [
     ...(['category', 'vendor', 'compatibility'] as const).flatMap((facet) => filters[facet].map((v) => ({ key: `${facet}-${v}`, label: v, remove: () => toggle(facet, v) }))),
-    ...filters.pricing.map((v) => ({ key: `pricing-${v}`, label: v === 'free' ? 'Free' : 'Paid', remove: () => toggle('pricing', v) })),
-    ...(filters.priceRange ? [{ key: 'range', label: `$${filters.priceRange[0]}–$${filters.priceRange[1]} / mo`, remove: () => update({ priceRange: null }) }] : []),
-    ...(filters.minRating ? [{ key: 'rating', label: `${filters.minRating}★ & up`, remove: () => update({ minRating: 0 }) }] : []),
+    ...filters.pricing.map((v) => ({ key: `pricing-${v}`, label: v === 'free' ? T.free : T.paid, remove: () => toggle('pricing', v) })),
+    ...(filters.priceRange ? [{ key: 'range', label: T.perMonth(`${formatMoney(filters.priceRange[0], 'USD', locale)}–${formatMoney(filters.priceRange[1], 'USD', locale)}`), remove: () => update({ priceRange: null }) }] : []),
+    ...(filters.minRating ? [{ key: 'rating', label: T.list.ratingUp(new Intl.NumberFormat(locale).format(filters.minRating)), remove: () => update({ minRating: 0 }) }] : []),
   ];
   const clearAll = (e: React.MouseEvent<HTMLElement>) => {
     pendingFocus.current = { from: e.currentTarget, to: { heading: true } };
@@ -178,36 +177,36 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
         tabIndex={-1}
         className="sr-only outline-none focus-visible:not-sr-only focus-visible:absolute focus-visible:start-0 focus-visible:top-0 focus-visible:z-10 focus-visible:rounded-[var(--size-border-radius-border-radius-md)] focus-visible:bg-[var(--color-bg-surface-bg-surface)] focus-visible:px-2 focus-visible:py-1 focus-visible:font-body focus-visible:text-body-m focus-visible:font-medium focus-visible:text-[var(--color-text-text)] focus-visible:focus-ring"
       >
-        {`${noun.many[0].toUpperCase()}${noun.many.slice(1)}`}
+        {noun.title ?? `${noun.many[0].toUpperCase()}${noun.many.slice(1)}`}
       </h2>
       <div className="flex gap-8">
-        <section aria-label="Filters" className="hidden w-64 shrink-0 @4xl:block">
+        <section aria-label={T.list.filters} className="hidden w-64 shrink-0 @4xl:block">
           {panel}
         </section>
 
         <div className="flex min-w-0 flex-1 flex-col gap-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">
-              <span className="font-semibold tabular-nums text-[var(--color-text-text)]">{results.length}</span> {results.length === 1 ? noun.one : noun.many}
+              <span className="font-semibold tabular-nums text-[var(--color-text-text)]">{results.length}</span> {nounForm(noun, results.length, locale)}
             </p>
             <div className="flex flex-wrap items-center gap-2">
               <Drawer direction="end">
                 <DrawerTrigger asChild>
                   <Button appearance="outlined" tone="secondary" size="md" leftIcon={<FilterList />} className="@4xl:hidden">
-                    {chips.length ? `Filters (${chips.length})` : 'Filters'}
+                    {chips.length ? T.list.filtersCount(chips.length) : T.list.filters}
                   </Button>
                 </DrawerTrigger>
                 <DrawerContent>
                   <DrawerHeader>
-                    <DrawerTitle>Filters</DrawerTitle>
-                    <DrawerDescription>Results update as you choose.</DrawerDescription>
+                    <DrawerTitle>{T.list.filters}</DrawerTitle>
+                    <DrawerDescription>{T.list.filtersHint}</DrawerDescription>
                   </DrawerHeader>
                   <DrawerBody>{panel}</DrawerBody>
                   {/* Sticky: always one tap from the results, with the live count. */}
                   <DrawerFooter className="sticky bottom-0 bg-[var(--color-bg-surface-bg-surface)]">
                     <DrawerTrigger asChild>
                       <Button appearance="filled" tone="primary" size="xl" fullWidth>
-                        {`Show ${results.length} ${results.length === 1 ? noun.one : noun.many}`}
+                        {T.list.show(countNoun(noun, results.length, locale))}
                       </Button>
                     </DrawerTrigger>
                   </DrawerFooter>
@@ -216,26 +215,26 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
               {/* A visible "Sort by" before the select (WCAG 3.3.2; Мария, 2026-11-29, option A). */}
               <div className="flex items-center gap-2">
                 <label htmlFor={sortId} className="font-body text-body-m text-[var(--color-text-text-subtle)]">
-                  Sort by
+                  {T.sortBy}
                 </label>
                 <Select value={sort} onValueChange={(v) => setSort(v as SortKey)}>
                   <SelectTrigger id={sortId} widthSize="md">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {(Object.keys(SORT_LABEL) as SortKey[]).map((k) => (
+                    {SORT_KEYS.map((k) => (
                       <SelectItem key={k} value={k}>
-                        {SORT_LABEL[k]}
+                        {T.list.sort[k]}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
               </div>
-              <ToggleGroup type="single" appearance="outlined" value={layout} onValueChange={(v) => v && setLayout(v as 'grid' | 'list')} aria-label="Layout">
-                <ToggleGroupItem value="grid" aria-label="Grid">
+              <ToggleGroup type="single" appearance="outlined" value={layout} onValueChange={(v) => v && setLayout(v as 'grid' | 'list')} aria-label={T.list.layout}>
+                <ToggleGroupItem value="grid" aria-label={T.list.grid}>
                   <ViewGrid />
                 </ToggleGroupItem>
-                <ToggleGroupItem value="list" aria-label="List">
+                <ToggleGroupItem value="list" aria-label={T.list.list}>
                   <List />
                 </ToggleGroupItem>
               </ToggleGroup>
@@ -243,7 +242,7 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
           </div>
 
           {chips.length > 0 && (
-            <div ref={chipsRef} className="flex flex-wrap items-center gap-2" aria-label="Applied filters" role="group">
+            <div ref={chipsRef} className="flex flex-wrap items-center gap-2" aria-label={T.list.applied} role="group">
               {chips.map((c, i) => (
                 <Button
                   key={c.key}
@@ -256,24 +255,24 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
                     pendingFocus.current = { from: e.currentTarget, to: chips.length > 1 ? { chip: i } : { heading: true } };
                     c.remove();
                   }}
-                  aria-label={`Remove filter: ${c.label}`}
+                  aria-label={T.list.removeFilter(c.label)}
                 >
                   {c.label}
                 </Button>
               ))}
               <Button appearance="ghost" tone="secondary" size="sm" onClick={clearAll}>
-                Clear all
+                {T.list.clearAll}
               </Button>
             </div>
           )}
 
           {results.length === 0 ? (
             <EmptyState
-              title={`No ${noun.many} match`}
-              description="Remove a filter or two to see more."
+              title={T.list.noMatch(noun.many)}
+              description={T.list.noMatchHint}
               action={
                 <Button appearance="outlined" tone="secondary" onClick={clearAll}>
-                  Clear all filters
+                  {T.list.clearAllFilters}
                 </Button>
               }
             />
@@ -287,7 +286,7 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
                 ))}
               </ul>
               <div className="flex flex-col items-center gap-2 pt-2">
-                <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`Showing ${Math.min(visible, results.length)} of ${results.length}`}</p>
+                <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.list.showing(Math.min(visible, results.length), results.length)}</p>
                 {visible < results.length && (
                   <Button
                     appearance="outlined"
@@ -297,7 +296,7 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
                       setVisible((v) => v + pageSize);
                     }}
                   >
-                    {`Show ${Math.min(pageSize, results.length - visible)} more`}
+                    {T.showMore(Math.min(pageSize, results.length - visible))}
                   </Button>
                 )}
               </div>
@@ -310,6 +309,8 @@ export function FacetedList({ items, noun = { one: 'product', many: 'products' }
 }
 
 function FilterPanel({ items, filters, toggle, update, maxPrice }: { items: CatalogItem[]; filters: Filters; toggle: (facet: ListFacet | 'pricing', value: string) => void; update: (f: Partial<Filters>) => void; maxPrice: number }) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
   const ratingId = useId();
   return (
     <div className="flex flex-col gap-5">
@@ -321,20 +322,20 @@ function FilterPanel({ items, filters, toggle, update, maxPrice }: { items: Cata
       ))}
       <Separator />
       <fieldset className="m-0 flex min-w-0 flex-col gap-3 border-0 p-0">
-        <legend className={FACET_HEADING}>Price</legend>
+        <legend className={FACET_HEADING}>{T.list.price}</legend>
         {(['free', 'paid'] as const).map((p) => {
           const count = items.filter((i) => matches(i, { ...filters, pricing: [p] }, undefined)).length;
-          return <FacetOption key={p} label={p === 'free' ? 'Free' : 'Paid'} count={count} checked={filters.pricing.includes(p)} onChange={() => toggle('pricing', p)} />;
+          return <FacetOption key={p} label={p === 'free' ? T.free : T.paid} count={count} checked={filters.pricing.includes(p)} onChange={() => toggle('pricing', p)} />;
         })}
         {/* Local filtering, so the list follows the drag live (onValueChange).
             If filtering moves to a request, switch to onValueCommit. */}
         <RangeField
-          label="Price per month"
+          label={T.list.pricePerMonth}
           min={0}
           max={maxPrice}
           value={filters.priceRange ?? [0, maxPrice]}
           onValueChange={(r) => update({ priceRange: r[0] === 0 && r[1] === maxPrice ? null : r })}
-          formatValue={(v) => `$${v}`}
+          formatValue={(v) => formatMoney(v, 'USD', locale)}
           histogram={priceHistogram(items, filters, maxPrice)}
           heightSize="sm"
           className="mt-1"
@@ -343,11 +344,11 @@ function FilterPanel({ items, filters, toggle, update, maxPrice }: { items: Cata
       <Separator />
       <fieldset className="m-0 min-w-0 border-0 p-0">
         <legend id={ratingId} className={FACET_HEADING}>
-          Rating
+          {T.list.rating}
         </legend>
         <RadioGroup aria-labelledby={ratingId} value={String(filters.minRating)} onValueChange={(v) => update({ minRating: Number(v) })}>
           {[0, 4.5, 4, 3].map((r) => (
-            <Radio key={r} value={String(r)} label={r === 0 ? 'Any rating' : `${r} ★ & up`} />
+            <Radio key={r} value={String(r)} label={r === 0 ? T.list.anyRating : T.list.ratingUp(new Intl.NumberFormat(locale).format(r))} />
           ))}
         </RadioGroup>
       </fieldset>
@@ -356,6 +357,7 @@ function FilterPanel({ items, filters, toggle, update, maxPrice }: { items: Cata
 }
 
 function ListFacetGroup({ facet, items, filters, toggle }: { facet: ListFacet; items: CatalogItem[]; filters: Filters; toggle: (facet: ListFacet, value: string) => void }) {
+  const T = useTheyaI18n().t.catalog;
   const [expanded, setExpanded] = useState(false);
   const [query, setQuery] = useState('');
   // Values ticked while this group has focus stay in place until focus
@@ -381,12 +383,12 @@ function ListFacetGroup({ facet, items, filters, toggle }: { facet: ListFacet; i
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPinned([]);
       }}
     >
-      <legend className={FACET_HEADING}>{FACET_LABEL[facet]}</legend>
+      <legend className={FACET_HEADING}>{T.list.facets[facet]}</legend>
       {searchable && (
         <TextField
           id={searchId}
-          aria-label={`Search ${FACET_LABEL[facet].toLowerCase()}`}
-          placeholder={`Search ${options.length} ${FACET_LABEL[facet].toLowerCase()}s`}
+          aria-label={T.list.facetSearch[facet]}
+          placeholder={T.list.facetPlaceholder[facet](options.length)}
           value={query}
           onChange={(e) => setQuery(e.currentTarget.value)}
           heightSize="sm"
@@ -408,7 +410,7 @@ function ListFacetGroup({ facet, items, filters, toggle }: { facet: ListFacet; i
       ))}
       {/* Always mounted, so searching the options down to nothing is announced. */}
       <p aria-live="polite" className="font-body text-body-s text-[var(--color-text-text-subtler)] empty:hidden">
-        {query && !filtered.length ? 'No matches.' : ''}
+        {query && !filtered.length ? T.list.noOptions : ''}
       </p>
       {(hidden > 0 || (expanded && !query && options.length > TRUNCATE_AT)) && (
         <button
@@ -417,7 +419,7 @@ function ListFacetGroup({ facet, items, filters, toggle }: { facet: ListFacet; i
           aria-expanded={expanded}
           className="self-start rounded-[var(--size-border-radius-border-radius-sm)] font-body text-body-s font-medium text-[var(--color-text-text-link)] outline-none hover:text-[var(--color-text-text-link-hover)] focus-visible:focus-ring"
         >
-          {expanded ? 'Show less' : `Show ${hidden} more`}
+          {expanded ? T.showLess : T.showMore(hidden)}
         </button>
       )}
     </fieldset>
@@ -426,6 +428,7 @@ function ListFacetGroup({ facet, items, filters, toggle }: { facet: ListFacet; i
 
 function FacetOption({ label, count, checked, onChange }: { label: string; count: number; checked: boolean; onChange: () => void }) {
   const id = useId();
+  const { t } = useTheyaI18n();
   const empty = count === 0 && !checked;
   return (
     <div className="flex items-center justify-between gap-3">
@@ -436,7 +439,7 @@ function FacetOption({ label, count, checked, onChange }: { label: string; count
         </label>
       </div>
       <span id={`${id}-count`} className="shrink-0 font-body text-body-s tabular-nums text-[var(--color-text-text-subtler)]">
-        <span className="sr-only">{count === 1 ? '1 result' : `${count} results`}</span>
+        <span className="sr-only">{t.catalog.list.results(count)}</span>
         <span aria-hidden="true">{count}</span>
       </span>
     </div>

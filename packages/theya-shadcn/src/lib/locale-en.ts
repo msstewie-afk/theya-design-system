@@ -5,6 +5,19 @@
  */
 import { createElement, Fragment, type ReactNode } from 'react';
 
+/**
+ * A counted noun. `one` and `many` are enough for English and German; `two` and
+ * `few` are the extra forms of Russian and Arabic (Intl.PluralRules), `title`
+ * names the whole list ("Products").
+ */
+export interface CountNoun {
+  one: string;
+  two?: string;
+  few?: string;
+  many: string;
+  title?: string;
+}
+
 const plural = (n: number, one: string, many: string) => (n === 1 ? one : many);
 
 export const en = {
@@ -508,6 +521,115 @@ export const en = {
     uploadPhoto: 'Upload a photo to pick colors from',
     open: 'Open color picker',
     label: 'Color picker',
+  },
+  catalog: {
+    /** `title` names the whole list ("Products"); `many` is the counted plural. */
+    noun: { one: 'product', many: 'products', title: 'Products' } as CountNoun,
+    free: 'Free',
+    paid: 'Paid',
+    perMonth: (price: string) => `${price} / mo`,
+    installs: 'installs',
+    rated: (rating: string, reviews: string) => `Rated ${rating} out of 5 from ${reviews}. `,
+    worksWith: 'Works with',
+    worksWithList: (list: string) => `Works with ${list}`,
+    compare: 'Compare',
+    compareItem: (name: string) => `Compare ${name}`,
+    reviews: (n: number, count: string) => `${count} ${plural(n, 'review', 'reviews')}`,
+    viewAll: (what: string) => `View all ${what}`,
+    viewAllIn: (category: string, noun: string) => ` ${category} ${noun}`,
+    browse: 'Browse by category',
+    popularIn: (category: string) => `Popular in ${category}`,
+    picks: 'Editor\'s picks',
+    picksNote: 'Chosen by our team. Not paid placements.',
+    showMore: (n: number) => `Show ${n} more`,
+    showLess: 'Show less',
+    sortBy: 'Sort by',
+    comparison: {
+      label: 'Comparison',
+      selected: (n: number, max: number) => `${n} of ${max} selected for comparison`,
+      pickTwo: 'Pick at least 2 to compare.',
+      full: (max: number) => `That's the maximum of ${max}. Remove one to add another.`,
+      canAdd: (max: number) => `You can add up to ${max}.`,
+      emptySlot: 'Empty slot',
+      remove: (name: string) => `Remove ${name} from comparison`,
+      clear: 'Clear',
+      open: (n: number) => `Compare (${n})`,
+      table: 'Comparison table',
+      caption: (what: string) => `Comparing ${what}`,
+      onlyDifferences: 'Only differences',
+      allMatch: 'These items match on every attribute.',
+      back: 'Back to results',
+      ratingOf: (rating: string, reviews: string) => `${rating} of 5 (${reviews})`,
+      yes: 'Yes',
+      no: 'No',
+      rows: { price: 'Price', rating: 'Rating', category: 'Category', vendor: 'Developer', added: 'Added' },
+    },
+    list: {
+      sort: { relevance: 'Most relevant', rating: 'Highest rated', installs: 'Most popular', 'price-asc': 'Price: low to high', newest: 'Newest' },
+      facets: { category: 'Category', vendor: 'Vendor', compatibility: 'Works with' },
+      facetSearch: { category: 'Search category', vendor: 'Search vendor', compatibility: 'Search works with' },
+      facetPlaceholder: {
+        category: (n: number) => `Search ${n} categories`,
+        vendor: (n: number) => `Search ${n} vendors`,
+        compatibility: (n: number) => `Search ${n} options`,
+      },
+      filters: 'Filters',
+      filtersCount: (n: number) => `Filters (${n})`,
+      filtersHint: 'Results update as you choose.',
+      show: (count: string) => `Show ${count}`,
+      layout: 'Layout',
+      grid: 'Grid',
+      list: 'List',
+      applied: 'Applied filters',
+      removeFilter: (label: string) => `Remove filter: ${label}`,
+      clearAll: 'Clear all',
+      clearAllFilters: 'Clear all filters',
+      noMatch: (many: string) => `No ${many} match`,
+      noMatchHint: 'Remove a filter or two to see more.',
+      showing: (shown: number, total: number) => `Showing ${shown} of ${total}`,
+      price: 'Price',
+      pricePerMonth: 'Price per month',
+      rating: 'Rating',
+      anyRating: 'Any rating',
+      ratingUp: (rating: string) => `${rating} ★ & up`,
+      noOptions: 'No matches.',
+      results: (n: number) => `${n} ${plural(n, 'result', 'results')}`,
+    },
+    item: {
+      by: (vendor: string) => `by ${vendor}`,
+      trial: (days: number) => `Free for ${days} days, then billed monthly. Cancel anytime.`,
+      startTrial: 'Start free trial',
+      install: 'Install',
+      onThisPage: 'On this page',
+      overview: 'Overview',
+      specs: 'Specifications',
+      reviewsCount: (count: string) => `Reviews (${count})`,
+      readFull: 'Read the full description',
+      gallery: 'gallery',
+      screenshots: (name: string) => `${name} screenshots`,
+      previous: 'Previous screenshot',
+      next: 'Next screenshot',
+      screenshotOf: (i: number, n: number, alt: string) => `Screenshot ${i} of ${n}: ${alt}`,
+      screenshot: (i: number, alt: string) => `Screenshot ${i}: ${alt}`,
+    },
+    reviewList: {
+      title: 'Reviews',
+      write: 'Write a review',
+      filterByRating: 'Filter by rating',
+      stars: (n: number) => plural(n, 'star', 'stars'),
+      word: (n: number) => plural(n, 'review', 'reviews'),
+      withStars: (reviews: string, stars: number) => `${reviews} with ${stars}`,
+      sort: { relevant: 'Most relevant', newest: 'Newest', lowest: 'Lowest rated', highest: 'Highest rated' },
+      showAll: 'Show all',
+      outOf: (rating: string) => `${rating} out of 5 stars`,
+      developer: 'Developer',
+      showMore: (n: number) => `Show ${n} more reviews`,
+    },
+    specs: {
+      about: (label: string) => `About ${label}`,
+      fewer: 'Show fewer',
+      all: (n: number) => `Show all ${n} specifications`,
+    },
   },
 };
 

@@ -29,7 +29,7 @@ export interface Review {
 }
 
 type ReviewSort = 'relevant' | 'newest' | 'lowest' | 'highest';
-const SORT_LABEL: Record<ReviewSort, string> = { relevant: 'Most relevant', newest: 'Newest', lowest: 'Lowest rated', highest: 'Highest rated' };
+const SORT_KEYS: ReviewSort[] = ['relevant', 'newest', 'lowest', 'highest'];
 
 export interface ReviewsProps {
   reviews: Review[];
@@ -64,7 +64,10 @@ function Stars({ value }: { value: number }) {
  * shown review.
  */
 export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, headingClassName, className }: ReviewsProps) {
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
+  const R = T.reviewList;
+  const number = new Intl.NumberFormat(locale);
   const [star, setStar] = useState<number | null>(null);
   const [sort, setSort] = useState<ReviewSort>('relevant');
   const [visible, setVisible] = useState(pageSize);
@@ -98,11 +101,11 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
     <section data-slot="reviews" aria-labelledby={headingId} className={cn('flex flex-col gap-5 sm:gap-6', className)}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id={headingId} className={headingClassName ?? 'font-body text-body-l font-semibold text-[var(--color-text-text)]'}>
-          Reviews
+          {R.title}
         </h2>
         {onWriteReview && (
           <Button appearance="outlined" tone="secondary" onClick={onWriteReview}>
-            Write a review
+            {R.write}
           </Button>
         )}
       </div>
@@ -111,10 +114,10 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
         <div className="flex flex-col gap-1">
           <p className="font-body text-heading-l font-semibold tabular-nums text-[var(--color-text-text)]">{formatRating(average, locale)}</p>
           <Stars value={average} />
-          <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`${new Intl.NumberFormat(locale).format(count)} ${count === 1 ? 'review' : 'reviews'}`}</p>
+          <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.reviews(count, number.format(count))}</p>
         </div>
         {/* Each bar is a filter button. */}
-        <div role="group" aria-label="Filter by rating" className="flex flex-col gap-2">
+        <div role="group" aria-label={R.filterByRating} className="flex flex-col gap-2">
           {([5, 4, 3, 2, 1] as const).map((s) => {
             const n = distribution[s];
             const active = star === s;
@@ -135,14 +138,14 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
               >
                 <span className="font-body text-body-s tabular-nums text-[var(--color-text-text)]">
                   {s} <span aria-hidden="true">★</span>
-                  <span className="sr-only">{s === 1 ? ' star' : ' stars'}</span>
+                  <span className="sr-only">{` ${R.stars(s)}`}</span>
                 </span>
                 <span aria-hidden="true" className="h-2 overflow-hidden rounded-full bg-[var(--color-bg-neutral-bg-neutral-subtle)]">
                   <span className="block h-full rounded-full bg-[var(--color-icon-icon-rating)]" style={{ width: `${(n / maxBar) * 100}%` }} />
                 </span>
                 <span className="text-end font-body text-body-s tabular-nums text-[var(--color-text-text-subtle)]">
-                  {new Intl.NumberFormat(locale).format(n)}
-                  <span className="sr-only">{n === 1 ? ' review' : ' reviews'}</span>
+                  {number.format(n)}
+                  <span className="sr-only">{` ${R.word(n)}`}</span>
                 </span>
               </button>
             );
@@ -158,12 +161,12 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
           <span aria-live="polite" aria-atomic="true">
             {star ? (
               <>
-                {`${list.length} ${list.length === 1 ? 'review' : 'reviews'} with ${star} `}
+                {`${R.withStars(T.reviews(list.length, number.format(list.length)), star)} `}
                 <span aria-hidden="true">★</span>
-                <span className="sr-only">{star === 1 ? 'star' : 'stars'}</span>
+                <span className="sr-only">{R.stars(star)}</span>
               </>
             ) : (
-              `${list.length} ${list.length === 1 ? 'review' : 'reviews'}`
+              T.reviews(list.length, number.format(list.length))
             )}
           </span>
           {star && (
@@ -177,23 +180,23 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
               }}
               className="ms-2"
             >
-              Show all
+              {R.showAll}
             </Button>
           )}
         </p>
         {/* A visible label beside the sort, not only its value (WCAG 3.3.2). */}
         <div className="flex items-center gap-2">
           <Label htmlFor={`${headingId}-sort`} className="font-body text-body-m text-[var(--color-text-text-subtle)] whitespace-nowrap">
-            Sort by
+            {T.sortBy}
           </Label>
           <Select value={sort} onValueChange={(v) => setSort(v as ReviewSort)}>
             <SelectTrigger id={`${headingId}-sort`} widthSize="md">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              {(Object.keys(SORT_LABEL) as ReviewSort[]).map((k) => (
+              {SORT_KEYS.map((k) => (
                 <SelectItem key={k} value={k}>
-                  {SORT_LABEL[k]}
+                  {R.sort[k]}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -208,7 +211,7 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
           <li key={r.id} tabIndex={-1} className={cn('flex flex-col gap-2 py-5 outline-none', i > 0 && 'border-t border-solid border-[var(--color-border-border-subtler)]')}>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <Stars value={r.rating} />
-              <span className="sr-only">{`${r.rating} out of 5 stars`}</span>
+              <span className="sr-only">{R.outOf(number.format(r.rating))}</span>
               {r.title && <span className="font-body text-body-m font-semibold text-[var(--color-text-text)]">{r.title}</span>}
             </div>
             <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">
@@ -221,7 +224,7 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
               <div className="mt-2 flex flex-col gap-1 border-s-2 border-solid border-[var(--color-border-border)] ps-4">
                 <p className="flex items-center gap-2 font-body text-body-s font-medium text-[var(--color-text-text)]">
                   {r.reply.author}
-                  <Badge tone="info">Developer</Badge>
+                  <Badge tone="info">{R.developer}</Badge>
                   <span className="font-normal text-[var(--color-text-text-subtler)]">{r.reply.date}</span>
                 </p>
                 <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">{r.reply.body}</p>
@@ -240,7 +243,7 @@ export function Reviews({ reviews, summary, pageSize = 4, onWriteReview, heading
             setVisible((v) => v + pageSize);
           }}
         >
-          {`Show ${Math.min(pageSize, list.length - visible)} more reviews`}
+          {R.showMore(Math.min(pageSize, list.length - visible))}
         </Button>
       )}
     </section>

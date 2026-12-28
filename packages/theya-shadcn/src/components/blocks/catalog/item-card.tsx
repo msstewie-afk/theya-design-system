@@ -9,7 +9,7 @@ import { DotSeparator } from '../../ui/dot-separator';
 import { formatMoney } from '../commerce/shared';
 import { ItemIcon } from './item-icon';
 import type { CatalogItem } from './types';
-import { useTheyaI18n } from '../../../lib/i18n';
+import { en, useTheyaI18n, type TheyaMessages } from '../../../lib/i18n';
 
 export function formatInstalls(n: number, locale = 'en-US'): string {
   // English keeps the lower-case "38.8k"; other languages write it their own way ("38.800", "38,8 тыс.").
@@ -17,9 +17,9 @@ export function formatInstalls(n: number, locale = 'en-US'): string {
   return n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : String(n);
 }
 
-/** "38.8k installs", or the item's own noun ("38.8k subscribers"). */
-export function formatUsage(item: Pick<CatalogItem, 'installs' | 'usageNoun'>, locale = 'en-US'): string {
-  return `${formatInstalls(item.installs, locale)} ${item.usageNoun ?? 'installs'}`;
+/** "38.8k installs", or the item's own noun ("38.8k subscribers"). `text`: the words, from the locale (`t.catalog`). */
+export function formatUsage(item: Pick<CatalogItem, 'installs' | 'usageNoun'>, locale = 'en-US', text: Pick<TheyaMessages['catalog'], 'installs'> = en.catalog): string {
+  return `${formatInstalls(item.installs, locale)} ${item.usageNoun ?? text.installs}`;
 }
 
 /** One decimal, in the reader's number format ("4.8", "4,8"). */
@@ -27,8 +27,8 @@ export function formatRating(rating: number, locale = 'en-US'): string {
   return new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(rating);
 }
 
-export function formatItemPrice(price: number, locale = 'en-US'): string {
-  return price === 0 ? 'Free' : `${formatMoney(price, 'USD', locale)} / mo`;
+export function formatItemPrice(price: number, locale = 'en-US', text: Pick<TheyaMessages['catalog'], 'free' | 'perMonth'> = en.catalog): string {
+  return price === 0 ? text.free : text.perMonth(formatMoney(price, 'USD', locale));
 }
 
 export interface ItemCardProps {
@@ -61,7 +61,8 @@ const ASPECT = { '1/1': 'aspect-square', '4/3': 'aspect-[4/3]', '3/4': 'aspect-[
  */
 export function ItemCard({ item, layout = 'grid', href = '#', compare, image, imageAspect = '4/3', imageFit = 'cover', className }: ItemCardProps) {
   const compareId = useId();
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
+  const T = t.catalog;
   const rating = (
     <span className="inline-flex items-center gap-1">
       <RatingStar fill={1} size="sm" />
@@ -71,24 +72,24 @@ export function ItemCard({ item, layout = 'grid', href = '#', compare, image, im
   );
   const meta = (
     <p className="flex flex-wrap items-center font-body text-body-s text-[var(--color-text-text-subtle)]">
-      <span className="sr-only">{`Rated ${formatRating(item.rating, locale)} out of 5 from ${item.reviewCount} reviews. `}</span>
+      <span className="sr-only">{T.rated(formatRating(item.rating, locale), T.reviews(item.reviewCount, new Intl.NumberFormat(locale).format(item.reviewCount)))}</span>
       <span aria-hidden="true" className="inline-flex items-center">
         {rating}
       </span>
       <DotSeparator />
-      {formatUsage(item, locale)}
+      {formatUsage(item, locale, T)}
     </p>
   );
   // Own line: appended to the line above it wrapped mid-list and left a
   // dangling dot at the start of the second line.
-  const works = <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{`Works with ${item.compatibility.join(', ')}`}</p>;
-  const price = <span className="shrink-0 font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price, locale)}</span>;
+  const works = <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{T.worksWithList(item.compatibility.join(', '))}</p>;
+  const price = <span className="shrink-0 font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)]">{formatItemPrice(item.price, locale, T)}</span>;
   const compareBox = compare && (
     // relative z-[1]: above the card's stretched link, so it gets the click.
     <div className="relative z-[1] flex items-center gap-2">
-      <Checkbox id={compareId} checked={compare.checked} disabled={compare.disabled} onCheckedChange={(v) => compare.onChange(v === true)} aria-label={`Compare ${item.name}`} />
+      <Checkbox id={compareId} checked={compare.checked} disabled={compare.disabled} onCheckedChange={(v) => compare.onChange(v === true)} aria-label={T.compareItem(item.name)} />
       <label htmlFor={compareId} className="cursor-pointer font-body text-body-s text-[var(--color-text-text-subtle)]" aria-hidden="true">
-        Compare
+        {T.compare}
       </label>
     </div>
   );
