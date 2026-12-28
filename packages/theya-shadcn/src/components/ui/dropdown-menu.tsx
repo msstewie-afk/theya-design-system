@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { createContext, forwardRef, type ComponentPropsWithoutRef, type ElementRef, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import * as DropdownMenuPrimitive from '@radix-ui/react-dropdown-menu';
 import { NavArrowLeft, NavArrowRight, Check, Circle } from 'iconoir-react';
 import { cn } from '../../lib/utils';
@@ -38,7 +38,15 @@ const DrillContext = createContext<Drill>({ phone: false, stack: [], push: () =>
 const SubContext = createContext<string | null>(null);
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
-const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+// data-slot names the trigger for a11y findings. Not with asChild: Slot
+// passes it to the child as a prop, and components such as Button spread
+// props after their own data-slot, so the child's name would be lost.
+const DropdownMenuTrigger = forwardRef<
+  ElementRef<typeof DropdownMenuPrimitive.Trigger>,
+  ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>
+>(function DropdownMenuTrigger(props, ref) {
+  return <DropdownMenuPrimitive.Trigger ref={ref} {...(props.asChild ? {} : { 'data-slot': 'dropdown-menu-trigger' })} {...props} />;
+});
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 const DropdownMenuRadioGroup = DropdownMenuPrimitive.RadioGroup;
 

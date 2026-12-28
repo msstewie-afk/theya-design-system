@@ -3,7 +3,7 @@
 
 import { type ReactNode } from 'react';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
-export declare const Tabs: import("react").ForwardRefExoticComponent<TabsPrimitive.TabsProps & import("react").RefAttributes<HTMLDivElement>>;
+export declare const Tabs: import("react").ForwardRefExoticComponent<Omit<TabsPrimitive.TabsProps & import("react").RefAttributes<HTMLDivElement>, "ref"> & import("react").RefAttributes<HTMLDivElement>>;
 export interface TabsListProps extends React.ComponentProps<typeof TabsPrimitive.List> {
     variant?: 'underline' | 'chips';
     fill?: boolean;
