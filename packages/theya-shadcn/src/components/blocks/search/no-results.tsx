@@ -4,8 +4,9 @@ import { useId } from 'react';
 import { Search } from 'iconoir-react';
 import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
-import { TYPE_META, TypeIcon } from './shared';
+import { TypeIcon } from './shared';
 import type { SearchItem, SearchType } from './types';
+import { fillNode, useTheyaI18n } from '../../../lib/i18n';
 
 export interface SearchNoResultsProps {
   query: string;
@@ -34,11 +35,12 @@ const linkButton =
  * only then generic tips and the most-visited pages.
  */
 export function SearchNoResults({ query, scope, elsewhere = [], didYouMean, popular = [], onSearch, onScopeChange, hideTitle, className }: SearchNoResultsProps) {
+  const T = useTheyaI18n().t.apps.search;
   const others = elsewhere.filter((e) => e.count > 0 && e.type !== scope);
   const popularId = useId();
   // Without its own title the block sits flush under the page heading.
   const indent = hideTitle ? '' : 'ps-14';
-  const where = scope ? TYPE_META[scope].many.toLowerCase() : null;
+  const where = scope ? T.types[scope].inText : null;
   return (
     <div data-slot="search-no-results" className={cn('flex max-w-2xl flex-col gap-6', className)}>
       <div className={cn('flex items-start gap-4', hideTitle && !didYouMean && !(scope && others.length) && 'hidden')}>
@@ -48,31 +50,32 @@ export function SearchNoResults({ query, scope, elsewhere = [], didYouMean, popu
         {/* Title line centred on the 40px icon (with or without a description
             under it): the text column starts half the leftover height down. */}
         <div className="mt-[calc((2.5rem-var(--typography-body-l-line-height))/2)] flex min-w-0 flex-col gap-1">
-          {!hideTitle && <p className="font-body text-body-l font-semibold text-[var(--color-text-text)]">{where ? `No ${where} match “${query}”` : `Nothing matches “${query}”`}</p>}
+          {!hideTitle && <p className="font-body text-body-l font-semibold text-[var(--color-text-text)]">{where ? T.nothingIn(where, query) : T.nothing(query)}</p>}
           {didYouMean && (
             <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">
-              {'Did you mean '}
-              <button type="button" className={linkButton} onClick={() => onSearch?.(didYouMean)}>
-                {didYouMean}
-              </button>
-              ?
+              {fillNode(
+                T.didYouMean,
+                <button type="button" className={linkButton} onClick={() => onSearch?.(didYouMean)}>
+                  {didYouMean}
+                </button>,
+              )}
             </p>
           )}
           {scope && others.length > 0 && (
             <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">
-              {'But there are matches in '}
+              {T.elsewhere}
               {others.map((o, i) => {
                 const last = i === others.length - 1;
                 // The punctuation is glued to its button (nowrap) so a comma or the
                 // final period never wraps to the start of the next line.
                 return (
                   <span key={o.type}>
-                    {i > 0 && (last ? ' and ' : ' ')}
+                    {i > 0 && (last ? T.and : ' ')}
                     <span className="whitespace-nowrap">
                       <button type="button" className={linkButton} onClick={() => onScopeChange?.(o.type)}>
-                        {`${TYPE_META[o.type].many.toLowerCase()} (${o.count})`}
+                        {`${T.types[o.type].inText} (${o.count})`}
                       </button>
-                      {last ? '.' : others.length > 2 && i < others.length - 2 ? ',' : ''}
+                      {last ? T.stop : others.length > 2 && i < others.length - 2 ? T.comma : ''}
                     </span>
                   </span>
                 );
@@ -83,15 +86,15 @@ export function SearchNoResults({ query, scope, elsewhere = [], didYouMean, popu
       </div>
 
       <div className={cn('flex flex-col gap-2', indent)}>
-        <p className="font-body text-body-m font-medium text-[var(--color-text-text)]">Try:</p>
+        <p className="font-body text-body-m font-medium text-[var(--color-text-text)]">{T.try}</p>
         <ul className="flex list-disc flex-col gap-1 ps-5 font-body text-body-m text-[var(--color-text-text-subtle)]">
-          <li>Checking the spelling</li>
-          <li>Fewer or more general words — “wedding” instead of “June wedding at the lodge”</li>
-          <li>A name, album title or email address exactly as it appears</li>
+          {T.tips.map((tip) => (
+            <li key={tip}>{tip}</li>
+          ))}
         </ul>
         {scope && (
           <Button appearance="outlined" tone="secondary" className="mt-2 self-start" onClick={() => onScopeChange?.('all')}>
-            Search everything
+            {T.everything}
           </Button>
         )}
       </div>
@@ -99,7 +102,7 @@ export function SearchNoResults({ query, scope, elsewhere = [], didYouMean, popu
       {popular.length > 0 && (
         <section aria-labelledby={popularId} className={cn('flex flex-col gap-3', indent)}>
           <h2 id={popularId} className="font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]">
-            Popular pages
+            {T.popular}
           </h2>
           <ul className="flex flex-col gap-1">
             {popular.map((p) => (

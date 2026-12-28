@@ -14,6 +14,7 @@ import { Link } from '../ui/link';
 import { Password } from '../ui/password';
 import { Separator } from '../ui/separator';
 import { TextField } from '../ui/text-field';
+import { useTheyaI18n } from '../../lib/i18n';
 
 export interface SignInFormProps extends Omit<ComponentProps<'div'>, 'onSubmit'> {
   /** Called only after the fields pass the local check. */
@@ -33,12 +34,6 @@ export interface SignInFormProps extends Omit<ComponentProps<'div'>, 'onSubmit'>
   error?: ReactNode;
 }
 
-const EMPTY_EMAIL = 'Enter your email.';
-const EMPTY_PASSWORD = 'Enter your password.';
-
-/** Empty is an error here: the field is required. */
-const checkEmail = (value: string) => (value.trim() ? emailProblem(value) : EMPTY_EMAIL);
-
 /** A ready sign-in block: brand, heading, email and password with local checks, remember-me, SSO and a sign-up link. */
 export function SignInForm({
   className,
@@ -53,6 +48,11 @@ export function SignInForm({
   error,
   ...props
 }: SignInFormProps) {
+  const { t } = useTheyaI18n();
+  const A = t.account;
+  const T = t.apps.signIn;
+  /** Empty is an error here: the field is required. */
+  const checkEmail = (value: string) => (value.trim() ? emailProblem(value, A.emailErrors) : A.enterEmail);
   // Per-instance ids: two forms on one page must not share them.
   const base = useId();
   const ids = { email: `${base}-email`, password: `${base}-password`, remember: `${base}-remember` };
@@ -63,7 +63,7 @@ export function SignInForm({
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const nextEmail = checkEmail(String(data.get('email') ?? ''));
-    const nextPassword = String(data.get('password') ?? '') ? undefined : EMPTY_PASSWORD;
+    const nextPassword = String(data.get('password') ?? '') ? undefined : T.enterPassword;
     setEmailError(nextEmail);
     setPasswordError(nextPassword);
     if (nextEmail || nextPassword) {
@@ -83,7 +83,7 @@ export function SignInForm({
         </Alert>
       )}
       <div className="flex flex-col gap-2">
-        <Label htmlFor={ids.email}>Email</Label>
+        <Label htmlFor={ids.email}>{A.email}</Label>
         <TextField
           id={ids.email}
           name="email"
@@ -95,13 +95,13 @@ export function SignInForm({
           widthSize="full"
           error={emailError}
           // Check on leaving the field, but never pick on an untouched one.
-          onBlur={(e) => e.currentTarget.value.trim() && setEmailError(emailProblem(e.currentTarget.value))}
+          onBlur={(e) => e.currentTarget.value.trim() && setEmailError(emailProblem(e.currentTarget.value, A.emailErrors))}
           // While an error shows, re-check live so it clears as soon as the address is fixed.
           onChange={(e) => emailError && setEmailError(checkEmail(e.currentTarget.value))}
         />
       </div>
       <div className="flex flex-col gap-2">
-        <Label htmlFor={ids.password}>Password</Label>
+        <Label htmlFor={ids.password}>{A.password}</Label>
         <Password
           id={ids.password}
           name="password"
@@ -113,27 +113,27 @@ export function SignInForm({
         />
         {/* Under the field, not beside its label: there it sat between email and password in tab order. */}
         <Link href={forgotHref} size="sm" className="self-start font-medium">
-          Forgot password?
+          {T.forgot}
         </Link>
       </div>
       <div className="flex items-center gap-2">
         <Checkbox id={ids.remember} name="remember" defaultChecked />
         <Label htmlFor={ids.remember} className="font-normal text-[var(--color-text-text-subtler)]">
-          Keep me signed in for 30 days
+          {T.remember}
         </Label>
       </div>
       <Button type="submit" appearance="filled" tone="primary" size="2xl" loading={loading} className="w-full">
-        Sign in
+        {A.signIn}
       </Button>
       {showSso && (
         <>
           <div className="flex items-center gap-3">
             <Separator className="flex-1" />
-            <span className="font-body text-body-xs text-[var(--color-text-text-subtler)]">or continue with</span>
+            <span className="font-body text-body-xs text-[var(--color-text-text-subtler)]">{T.or}</span>
             <Separator className="flex-1" />
           </div>
           <Button appearance="outlined" tone="secondary" size="2xl" className="w-full" leftIcon={<Github />} onClick={onSso}>
-            Continue with GitHub
+            {T.github}
           </Button>
         </>
       )}
@@ -149,8 +149,8 @@ export function SignInForm({
         >
           {appName.charAt(0).toUpperCase()}
         </div>
-        <h1 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">Sign in to {appName}</h1>
-        <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">Welcome back. Enter your details to continue.</p>
+        <h1 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{T.title(appName)}</h1>
+        <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.welcome}</p>
       </div>
       {card ? (
         <Card>
@@ -161,14 +161,14 @@ export function SignInForm({
       ) : (
         <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
           {/* No card around the fields, so a hidden heading still names the form. */}
-          <h2 className="sr-only">Sign in</h2>
+          <h2 className="sr-only">{A.signIn}</h2>
           {fields}
         </form>
       )}
       <p className="text-center font-body text-body-s text-[var(--color-text-text-subtler)]">
-        Don&apos;t have an account?{' '}
+        {`${T.noAccount} `}
         <Link href={signupHref} className="font-body font-semibold">
-          Create one
+          {T.create}
         </Link>
       </p>
     </div>

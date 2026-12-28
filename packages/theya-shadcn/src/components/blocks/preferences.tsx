@@ -23,6 +23,7 @@ const otpSlots = (from: number, to: number) =>
   Array.from({ length: to - from }, (_, i) => <InputOTPSlot key={from + i} index={from + i} />);
 import { StatusDot } from '../ui/status-dot';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '../ui/dialog';
+import { fillNode, useTheyaI18n } from '../../lib/i18n';
 
 /**
  * A sectioned account-settings page composed entirely from shipped
@@ -43,12 +44,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
  * (`notifications={[]}` drops that section), and the `on*` handlers
  * to wire it to your account actions.
  */
-const ALL_SECTIONS = [
-  { id: 'profile', label: 'Profile' },
-  { id: 'security', label: 'Security' },
-  { id: 'notifications', label: 'Notifications' },
-  { id: 'danger', label: 'Danger zone' },
-] as const;
+const ALL_SECTIONS = ['profile', 'security', 'notifications', 'danger'] as const;
 
 export interface SettingsAccount {
   fullName: string;
@@ -100,14 +96,15 @@ export interface PreferencesProps extends Omit<React.ComponentProps<'div'>, 'tit
   navLabel?: string;
 }
 
-export function Preferences({ className, account = DEFAULT_ACCOUNT, recoveryCode = DEFAULT_RECOVERY_CODE, notifications = DEFAULT_NOTIFICATIONS, onSaveProfile, onChangePassword, onEnableTwoFactor, twoFactorEnabled = false, onRegenerateRecoveryCode, onNotificationChange, onDeleteAccount, idPrefix = '', navLabel = 'Settings sections', ...props }: PreferencesProps) {
+export function Preferences({ className, account = DEFAULT_ACCOUNT, recoveryCode = DEFAULT_RECOVERY_CODE, notifications = DEFAULT_NOTIFICATIONS, onSaveProfile, onChangePassword, onEnableTwoFactor, twoFactorEnabled = false, onRegenerateRecoveryCode, onNotificationChange, onDeleteAccount, idPrefix = '', navLabel, ...props }: PreferencesProps) {
+  const P = useTheyaI18n().t.apps.preferences;
   const showNotifications = notifications.length > 0;
-  const sections = ALL_SECTIONS.filter((s) => s.id !== 'notifications' || showNotifications).map((s) => ({ ...s, id: `${idPrefix}${s.id}` }));
+  const sections = ALL_SECTIONS.filter((s) => s !== 'notifications' || showNotifications).map((s) => ({ id: `${idPrefix}${s}`, label: P.sections[s] }));
   const activeId = useActiveSection(sections.map((s) => s.id));
 
   return (
     <div className={cn('grid gap-6 lg:grid-cols-[200px_1fr] lg:gap-8', className)} {...props}>
-      <SectionNav sections={sections} activeId={activeId} label={navLabel} />
+      <SectionNav sections={sections} activeId={activeId} label={navLabel ?? P.nav} />
       <div className="flex min-w-0 flex-col gap-10">
         <ProfileSection id={`${idPrefix}profile`} account={account} onSaveProfile={onSaveProfile} />
         <SecuritySection
@@ -144,6 +141,7 @@ export function Preferences({ className, account = DEFAULT_ACCOUNT, recoveryCode
  * behavior.
  */
 function ScrollButtons() {
+  const P = useTheyaI18n().t.apps.preferences;
   const [state, setState] = useState({ show: false, atTop: true, atBottom: true });
 
   useEffect(() => {
@@ -173,7 +171,7 @@ function ScrollButtons() {
         tone="neutral"
         iconOnly
         size="md"
-        aria-label="Scroll to top"
+        aria-label={P.toTop}
         disabled={state.atTop}
         onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
         leftIcon={<ArrowUp />}
@@ -184,7 +182,7 @@ function ScrollButtons() {
         tone="neutral"
         iconOnly
         size="md"
-        aria-label="Scroll to bottom"
+        aria-label={P.toBottom}
         disabled={state.atBottom}
         onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' })}
         leftIcon={<ArrowDown />}
@@ -308,16 +306,18 @@ function SectionNav({ sections, activeId, label }: { sections: ReadonlyArray<{ i
 }
 
 function ProfileSection({ id, account, onSaveProfile }: { id: string; account: SettingsAccount; onSaveProfile?: FormEventHandler<HTMLFormElement> }) {
+  const { t } = useTheyaI18n();
+  const P = t.apps.preferences;
   const fullNameId = useId();
   const emailId = useId();
   const [errors, setErrors] = useState<{ fullName?: string; email?: string }>({});
-  const checkEmail = (v: string) => (v.trim() ? emailProblem(v) : 'Enter your email.');
+  const checkEmail = (v: string) => (v.trim() ? emailProblem(v, t.account.emailErrors) : t.account.enterEmail);
 
   const handleSubmit: FormEventHandler<HTMLFormElement> = (e) => {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
     const next = {
-      fullName: String(data.get('fullName') ?? '').trim() ? undefined : 'Enter your name.',
+      fullName: String(data.get('fullName') ?? '').trim() ? undefined : P.enterName,
       email: checkEmail(String(data.get('email') ?? '')),
     };
     setErrors(next);
@@ -329,19 +329,19 @@ function ProfileSection({ id, account, onSaveProfile }: { id: string; account: S
       onSaveProfile(e);
       return;
     }
-    toast.success('Profile saved', { description: 'Your name and email were updated.' });
+    toast.success(P.profileSaved, { description: P.profileSavedHint });
   };
 
   return (
     <div id={id} className="scroll-mt-6 flex flex-col gap-6">
       <form onSubmit={handleSubmit} className="flex flex-col gap-5 sm:gap-6">
         <div className="min-w-0">
-          <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">Profile</h2>
-          <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">Your name and contact email. The email is used for sign-in and account notices.</p>
+          <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{P.sections.profile}</h2>
+          <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">{P.profileHint}</p>
         </div>
         <div className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor={fullNameId}>Full name</Label>
+            <Label htmlFor={fullNameId}>{P.fullName}</Label>
             <TextField
               id={fullNameId}
               name="fullName"
@@ -349,11 +349,11 @@ function ProfileSection({ id, account, onSaveProfile }: { id: string; account: S
               defaultValue={account.fullName}
               widthSize="lg"
               error={errors.fullName}
-              onChange={(e) => errors.fullName && setErrors((p) => ({ ...p, fullName: e.currentTarget.value.trim() ? undefined : 'Enter your name.' }))}
+              onChange={(e) => errors.fullName && setErrors((p) => ({ ...p, fullName: e.currentTarget.value.trim() ? undefined : P.enterName }))}
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor={emailId}>Email</Label>
+            <Label htmlFor={emailId}>{t.account.email}</Label>
             <TextField
               id={emailId}
               name="email"
@@ -372,7 +372,7 @@ function ProfileSection({ id, account, onSaveProfile }: { id: string; account: S
         <Separator />
         <div className="flex justify-end">
           <Button type="submit" appearance="filled" tone="primary" size="2xl" leftIcon={<FloppyDisk />}>
-            Save changes
+            {P.save}
           </Button>
         </div>
       </form>
@@ -403,6 +403,7 @@ function SecuritySection({
   onEnableTwoFactor?: (code: string) => void;
   onRegenerateRecoveryCode?: () => string | Promise<string>;
 }) {
+  const P = useTheyaI18n().t.apps.preferences;
   const [enabled, setEnabled] = useState(twoFactorEnabled);
   // The code to show in the one-time dialog; null = dialog closed. The page
   // itself never renders a recovery code (it used to, permanently, under a
@@ -424,8 +425,8 @@ function SecuritySection({
     const current = String(data.get('currentPassword') ?? '');
     const next = String(data.get('newPassword') ?? '');
     const errors = {
-      current: current ? undefined : 'Enter your current password.',
-      next: !next ? 'Enter a new password.' : next.length < 8 ? 'Use at least 8 characters.' : next === current ? 'Choose a password different from the current one.' : undefined,
+      current: current ? undefined : P.enterCurrent,
+      next: !next ? P.enterNew : next.length < 8 ? P.passwordRule(8) : next === current ? P.samePassword : undefined,
     };
     setPwErrors(errors);
     if (errors.current || errors.next) {
@@ -436,7 +437,7 @@ function SecuritySection({
       onChangePassword(e);
       return;
     }
-    toast.success('Password updated', { description: 'Use your new password the next time you sign in.' });
+    toast.success(P.passwordUpdated, { description: P.passwordUpdatedHint });
   };
 
   const verify = (e: FormEvent) => {
@@ -457,12 +458,12 @@ function SecuritySection({
   return (
     <div id={id} className="scroll-mt-6 flex flex-col gap-5 sm:gap-6">
       <div className="min-w-0">
-        <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">Security</h2>
-        <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">Change your password and manage two-factor authentication.</p>
+        <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{P.sections.security}</h2>
+        <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">{P.securityHint}</p>
       </div>
       <form onSubmit={handlePassword} className="flex flex-col gap-4">
         <div className="flex flex-col gap-2">
-          <Label htmlFor={currentId}>Current password</Label>
+          <Label htmlFor={currentId}>{P.currentPassword}</Label>
           <Password
             id={currentId}
             name="currentPassword"
@@ -473,27 +474,27 @@ function SecuritySection({
           />
         </div>
         <div className="flex flex-col gap-2">
-          <Label htmlFor={newId}>New password</Label>
+          <Label htmlFor={newId}>{P.newPassword}</Label>
           <Password
             id={newId}
             name="newPassword"
             autoComplete="new-password"
             widthSize="lg"
             // Requirements up front, not only once they've been broken.
-            description="Use at least 8 characters."
+            description={P.passwordRule(8)}
             error={pwErrors.next}
             onBlur={(e) => {
               const v = e.currentTarget.value;
               // Only once something is typed: leaving an empty field (e.g. to
               // reach the show-password toggle) isn't an error yet.
-              if (v && v.length < 8) setPwErrors((p) => ({ ...p, next: 'Use at least 8 characters.' }));
+              if (v && v.length < 8) setPwErrors((p) => ({ ...p, next: P.passwordRule(8) }));
             }}
             onChange={() => pwErrors.next && setPwErrors((p) => ({ ...p, next: undefined }))}
           />
         </div>
         <div className="flex justify-end">
           <Button type="submit" appearance="outlined" tone="secondary" size="2xl" leftIcon={<Key />}>
-            Update password
+            {P.updatePassword}
           </Button>
         </div>
       </form>
@@ -506,15 +507,15 @@ function SecuritySection({
             <ShieldCheck />
           </span>
           <div className="min-w-0">
-            <p className="font-body text-body-m font-medium">Two-factor authentication</p>
+            <p className="font-body text-body-m font-medium">{P.twoFactor}</p>
             {enabled ? (
               <p className="mt-0.5 flex items-center gap-1 font-body text-body-s text-[var(--color-text-text-subtler)]">
                 <StatusDot tone="success" />
-                On. Your recovery code was shown once when you turned it on.
+                {P.twoFactorOn}
               </p>
             ) : (
               <p id={otpHintId} className="mt-0.5 font-body text-body-s text-[var(--color-text-text-subtler)]">
-                Open your authenticator app and enter the 6-digit code to confirm setup. We never store the code itself.
+                {P.twoFactorSetup}
               </p>
             )}
           </div>
@@ -522,24 +523,24 @@ function SecuritySection({
 
         {enabled ? (
           <div className="flex flex-col items-start gap-2">
-            <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">Lost your recovery code? Generate a new one — the old code stops working.</p>
+            <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{P.lostCode}</p>
             <ConfirmDialog
               tone="neutral"
-              title="Generate a new recovery code?"
-              description="Your current recovery code will stop working immediately."
-              confirmLabel="Generate new code"
+              title={P.newCodeTitle}
+              description={P.newCodeHint}
+              confirmLabel={P.newCode}
               confirmIcon={<Refresh />}
               onConfirm={regenerate}
               trigger={
                 <Button id={regenerateId} appearance="outlined" tone="secondary" leftIcon={<Refresh />}>
-                  Generate new code
+                  {P.newCode}
                 </Button>
               }
             />
           </div>
         ) : (
           <form onSubmit={verify} className="flex flex-col gap-2">
-            <Label htmlFor={otpId}>Enter the 6-digit code</Label>
+            <Label htmlFor={otpId}>{P.enterCode}</Label>
             <div className="flex flex-wrap items-center gap-3">
               <InputOTP id={otpId} maxLength={6} inputMode="numeric" value={code} onChange={setCode} aria-describedby={otpHintId}>
                 <InputOTPGroup>
@@ -547,7 +548,7 @@ function SecuritySection({
                 </InputOTPGroup>
               </InputOTP>
               <Button type="submit" appearance="outlined" tone="secondary" disabled={code.length < 6}>
-                Verify code
+                {P.verify}
               </Button>
             </div>
           </form>
@@ -565,14 +566,14 @@ function SecuritySection({
           }}
         >
           <DialogHeader>
-            <DialogTitle>Save your recovery code</DialogTitle>
-            <DialogDescription>This is the only time it is shown. It lets you sign in if you lose access to your authenticator app.</DialogDescription>
+            <DialogTitle>{P.saveCodeTitle}</DialogTitle>
+            <DialogDescription>{P.saveCodeHint}</DialogDescription>
           </DialogHeader>
-          {shownCode && <SecretField value={shownCode} label="Recovery code" defaultRevealed className="mx-6" />}
+          {shownCode && <SecretField value={shownCode} label={P.recoveryCode} defaultRevealed className="mx-6" />}
           <DialogFooter>
             <DialogClose asChild>
-              <Button appearance="filled" tone="primary" onClick={() => toast.success('Two-factor is on', { description: 'Keep your recovery code somewhere safe.' })}>
-                Done
+              <Button appearance="filled" tone="primary" onClick={() => toast.success(P.twoFactorDone, { description: P.twoFactorDoneHint })}>
+                {P.done}
               </Button>
             </DialogClose>
           </DialogFooter>
@@ -583,6 +584,7 @@ function SecuritySection({
 }
 
 function NotificationsSection({ id, notifications, onChange }: { id: string; notifications: SettingsNotification[]; onChange?: (id: string, checked: boolean) => void }) {
+  const P = useTheyaI18n().t.apps.preferences;
   // Switch ids from useId: the raw row ids ("export-failures") were global
   // and collided with a second Preferences or any same-named element.
   const uid = useId();
@@ -597,8 +599,8 @@ function NotificationsSection({ id, notifications, onChange }: { id: string; not
   return (
     <div id={id} className="scroll-mt-6 flex flex-col gap-6">
       <div className="min-w-0">
-        <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">Notifications</h2>
-        <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">Choose which account events email you. Changes apply immediately.</p>
+        <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{P.sections.notifications}</h2>
+        <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">{P.notificationsHint}</p>
       </div>
       <div className="flex flex-col">
         {notifications.map((row, i) => (
@@ -614,7 +616,7 @@ function NotificationsSection({ id, notifications, onChange }: { id: string; not
                 {savedId === row.id && (
                   <>
                     <Check className="size-4" aria-hidden="true" />
-                    Saved
+                    {P.saved}
                   </>
                 )}
               </span>
@@ -636,23 +638,24 @@ function NotificationsSection({ id, notifications, onChange }: { id: string; not
 }
 
 function DangerSection({ id, email, onDeleteAccount }: { id: string; email: string; onDeleteAccount?: () => void }) {
+  const P = useTheyaI18n().t.apps.preferences;
   const handleDelete = () => {
     if (onDeleteAccount) {
       onDeleteAccount();
       return;
     }
     actionToast({
-      title: 'Account scheduled for deletion',
-      description: 'Recoverable for 30 days, then permanently removed.',
-      onUndo: () => toast('Deletion cancelled', { description: 'Your account is active again.' }),
+      title: P.deleted,
+      description: P.deletedHint,
+      onUndo: () => toast(P.deleteCancelled, { description: P.deleteCancelledHint }),
     });
   };
 
   return (
     <div id={id} className="scroll-mt-6 flex flex-col gap-6">
       <div className="min-w-0">
-        <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">Danger zone</h2>
-        <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">Deleting your account removes every gallery, client portal and archive copy. This cannot be undone after the recovery window.</p>
+        <h2 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{P.sections.danger}</h2>
+        <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">{P.dangerHint}</p>
       </div>
       <Alert tone="danger">
         <WarningTriangle />
@@ -665,27 +668,32 @@ function DangerSection({ id, email, onDeleteAccount }: { id: string; email: stri
             below. */}
         <div className="flex flex-1 flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="min-w-0">
-            <AlertTitle>Delete account</AlertTitle>
+            <AlertTitle>{P.deleteAccount}</AlertTitle>
             <AlertDescription>
-              Permanently delete <span className="text-[var(--color-text-text)]">{email}</span> and all of its data.
+              {fillNode(P.deleteHint, <span className="text-[var(--color-text-text)]">{email}</span>)}
             </AlertDescription>
           </div>
           <ConfirmDialog
             trigger={
               <Button appearance="filled" tone="danger" size="2xl" className="shrink-0 sm:self-center" leftIcon={<Trash />}>
-                Delete account
+                {P.deleteAccount}
               </Button>
             }
-            title="Delete your account?"
+            title={P.deleteTitle}
             confirmValue={email}
             confirmValueMono={false}
-            confirmLabel="Delete account"
+            confirmLabel={P.deleteAccount}
             confirmIcon={<Trash />}
             onConfirm={handleDelete}
           >
             <p className="font-body text-body-s leading-[var(--size-size20)] text-[var(--color-text-text-subtler)]">
-              This schedules <span className="text-[var(--color-text-text)]">{email}</span> for deletion - with all of its <b className="font-medium text-[var(--color-text-text)]">galleries</b>,{' '}
-              <b className="font-medium text-[var(--color-text-text)]">client portals</b> and <b className="font-medium text-[var(--color-text-text)]">archive copies</b>. It is recoverable for 30 days, then permanently deleted.
+              {fillNode(
+                P.deleteBody,
+                <span className="text-[var(--color-text-text)]">{email}</span>,
+                <b className="font-medium text-[var(--color-text-text)]">{P.galleries}</b>,
+                <b className="font-medium text-[var(--color-text-text)]">{P.portals}</b>,
+                <b className="font-medium text-[var(--color-text-text)]">{P.copies}</b>,
+              )}
             </p>
           </ConfirmDialog>
         </div>

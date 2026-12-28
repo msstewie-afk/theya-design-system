@@ -12,6 +12,7 @@ import { OptionCard, OptionCardGroup } from '../ui/option-card';
 import { Separator } from '../ui/separator';
 import { Stepper } from '../ui/stepper';
 import { TextField } from '../ui/text-field';
+import { useTheyaI18n } from '../../lib/i18n';
 
 export interface SetupStep {
   id?: string;
@@ -203,12 +204,13 @@ export function SetupFlow({
   onStepChange,
   onComplete,
   completeLabel = 'Create portal',
-  backLabel = 'Back',
-  nextLabel = 'Next',
+  backLabel,
+  nextLabel,
   orientation = 'auto',
   completing = false,
   className,
 }: SetupFlowProps) {
+  const T = useTheyaI18n().t.apps.setupFlow;
   const portalForm = useForm<PortalValues>({ defaultValues: { portal: '' }, resolver: portalResolver });
   const [plan, setPlan] = useState<PlanId>('pro');
   const [ownCurrent, setOwnCurrent] = useState(0);
@@ -237,7 +239,7 @@ export function SetupFlow({
   const last = steps.length - 1;
   const current = Math.min(Math.max(controlledCurrent ?? ownCurrent, 0), Math.max(last, 0));
   const step = steps[current];
-  const stepName = `Step ${current + 1} of ${steps.length}: ${step?.label ?? ''}`;
+  const stepName = T.step(current + 1, steps.length, step?.label ?? '');
 
   const moveTo = (index: number) => {
     const target = Math.min(Math.max(index, 0), last);
@@ -290,7 +292,7 @@ export function SetupFlow({
           steps={steps.map((s) => ({ label: s.label, description: s.description }))}
           current={current}
           orientation={orientation}
-          aria-label={`${title} progress`}
+          aria-label={T.progress(title)}
           // Completed steps link back; no jumping ahead, and no clicks while creating.
           onStepClick={(index) => index < current && goTo(index)}
         />
@@ -320,7 +322,7 @@ export function SetupFlow({
           className="max-sm:w-full"
           leftIcon={<ArrowLeft className="rtl:-scale-x-100" />}
         >
-          {backLabel}
+          {backLabel ?? T.back}
         </Button>
         <Button
           id={nextId}
@@ -333,7 +335,7 @@ export function SetupFlow({
           leftIcon={isLast ? <Check /> : undefined}
           rightIcon={isLast ? undefined : <ArrowRight className="rtl:-scale-x-100" />}
         >
-          {isLast ? completeLabel : nextLabel}
+          {isLast ? completeLabel : (nextLabel ?? T.next)}
         </Button>
       </div>
     </div>

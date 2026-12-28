@@ -78,7 +78,7 @@ function merge<T>(base: T, over: DeepPartial<T> | undefined): T {
   for (const [k, v] of Object.entries(over as Record<string, unknown>)) {
     if (v === undefined) continue;
     const b = (base as Record<string, unknown>)[k];
-    out[k] = b && typeof b === 'object' && v && typeof v === 'object' ? merge(b, v as never) : v;
+    out[k] = b && typeof b === 'object' && !Array.isArray(b) && v && typeof v === 'object' ? merge(b, v as never) : v;
   }
   return out as T;
 }
@@ -161,6 +161,7 @@ export function pseudoLocalize<T>(messages: T): T {
         return typeof out === 'string' ? pseudo(out) : createElement(Fragment, null, '[', out as ReactNode, ' ~~~]');
       };
     }
+    if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
     return v;
   };

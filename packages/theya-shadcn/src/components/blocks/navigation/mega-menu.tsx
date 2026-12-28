@@ -17,6 +17,7 @@ import {
   NavigationMenuTrigger,
 } from '../../ui/navigation-menu';
 import { Link } from '../../ui/link';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface MegaLink {
   label: string;
@@ -80,13 +81,14 @@ const currentFill = 'bg-[var(--color-bg-neutral-bg-neutral-subtle)] font-medium'
  * marked in both.
  */
 export function MegaMenu({ items, currentId, layout = 'auto', drawerTrigger = 'label', className }: MegaMenuProps) {
+  const T = useTheyaI18n().t.apps.navigation;
   const uid = useId();
   return (
     // Drawer mode: the wrapper goes to the end of the bar, so the menu button
     // sits apart from the logo or title (Maria, 2026-11-07).
     <div data-slot="mega-menu" className={cn('flex items-center', layout === 'drawer' && 'ms-auto', layout === 'auto' && 'max-md:ms-auto', className)}>
       {/* Wide */}
-      <NavigationMenu aria-label="Main" className={cn(layout === 'auto' && 'hidden md:flex', layout === 'drawer' && 'hidden')} delayDuration={150}>
+      <NavigationMenu aria-label={T.main} className={cn(layout === 'auto' && 'hidden md:flex', layout === 'drawer' && 'hidden')} delayDuration={150}>
         <NavigationMenuList>
           {items.map((item) =>
             isSection(item) ? (
@@ -99,7 +101,7 @@ export function MegaMenu({ items, currentId, layout = 'auto', drawerTrigger = 'l
                   className={cn(item.id === currentId && [currentFill, 'text-[var(--color-text-text-link-on-tonal)]'])}
                 >
                   {item.label}
-                  {item.id === currentId && <span className="sr-only"> (current section)</span>}
+                  {item.id === currentId && <span className="sr-only">{T.currentSection}</span>}
                 </NavigationMenuTrigger>
                 <NavigationMenuContent className="p-0 sm:w-auto sm:min-w-0" style={{ width: panelWidth(item) }}>
                   <div className={cn('grid gap-6 p-6', item.featured && 'md:grid-cols-[minmax(0,1fr)_16rem]')}>
@@ -173,26 +175,26 @@ export function MegaMenu({ items, currentId, layout = 'auto', drawerTrigger = 'l
       <Drawer direction="end">
         <DrawerTrigger asChild>
           {drawerTrigger === 'icon' ? (
-            <Button appearance="ghost" tone="secondary" size="lg" iconOnly aria-label="Menu" leftIcon={<Menu />} className={cn(layout === 'auto' && 'md:hidden', layout === 'bar' && 'hidden')} />
+            <Button appearance="ghost" tone="secondary" size="lg" iconOnly aria-label={T.menu} leftIcon={<Menu />} className={cn(layout === 'auto' && 'md:hidden', layout === 'bar' && 'hidden')} />
           ) : (
             <Button appearance="ghost" tone="secondary" size="lg" leftIcon={<Menu />} className={cn(layout === 'auto' && 'md:hidden', layout === 'bar' && 'hidden')}>
-              Menu
+              {T.menu}
             </Button>
           )}
         </DrawerTrigger>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>Menu</DrawerTitle>
+            <DrawerTitle>{T.menu}</DrawerTitle>
           </DrawerHeader>
           <DrawerBody>
-            <nav aria-label="Main">
+            <nav aria-label={T.main}>
               <Accordion type="single" collapsible defaultValue={currentId}>
                 {items.map((item) =>
                   isSection(item) ? (
                     <AccordionItem key={item.id} value={item.id}>
                       <AccordionTrigger>
                         {item.label}
-                        {item.id === currentId && <span className="sr-only"> (current section)</span>}
+                        {item.id === currentId && <span className="sr-only">{T.currentSection}</span>}
                       </AccordionTrigger>
                       <AccordionContent>
                         <div className="flex flex-col gap-4">

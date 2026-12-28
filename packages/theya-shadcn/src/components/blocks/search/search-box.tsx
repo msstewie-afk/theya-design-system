@@ -7,8 +7,9 @@ import { cn } from '../../../lib/utils';
 import { isApplePlatform, isCharacterHotkey, isTypingTarget, matchesHotkey } from '../../../lib/hotkey';
 import { Kbd } from '../../ui/kbd';
 import { TextField } from '../../ui/text-field';
-import { TYPE_META, TypeIcon, search } from './shared';
+import { TypeIcon, search } from './shared';
 import type { SearchItem } from './types';
+import { fillNode, useTheyaI18n } from '../../../lib/i18n';
 
 type Option =
   | { kind: 'recent'; id: string; text: string }
@@ -64,12 +65,13 @@ export function SearchBox({
   onRecentChange,
   onSearch,
   onNavigate,
-  placeholder = 'Search galleries, clients, settings, help…',
+  placeholder,
   shortcut = true,
   maxSuggestions = 3,
   maxItems = 4,
   className,
 }: SearchBoxProps) {
+  const T = useTheyaI18n().t.apps.search;
   const hotkey = shortcut === true ? '/' : shortcut || undefined;
   const hotkeyLabel = hotkey?.replace(/\bMod\b/, isApplePlatform() ? '⌘' : 'Ctrl');
   const [value, setValue] = useState('');
@@ -83,17 +85,17 @@ export function SearchBox({
   const q = value.trim();
 
   const groups = useMemo(() => {
-    if (!q) return recent.length ? [{ id: 'recent', label: 'Recent searches', options: recent.map<Option>((text, i) => ({ kind: 'recent', id: `${uid}-r${i}`, text })) }] : [];
+    if (!q) return recent.length ? [{ id: 'recent', label: T.recent, options: recent.map<Option>((text, i) => ({ kind: 'recent', id: `${uid}-r${i}`, text })) }] : [];
     const sugg = completions(index, recent, q, maxSuggestions).map<Option>((text, i) => ({ kind: 'suggestion', id: `${uid}-s${i}`, text }));
     const items = search(index, q)
       .slice(0, maxItems)
       .map<Option>((item) => ({ kind: 'item', id: `${uid}-i${item.id}`, item }));
     return [
-      ...(sugg.length ? [{ id: 'sugg', label: 'Suggestions', options: sugg }] : []),
-      ...(items.length ? [{ id: 'goto', label: 'Go to', options: items }] : []),
+      ...(sugg.length ? [{ id: 'sugg', label: T.suggestions, options: sugg }] : []),
+      ...(items.length ? [{ id: 'goto', label: T.goTo, options: items }] : []),
       { id: 'all', label: null, options: [{ kind: 'all', id: `${uid}-all`, text: q } as Option] },
     ];
-  }, [q, recent, index, maxSuggestions, maxItems, uid]);
+  }, [q, recent, index, maxSuggestions, maxItems, uid, T]);
   const options = groups.flatMap((g) => g.options);
   const expanded = open && options.length > 0;
   const activeOption = expanded && active >= 0 ? options[active] : undefined;
@@ -170,7 +172,7 @@ export function SearchBox({
         ref={inputRef}
         type="text"
         role="combobox"
-        aria-label="Search"
+        aria-label={T.search}
         aria-expanded={expanded}
         aria-controls={listId}
         aria-autocomplete="list"
@@ -178,7 +180,7 @@ export function SearchBox({
         autoComplete="off"
         spellCheck={false}
         enterKeyHint="search"
-        placeholder={placeholder}
+        placeholder={placeholder ?? T.placeholder}
         value={value}
         onChange={(e) => {
           setValue(e.target.value);
@@ -199,7 +201,7 @@ export function SearchBox({
         )}
       >
         {/* Thin thumb, no track — until the overlay scrollbar lands for all popups. */}
-        <ul id={listId} role="listbox" aria-label="Search suggestions" className="flex flex-col overflow-y-auto p-1 [scrollbar-color:var(--color-border-border)_transparent] [scrollbar-width:thin]">
+        <ul id={listId} role="listbox" aria-label={T.suggestionsList} className="flex flex-col overflow-y-auto p-1 [scrollbar-color:var(--color-border-border)_transparent] [scrollbar-width:thin]">
           {groups.map((g) => (
             <li key={g.id} role="presentation">
               {g.label && (
@@ -207,7 +209,7 @@ export function SearchBox({
                   {g.label}
                 </div>
               )}
-              <ul role="group" aria-labelledby={g.label ? `${uid}-${g.id}` : undefined} aria-label={g.label ? undefined : 'Search'}>
+              <ul role="group" aria-labelledby={g.label ? `${uid}-${g.id}` : undefined} aria-label={g.label ? undefined : T.search}>
                 {g.options.map((o) => {
                   const i = options.indexOf(o);
                   return (
@@ -243,19 +245,20 @@ export function SearchBox({
               }}
               className="cursor-pointer rounded-[var(--size-border-radius-border-radius-sm)] px-1 font-body text-body-s font-medium text-[var(--color-text-text-link)] outline-none hover:text-[var(--color-text-text-link-hover)] focus-visible:focus-ring"
             >
-              Clear recent searches
+              {T.clearRecent}
             </button>
           </div>
         )}
       </div>
       <p role="status" className="sr-only">
-        {expanded ? `${options.length} ${options.length === 1 ? 'option' : 'options'}. Use up and down arrows to choose.` : ''}
+        {expanded ? T.options(options.length) : ''}
       </p>
     </div>
   );
 }
 
 function OptionBody({ option: o, typed }: { option: Option; typed: string }): ReactNode {
+  const T = useTheyaI18n().t.apps.search;
   const icon = 'shrink-0 text-[var(--color-icon-icon-subtle)] [&_svg]:size-4';
   if (o.kind === 'recent')
     return (
@@ -290,7 +293,7 @@ function OptionBody({ option: o, typed }: { option: Option; typed: string }): Re
           <span className="block truncate font-medium">{o.item.title}</span>
           {o.item.context && <span className="block truncate font-body text-body-s text-[var(--color-text-text-subtler)]">{o.item.context}</span>}
         </span>
-        <span className="shrink-0 font-body text-body-s text-[var(--color-text-text-subtler)]">{TYPE_META[o.item.type].one}</span>
+        <span className="shrink-0 font-body text-body-s text-[var(--color-text-text-subtler)]">{T.types[o.item.type].one}</span>
       </>
     );
   return (
@@ -299,8 +302,7 @@ function OptionBody({ option: o, typed }: { option: Option; typed: string }): Re
         <ArrowRight className="rtl:-scale-x-100" />
       </span>
       <span className="min-w-0 flex-1 truncate">
-        {'Search everything for '}
-        <span className="font-semibold">{`“${o.text}”`}</span>
+        {fillNode(T.everythingFor, <span className="font-semibold">{T.quoted(o.text)}</span>)}
       </span>
     </>
   );
