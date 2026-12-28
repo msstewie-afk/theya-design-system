@@ -132,8 +132,10 @@ function ToggleGroupItem({ className, children, appearance, size, iconOnly, ...p
         // One frame per item, recolored by state rather than stacked:
         // the grey border token at rest, the primary border token when
         // pressed.
-        'data-[appearance=outlined]:data-[state=off]:shadow-[inset_0_0_0_1px_var(--color-border-border)]',
-        'data-[appearance=outlined]:data-[state=on]:shadow-[inset_0_0_0_1px_var(--color-border-border-primary)]',
+        // In the inset-shadow slot, so the focus ring (the shadow slot) is
+        // drawn with it instead of being replaced by it (#277, 2.4.7).
+        'data-[appearance=outlined]:data-[state=off]:inset-shadow-[0_0_0_1px_var(--color-border-border)]',
+        'data-[appearance=outlined]:data-[state=on]:inset-shadow-[0_0_0_1px_var(--color-border-border-primary)]',
         'data-[appearance=outlined]:data-[state=on]:z-[1]',
         'focus-visible:z-10',
         className,
