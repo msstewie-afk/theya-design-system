@@ -7,6 +7,7 @@ import { cn } from '../../../lib/utils';
 import { Button } from '../../ui/button';
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '../../ui/description-list';
 import { withDots } from './shared';
+import { fillNode, useTheyaI18n } from '../../../lib/i18n';
 
 export interface CompletionAction {
   label: string;
@@ -45,7 +46,8 @@ export interface CompletionScreenProps {
  * email went and what to do if it doesn't arrive, and a clear next step
  * instead of a dead end.
  */
-export function CompletionScreen({ title = "You're all set", description, orderNumber, email, onResendEmail, details = [], primaryAction, secondaryActions = [], focusOnMount = false, className }: CompletionScreenProps) {
+export function CompletionScreen({ title, description, orderNumber, email, onResendEmail, details = [], primaryAction, secondaryActions = [], focusOnMount = false, className }: CompletionScreenProps) {
+  const T = useTheyaI18n().t.commerce.done;
   const titleId = useId();
   const descriptionId = useId();
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -73,7 +75,7 @@ export function CompletionScreen({ title = "You're all set", description, orderN
           aria-describedby={description ? descriptionId : undefined}
           className="font-body text-heading-s font-semibold text-[var(--color-text-text)] outline-none"
         >
-          {title}
+          {title ?? T.title}
         </h2>
         {description && (
           <p id={descriptionId} className="font-body text-body-m text-[var(--color-text-text-subtle)]">
@@ -82,7 +84,7 @@ export function CompletionScreen({ title = "You're all set", description, orderN
         )}
         {orderNumber && (
           <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">
-            Order <span className="font-mono text-[var(--color-text-text)]">{orderNumber}</span>
+            {fillNode(T.order, <span className="font-mono text-[var(--color-text-text)]">{orderNumber}</span>)}
           </p>
         )}
       </div>
@@ -90,24 +92,22 @@ export function CompletionScreen({ title = "You're all set", description, orderN
       {email && (
         <div className="rounded-[var(--size-border-radius-border-radius-2xl)] bg-[var(--color-bg-neutral-bg-neutral-subtle)] px-5 py-4 font-body text-body-s text-[var(--color-text-text-subtle)]">
           <p>
-            We sent the receipt to <span className="font-medium text-[var(--color-text-text)]">{email}</span>.
+            {fillNode(T.sent, <span className="font-medium text-[var(--color-text-text)]">{email}</span>)}
           </p>
           <p className="mt-1">
-            Not there in a few minutes? Check the spam folder
-            {onResendEmail && (
-              <>
-                {' or '}
-                <button
-                  type="button"
-                  onClick={onResendEmail}
-                  // On the neutral-subtle panel plain text-link was 4.38:1 in dark.
-                  className="cursor-pointer rounded-[var(--size-border-radius-border-radius-sm)] font-medium text-[var(--color-text-text-link-on-tonal)] underline underline-offset-4 outline-none focus-visible:focus-ring"
-                >
-                  send it again
-                </button>
-              </>
-            )}
-            .
+            {onResendEmail
+              ? fillNode(
+                  T.notThereResend,
+                  <button
+                    type="button"
+                    onClick={onResendEmail}
+                    // On the neutral-subtle panel plain text-link was 4.38:1 in dark.
+                    className="cursor-pointer rounded-[var(--size-border-radius-border-radius-sm)] font-medium text-[var(--color-text-text-link-on-tonal)] underline underline-offset-4 outline-none focus-visible:focus-ring"
+                  >
+                    {T.resend}
+                  </button>,
+                )
+              : T.notThere}
           </p>
         </div>
       )}

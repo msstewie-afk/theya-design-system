@@ -52,7 +52,7 @@ export interface PricedOptionsProps {
  * default so nobody pays more by not looking.
  */
 export function PricedOptions({ legend, description, options, value, defaultValue, onValueChange, currency = 'USD', priceMode = 'extra', appearance = 'cards', columns = 1, className }: PricedOptionsProps) {
-  const { locale } = useTheyaI18n();
+  const { t, locale } = useTheyaI18n();
   const cheapest = options.reduce((a, b) => (b.price < a.price ? b : a), options[0])?.value;
   const [inner, setInner] = useState(defaultValue ?? cheapest);
   const selected = value ?? inner;
@@ -61,7 +61,7 @@ export function PricedOptions({ legend, description, options, value, defaultValu
   const uid = useId();
   const priceText = (o: PricedOption) => {
     const amount = `${formatMoney(o.price, currency, locale)}${o.priceUnit ? ` ${o.priceUnit}` : ''}`;
-    return priceMode === 'total' ? amount : o.price === 0 ? 'Included' : `+${amount}`;
+    return priceMode === 'total' ? amount : o.price === 0 ? t.commerce.options.included : `+${amount}`;
   };
   const change = (v: string) => {
     setInner(v);

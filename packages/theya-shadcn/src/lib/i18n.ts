@@ -126,6 +126,12 @@ export function useTheyaI18n(): TheyaI18n {
   return useContext(I18nContext);
 }
 
+/** Puts an element where a message has `{}`: `fillNode('Order {}', <b>42</b>)`. */
+export function fillNode(text: string, node: ReactNode): ReactNode {
+  const [before, after = ''] = text.split('{}');
+  return createElement(Fragment, null, before, node, after);
+}
+
 /** The noun's form for `n` in this language: "товар", "товара", "товаров". A form the noun lacks falls back to `many`. */
 export function nounForm(noun: CountNoun, n: number, locale: string): string {
   const rule = new Intl.PluralRules(locale).select(n);
