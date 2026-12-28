@@ -42,7 +42,8 @@ export type StatusTone = 'success' | 'warning' | 'danger' | 'neutral' | 'primary
 // `icon-icon-subtle` token, same as ToneIcon's own neutral glyph color.
 const TONE_CLASS: Record<StatusTone, string> = {
   success: 'bg-[var(--color-bg-success-bg-success)] theme-dark:bg-[var(--color-bg-success-bg-success-status)]',
-  warning: 'bg-[var(--color-bg-warning-bg-warning-status)]',
+  // --status-dot-warning: a darker step of the same ramp for a theme on a darker page (ash light, 3:1).
+  warning: 'bg-[var(--status-dot-warning,var(--color-bg-warning-bg-warning-status))]',
   danger: 'bg-[var(--color-bg-danger-bg-danger)] theme-dark:bg-[var(--color-bg-danger-bg-danger-status)]',
   neutral: 'bg-[var(--color-icon-icon-subtle)]',
   primary: 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:bg-[var(--color-bg-primary-bg-primary-status)]',

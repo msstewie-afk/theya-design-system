@@ -33,7 +33,7 @@ export type TimelineTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info'
 const TONE_DOT: Record<TimelineTone, string> = {
   neutral: 'bg-[var(--color-icon-icon-subtle)]',
   success: 'bg-[var(--color-bg-success-bg-success)] theme-dark:bg-[var(--color-bg-success-bg-success-status)]',
-  warning: 'bg-[var(--color-bg-warning-bg-warning-status)]',
+  warning: 'bg-[var(--status-dot-warning,var(--color-bg-warning-bg-warning-status))]',
   danger: 'bg-[var(--color-bg-danger-bg-danger)] theme-dark:bg-[var(--color-bg-danger-bg-danger-status)]',
   info: 'bg-[var(--color-bg-info-bg-info-status)]',
   primary: 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:bg-[var(--color-bg-primary-bg-primary-status)]',

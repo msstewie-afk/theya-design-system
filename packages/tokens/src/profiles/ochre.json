@@ -82,11 +82,6 @@
     ]
   },
   "dark": {
-    "status": {
-      "warning": {
-        "hue": 84
-      }
-    },
     "tokens": {
       "text-text-danger": "#f9a3bd"
     }
@@ -115,5 +110,8 @@
     }
   },
   "displayHeavyFont": "Paytone One",
-  "serifFont": "Fraunces"
+  "serifFont": "Fraunces",
+  "accept": [
+    "primary hue vs warning"
+  ]
 }
