@@ -1,5 +1,42 @@
 # @theya/shadcn
 
+## 1.0.0
+
+### Major Changes
+
+- **Theya 1.0.** The public contract is settled (VERSIONING.md, "1.0 and after", Maria 27.12.2026): the 122 `stable` components, their props, prop values, defaults and exports, the token names in `contract/tokens.json` and the package entry points now change only in a major. The 45 `beta` components stay experimental. Look tuning ships in minors marked "Changed look:". The previous major gets critical and security fixes for 6 months after the next one. No code changes from 0.14 are needed to move to 1.0 beyond the entries below; upgrading from 0.11 is in docs/migration/0.11-to-0.14.md.
+
+### Minor Changes
+
+- 86026be: Machine-readable component rules and product checks (#198).
+  - `*.rules.json` next to Select, RadioGroup, Checkbox, Switch, Combobox, Button, Link and TextField: the role, when to use and avoid, what it combines with and replaces, required a11y props.
+  - `theya-check-ui`: a source check for product code. It catches a short Select (radios fit), a Switch in a saved form, a Button that navigates, hand-made controls, stretched short dropdowns, and unnamed checkboxes and switches.
+- 1c6d65e: DataGrid for large data (#200).
+  - A bounded grid now scrolls inside its own frame, so the sticky header stays on top and pinned columns stay put during horizontal scroll.
+  - Pinned cells are opaque (surface plus the row's hover or selected tint) and draw their own divider.
+  - When only part of the rows is in the DOM (a virtual window or one page), the table carries `aria-rowcount` and each row its `aria-rowindex`.
+  - Virtualization measures the real row height once instead of recomputing all rows, and TruncatedText no longer forces a layout per mounted cell. With 100,000 rows, wheel scrolling went from about 35 to 20 ms a frame in headless Chrome.
+  - New stories: "Large data → Virtualized 100k" and "Server side" (controlled sorting, filtering and paging against a simulated server).
+- 3a92e3b: Status `beta` → `stable` for 11 components before 1.0 (Maria, 27.12, issue #199): Spinner, TruncatedText, AnimatedIcon and SuccessCheck (stable components already depend on them), DensityToggle, StickyActionBar, Fab, BottomNav, TextEffect, SurfaceEffect and OrbitCarousel (used in products). Their props, exports and tokens follow the stable contract in VERSIONING.md. No code change.
+
+### Patch Changes
+
+- a70b38c: Agent 3 #232: lime Switch off-hover track and danger thumb/check (#222, #223); primary-surface field rule reaches only overlays (#155, #162); TickerStrip primary tone is a primary surface with a currentColor focus fill (#90, #91).
+- d955090: Accessibility fixes from agent 3's #233. Combobox: leaving the field without typing shows the chosen value again (#218); the keyboard-active selected row gets a start bar (#6); a cut chip label opens in full on hover and focus. Sidebar: the collapsed large rail marks the current item with a start bar again (#195). Tokens: the dark warning focus ring is back to its stronger yellow (#100); text-on-secondary and icon-on-secondary are dark ink on the light secondary fill in light theme (#193). Filled secondary Button and BadgeIndicator keep white ink through `--button-secondary-ink`. Product profiles no longer leak a light-only value into dark.
+- bc5171b: Checkbox error: checked and mixed keep the danger edge in light theme too, so lime light's pale danger fill has a visible edge. Bulk bars: the select-all checkbox in DataGridToolbar (and ListView) and in SavedItems lines up with the row checkboxes below it.
+- f52f9ec: Component roots carry `data-slot` with the component's kebab name (104 components), so accessibility findings on product pages can name the component they sit in. No existing slot is renamed and nothing changes visually.
+- ce6d0e3: Lime review (#228). Checkbox on a primary fill (DataGridToolbar's selection bar): the tick takes the fill color on its white box, and dark ink on a light fill (lime, ash dark). Before, it was near-white in every dark theme. OptionCard: the radio dot uses icon-on-primary, so it is dark on lime. Reveal stories: "Play again" replays the entrance.
+- 3c96b4f: Stories and code comments no longer name real products: OptionCard's multiple-choice example is a fictional dinner planner (Mealwise) with neutral preferences instead of health conditions.
+- 1d7cd71: Iris demo pictures and films from Maria's violet textures (23.12): Storybook swaps every background, abstract and silk picture in iris; demoFilm gives iris its own films (scripts/lime-films.py --brand iris).
+- 9f7cb0f: Landing at 320px: big display titles are sized by their longest word on a phone (display-fit-word, theme letterWidth), Hero statement no longer runs past the screen in a wide face, BeforeAfter's scroll box is a keyboard stop, DeviceFrame, Stamp and Flourishes stories fit.
+- 40d01cc: Hero `statement`: a soft dark pool follows the eyebrow and the title, so they read over a bright picture (contrast was as low as 1.45:1), and the eyebrow takes the main text color. Landing stories: in Lime and Iris a dark scene on a light page shows the dark texture; the About and Presentational pages no longer repeat a picture; testimonials show a photo instead of initials.
+- a9d5972: Landing-only display faces (Maria 24.12): new profile option headingFontLandingOnly and the font-landing utility. Landing blocks use font-landing; in iris and lime, headings elsewhere (prose, tables, app patterns, Storybook docs) take the body face. CTA App download: the cut-off person photo sits on the panel edge.
+- f461181: Landing review 24.12: Daybook title on heading tokens (theme case, 3xl), one primary frame colour, no picture repeats in Daybook, Halden and Collage field (lime and iris map the extra two to their unused textures); chart bars in cards take a solid tone of the card hue instead of the ink at low alpha.
+- 68ca33b: Lime typography (Maria 22.12): heading-xl and smaller in the body face (new profile option headingSmallBody); pricing cards on subgrid rows so prices, buttons and lists sit level; big headings at 85% (bigHeadingScale); demo people match their names and a small workshop; lime swaps every background and abstract demo picture for its own textures.
+- 499ad48: Examples and notes no longer name real products: the ArcStage and Hero stories show an invented dinner planner.
+- 2b6ac53: Storybook: the "App, restrained" landing recipe shows an invented dinner planner (Mealwise) instead of a real product.
+- a19bb01: Storybook: a draft of Theya's own landing page (Patterns: Landing/Theya site): one sky in five lights, each with its theme.
+
 ## 0.14.0
 
 ### Minor Changes

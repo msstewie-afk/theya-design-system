@@ -1,5 +1,32 @@
 # @theya/tokens
 
+## 1.0.0
+
+### Major Changes
+
+- **Theya 1.0.** The public contract is settled (VERSIONING.md, "1.0 and after", Maria 27.12.2026): the 122 `stable` components, their props, prop values, defaults and exports, the token names in `contract/tokens.json` and the package entry points now change only in a major. The 45 `beta` components stay experimental. Look tuning ships in minors marked "Changed look:". The previous major gets critical and security fixes for 6 months after the next one. No code changes from 0.14 are needed to move to 1.0 beyond the entries below; upgrading from 0.11 is in docs/migration/0.11-to-0.14.md.
+
+### Minor Changes
+
+- d955090: Accessibility fixes from agent 3's #233. Combobox: leaving the field without typing shows the chosen value again (#218); the keyboard-active selected row gets a start bar (#6); a cut chip label opens in full on hover and focus. Sidebar: the collapsed large rail marks the current item with a start bar again (#195). Tokens: the dark warning focus ring is back to its stronger yellow (#100); text-on-secondary and icon-on-secondary are dark ink on the light secondary fill in light theme (#193). Filled secondary Button and BadgeIndicator keep white ink through `--button-secondary-ink`. Product profiles no longer leak a light-only value into dark.
+
+### Patch Changes
+
+- a70b38c: Agent 3 #232: lime Switch off-hover track and danger thumb/check (#222, #223); primary-surface field rule reaches only overlays (#155, #162); TickerStrip primary tone is a primary surface with a currentColor focus fill (#90, #91).
+- be67a4f: Figma export: THEIA holds Theya only (modes `default` and `dark`). Brands reach Figma through `npm run figma:product -- <brand>`, into the product's own file.
+- ce6d0e3: Lime review (#228). Checkbox on a primary fill (DataGridToolbar's selection bar): the tick takes the fill color on its white box, and dark ink on a light fill (lime, ash dark). Before, it was near-white in every dark theme. OptionCard: the radio dot uses icon-on-primary, so it is dark on lime. Reveal stories: "Play again" replays the entrance.
+- 833ba6c: `figma:product`: size and typography variables take THEIA's exact names, so Figma can match them in Swap library.
+- 6b1b135: `figma:product` also writes THEIA's text styles and all typography variables, so a product's headings do not stay with THEIA after Swap library.
+- 3d1f7f4: `npm run figma:product -- <brand>` exports one brand theme for a product's own Figma file: THEIA's variable names with the brand's values, light and dark, plus the elevation styles.
+- 1884919: Iris capitals titles (bigHeadingCaps) at line-height 1 (Maria 23.12).
+- a98ca96: Iris (Maria 23.12): big titles in capitals with 0.03em tracking (new profile option bigHeadingCaps); heading-xl and smaller in the body face (headingSmallBody), as in lime. Status palette tuned to the violet primary (success #0f7f62, warning #f2c230, danger #c81e5a, info #2f5fd0; secondary as Theya).
+- 9f7cb0f: Landing at 320px: big display titles are sized by their longest word on a phone (display-fit-word, theme letterWidth), Hero statement no longer runs past the screen in a wide face, BeforeAfter's scroll box is a keyboard stop, DeviceFrame, Stamp and Flourishes stories fit.
+- a9d5972: Landing-only display faces (Maria 24.12): new profile option headingFontLandingOnly and the font-landing utility. Landing blocks use font-landing; in iris and lime, headings elsewhere (prose, tables, app patterns, Storybook docs) take the body face. CTA App download: the cut-off person photo sits on the panel edge.
+- c3cd265: Lime light bg-secondary (and hover, pressed) lighter, so text-on-secondary (#19273a) reads at 4.5:1 or more (agent 2 #241).
+- 396b061: Lime surfaces (Maria 24.12): page and cards and fields no longer one value. Light: page #f4f6f2 under white cards and fields, field border #8a8d89 (3:1 on both). Dark: page #121512, cards #1a1d19, fields #0c0e0b, sunken #151714 (on page #0d0f0c).
+- 68ca33b: Lime typography (Maria 22.12): heading-xl and smaller in the body face (new profile option headingSmallBody); pricing cards on subgrid rows so prices, buttons and lists sit level; big headings at 85% (bigHeadingScale); demo people match their names and a small workshop; lime swaps every background and abstract demo picture for its own textures.
+- 499ad48: Examples and notes no longer name real products: the ArcStage and Hero stories show an invented dinner planner.
+
 ## 0.12.0
 
 ### Minor Changes
