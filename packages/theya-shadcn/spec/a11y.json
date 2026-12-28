@@ -21112,7 +21112,7 @@
       "name": "SectionPanel",
       "title": "Patterns: Landing/SectionPanel",
       "axe": {
-        "stories": 2,
+        "stories": 3,
         "themes": [
           "light",
           "dark"
@@ -21121,7 +21121,7 @@
       },
       "keyboard": {
         "tested": 0,
-        "playTests": 1
+        "playTests": 2
       },
       "reducedMotion": "none",
       "forcedColors": "global",

@@ -554,7 +554,7 @@ function TimeGrid({
               <span
                 className={cn(
                   'flex size-7 items-center justify-center rounded-full text-body-m font-medium',
-                  today ? 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:border [[data-theme=dark]_&]:border-solid [[data-theme=dark]_&]:border-[var(--color-border-border-primary)] text-[var(--color-text-text-on-primary)]' : 'text-[var(--color-text-text)]',
+                  today ? 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:border theme-dark:border-solid theme-dark:border-[var(--color-border-border-primary)] text-[var(--color-text-text-on-primary)]' : 'text-[var(--color-text-text)]',
                 )}
               >
                 {fmt.dayNum.format(d)}
@@ -782,7 +782,7 @@ function MonthGrid({
               <span
                 className={cn(
                   'flex size-6 items-center justify-center self-end rounded-full text-body-s',
-                  today ? 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:border [[data-theme=dark]_&]:border-solid [[data-theme=dark]_&]:border-[var(--color-border-border-primary)] font-medium text-[var(--color-text-text-on-primary)]' : inMonth ? 'text-[var(--color-text-text)]' : 'text-[var(--color-text-text-subtle)]',
+                  today ? 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:border theme-dark:border-solid theme-dark:border-[var(--color-border-border-primary)] font-medium text-[var(--color-text-text-on-primary)]' : inMonth ? 'text-[var(--color-text-text)]' : 'text-[var(--color-text-text-subtle)]',
                 )}
               >
                 {fmt.dayNum.format(d)}

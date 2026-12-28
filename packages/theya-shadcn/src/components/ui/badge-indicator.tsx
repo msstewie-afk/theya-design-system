@@ -90,8 +90,8 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     // brand-aware text-on-primary (white in Theya 5.2:1; dark green in lime 9.5:1,
     // where white was 1.47:1 — issue #116). Dark: bg-primary is 2.7:1 on the dark nav, so like danger it takes the
     // lighter icon-primary fill (5.9:1 on #282944) with dark ink (7.6:1).
-    filledBg: 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:bg-[var(--color-icon-icon-primary)]',
-    filledText: 'text-[var(--color-text-text-on-primary)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledBg: 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:bg-[var(--color-icon-icon-primary)]',
+    filledText: 'text-[var(--color-text-text-on-primary)] theme-dark:text-[var(--color-icon-icon-on-light)]',
     outlinedBg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-primary)]',
     outlinedText: 'text-[var(--color-text-text-link-on-tonal)]',
@@ -107,8 +107,8 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     // Light: the solid success green with white, like info and danger (4.74:1;
     // dark ink on the lighter status green passed at 5.2:1 but read as the odd
     // one out). Dark: the status green with dark ink, 5.2:1 (white was 3.45).
-    filledBg: 'bg-[var(--color-bg-success-bg-success)] [[data-theme=dark]_&]:bg-[var(--color-bg-success-bg-success-status)]',
-    filledText: 'text-[var(--color-text-text-on-success)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledBg: 'bg-[var(--color-bg-success-bg-success)] theme-dark:bg-[var(--color-bg-success-bg-success-status)]',
+    filledText: 'text-[var(--color-text-text-on-success)] theme-dark:text-[var(--color-icon-icon-on-light)]',
     // Outlined — extrapolated, not fetched
     outlinedBg: 'bg-[var(--color-bg-success-bg-success-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-success)]',
@@ -119,7 +119,7 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     // Outlined — extrapolated, not fetched
     filledBg: 'bg-[var(--color-bg-warning-bg-warning-status)]',
     // Dark: the status orange takes dark ink too (5.2:1; white was 3.45:1).
-    filledText: 'text-[var(--color-text-text-on-warning)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledText: 'text-[var(--color-text-text-on-warning)] theme-dark:text-[var(--color-icon-icon-on-light)]',
     outlinedBg: 'bg-[var(--color-bg-warning-bg-warning-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-warning)]',
     // on-tonal: the plain warning text was ~3.6:1 on the translucent tint in dark (needs 4.5).
@@ -130,7 +130,7 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     filledBg: 'bg-[var(--color-bg-danger-bg-danger-status)]',
     // Dark: the status red is light enough to read as a dot on dark
     // surfaces (4.3:1), so the count on it is dark ink (5.5:1), not white.
-    filledText: 'text-[var(--color-text-text-on-danger)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
+    filledText: 'text-[var(--color-text-text-on-danger)] theme-dark:text-[var(--color-icon-icon-on-light)]',
     outlinedBg: 'bg-[var(--color-bg-danger-bg-danger-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-danger)]',
     outlinedText: 'text-[var(--color-text-text-danger)]',
