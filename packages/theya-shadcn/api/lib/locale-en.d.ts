@@ -2,6 +2,13 @@
 // import from "@theya/shadcn/lib/locale-en"
 
 import { type ReactNode } from 'react';
+export interface CountNoun {
+    one: string;
+    two?: string;
+    few?: string;
+    many: string;
+    title?: string;
+}
 export declare const en: {
     common: {
         close: string;
@@ -907,6 +914,139 @@ export declare const en: {
         uploadPhoto: string;
         open: string;
         label: string;
+    };
+    catalog: {
+        noun: CountNoun;
+        free: string;
+        paid: string;
+        perMonth: (price: string) => string;
+        installs: string;
+        rated: (rating: string, reviews: string) => string;
+        worksWith: string;
+        worksWithList: (list: string) => string;
+        compare: string;
+        compareItem: (name: string) => string;
+        reviews: (n: number, count: string) => string;
+        viewAll: (what: string) => string;
+        viewAllIn: (category: string, noun: string) => string;
+        browse: string;
+        popularIn: (category: string) => string;
+        picks: string;
+        picksNote: string;
+        showMore: (n: number) => string;
+        showLess: string;
+        sortBy: string;
+        comparison: {
+            label: string;
+            selected: (n: number, max: number) => string;
+            pickTwo: string;
+            full: (max: number) => string;
+            canAdd: (max: number) => string;
+            emptySlot: string;
+            remove: (name: string) => string;
+            clear: string;
+            open: (n: number) => string;
+            table: string;
+            caption: (what: string) => string;
+            onlyDifferences: string;
+            allMatch: string;
+            back: string;
+            ratingOf: (rating: string, reviews: string) => string;
+            yes: string;
+            no: string;
+            rows: {
+                price: string;
+                rating: string;
+                category: string;
+                vendor: string;
+                added: string;
+            };
+        };
+        list: {
+            sort: {
+                relevance: string;
+                rating: string;
+                installs: string;
+                'price-asc': string;
+                newest: string;
+            };
+            facets: {
+                category: string;
+                vendor: string;
+                compatibility: string;
+            };
+            facetSearch: {
+                category: string;
+                vendor: string;
+                compatibility: string;
+            };
+            facetPlaceholder: {
+                category: (n: number) => string;
+                vendor: (n: number) => string;
+                compatibility: (n: number) => string;
+            };
+            filters: string;
+            filtersCount: (n: number) => string;
+            filtersHint: string;
+            show: (count: string) => string;
+            layout: string;
+            grid: string;
+            list: string;
+            applied: string;
+            removeFilter: (label: string) => string;
+            clearAll: string;
+            clearAllFilters: string;
+            noMatch: (many: string) => string;
+            noMatchHint: string;
+            showing: (shown: number, total: number) => string;
+            price: string;
+            pricePerMonth: string;
+            rating: string;
+            anyRating: string;
+            ratingUp: (rating: string) => string;
+            noOptions: string;
+            results: (n: number) => string;
+        };
+        item: {
+            by: (vendor: string) => string;
+            trial: (days: number) => string;
+            startTrial: string;
+            install: string;
+            onThisPage: string;
+            overview: string;
+            specs: string;
+            reviewsCount: (count: string) => string;
+            readFull: string;
+            gallery: string;
+            screenshots: (name: string) => string;
+            previous: string;
+            next: string;
+            screenshotOf: (i: number, n: number, alt: string) => string;
+            screenshot: (i: number, alt: string) => string;
+        };
+        reviewList: {
+            title: string;
+            write: string;
+            filterByRating: string;
+            stars: (n: number) => string;
+            word: (n: number) => string;
+            withStars: (reviews: string, stars: number) => string;
+            sort: {
+                relevant: string;
+                newest: string;
+                lowest: string;
+                highest: string;
+            };
+            showAll: string;
+            outOf: (rating: string) => string;
+            developer: string;
+            showMore: (n: number) => string;
+        };
+        specs: {
+            about: (label: string) => string;
+            fewer: string;
+            all: (n: number) => string;
+        };
     };
 };
 export type TheyaMessages = typeof en;
@@ -1817,6 +1957,139 @@ export declare const enLocale: {
             uploadPhoto: string;
             open: string;
             label: string;
+        };
+        catalog: {
+            noun: CountNoun;
+            free: string;
+            paid: string;
+            perMonth: (price: string) => string;
+            installs: string;
+            rated: (rating: string, reviews: string) => string;
+            worksWith: string;
+            worksWithList: (list: string) => string;
+            compare: string;
+            compareItem: (name: string) => string;
+            reviews: (n: number, count: string) => string;
+            viewAll: (what: string) => string;
+            viewAllIn: (category: string, noun: string) => string;
+            browse: string;
+            popularIn: (category: string) => string;
+            picks: string;
+            picksNote: string;
+            showMore: (n: number) => string;
+            showLess: string;
+            sortBy: string;
+            comparison: {
+                label: string;
+                selected: (n: number, max: number) => string;
+                pickTwo: string;
+                full: (max: number) => string;
+                canAdd: (max: number) => string;
+                emptySlot: string;
+                remove: (name: string) => string;
+                clear: string;
+                open: (n: number) => string;
+                table: string;
+                caption: (what: string) => string;
+                onlyDifferences: string;
+                allMatch: string;
+                back: string;
+                ratingOf: (rating: string, reviews: string) => string;
+                yes: string;
+                no: string;
+                rows: {
+                    price: string;
+                    rating: string;
+                    category: string;
+                    vendor: string;
+                    added: string;
+                };
+            };
+            list: {
+                sort: {
+                    relevance: string;
+                    rating: string;
+                    installs: string;
+                    'price-asc': string;
+                    newest: string;
+                };
+                facets: {
+                    category: string;
+                    vendor: string;
+                    compatibility: string;
+                };
+                facetSearch: {
+                    category: string;
+                    vendor: string;
+                    compatibility: string;
+                };
+                facetPlaceholder: {
+                    category: (n: number) => string;
+                    vendor: (n: number) => string;
+                    compatibility: (n: number) => string;
+                };
+                filters: string;
+                filtersCount: (n: number) => string;
+                filtersHint: string;
+                show: (count: string) => string;
+                layout: string;
+                grid: string;
+                list: string;
+                applied: string;
+                removeFilter: (label: string) => string;
+                clearAll: string;
+                clearAllFilters: string;
+                noMatch: (many: string) => string;
+                noMatchHint: string;
+                showing: (shown: number, total: number) => string;
+                price: string;
+                pricePerMonth: string;
+                rating: string;
+                anyRating: string;
+                ratingUp: (rating: string) => string;
+                noOptions: string;
+                results: (n: number) => string;
+            };
+            item: {
+                by: (vendor: string) => string;
+                trial: (days: number) => string;
+                startTrial: string;
+                install: string;
+                onThisPage: string;
+                overview: string;
+                specs: string;
+                reviewsCount: (count: string) => string;
+                readFull: string;
+                gallery: string;
+                screenshots: (name: string) => string;
+                previous: string;
+                next: string;
+                screenshotOf: (i: number, n: number, alt: string) => string;
+                screenshot: (i: number, alt: string) => string;
+            };
+            reviewList: {
+                title: string;
+                write: string;
+                filterByRating: string;
+                stars: (n: number) => string;
+                word: (n: number) => string;
+                withStars: (reviews: string, stars: number) => string;
+                sort: {
+                    relevant: string;
+                    newest: string;
+                    lowest: string;
+                    highest: string;
+                };
+                showAll: string;
+                outOf: (rating: string) => string;
+                developer: string;
+                showMore: (n: number) => string;
+            };
+            specs: {
+                about: (label: string) => string;
+                fewer: string;
+                all: (n: number) => string;
+            };
         };
     };
     dir: "ltr";
