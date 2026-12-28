@@ -250,13 +250,14 @@ function firstLineMiddle(el: Element): number {
 
 /**
  * Two-line rows with single-line cells: the plan, the badge, the count, the
- * checkbox and the row menu all sit on the client name's line, not in the
- * middle of the row. Badges are md (the row's 15px text). Columns are as wide
- * as their content ("Overdue 23 d" never wraps); the client column takes the
- * rest. "Rows per page" and the range share the pager's line.
+ * checkbox and the row menu sit on the row's vertical centre (they belong to
+ * the whole row); the client name and its status dot keep their line and the
+ * contact hangs below (Мария, 27.12). Badges are md (the row's 15px text).
+ * Columns are as wide as their content ("Overdue 23 d" never wraps); the
+ * client column takes the rest. "Rows per page" and the range share the pager's line.
  */
 export const ClientsFirstLineAligned: Story = {
-  name: 'Clients: first-line alignment, content columns, rows per page',
+  name: 'Clients: row-centred cells, content columns, rows per page',
   render: () => <DataGrid {...clientBase} enableSelection />,
   play: testOnly(async ({ canvasElement }) => {
     // Footer: rows per page and the range (any width).
@@ -267,13 +268,18 @@ export const ClientsFirstLineAligned: Story = {
     const row = canvasElement.querySelector('tbody tr')!;
     const cells = Array.from(row.querySelectorAll<HTMLElement>('[data-kind]'));
     const primary = cells.find((c) => c.dataset.kind === 'primary')!;
-    const line = firstLineMiddle(primary.querySelector('[data-stack]')!);
-    for (const kind of ['text', 'badge', 'selector']) {
-      const cell = cells.find((c) => c.dataset.kind === kind)!;
-      const target = kind === 'selector' ? cell.querySelector('button')! : kind === 'badge' ? cell.querySelector('[data-slot=badge], span')! : cell;
+    // Single-line cells, the checkbox and the menu: on the row's centre.
+    const rr = row.getBoundingClientRect();
+    const rowMid = rr.top + rr.height / 2;
+    for (const kind of ['text', 'badge', 'selector', 'menu']) {
+      const cell = cells.find((c) => c.dataset.kind === kind);
+      if (!cell) continue;
+      const target = kind === 'selector' || kind === 'menu' ? cell.querySelector('button')! : kind === 'badge' ? cell.querySelector('[data-slot=badge], span')! : cell;
       const mid = kind === 'text' ? firstLineMiddle(cell) : target.getBoundingClientRect().top + target.getBoundingClientRect().height / 2;
-      await expect(Math.abs(mid - line)).toBeLessThanOrEqual(1);
+      await expect(Math.abs(mid - rowMid)).toBeLessThanOrEqual(1);
     }
+    // The client name stays above the centre, its contact below.
+    await expect(firstLineMiddle(primary.querySelector('[data-stack]')!)).toBeLessThan(rowMid - 4);
     // Checkbox column: 20px each side of the box.
     const box = cells.find((c) => c.dataset.kind === 'selector')!;
     const td = box.closest('td')!.getBoundingClientRect();

@@ -300,26 +300,30 @@ const EDITABLE_KINDS = new Set<DataGridCellKind>(['input', 'textarea', 'number',
 const OVERFLOW_VISIBLE = new Set<DataGridCellKind>(['custom', ...EDITABLE_KINDS, 'selector', 'menu']);
 
 // Kinds whose content is one object (a checkbox, a badge, a field, a button)
-// centre it on the row's first text line, so in a two-line row it sits on the
-// primary cell's title line, not in the middle (issue #164).
+// sit in a box one text line tall, so the object centres on that line; the
+// cell itself centres the line in the row (Мария, 27.12).
 const LINE_CENTRED = new Set<DataGridCellKind>(['status', 'badge', 'usage', 'sparkline', 'selector', 'menu', ...EDITABLE_KINDS]);
 
 /**
- * The box every kind sits in. Inside a table every cell is the row's height and
- * starts at the row's first text line: table.css sets --dt-cell-h (the row's
- * height) and --dt-pt (where its first line starts) per row. `custom` keeps
- * the old centring — its content is unknown. On its own (no grid variables) a
- * cell is as tall as its content.
+ * The box every kind sits in. Inside a table every cell is the row's height:
+ * table.css sets --dt-cell-h (the row's height) and --dt-pt (where a two-line
+ * cell's first line starts) per row. A single-line cell, the checkbox and the
+ * row menu centre in the row; a two-line cell starts at --dt-pt, so a status
+ * dot stays on its title's line. On its own (no grid variables) a cell is as
+ * tall as its content.
  */
 function CellBox({
   kind,
   lines,
+  stacked = false,
   grow,
   className,
   children,
 }: {
   kind: DataGridCellKind;
   lines: 1 | 2;
+  /** The content has a second line (secondary / below): it starts at the row's first line. */
+  stacked?: boolean;
   grow?: boolean;
   className?: string;
   children: ReactNode;
@@ -334,7 +338,11 @@ function CellBox({
       data-lines={lines}
       className={cn(
         'relative flex min-w-0',
-        kind === 'custom' ? 'items-center' : 'items-start py-[var(--dt-pt,0px)]',
+        // Single-line cells, the checkbox and the row menu sit on the row's
+        // vertical centre (they belong to the whole row); a two-line cell keeps
+        // its first line at --dt-pt, so a status dot stays with its title and the
+        // description hangs below (Мария, 27.12; was: everything on the first line, #164).
+        stacked ? 'items-start py-[var(--dt-pt,0px)]' : 'items-center',
         // Checkbox column: 20px each side of the box (issue #164).
         kind === 'menu' ? 'px-2' : kind === 'selector' ? 'px-5' : 'px-4',
         !OVERFLOW_VISIBLE.has(kind) && !grow && 'overflow-hidden',
@@ -577,11 +585,12 @@ function ErrorText({ id, children }: { id: string; children?: ReactNode }) {
 export function DataGridCell(props: DataGridCellProps) {
   const kind: DataGridCellKind = props.kind ?? 'text';
   const lines = boxLines(props);
+  const stacked = Boolean(('secondary' in props && props.secondary) || ('below' in props && props.below));
 
   if ('loading' in props && props.loading) {
     const p = props as LoadingCellProps;
     return (
-      <CellBox kind={kind} lines={lines} grow={p.grow}>
+      <CellBox kind={kind} lines={lines} stacked={kind === 'primary' && lines === 2} grow={p.grow}>
         <span aria-hidden="true" className="flex w-full items-center">
           <Placeholder kind={kind} lines={lines} />
         </span>
@@ -592,7 +601,7 @@ export function DataGridCell(props: DataGridCellProps) {
   const p = props as DataGridCellValueProps;
   const grow = p.grow || kind === 'textarea' || ('invalid' in p && Boolean(p.invalid) && Boolean(p.errorMessage));
   return (
-    <CellBox kind={kind} lines={lines} grow={grow}>
+    <CellBox kind={kind} lines={lines} stacked={stacked} grow={grow}>
       {LINE_CENTRED.has(kind) && !grow ? (
         // One text line tall; taller content (a 32px badge or field) overflows it evenly, centred on the line.
         <div className="flex h-[var(--dt-line,auto)] min-w-0 flex-1 items-center">
