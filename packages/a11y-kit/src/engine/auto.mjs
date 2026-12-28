@@ -4,9 +4,10 @@
  *
  * Browser checks for the WCAG criteria axe does not cover, run on every story of
  * a built Storybook: 2.5.3 Label in Name, 1.4.1 Use of Color (links in text),
- * 3.3.2 Labels or Instructions, 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured,
+ * 3.3.2 Labels or Instructions, 1.3.5 Identify Input Purpose (as rendered), 2.4.7 Focus Visible, 2.4.11 Focus Not Obscured,
  * 2.1.1 / 2.1.2 / 2.4.3 with Tab only, 3.2.1 On Focus, 1.4.12 Text Spacing,
- * 1.4.4 Resize Text and 1.4.10 Reflow; plus advisory experimental axe rules.
+ * 1.4.4 Resize Text and 1.4.10 Reflow; plus advisory experimental axe rules and,
+ * with --focus-pixels, a screenshot check that focus draws something.
  *
  * Output: <outDir>/auto.json (auto.<theme>[.<brand>].json for --theme/--brand),
  * one row per component: stories, errors, a findings list per criterion,
@@ -28,7 +29,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { context } from './context.mjs';
 
-export const AUTO_CRITERIA = ['2.5.3', '2.4.7', '2.4.11', '1.4.12', '1.4.4', '1.4.10', '2.1.1', '2.1.2', '2.4.3', '3.2.1', '1.4.1', '3.3.2'];
+export const AUTO_CRITERIA = ['2.5.3', '2.4.7', '2.4.11', '1.4.12', '1.4.4', '1.4.10', '2.1.1', '2.1.2', '2.4.3', '3.2.1', '1.4.1', '3.3.2', '1.3.5'];
 const ADVISORY_RULES = ['p-as-heading', 'td-has-header', 'table-fake-caption', 'label-content-name-mismatch', 'css-orientation-lock'];
 const MAX_STOPS = 40;
 const VIEWPORT = { width: 1280, height: 900 };
@@ -74,8 +75,10 @@ function installHelpers() {
   // so the finding can be tied to a design-system component. Off for stories.
   const inSlot = (el) => {
     if (!window.__a11yAutoSlots || !el || !el.closest) return '';
-    const s = el.closest('[data-slot]');
-    return s ? ` ⟨${s.getAttribute('data-slot')}⟩` : ' ⟨product⟩';
+    // A wrapper component whose root is another component's root names itself
+    // with data-component; it wins over the inner data-slot on the same element.
+    const s = el.closest('[data-component], [data-slot]');
+    return s ? ` ⟨${s.getAttribute('data-component') || s.getAttribute('data-slot')}⟩` : ' ⟨product⟩';
   };
   const describe = (el) => {
     const n = name(el).slice(0, 40);
@@ -268,6 +271,61 @@ function installHelpers() {
       if (placeholder) out.push(`${selectorish(el)} placeholder "${placeholder}": the only label is the placeholder, which disappears on input`);
       else if (named) out.push(`${selectorish(el)} "${named.toLowerCase()}": named only by aria-label / title, nothing on screen says what goes in it`);
       else out.push(`${selectorish(el)}: no label or instructions on screen at all`);
+    }
+    return out;
+  }
+
+  // --- 1.3.5 Identify Input Purpose, as rendered ------------------------------
+  // The code gate reads literal props; here the rendered field is judged by its
+  // type, name, id and the text that labels it, so composed components count too.
+  const PURPOSE_WORDS = [
+    [/^e-?mail(?: address)?$/, 'email'],
+    [/^(?:phone|tel|telephone|mobile|phone number|mobile number)$/, 'tel'],
+    [/^(?:first name|given name|fname|first-?name|given-?name)$/, 'given-name'],
+    [/^(?:last name|family name|surname|lname|last-?name|family-?name)$/, 'family-name'],
+    [/^(?:full name|your name|name|full-?name)$/, 'name'],
+    [/^(?:user ?name|username|login)$/, 'username'],
+    [/^(?:street address|address|address line 1|street|street-?address)$/, 'street-address'],
+    [/^(?:city|town)$/, 'address-level2'],
+    [/^(?:zip|zip code|postal code|postcode|zip-?code|postal-?code)$/, 'postal-code'],
+    [/^country$/, 'country-name'],
+    [/^(?:company|organization|organisation|company name)$/, 'organization'],
+    [/^(?:birthday|date of birth|birth date|dob|bday)$/, 'bday'],
+  ];
+  const NO_PURPOSE = new Set(['hidden', 'checkbox', 'radio', 'range', 'file', 'button', 'submit', 'reset', 'search', 'color', 'image', 'number', 'date', 'time', 'datetime-local', 'month', 'week']);
+  const purposeOf = (s) => {
+    const t = norm(s || '').replace(/[*:()]/g, '').replace(/\s+/g, ' ').trim();
+    for (const [re, token] of PURPOSE_WORDS) if (re.test(t)) return token;
+    return null;
+  };
+  function purposes() {
+    const out = [];
+    for (const el of document.querySelectorAll('input, textarea')) {
+      const type = (el.getAttribute('type') || 'text').toLowerCase();
+      if (NO_PURPOSE.has(type) || el.disabled || el.readOnly || hidden(el)) continue;
+      // A combobox brings its own list of suggestions; browser autofill would cover it.
+      if (el.getAttribute('role') === 'combobox' || el.hasAttribute('aria-autocomplete')) continue;
+      const box = drawnFor(el);
+      if (!box || !visible(box)) continue;
+      let token = type === 'email' ? 'email' : type === 'tel' ? 'tel' : null;
+      let why = token ? `type="${type}"` : '';
+      if (!token) {
+        const cands = [
+          ...[...(el.labels || [])].map((l) => ['label', visibleText(l)]),
+          ...byIds(el, 'aria-labelledby').map((l) => ['label', visibleText(l)]),
+          ['aria-label', el.getAttribute('aria-label')],
+          ['name', el.getAttribute('name')],
+          ['id', el.id],
+        ];
+        for (const [k, v] of cands) {
+          const hit = v && purposeOf(v);
+          if (hit) { token = hit; why = `${k} "${clean(v)}"`; break; }
+        }
+      }
+      if (!token) continue;
+      const ac = (el.getAttribute('autocomplete') || '').trim().toLowerCase();
+      if (!ac) out.push(`${selectorish(el)}${inSlot(el)} (${why}) has no autocomplete; expected "${token}"`);
+      else if (ac === 'off' && (token === 'email' || token === 'tel')) out.push(`${selectorish(el)}${inSlot(el)} (${why}) turns autofill off; expected "${token}"`);
     }
     return out;
   }
@@ -475,7 +533,7 @@ function installHelpers() {
     return `page scrolls horizontally at ${viewWidth}px (content ${Math.round(doc.scrollWidth - pad)}px in ${viewWidth}px): ${offenders.slice(0, 3).map(({ el, width }) => `${el.tagName.toLowerCase()}${inSlot(el)} ${width}px wide`).join(', ')}`;
   }
 
-  window.__a11yAuto = { labelInName, inlineLinks, linkSnapshot, centerOf, labels, order, step, lookOf, offLook, toStart, atStart, markInitialDialogs, keyboardTargets, pointerOnly, clipped, reflow };
+  window.__a11yAuto = { labelInName, inlineLinks, linkSnapshot, centerOf, labels, purposes, order, step, lookOf, offLook, toStart, atStart, markInitialDialogs, keyboardTargets, pointerOnly, clipped, reflow };
 }
 
 // ---------------------------------------------------------------------------
@@ -546,6 +604,89 @@ async function tabPass(page) {
     if (s.urlChanged || s.newContext) break;
   }
   return steps;
+}
+
+/**
+ * 2.4.7 by pixels (opt-in: --focus-pixels or ctx.focusPixels). The Tab pass
+ * calls a stop visible when any computed style changes; this compares what
+ * is drawn. For each stop: a screenshot of the element and 8px around it,
+ * focused and blurred, and the count of pixels whose colour changes by 3:1
+ * or more between the two. Fewer than the element's perimeter (what a 1px
+ * ring at 3:1 would give) is reported as advisory, with the numbers: a
+ * soft ring on a busy fill reads as "changed" to the style diff but can be
+ * nearly invisible. Advisory only, until calibrated.
+ */
+const PIXEL_STOPS = 12;
+async function focusPixels(page, steps) {
+  const out = [];
+  const vp = page.viewportSize();
+  for (const s of steps.filter((x) => !x.urlChanged && !x.newContext && !x.forwarder && !x.noFocusChange).slice(0, PIXEL_STOPS)) {
+    await page.evaluate((id) => { const el = document.querySelector(`[data-a11y-auto-id="${id}"]`); if (el) el.focus(); }, s.id);
+    // Measure after the page has reacted to the focus move (a popup that closes moves things).
+    await page.waitForTimeout(120);
+    const box = await page.evaluate((id) => {
+      const el = document.querySelector(`[data-a11y-auto-id="${id}"]`);
+      if (!el || document.activeElement !== el) return null;
+      const r = el.getBoundingClientRect();
+      // Off screen or covered: 2.4.11 and the Tab pass judge those, not pixels.
+      if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return null;
+      const hit = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
+      if (hit && !el.contains(hit) && !hit.contains(el)) return null;
+      // A stretched link (an absolute ::before/::after over its card) shows focus on the card.
+      let u = { l: r.left, t: r.top, r: r.right, b: r.bottom };
+      const stretched = ['::before', '::after'].some((pe) => { const c = getComputedStyle(el, pe); return c.content !== 'none' && c.position === 'absolute'; });
+      if (stretched && el.offsetParent) { const o = el.offsetParent.getBoundingClientRect(); u = { l: Math.min(u.l, o.left), t: Math.min(u.t, o.top), r: Math.max(u.r, o.right), b: Math.max(u.b, o.bottom) }; }
+      return { x: u.l, y: u.t, w: u.r - u.l, h: u.b - u.t };
+    }, s.id);
+    if (!box || box.w < 2 || box.h < 2) continue;
+    const x = Math.max(0, Math.floor(box.x - 8)), y = Math.max(0, Math.floor(box.y - 8));
+    const clip = { x, y, width: Math.min(vp.width - x, Math.ceil(box.w + 16)), height: Math.min(vp.height - y, Math.ceil(box.h + 16)) };
+    if (clip.width < 4 || clip.height < 4) continue;
+    const on = (await page.screenshot({ clip, animations: 'disabled' })).toString('base64');
+    // A widget that takes focus back on blur (a trap) can't be compared; 2.1.2 reports it.
+    const kept = await page.evaluate((id) => { const el = document.querySelector(`[data-a11y-auto-id="${id}"]`); if (el) el.blur(); return document.activeElement === el; }, s.id);
+    if (kept) continue;
+    await page.waitForTimeout(120);
+    const back = await page.evaluate((id) => document.activeElement === document.querySelector(`[data-a11y-auto-id="${id}"]`), s.id);
+    if (back) continue;
+    const off = (await page.screenshot({ clip, animations: 'disabled' })).toString('base64');
+    const m = await page.evaluate(async ([a, b]) => {
+      const img = async (d) => { const bm = await createImageBitmap(await (await fetch(`data:image/png;base64,${d}`)).blob()); const c = new OffscreenCanvas(bm.width, bm.height); const g = c.getContext('2d'); g.drawImage(bm, 0, 0); return g.getImageData(0, 0, bm.width, bm.height).data; };
+      const bm0 = await createImageBitmap(await (await fetch(`data:image/png;base64,${a}`)).blob());
+      const W = bm0.width;
+      const [p, q] = [await img(a), await img(b)];
+      const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
+      const lum = (d, i) => 0.2126 * lin(d[i]) + 0.7152 * lin(d[i + 1]) + 0.0722 * lin(d[i + 2]);
+      let strong = 0, seen = 0, any = 0, max = 1, x0 = Infinity, y0 = Infinity, x1 = -1, y1 = -1;
+      for (let i = 0; i < p.length; i += 4) {
+        const l1 = lum(p, i), l2 = lum(q, i);
+        const r = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        if (r > 1.02) any++;
+        if (r >= 1.1) {
+          seen++;
+          const px = (i / 4) % W, py = Math.floor(i / 4 / W);
+          if (px < x0) x0 = px; if (px > x1) x1 = px; if (py < y0) y0 = py; if (py > y1) y1 = py;
+        }
+        if (r >= 3) strong++;
+        if (r > max) max = r;
+      }
+      const changed = x1 < 0 ? null : { w: x1 - x0 + 1, h: y1 - y0 + 1 };
+      return { strong, seen, any, max, changed };
+    }, [on, off]);
+    const perimeter = Math.round(2 * (box.w + box.h));
+    if (process.env.A11Y_FOCUS_PIXELS_LOG) await appendFile(process.env.A11Y_FOCUS_PIXELS_LOG, JSON.stringify({ story: page.url(), desc: s.desc, perimeter, ...m }) + '\n');
+    // 2.4.7 asks only that focus be visible. A change of at least 1.1:1 over half
+    // the element's outline is the floor; the 3:1 count is what 2.4.13 (AAA) would
+    // ask and is reported for information, not judged.
+    const caret = /^(input|textarea)\b/.test(s.desc) ? '; a text field: its caret may be the cue, review' : '';
+    // A big control can show focus on a part of itself (the switch in a long
+    // labelled row, the checkbox on a photo tile): judge it by the outline of what
+    // changed, if that is at least control-sized (16px each way).
+    const part = m.changed && m.changed.w >= 16 && m.changed.h >= 16 && m.seen >= (m.changed.w + m.changed.h);
+    if (m.seen < perimeter / 2 && !part) out.push(`2.4.7 pixels: ${s.desc}: only ${m.seen}px change visibly on focus (≥1.1:1; half the outline is ~${Math.round(perimeter / 2)}px); ${m.strong}px at ≥3:1, strongest ${m.max.toFixed(2)}:1${caret}`);
+    await page.evaluate((id) => { const el = document.querySelector(`[data-a11y-auto-id="${id}"]`); if (el) el.focus(); }, s.id);
+  }
+  return out;
 }
 
 /** Full Tab walk for 2.1.1 / 2.1.2: every stop reached, and Tab leaves the page. */
@@ -672,6 +813,7 @@ export async function runStory(page, ctx, url, story, globals) {
     } else add('1.4.1', `link "${link.text}" is told apart from the text by colour only (${link.ratio.toFixed(1)}:1)`);
   }
   for (const l of await call(page, 'labels')) add('3.3.2', l);
+  for (const l of await call(page, 'purposes')) add('1.3.5', l);
   for (const l of await call(page, 'order')) add('2.4.3', l);
   for (const l of await advisory(page, ctx.axePath)) advisoryFound.push(l);
 
@@ -689,6 +831,7 @@ export async function runStory(page, ctx, url, story, globals) {
     steps = again.length ? again : steps;
   }
   for (const s of steps) if (s.noFocusChange) add('2.4.7', `${s.desc}: no visible change when focused`);
+  if (ctx.focusPixels) for (const l of await focusPixels(page, steps)) advisoryFound.push(l);
 
   // Keyboard: a fresh load, start point moved first.
   await load(page, url, target, globals);
@@ -784,6 +927,8 @@ async function main() {
   const { chromium } = ctx.require('@playwright/test');
   // The same axe that axe-playwright (the Storybook test-runner's) uses.
   ctx.axePath = resolveAxe(ctx);
+  // Calibration always runs it, so its fixtures are checked.
+  ctx.focusPixels = fixtures || process.argv.includes('--focus-pixels') || Boolean(ctx.config.auto && ctx.config.auto.focusPixels);
   const globals = { theme, brand };
   const variant = [theme, brand].filter(Boolean).join('.');
   const outFile = path.join(outDir, variant ? `auto.${variant}.json` : 'auto.json');

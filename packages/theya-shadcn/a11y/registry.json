@@ -684,6 +684,69 @@
       "calibration": []
     },
     {
+      "id": "auto.input-purpose",
+      "tool": "a11y-auto",
+      "stage": "component",
+      "sc": [
+        "1.3.5"
+      ],
+      "depth": "part",
+      "where": "ds",
+      "how": "Rendered text fields whose type, label, aria-label, name or id names a WCAG input purpose (email, tel, given-name, family-name, name, username, street-address, address-level2, postal-code, country-name, organization, bday) carry autocomplete, and email/tel fields don't turn it off. Comboboxes are skipped: they bring their own suggestions. Catches what the code gate misses when a composed component passes the props down.",
+      "calibration": [
+        "Defect: an email field and a labelled name field without autocomplete",
+        "Defect: a phone field that turns autofill off",
+        "Clean: purpose fields with autocomplete, and fields with no WCAG purpose"
+      ]
+    },
+    {
+      "id": "auto.focus-pixels",
+      "tool": "a11y-auto --focus-pixels",
+      "stage": "component",
+      "sc": [
+        "2.4.7"
+      ],
+      "depth": "advisory",
+      "where": "ds",
+      "how": "For each Tab stop (first 12), a screenshot of the element and 8px around it, focused and blurred. Reported when fewer pixels than half the element's outline change by 1.1:1 or more, i.e. focus draws almost nothing on screen (a big control that shows focus on a part of itself, such as the switch in a long labelled row, is judged by the outline of what changed); the count at 3:1 (what 2.4.13 AAA would ask) is printed for information. Complements auto.focus-visible, which compares computed styles.",
+      "calibration": [
+        "Defect: a focus ring the colour of the page"
+      ]
+    },
+    {
+      "id": "pages.axe-page",
+      "tool": "a11y-kit pages",
+      "stage": "page",
+      "sc": [
+        "1.3.1",
+        "2.4.1",
+        "2.4.2",
+        "3.1.1"
+      ],
+      "depth": "part",
+      "where": "product",
+      "how": "axe on a product's own pages, WCAG A/AA rules plus the page-level ones a story can't show (one main landmark, region, h1, bypass, document title, html lang, heading order); findings tied to the design-system component by the nearest data-slot.",
+      "calibration": []
+    },
+    {
+      "id": "pages.browser",
+      "tool": "a11y-kit pages",
+      "stage": "page",
+      "sc": [
+        "2.4.7",
+        "2.4.11",
+        "2.1.1",
+        "2.1.2",
+        "1.4.12",
+        "1.4.4",
+        "1.4.10"
+      ],
+      "depth": "part",
+      "where": "product",
+      "how": "The component engine's browser checks run on a product page (Tab pass, keyboard walk, text spacing, 200% text, reflow at 320); every element named carries ⟨slot⟩ or ⟨product⟩.",
+      "calibration": []
+    },
+    {
       "id": "axe.area-alt",
       "tool": "axe-core 4.12.1",
       "stage": "component",
@@ -2162,6 +2225,7 @@
         "tree.field-label",
         "auto.experimental-axe",
         "manual.screen-reader",
+        "pages.axe-page",
         "axe.aria-hidden-body",
         "axe.aria-required-children",
         "axe.aria-required-parent",
@@ -2189,6 +2253,7 @@
         "tree.table-headers",
         "tree.radio-group",
         "tree.field-label",
+        "pages.axe-page",
         "axe.aria-hidden-body",
         "axe.p-as-heading",
         "axe.table-fake-caption",
@@ -2248,11 +2313,13 @@
       "where": "ds",
       "checks": [
         "code.input-purpose",
+        "auto.input-purpose",
         "axe.autocomplete-valid"
       ],
       "automation": "partly",
       "calibrated": [
         "code.input-purpose",
+        "auto.input-purpose",
         "axe.autocomplete-valid"
       ],
       "uncalibrated": []
@@ -2314,12 +2381,14 @@
       "where": "ds",
       "checks": [
         "auto.resize-text",
+        "pages.browser",
         "axe.meta-viewport"
       ],
       "automation": "automated",
       "calibrated": [],
       "uncalibrated": [
         "auto.resize-text",
+        "pages.browser",
         "axe.meta-viewport"
       ]
     },
@@ -2342,14 +2411,16 @@
       "where": "ds",
       "checks": [
         "suite.reflow-360",
-        "auto.reflow-320"
+        "auto.reflow-320",
+        "pages.browser"
       ],
       "automation": "automated",
       "calibrated": [
         "auto.reflow-320"
       ],
       "uncalibrated": [
-        "suite.reflow-360"
+        "suite.reflow-360",
+        "pages.browser"
       ]
     },
     {
@@ -2376,6 +2447,7 @@
       "where": "ds",
       "checks": [
         "auto.text-spacing",
+        "pages.browser",
         "axe.avoid-inline-spacing"
       ],
       "automation": "automated",
@@ -2383,7 +2455,8 @@
         "axe.avoid-inline-spacing"
       ],
       "uncalibrated": [
-        "auto.text-spacing"
+        "auto.text-spacing",
+        "pages.browser"
       ]
     },
     {
@@ -2409,6 +2482,7 @@
       "checks": [
         "auto.keyboard-reach",
         "states.keyboard",
+        "pages.browser",
         "axe.frame-focusable-content",
         "axe.scrollable-region-focusable",
         "axe.server-side-image-map"
@@ -2419,6 +2493,7 @@
         "states.keyboard"
       ],
       "uncalibrated": [
+        "pages.browser",
         "axe.frame-focusable-content",
         "axe.scrollable-region-focusable",
         "axe.server-side-image-map"
@@ -2430,13 +2505,16 @@
       "name": "No Keyboard Trap",
       "where": "ds",
       "checks": [
-        "auto.no-trap"
+        "auto.no-trap",
+        "pages.browser"
       ],
       "automation": "automated",
       "calibrated": [
         "auto.no-trap"
       ],
-      "uncalibrated": []
+      "uncalibrated": [
+        "pages.browser"
+      ]
     },
     {
       "id": "2.1.4",
@@ -2512,11 +2590,13 @@
       "where": "product",
       "checks": [
         "manual.product",
+        "pages.axe-page",
         "axe.bypass"
       ],
       "automation": "partly",
       "calibrated": [],
       "uncalibrated": [
+        "pages.axe-page",
         "axe.bypass"
       ]
     },
@@ -2527,11 +2607,13 @@
       "where": "product",
       "checks": [
         "manual.product",
+        "pages.axe-page",
         "axe.document-title"
       ],
       "automation": "partly",
       "calibrated": [],
       "uncalibrated": [
+        "pages.axe-page",
         "axe.document-title"
       ]
     },
@@ -2598,14 +2680,18 @@
       "where": "ds",
       "checks": [
         "auto.focus-visible",
-        "forced.focus"
+        "forced.focus",
+        "auto.focus-pixels",
+        "pages.browser"
       ],
       "automation": "automated",
       "calibrated": [
         "auto.focus-visible",
         "forced.focus"
       ],
-      "uncalibrated": []
+      "uncalibrated": [
+        "pages.browser"
+      ]
     },
     {
       "id": "2.4.11",
@@ -2614,13 +2700,16 @@
       "where": "ds",
       "checks": [
         "auto.focus-not-obscured",
-        "manual.review"
+        "manual.review",
+        "pages.browser"
       ],
       "automation": "partly",
       "calibrated": [
         "auto.focus-not-obscured"
       ],
-      "uncalibrated": []
+      "uncalibrated": [
+        "pages.browser"
+      ]
     },
     {
       "id": "2.5.1",
@@ -2718,6 +2807,7 @@
       "where": "product",
       "checks": [
         "manual.product",
+        "pages.axe-page",
         "axe.html-has-lang",
         "axe.html-lang-valid",
         "axe.html-xml-lang-mismatch"
@@ -2725,6 +2815,7 @@
       "automation": "partly",
       "calibrated": [],
       "uncalibrated": [
+        "pages.axe-page",
         "axe.html-has-lang",
         "axe.html-lang-valid",
         "axe.html-xml-lang-mismatch"

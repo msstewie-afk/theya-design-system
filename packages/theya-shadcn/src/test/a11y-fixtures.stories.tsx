@@ -997,10 +997,64 @@ export const LinkTooLong: Story = {
   parameters: { a11y: { expect: { tree: [], auto: ['1.4.1: link "read the full terms of the service" in a sentence is 7 words'], states: [] } } },
 };
 
+/* 2.4.7 Focus Visible, in pixels: the focus style changes, but what it draws
+   is the colour of the page, so nothing shows (auto.focus-pixels). */
+export const FocusRingPageColour: Story = {
+  name: 'Defect: a focus ring the colour of the page',
+  render: () => (
+    <div style={{ background: '#ffffff', padding: 16 }}>
+      <style>{'.fx-white-ring { outline: none; border: 1px solid #767676; background: #ffffff; color: #000000; } .fx-white-ring:focus-visible { outline: none; box-shadow: 0 0 0 3px #ffffff; }'}</style>
+      <button type="button" className="fx-white-ring">Save</button>
+    </div>
+  ),
+  parameters: { a11y: { expect: { tree: [], auto: ['advisory: 2.4.7 pixels: button "Save": only 0px change visibly'], states: [] } } },
+};
+
+/* 1.3.5 Identify Input Purpose, as rendered: a field that collects one of the
+   WCAG purposes says so with autocomplete, whatever component passed it down. */
+export const PurposeWithoutAutocomplete: Story = {
+  name: 'Defect: an email field and a labelled name field without autocomplete',
+  render: () => (
+    <>
+      <label htmlFor="fx-135-email">Work address</label>
+      <input id="fx-135-email" type="email" />
+      <label htmlFor="fx-135-first">First name</label>
+      <input id="fx-135-first" />
+    </>
+  ),
+  parameters: { a11y: { expect: { tree: [], auto: ['1.3.5: input[type=email] (type="email") has no autocomplete; expected "email"', '1.3.5: input (label "First name") has no autocomplete; expected "given-name"'], states: [] } } },
+};
+export const PurposeAutofillOff: Story = {
+  name: 'Defect: a phone field that turns autofill off',
+  render: () => (
+    <>
+      <label htmlFor="fx-135-tel">Phone</label>
+      <input id="fx-135-tel" type="tel" autoComplete="off" />
+    </>
+  ),
+  parameters: { a11y: { expect: { tree: [], auto: ['1.3.5: input[type=tel] (type="tel") turns autofill off'], states: [] } } },
+};
+export const PurposeClean: Story = {
+  name: 'Clean: purpose fields with autocomplete, and fields with no WCAG purpose',
+  render: () => (
+    <>
+      <label htmlFor="fx-135-ok-email">Email</label>
+      <input id="fx-135-ok-email" type="email" autoComplete="email" />
+      <label htmlFor="fx-135-ok-name">Full name</label>
+      <input id="fx-135-ok-name" autoComplete="name" />
+      <label htmlFor="fx-135-portal">Portal address</label>
+      <input id="fx-135-portal" autoComplete="off" />
+      <label htmlFor="fx-135-gallery">Gallery name</label>
+      <input id="fx-135-gallery" />
+    </>
+  ),
+  parameters: { a11y: { expect: { tree: [], auto: [], states: [] } } },
+};
+
 /* 3.3.2 Labels or Instructions: something on screen says what goes in each field. */
 export const PlaceholderOnly: Story = {
   name: 'Defect: a field labelled only by its placeholder',
-  render: () => <input aria-label="Email" placeholder="you@example.com" />,
+  render: () => <input aria-label="Email" autoComplete="email" placeholder="you@example.com" />,
   parameters: { a11y: { expect: { tree: [], auto: ['3.3.2: input placeholder "you@example.com"'], states: [] } } },
 };
 export const AriaLabelOnly: Story = {
@@ -1013,7 +1067,7 @@ export const VisibleLabels: Story = {
   render: () => (
     <>
       <label htmlFor="fx-name">Full name</label>
-      <input id="fx-name" />
+      <input id="fx-name" autoComplete="name" />
       {/* A colour channel: the visible letter is a real <label> (Мария, 2026-10-23). */}
       <label htmlFor="fx-red">R</label>
       <input id="fx-red" aria-label="Red" />
