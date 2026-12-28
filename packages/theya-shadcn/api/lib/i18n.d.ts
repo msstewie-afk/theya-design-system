@@ -32,6 +32,7 @@ export interface TheyaLocaleProviderProps {
 }
 export declare function TheyaLocaleProvider({ locale, messages, dateLocale, dir, syncDocument, children }: TheyaLocaleProviderProps): import("react").FunctionComponentElement<import("react").ProviderProps<TheyaI18n>>;
 export declare function useTheyaI18n(): TheyaI18n;
+export declare function fillNode(text: string, ...nodes: ReactNode[]): ReactNode;
 export declare function nounForm(noun: CountNoun, n: number, locale: string): string;
 export declare function countNoun(noun: CountNoun, n: number, locale: string): string;
 export declare function pseudoLocalize<T>(messages: T): T;
