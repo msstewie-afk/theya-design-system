@@ -31,6 +31,14 @@
    about current behavior, it just makes the guarantee explicit. */
 @layer theme, base, components, utilities;
 
+/* `theme-dark:` — the element's NEAREST data-theme ancestor is dark. A plain
+   `[[data-theme=dark]_&]:` also matched inside a light island on a dark page
+   (SectionPanel contentTheme="light"), where tokens are light again: white
+   ink landed on light fills (issue #3). Handles dark, light > dark,
+   dark > light and dark > light > dark. The exclusion sits in :where(), so the
+   specificity stays that of `[data-theme=dark] .x`. */
+@custom-variant theme-dark (&:is([data-theme='dark'] *):not(:where([data-theme='dark'] [data-theme='light'] *:not([data-theme='dark'] [data-theme='light'] [data-theme='dark'] *))));
+
 /* Theya's Style Dictionary output — adjust path once @theya/tokens is
    linked into this project (workspace package or copied build/). */
 @import '@theya/tokens/build/css/variables.css';
@@ -324,7 +332,9 @@
    Points shadcn's expected variable names at Theya's tokens.
    ========================================================== */
 @layer base {
-  :root {
+  /* A light island on a dark page resolves the aliases again, to light. */
+  :root,
+  [data-theme='light'] {
     --background: var(--color-bg-surface-bg-surface-base);
     --foreground: var(--color-text-text);
 
@@ -573,8 +583,8 @@
   }
   /* 22% of the primary blue all but vanished on the dark surfaces
      (Мария, 2026-10-03) — dark needs a denser tint to read as selected. */
-  [data-theme='dark'] ::selection,
-  [data-theme='dark']::selection {
+  [data-theme='dark']::selection,
+  [data-theme='dark'] :not(:where([data-theme='dark'] [data-theme='light'], [data-theme='dark'] [data-theme='light'] *:not([data-theme='dark'] [data-theme='light'] [data-theme='dark'] *)))::selection {
     background-color: color-mix(in oklch, var(--color-bg-primary-bg-primary) 50%, transparent);
   }
 }
@@ -827,7 +837,7 @@
 @utility scrollbar-thin {
   scrollbar-width: thin;
   scrollbar-color: var(--black-a400) transparent;
-  [data-theme='dark'] & {
+  @variant theme-dark {
     scrollbar-color: var(--white-a400) transparent;
   }
 }

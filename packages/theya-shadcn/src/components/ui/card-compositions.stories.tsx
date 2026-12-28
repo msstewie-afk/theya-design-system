@@ -79,7 +79,7 @@ export const Marketplace: Story = {
         <div className="flex w-full items-start justify-between">
           <LogoTile letter="L" />
           <div className="flex items-center gap-1">
-            <span role="img" aria-label="Featured" className="grid size-6 place-items-center rounded-full bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-warning)] [&_svg]:size-3 [[data-theme=dark]_&]:text-[var(--color-text-text-on-dark)]">
+            <span role="img" aria-label="Featured" className="grid size-6 place-items-center rounded-full bg-[var(--color-bg-warning-bg-warning)] text-[var(--color-text-text-warning)] [&_svg]:size-3 theme-dark:text-[var(--color-text-text-on-dark)]">
               <StarSolid />
             </span>
             <span role="img" aria-label="Includes support" className="grid size-6 place-items-center rounded-full bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-dark)] [&_svg]:size-3">

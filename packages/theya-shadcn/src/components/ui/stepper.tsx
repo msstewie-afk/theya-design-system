@@ -187,7 +187,7 @@ function StepIndicator({
         isComplete && 'bg-[var(--color-bg-success-bg-success)] text-[var(--color-text-text-on-success)]',
         isCurrent && 'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)] focus-ring',
         // Dark: the blue disc is 2.71:1 on the surface; the light primary edge (5.95:1) outlines it, as in Checkbox (WCAG 1.4.11).
-        isCurrent && '[[data-theme=dark]_&]:border [[data-theme=dark]_&]:border-solid [[data-theme=dark]_&]:border-[var(--color-border-border-primary)]',
+        isCurrent && 'theme-dark:border theme-dark:border-solid theme-dark:border-[var(--color-border-border-primary)]',
         // After the segment before it has filled.
         isCurrent && animate && 'animate-[theya-pop-soft_var(--transition-duration-slower)_var(--ease-spring)_var(--transition-duration-slow)] motion-reduce:animate-none',
         'transition-[background-color,color] duration-slow ease-enter motion-reduce:transition-none',

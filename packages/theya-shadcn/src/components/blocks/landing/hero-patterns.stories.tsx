@@ -559,7 +559,7 @@ export const SearchFirst: Story = {
                 the white fields part from it. Dark: the overlay surface, a step
                 lighter than the page, with the dark fields on it (in lime the
                 page, the card and the fields share one dark value otherwise). */}
-            <LandingCard surface="sunken" className="p-4 shadow-elevation-md sm:p-6 [[data-theme=dark]_&]:bg-[var(--color-bg-surface-bg-surface-overlay)]">
+            <LandingCard surface="sunken" className="p-4 shadow-elevation-md sm:p-6 theme-dark:bg-[var(--color-bg-surface-bg-surface-overlay)]">
               <form role="search" aria-label="Find a cabin" className="grid grid-cols-1 items-end gap-4 md:grid-cols-[1.4fr_1fr_1fr_auto]" onSubmit={(e) => e.preventDefault()}>
                 <WhereField />
                 <div className="flex flex-col gap-2">

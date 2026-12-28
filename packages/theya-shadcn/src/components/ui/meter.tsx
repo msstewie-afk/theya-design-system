@@ -27,7 +27,7 @@ const TONE_INDICATOR: Record<MeterTone, string> = {
   success: 'bg-[var(--color-icon-icon-success)]',
   // Light keeps the yellow fill (Мария, 2026-10-26): 1.64:1 against the track, so with showValue={false}
   // light warning is an accepted 1.4.11 deviation. Dark uses icon-warning (5.08:1).
-  warning: 'bg-[var(--color-bg-warning-bg-warning)] [[data-theme=dark]_&]:bg-[var(--color-icon-icon-warning)]',
+  warning: 'bg-[var(--color-bg-warning-bg-warning)] theme-dark:bg-[var(--color-icon-icon-warning)]',
   danger: 'bg-[var(--color-icon-icon-danger)]',
   info: 'bg-[var(--color-icon-icon-info)]',
 };

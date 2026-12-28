@@ -29,7 +29,7 @@ export type StatusTone = 'success' | 'warning' | 'danger' | 'neutral' | 'primary
 // `bg-{tone}-bg-{tone}` fill already reads fine on a light dot for
 // success/danger/primary/info, so those now use the plain fill in
 // light theme, keeping `-status` only for dark theme (via the
-// `[data-theme=dark]` arbitrary-ancestor-variant, same mechanism as
+// `theme-dark:` variant (globals.css), same mechanism as
 // button.tsx's filled×warning fix). Warning is the one exception in
 // BOTH themes: `bg-warning-bg-warning` is yellow-400 (too pale at 7px)
 // and light-theme `-status` is even paler (yellow-100) — landed on the
@@ -41,11 +41,11 @@ export type StatusTone = 'success' | 'warning' | 'danger' | 'neutral' | 'primary
 // independent solid fill either way, so it keeps borrowing the solid
 // `icon-icon-subtle` token, same as ToneIcon's own neutral glyph color.
 const TONE_CLASS: Record<StatusTone, string> = {
-  success: 'bg-[var(--color-bg-success-bg-success)] [[data-theme=dark]_&]:bg-[var(--color-bg-success-bg-success-status)]',
+  success: 'bg-[var(--color-bg-success-bg-success)] theme-dark:bg-[var(--color-bg-success-bg-success-status)]',
   warning: 'bg-[var(--color-bg-warning-bg-warning-status)]',
-  danger: 'bg-[var(--color-bg-danger-bg-danger)] [[data-theme=dark]_&]:bg-[var(--color-bg-danger-bg-danger-status)]',
+  danger: 'bg-[var(--color-bg-danger-bg-danger)] theme-dark:bg-[var(--color-bg-danger-bg-danger-status)]',
   neutral: 'bg-[var(--color-icon-icon-subtle)]',
-  primary: 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:bg-[var(--color-bg-primary-bg-primary-status)]',
+  primary: 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:bg-[var(--color-bg-primary-bg-primary-status)]',
   info: 'bg-[var(--color-bg-info-bg-info-status)]',
 };
 

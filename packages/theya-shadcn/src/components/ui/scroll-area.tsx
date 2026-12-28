@@ -95,7 +95,7 @@ export function ScrollBar({ className, orientation = 'vertical', ...props }: Rea
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
         className={cn(
-          'relative flex-1 rounded-full bg-[var(--black-a400)] [[data-theme=dark]_&]:bg-[var(--white-a400)]',
+          'relative flex-1 rounded-full bg-[var(--black-a400)] theme-dark:bg-[var(--white-a400)]',
           // 24px minimum grab target around the thin thumb (WCAG 2.5.8).
           "before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
         )}

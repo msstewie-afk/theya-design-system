@@ -144,8 +144,10 @@ export function MediaStage({ image, video, slides, interval = 6000, caption, lab
       </div>
 
       {(caption || moving) && (
-        // A dark band: caption and controls are light in both site themes.
-        <div data-theme="dark" className="absolute inset-x-0 bottom-0 flex flex-col gap-4 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-slate-slate-900)_78%,transparent),color-mix(in_srgb,var(--color-slate-slate-900)_45%,transparent)_55%,transparent)] px-[var(--display-gutter)] pt-16 pb-[var(--display-gutter)] md:flex-row md:items-end md:justify-between">
+        // A dark band: caption and controls are light in both site themes. It is
+        // 60% or denser wherever text can sit (below the 5rem top padding), so white
+        // text keeps 4.5:1 over any picture, a white one included.
+        <div data-theme="dark" className="absolute inset-x-0 bottom-0 flex flex-col gap-4 bg-[linear-gradient(to_top,color-mix(in_srgb,var(--color-slate-slate-900)_78%,transparent),color-mix(in_srgb,var(--color-slate-slate-900)_60%,transparent)_calc(100%-5rem),color-mix(in_srgb,var(--color-slate-slate-900)_24%,transparent)_calc(100%-2.5rem),transparent)] px-[var(--display-gutter)] pt-20 pb-[var(--display-gutter)] md:flex-row md:items-end md:justify-between">
           {caption ? <div className="max-w-[48ch] font-body text-body-l text-[var(--color-text-text-on-dark)]">{caption}</div> : <span />}
           {moving && (
             <div className="flex items-center gap-3 self-end">

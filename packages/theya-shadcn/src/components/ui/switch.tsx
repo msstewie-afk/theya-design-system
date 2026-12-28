@@ -39,7 +39,7 @@ const switchVariants = cva(
     'bg-[var(--switch-track-off,var(--color-bg-secondary-bg-secondary-strong))]',
     'hover:not-disabled:data-[state=unchecked]:bg-[var(--switch-track-off-hover,var(--color-bg-secondary-bg-secondary-hover))]',
     // Disabled: the same colours, see-through.
-    'disabled:opacity-40 [[data-theme=dark]_&]:disabled:opacity-50',
+    'disabled:opacity-40 theme-dark:disabled:opacity-50',
     'transition-[background-color,transform] duration-standard ease-enter motion-reduce:transition-none',
     'cursor-pointer disabled:cursor-not-allowed',
     'motion-safe:active:not-disabled:scale-[0.95]',
@@ -88,12 +88,12 @@ const switchVariants = cva(
 // Literal class strings: Tailwind reads the source, it doesn't run it.
 const THUMB_ON: Record<'primary' | 'warning' | 'danger', string> = {
   primary: 'data-[state=checked]:bg-[var(--switch-thumb-on,var(--color-icon-icon-on-dark))]',
-  warning: 'data-[state=checked]:bg-[var(--switch-thumb-on-warning,var(--color-yellow-yellow-700))] [[data-theme=dark]_&]:data-[state=checked]:bg-[var(--switch-thumb-on-warning,var(--color-icon-icon-on-dark))]',
+  warning: 'data-[state=checked]:bg-[var(--switch-thumb-on-warning,var(--color-yellow-yellow-700))] theme-dark:data-[state=checked]:bg-[var(--switch-thumb-on-warning,var(--color-icon-icon-on-dark))]',
   danger: 'data-[state=checked]:bg-[var(--switch-thumb-on-danger,var(--color-icon-icon-on-dark))]',
 };
 const CHECK: Record<'primary' | 'warning' | 'danger', string> = {
   primary: 'text-[var(--switch-check,var(--color-icon-icon-on-light))]',
-  warning: 'text-[var(--switch-check-warning,var(--color-icon-icon-on-dark))] [[data-theme=dark]_&]:text-[var(--switch-check-warning,var(--color-icon-icon-on-light))]',
+  warning: 'text-[var(--switch-check-warning,var(--color-icon-icon-on-dark))] theme-dark:text-[var(--switch-check-warning,var(--color-icon-icon-on-light))]',
   danger: 'text-[var(--switch-check-danger,var(--color-icon-icon-on-light))]',
 };
 

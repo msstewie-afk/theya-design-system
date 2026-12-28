@@ -49,7 +49,7 @@ export function ColumnPageDots({
                 'h-2 rounded-full transition-[width,background-color] duration-moderate ease-enter motion-reduce:transition-none',
                 active
                   ? 'w-6 bg-[var(--color-icon-icon-primary)]'
-                  : 'w-2 bg-[var(--color-icon-icon-subtler)] group-hover:bg-[var(--color-icon-icon-subtle)] [[data-theme=dark]_&]:bg-[var(--color-border-border)]',
+                  : 'w-2 bg-[var(--color-icon-icon-subtler)] group-hover:bg-[var(--color-icon-icon-subtle)] theme-dark:bg-[var(--color-border-border)]',
               )}
             />
           </button>
