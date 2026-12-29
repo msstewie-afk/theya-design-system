@@ -316,6 +316,9 @@
   --shadow-elevation-lg: var(--elevation-lg);
   --shadow-elevation-xl: var(--elevation-xl);
   --shadow-elevation-edge-up: var(--elevation-edge-up);
+  /* Floating layers (menus, popovers, tooltips, lists): elevation-md unless the theme sets
+     --overlay-shadow (Ash: none, FUME T5 #332). */
+  --shadow-overlay: var(--overlay-shadow, var(--elevation-md));
   /* 2026-11-02 (Мария): the scale is layered "contact + ambient" (a tight shadow at the edge, then soft
      wide layers, each lighter as they spread). Components use only sm (cards, raised items) and md
      (anything floating: menus, popovers, dialogs, motion cards); xs / lg / xl stay as options. The
