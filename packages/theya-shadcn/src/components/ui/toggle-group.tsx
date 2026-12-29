@@ -104,13 +104,15 @@ function ToggleGroupItem({ className, children, appearance, size, iconOnly, ...p
           'data-[state=off]:bg-[var(--color-bg-neutral-bg-neutral-subtle)] data-[state=off]:text-[var(--color-text-text-subtle)]',
           'data-[state=off]:hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]',
           'data-[state=on]:bg-[var(--color-bg-neutral-bg-neutral-strong)] data-[state=on]:text-[var(--color-text-text-on-neutral)] data-[state=on]:shadow-control-pressed',
+          // On is also semibold, not only another fill (1.4.1, #327); the width is reserved below.
+          'data-[state=on]:font-semibold',
           'data-[state=on]:hover:bg-[var(--color-bg-neutral-bg-neutral-strong-hover)]',
           'disabled:pointer-events-none disabled:opacity-50',
           className,
         )}
         {...props}
       >
-        {decorativeChildren(children, props.asChild)}
+        {reserveBoldWidth(decorativeChildren(children, props.asChild), props.asChild)}
       </ToggleGroupPrimitive.Item>
     );
   }
