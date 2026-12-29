@@ -32,7 +32,15 @@ export function measureInPage() {
     };
     const cands = [el, ...el.querySelectorAll('*')];
     const hit = cands.find((n) => paints(n) && fits(n)) ?? (!paints(el) ? cands.find((n) => paints(n) && (() => { const r = n.getBoundingClientRect(), e = el.getBoundingClientRect(); return Math.abs(r.width - e.width) <= 1 && Math.abs(r.height - e.height) <= 1; })()) : null);
+    // No same-size painted box (a bar inside a wider story frame): the first
+    // painted box inside the target.
     if (hit) el = hit;
+    else if (!paints(el)) {
+      // ...but only a box that covers most of the target, not an indicator line.
+      const er = el.getBoundingClientRect();
+      const big = (n) => { const r = n.getBoundingClientRect(); return r.width * r.height >= 0.5 * er.width * er.height; };
+      el = cands.find((n) => paints(n) && big(n)) ?? el;
+    }
   }
   const cs = getComputedStyle(el);
   const px = (v) => Math.round(parseFloat(v) * 100) / 100 || 0;
@@ -77,7 +85,9 @@ export function measureInPage() {
     seen.add(host);
     // SVG text (chart axes) is painted with fill, and has no line box.
     const svg = host instanceof SVGElement;
-    texts.push({ text: host.textContent.trim().slice(0, 60), size: px(hs.fontSize), lh: svg || hs.lineHeight === 'normal' ? 'normal' : px(hs.lineHeight), weight: Number(hs.fontWeight), color: svg ? hs.fill : hs.color });
+    // Fira Code has no weight under 300: mono at the body weight (275) renders as 300.
+    const weight = /fira|mono/i.test(hs.fontFamily) ? Math.max(300, Number(hs.fontWeight)) : Number(hs.fontWeight);
+    texts.push({ text: host.textContent.trim().slice(0, 60), size: px(hs.fontSize), lh: svg || hs.lineHeight === 'normal' ? 'normal' : px(hs.lineHeight), weight, color: svg ? hs.fill : hs.color });
   }
   // Field text lives in the control's value or placeholder, not in a text
   // node. A placeholder is painted in ::placeholder's colour.
@@ -135,7 +145,14 @@ export function compareMetrics(fv, code) {
   // compared on their own below.
   if (!near(F.w, C.w, 2)) add('geometry', 'width', F.w, C.w);
   if (!near(F.h, C.h)) add('geometry', 'height', F.h, C.h);
-  if (F.pad && C.pad && /flex|grid/.test(C.display) && !C.void) {
+  // A radius on a box that paints nothing, in both, can't be seen.
+  const codePaints = !transparent(C.bg) || Math.max(...C.border) > 0 || (C.shadow && C.shadow !== 'none' && !/^(rgba\(0, 0, 0, 0\) 0px 0px 0px 0px(, )?)+$/.test(C.shadow));
+  const figmaPaints = Boolean(F.fill || F.stroke);
+  // Figma's root paints nothing but the code box does: in Figma the box is a
+  // child frame (a field inside its label stack), which isn't measured — its
+  // fill and radius can't be compared here.
+  const paintOnChild = !figmaPaints && codePaints;
+  if (F.pad && C.pad && /flex|grid/.test(C.display) && !C.void && !paintOnChild) {
     const sides = ['top', 'right', 'bottom', 'left'];
     // Padding is only comparable when the code root draws the same box
     // (flex/grid container): a Figma auto-layout frame often maps to a
@@ -144,8 +161,8 @@ export function compareMetrics(fv, code) {
       if (!near(p, C.pad[i])) add('geometry', `padding-${sides[i]}`, p, C.pad[i]);
     });
   }
-  if (F.layout && C.gap != null && C.kids > 1 && !near(F.gap, C.gap)) add('geometry', 'gap', F.gap, C.gap);
-  if (F.radius != null) {
+  if (F.layout && C.gap != null && C.kids > 1 && !paintOnChild && !near(F.gap, C.gap)) add('geometry', 'gap', F.gap, C.gap);
+  if (F.radius != null && figmaPaints) {
     const fr = Array.isArray(F.radius) ? F.radius : [F.radius, F.radius, F.radius, F.radius];
     // A pill is any radius ≥ half the height in both.
     const pill = (r, h) => r >= h / 2 - 0.5;
@@ -177,7 +194,7 @@ export function compareMetrics(fv, code) {
         if (!transparent(v) && F.fill.opacity > 0.02) add('binding', 'fill in Figma, none in code', F.fill.var, 'transparent');
       } else if (!sameColor(v, C.bg) && F.fill.opacity === 1) add('binding', 'fill', F.fill.var, C.bg);
     }
-  } else if (!transparent(C.bg)) add('binding', 'fill in code, none in Figma', null, C.bg);
+  } else if (!transparent(C.bg) && !paintOnChild) add('binding', 'fill in code, none in Figma', null, C.bg);
   // Texts, matched by their characters.
   const pool = [...code.texts];
   for (const ft of fv.texts) {

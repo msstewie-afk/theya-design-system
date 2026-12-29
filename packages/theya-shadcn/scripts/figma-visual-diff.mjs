@@ -22,6 +22,7 @@
  *       "text": false,          // keep the story's own sample text
  *       "width": false,         // don't give the story the Figma frame's width
  *       "viewport": { "height": 1400 },  // page size for this set (default 1200×900)
+ *       "metrics": { "ignore": { "height": "<why>" } },  // --metrics only: a difference to drop, with its reason
  *       "skip": "<reason>" } }
  *
  * How a pair is made
@@ -315,7 +316,7 @@ function resolve(set) {
     }
     return { ...v, args, selector, story: vstory, steps };
   });
-  return { story, selector: o.selector, width: o.width, viewport: o.viewport, bleed: o.bleed === true, useText: o.text !== false, variants, dropped: [...dropped] };
+  return { story, selector: o.selector, width: o.width, viewport: o.viewport, bleed: o.bleed === true, useText: o.text !== false, metricsIgnore: o.metrics?.ignore ?? {}, variants, dropped: [...dropped] };
 }
 
 // --- Figma images ----------------------------------------------------------------
@@ -635,7 +636,15 @@ for (const { set, r } of plan) {
       if (METRICS) {
         await page.evaluate(([w, f]) => ((window.__fvWanted = w), (window.__fvFigma = f)), [wantedVars(v.metrics), figmaRootInfo(v.metrics)]);
         const code = await page.evaluate(measureInPage);
-        Object.assign(row, compareMetrics(v.metrics, code), { code });
+        const cmp = compareMetrics(v.metrics, code);
+        // overrides "metrics": { "ignore": { "<what, or a prefix such as text>": "<why>" } }:
+        // a difference this pair can't show, said once with its reason. The
+        // dropped findings stay in the row as `ignored`.
+        const ign = Object.keys(r.metricsIgnore);
+        const hit = (f) => ign.some((k) => f.what === k || f.what.startsWith(k + ' ') || (k === 'text' && f.kind === 'text') || (k === 'binding text' && f.kind === 'binding' && f.what.startsWith('text ')));
+        cmp.ignored = cmp.findings.filter(hit);
+        cmp.findings = cmp.findings.filter((f) => !hit(f));
+        Object.assign(row, cmp, { code });
         results.push(row);
         fs.writeFileSync(METRICS_FILE, JSON.stringify(results));
         console.log(`${set.name} ${JSON.stringify(v.props)} → ${row.findings.length} findings`);

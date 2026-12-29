@@ -21,10 +21,20 @@
         "tone": "primary",
         "appearance": "filled"
       }
+    },
+    "metrics": {
+      "ignore": {
+        "gap": "the message and the action carry their own spacing in code; widths match"
+      }
     }
   },
   "Autocomplete": {
-    "selector": "@field"
+    "selector": "@field",
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the field a fixed 280px"
+      }
+    }
   },
   "BadgeIndicator": {
     "values": {
@@ -33,6 +43,13 @@
       },
       "content=value": {},
       "content=icon": {}
+    },
+    "metrics": {
+      "ignore": {
+        "fill": "code uses bg-success in light and bg-success-status in dark; Figma binds one variable for both modes (status), which Figma can’t switch per mode",
+        "padding-right": "the icon badge centres a 10px icon in 16px; code adds 4px side padding, Figma centres in a hugging frame (same size)",
+        "padding-left": "same as padding-right"
+      }
     }
   },
   "BreadcrumbEllipsis": {
@@ -123,6 +140,11 @@
         "confirmValue": ""
       },
       "typeToConfirm=true": {}
+    },
+    "metrics": {
+      "ignore": {
+        "text \"Golden hour\" colour": "the label's value matches the field placeholder by name"
+      }
     }
   },
   "ContextMenu": {
@@ -141,7 +163,12 @@
           "name": "Open"
         }
       }
-    ]
+    ],
+    "metrics": {
+      "ignore": {
+        "width": "Figma's frame is a 480px canvas around the menu"
+      }
+    }
   },
   "DataGridColumnHeader": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
@@ -154,6 +181,11 @@
     "values": {
       "value=empty": {},
       "value=filled": {}
+    },
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the field a fixed 240px"
+      }
     }
   },
   "DateRangePicker": {
@@ -169,14 +201,26 @@
     "text": false,
     "width": false,
     "values": {
+      "titleSize=lg": {
+        "titleSize": "lg"
+      },
+      "titleSize=md": {
+        "titleSize": "md"
+      },
       "size=full": {
         "$story": "overlays-dialog--figma-reference-full"
-      },
-      "size=md": {}
+      }
     },
     "viewport": {
       "width": 1280,
       "height": 800
+    },
+    "metrics": {
+      "ignore": {
+        "height": "the reference story has a longer body than the Figma sample",
+        "text \"Dialog title\"": "lg is heading-m 24/30 in code (DialogTitle size), the same as Figma; the reference story has no title size arg",
+        "width": "10px: the page scrollbar narrows the full-screen dialog in the story frame"
+      }
     }
   },
   "DialogClose": {
@@ -221,6 +265,13 @@
       "extended=false": {
         "label": ""
       }
+    },
+    "metrics": {
+      "ignore": {
+        "padding-right": "the label span carries its own 4px side padding; icon→text and text→edge match (width equal)",
+        "gap": "same: the label span pads, the root has no gap",
+        "fill": "tonal FAB paints its opaque tonal colour as a background image over the surface (fab.tsx TONAL_ON_SURFACE)"
+      }
     }
   },
   "FilterField": {
@@ -233,13 +284,18 @@
     "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
   },
   "InputGroup": {
-    "selector": "@field"
+    "selector": "@field",
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the group a fixed 280px"
+      }
+    }
   },
   "KanbanCard": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "KeyboardShortcuts": {
-    "story": "overlays-keyboardshortcuts--open",
+    "story": "overlays-keyboardshortcuts--shown-on-load",
     "selector": "[role=dialog]",
     "text": false,
     "width": false,
@@ -302,7 +358,12 @@
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "MaskedInput": {
-    "selector": "@field"
+    "selector": "@field",
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the field a fixed 220px"
+      }
+    }
   },
   "MessagePopup": {
     "story": "overlays-messagepopup--open",
@@ -320,14 +381,25 @@
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "PhoneField": {
-    "selector": "@field"
+    "selector": "@field",
+    "metrics": {
+      "ignore": {
+        "text \"🇧🇬\"": "emoji line box differs by font, not a token",
+        "gap": "Figma's label stack gap; the field is alone here"
+      }
+    }
   },
   "PopoverContent": {
     "component": "Popover",
-    "story": "overlays-popover--open",
+    "story": "overlays-popover--shown-on-load",
     "selector": "[role=dialog]",
     "text": false,
-    "width": false
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "height": "the story has a shorter body than the Figma sample"
+      }
+    }
   },
   "ProductTour": {
     "story": "overlays-producttour--on-step",
@@ -354,6 +426,11 @@
       },
       "side=right": {
         "side": "right"
+      }
+    },
+    "metrics": {
+      "ignore": {
+        "height": "2px: the story frame clips the sheet to its own height"
       }
     }
   },
@@ -391,7 +468,14 @@
   },
   "Sidebar": {
     "selector": "aside",
-    "width": false
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "height": "the story has fewer items",
+        "text": "the story has other items and groups (a group label matches an item by name)",
+        "binding text": "the story has another current item"
+      }
+    }
   },
   "SidebarItem": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
@@ -412,6 +496,11 @@
           25,
           60
         ]
+      }
+    },
+    "metrics": {
+      "ignore": {
+        "height": "Figma's frame includes the 16px thumbs; code measures the 6px track the thumbs overflow"
       }
     }
   },
@@ -471,7 +560,12 @@
     }
   },
   "TimeField": {
-    "selector": "@field"
+    "selector": "@field",
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the field a fixed 200px"
+      }
+    }
   },
   "TimeRangePicker": {
     "selector": "[role=group]"
@@ -605,7 +699,13 @@
       "period": "month"
     },
     "text": false,
-    "width": false
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "height": "mixed sizes on one baseline give the inline-flex line box 2–3px more than Figma frames it; text sizes match",
+        "width": "follows the integer-size difference (see the Figma fix)"
+      }
+    }
   },
   "Toggle": {
     "values": {
@@ -622,7 +722,12 @@
     }
   },
   "ToggleGroup": {
-    "story": "actions-togglegroup--text"
+    "story": "actions-togglegroup--text",
+    "metrics": {
+      "ignore": {
+        "width": "chip sample texts differ (Figma Active / Inactive / Closed, story Day / Week / Month)"
+      }
+    }
   },
   "AvatarGroup": {
     "story": "labels-avatargroup--overflow"
@@ -630,7 +735,13 @@
   "ColorField": {
     "story": "selection-colorpicker--field",
     "selector": "#storybook-root .w-64 > :first-child",
-    "text": false
+    "text": false,
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the field a fixed width",
+        "height": "the story adds a description under the field"
+      }
+    }
   },
   "Message": {
     "story": "ai-chat-message--playground",
@@ -667,7 +778,12 @@
     }
   },
   "DotSeparator": {
-    "selector": "[data-slot=dot-separator]"
+    "selector": "[data-slot=dot-separator]",
+    "metrics": {
+      "ignore": {
+        "width": "Figma includes the 8px margins on each side; code puts them on the parent's gap"
+      }
+    }
   },
   "QrCode": {
     "args": {
@@ -680,6 +796,11 @@
       "inverse=true": {
         "$story": "code-codeeditor--inverse"
       }
+    },
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
     }
   },
   "RangeField": {
@@ -687,10 +808,21 @@
       "histogram=true": {
         "$story": "selection-rangefield--price-filter"
       }
+    },
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the field a fixed width",
+        "height": "the story has another histogram and help text"
+      }
     }
   },
   "RangeBrush": {
-    "selector": "#storybook-root .flex.flex-col.gap-3 > :nth-child(2)"
+    "selector": "#storybook-root .flex.flex-col.gap-3 > :nth-child(2)",
+    "metrics": {
+      "ignore": {
+        "text \"0\"": "the axis font comes from the chart library default (11px), not a Theya token — open question"
+      }
+    }
   },
   "FeedbackWidget": {
     "selector": "[data-slot=feedback-widget]",
@@ -747,7 +879,12 @@
     }
   },
   "TabsList": {
-    "selector": "[role=tablist]"
+    "selector": "[role=tablist]",
+    "metrics": {
+      "ignore": {
+        "width": "the story has fewer, shorter tabs"
+      }
+    }
   },
   "Progress/Segments": {
     "component": "Progress",
@@ -778,5 +915,795 @@
   "Status": {
     "component": "StatusDot",
     "story": "status-feedback-statusdot--default"
+  },
+  "CopyButton": {
+    "values": {
+      "label=true": {
+        "label": "Copy"
+      },
+      "label=false": {
+        "label": null,
+        "iconOnly": true
+      }
+    }
+  },
+  "StickyActionBar": {
+    "selector": "[data-slot=sticky-action-bar]",
+    "story": "actions-stickyactionbar--bulk-selection",
+    "values": {
+      "variant=bar": {
+        "$story": "actions-stickyactionbar--unsaved-changes",
+        "$steps": [
+          {
+            "click": "input"
+          },
+          {
+            "press": "x"
+          }
+        ]
+      },
+      "variant=floating": {
+        "$steps": [
+          {
+            "click": "[role=checkbox]"
+          }
+        ]
+      }
+    },
+    "metrics": {
+      "ignore": {
+        "width": "the story container is narrower than the Figma frame"
+      }
+    }
+  },
+  "InputOTP": {
+    "selector": ":has(> [data-slot=input-otp-slot])",
+    "metrics": {
+      "ignore": {
+        "width": "the Figma sample has a separator between the two groups of three; the story has none"
+      }
+    }
+  },
+  "PasswordStrengthMeter": {
+    "metrics": {
+      "ignore": {
+        "height": "the story lists more rules than the Figma sample"
+      }
+    }
+  },
+  "RichTextEditor": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has a longer sample document"
+      }
+    }
+  },
+  "SecretField": {
+    "metrics": {
+      "ignore": {
+        "height": "42 → 40 fixed in code (#325)",
+        "padding-top": "code pads the frame 4px and centres the line inside; Figma centres in the 40px frame",
+        "padding-bottom": "same as padding-top"
+      }
+    }
+  },
+  "OptionCard": {
+    "selector": "[data-slot=option-card]:not([data-state=checked]):not([aria-checked=true])"
+  },
+  "Combobox/Option": {
+    "steps": [
+      {
+        "click": "[role=combobox]"
+      }
+    ],
+    "values": {
+      "selected=true": {
+        "$selector": "[role=option][aria-selected=true]"
+      },
+      "selected=false": {
+        "$selector": "[role=option][aria-selected=false]"
+      }
+    },
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "the open list takes the trigger width"
+      }
+    }
+  },
+  "Combobox/Content (multiple)": {
+    "args": {
+      "multiple": true
+    },
+    "steps": [
+      {
+        "click": "[role=combobox]"
+      }
+    ],
+    "selector": "[data-radix-popper-content-wrapper] > *",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "the open list takes the trigger width",
+        "height": "the story has fewer options than the Figma sample"
+      }
+    }
+  },
+  "Calendar": {
+    "metrics": {
+      "ignore": {
+        "binding text": "the story shows another month and selected day than the Figma sample; day colours are checked on Calendar/DayButton"
+      }
+    }
+  },
+  "Calendar/DayButton": {
+    "selector": "button[data-day], [data-day] button",
+    "width": false
+  },
+  "DateTimePicker": {
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the field a fixed width",
+        "height": "the story adds a label above the field"
+      }
+    }
+  },
+  "Attachment": {
+    "metrics": {
+      "ignore": {
+        "padding-right": "the story has no remove button (onRemove is a function, not a story arg)",
+        "height": "card preview height rounds to the image aspect (≤1.2px)"
+      }
+    }
+  },
+  "File": {
+    "story": "files-file--empty",
+    "metrics": {
+      "ignore": {
+        "height": "the story has no hint line under the label"
+      }
+    }
+  },
+  "Field": {
+    "metrics": {
+      "ignore": {
+        "height": "the story adds a longer description and a value"
+      }
+    }
+  },
+  "Fieldset": {
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the fieldset a fixed width",
+        "height": "the story has other fields than the Figma sample"
+      }
+    }
+  },
+  "PropertyGrid": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has more rows than the Figma sample"
+      }
+    }
+  },
+  "ColorField/phone sheet": {
+    "skip": "the color picker story opens its sheet from a swatch that only exists below md; no story renders the phone sheet open"
+  },
+  "DatePicker/phone sheet": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "steps": [
+      {
+        "click": "#storybook-root button"
+      }
+    ],
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "binding text": "the story shows another month and selected day than the Figma sample",
+        "height": "the story shows another month and selected day than the Figma sample (5 vs 6 week rows)"
+      }
+    }
+  },
+  "DateRangePicker/phone sheet": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "steps": [
+      {
+        "click": "#storybook-root button"
+      }
+    ],
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "binding text": "the story shows another month and selected day than the Figma sample",
+        "height": "the story shows another month and selected day than the Figma sample (5 vs 6 week rows)"
+      }
+    }
+  },
+  "Filter/phone sheet": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "steps": [
+      {
+        "click": "#storybook-root button"
+      }
+    ],
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "height": "the story has fewer filter options than the Figma sample"
+      }
+    }
+  },
+  "Dialog/phone": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "steps": [
+      {
+        "click": "#storybook-root button"
+      }
+    ],
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "height": "the default story has another body text than the Figma reference",
+        "binding text": "the default story's footer uses other buttons than the Figma reference (desktop Dialog matches)"
+      }
+    }
+  },
+  "Dialog/phone full": {
+    "story": "overlays-dialog--figma-reference-full",
+    "viewport": {
+      "width": 360,
+      "height": 800
+    },
+    "selector": "[role=dialog]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "gap": "code spaces header / body / footer with a 16px gap, Figma with each part's padding; the height matches"
+      }
+    }
+  },
+  "AlertDialog/phone": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "steps": [
+      {
+        "click": "#storybook-root button"
+      }
+    ],
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false
+  },
+  "ConfirmDialog/phone": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "height": "the story always shows the type-to-confirm field (typeToConfirm is Figma-only)"
+      }
+    }
+  },
+  "MessagePopup/phone sheet": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "steps": [
+      {
+        "click": "#storybook-root button"
+      }
+    ],
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "height": "the story has another message list",
+        "text": "the story has another message list"
+      }
+    }
+  },
+  "DropdownMenu/phone drill-down": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "steps": [
+      {
+        "click": "#storybook-root button"
+      }
+    ],
+    "selector": "[role=dialog], [role=alertdialog], [role=menu]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "no story opens the phone drill-down; the desktop menu opens instead",
+        "height": "same as width"
+      }
+    }
+  },
+  "PaginationLink": {
+    "width": false,
+    "values": {
+      "kind=page": {
+        "$selector": "[data-slot=pagination-item] > a:not([aria-current]):not([data-slot=pagination-previous]):not([data-slot=pagination-next])"
+      },
+      "kind=previous": {
+        "$selector": "[data-slot=pagination-previous]"
+      },
+      "kind=next": {
+        "$selector": "[data-slot=pagination-next]"
+      },
+      "kind=ellipsis": {
+        "$selector": "[data-slot=pagination-ellipsis]"
+      },
+      "kind=current": {
+        "$selector": "[aria-current=page]"
+      }
+    },
+    "metrics": {
+      "ignore": {
+        "gap": "the ellipsis is one glyph in code; Figma lays out dots with a gap"
+      }
+    }
+  },
+  "Stepper": {
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the stepper a fixed width",
+        "height": "the vertical story has shorter step texts",
+        "binding text": "the story is on another step than the Figma sample (step 3 current vs upcoming)"
+      }
+    }
+  },
+  "Topbar/phone": {
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "the story pads the bar 16px on each side at 360",
+        "binding text": "the placeholder colour isn't readable from the page (::placeholder)"
+      }
+    }
+  },
+  "BottomNavItem": {
+    "selector": "[data-slot=bottom-nav] :is(a, button):not([aria-current])",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "items share the bar width (flex-1); the Figma item is a fixed 80px"
+      }
+    }
+  },
+  "BottomNav": {
+    "metrics": {
+      "ignore": {
+        "text": "the story marks Home as the current item; the Figma sample has none current"
+      }
+    }
+  },
+  "NavigationMenu": {
+    "metrics": {
+      "ignore": {
+        "gap": "the list spaces items with its own gap; Figma spaces them on the root",
+        "text \"Pricing\"": "fixed in code (#325): a bar link now matches the triggers"
+      }
+    }
+  },
+  "Alert": {
+    "metrics": {
+      "ignore": {
+        "padding-right": "Figma reserves the close button's space; the story has no close button and code positions it absolutely"
+      }
+    }
+  },
+  "Skeleton": {
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the line a fixed width",
+        "height": "there is no block-shaped Skeleton story",
+        "radius": "same: no block story"
+      }
+    }
+  },
+  "QuotaBar": {
+    "metrics": {
+      "ignore": {
+        "height": "the story adds a help line under the bar"
+      }
+    }
+  },
+  "StatusDot/Label": {
+    "metrics": {
+      "ignore": {
+        "width": "the story label text differs from the Figma sample",
+        "height": "the label is the story's text (15/20), not part of StatusDot"
+      }
+    }
+  },
+  "ListItem": {
+    "selector": "[data-slot=list-item]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the list max-w-md",
+        "height": "the default story ignores the size arg; checked against the size classes instead: sm py-1.5 px-3, md py-2.5 px-3, lg py-3 px-4 = Figma",
+        "padding-top": "same as height",
+        "padding-bottom": "same as height",
+        "padding-right": "same as height",
+        "padding-left": "same as height"
+      }
+    }
+  },
+  "Table/StackRow": {
+    "story": "data-table--default",
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "selector": "[data-slot=table] > tbody > tr",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "the story pads the table 16px at 360",
+        "height": "the story's status value is a Badge",
+        "text \"Active\"": "the story's status value is a Badge, the Figma sample plain text",
+        "binding text \"Active\"": "same"
+      }
+    }
+  },
+  "Table/StackField": {
+    "story": "data-table--default",
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "selector": "[data-slot=table] > tbody > tr > td[data-label]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "width": "the story pads the table 16px at 360",
+        "height": "the story's value is a Badge (20px line), the Figma sample plain text"
+      }
+    }
+  },
+  "DataGrid/StackRow": {
+    "skip": "the DataGrid basic story at 360 renders no stacked table rows; stack rows share table.css with Table/StackRow, which is checked"
+  },
+  "Stat": {
+    "metrics": {
+      "ignore": {
+        "gap": "label and value are spaced by the value line box in code; heights match where the story renders the same content",
+        "height": "delta is an object prop in code ({ value, direction }); the variant's string doesn't reach the story"
+      }
+    }
+  },
+  "Metric": {
+    "selector": "[data-slot=metric]",
+    "metrics": {
+      "ignore": {
+        "width": "the story gives the card a fixed width",
+        "height": "min-height is 66 in both (min-h-[4.125rem]); the story's value line is taller"
+      }
+    }
+  },
+  "DataGridToolbar/phone selected": {
+    "story": "data-datagridtoolbar--selected",
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "selector": "[data-slot=data-grid-toolbar]",
+    "width": false,
+    "metrics": {
+      "ignore": {
+        "padding-left": "code pads 16 and pulls the checkbox 8px back (max-md:-ms-2): it lands at 8 like Figma"
+      }
+    }
+  },
+  "DescriptionList": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame",
+        "width": "the story gives it a fixed width"
+      }
+    }
+  },
+  "Countdown": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    },
+    "values": {
+      "urgent=true": {
+        "urgentBelow": 999999999
+      },
+      "urgent=false": {}
+    }
+  },
+  "Timeline": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "CodeBlock": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "Prose": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "Accordion": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame",
+        "width": "the story gives it a fixed width"
+      }
+    }
+  },
+  "Carousel": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "QueryBuilder": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame",
+        "width": "the story gives it a fixed width"
+      }
+    }
+  },
+  "DivergingBarChart": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "LineChart": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "TableSkeletonRows": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "DiffViewer": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame"
+      }
+    }
+  },
+  "Tree": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame",
+        "binding text": "the Figma sample shows that file disabled (subtler); the story has it enabled"
+      }
+    }
+  },
+  "Chat": {
+    "metrics": {
+      "ignore": {
+        "height": "the story has other sample content than the Figma frame",
+        "stroke": "the border and surface are the story's frame, not Chat's",
+        "fill": "same as stroke"
+      }
+    }
+  },
+  "PageHeader": {
+    "metrics": {
+      "ignore": {
+        "width": "the story gives it a fixed width",
+        "height": "the Figma sample includes breadcrumbs, the story none",
+        "text": "the breadcrumb \"Home\" matches the story title \"Home\" by name",
+        "binding text": "same as text"
+      }
+    }
+  },
+  "Toolbar": {
+    "metrics": {
+      "ignore": {
+        "width": "the story has other actions",
+        "height": "the bordered frame is the story's, not Toolbar's"
+      }
+    }
+  },
+  "AspectRatio": {
+    "values": {
+      "ratio=16:9": {
+        "ratio": 1.7778
+      },
+      "ratio=4:3": {
+        "ratio": 1.3333
+      },
+      "ratio=1:1": {
+        "ratio": 1
+      },
+      "ratio=3:2": {
+        "ratio": 1.5
+      }
+    },
+    "metrics": {
+      "ignore": {
+        "radius": "the story rounds the image; AspectRatio itself paints nothing",
+        "height": "the 1:1 story frame clips to the story's own height"
+      }
+    }
+  },
+  "DensityToggle": {
+    "metrics": {
+      "ignore": {
+        "width": "3px over three items: semibold glyph advances differ between Figma and the browser"
+      }
+    }
+  },
+  "Command": {
+    "metrics": {
+      "ignore": {
+        "fill": "Command paints nothing itself; the popover or dialog around it does",
+        "text": "group headings match items by name (\"Galleries\", \"Settings\")",
+        "binding text": "same as text",
+        "text \"⌘,\"": "CommandShortcut = DropdownMenuShortcut in code (#325)",
+        "width": "Figma's frame is a 480px canvas around the palette",
+        "height": "the story has fewer items than the Figma sample"
+      }
+    }
+  },
+  "Link": {
+    "width": false
+  },
+  "Breadcrumb": {
+    "metrics": {
+      "ignore": {
+        "height": "the Figma sample has the 24px ellipsis button; the story has no collapsed items"
+      }
+    }
+  },
+  "Menubar": {
+    "metrics": {
+      "ignore": {
+        "height": "the unbordered bar paints nothing, so the story wrapper is measured"
+      }
+    }
+  },
+  "StatusStrip/Cell": {
+    "values": {
+      "status=ok": {
+        "$selector": "[data-status=ok]"
+      },
+      "status=failed": {
+        "$selector": "[data-status=failed]"
+      },
+      "status=none": {
+        "$selector": "[data-status=none]"
+      },
+      "status=warning": {
+        "$selector": "[data-status=warning]"
+      }
+    },
+    "width": false
+  },
+  "ResizablePanelGroup": {
+    "metrics": {
+      "ignore": {
+        "height": "the story frame is 288px",
+        "radius": "the border and radius are the story frame's",
+        "stroke": "same as radius"
+      }
+    }
+  },
+  "ScrollArea": {
+    "metrics": {
+      "ignore": {
+        "height": "the story frame is 288px",
+        "radius": "the border and radius are the story frame's",
+        "stroke": "same as radius"
+      }
+    }
+  },
+  "BulletChart": {
+    "selector": ":has(> [data-slot=bullet-chart])",
+    "values": {
+      "ranges=false": {},
+      "ranges=true": {
+        "$story": "charts-bulletchart--with-ranges"
+      }
+    },
+    "metrics": {
+      "ignore": {
+        "height": "the default story has no figures under the bar; the Figma frame includes them"
+      }
+    }
+  },
+  "DataGridCell": {
+    "width": false,
+    "values": {
+      "kind=text": {
+        "$selector": ":has(> [data-kind=text])"
+      },
+      "kind=mono": {
+        "$selector": ":has(> [data-kind=mono])"
+      },
+      "kind=number": {
+        "$selector": ":has(> [data-kind=number])"
+      },
+      "kind=date": {
+        "$selector": ":has(> [data-kind=date])"
+      },
+      "kind=status": {
+        "$selector": ":has(> [data-kind=status])"
+      },
+      "kind=badge": {
+        "$selector": ":has(> [data-kind=badge])"
+      },
+      "kind=user": {
+        "$selector": ":has(> [data-kind=user])"
+      },
+      "kind=link": {
+        "$selector": ":has(> [data-kind=link])"
+      },
+      "kind=actions": {
+        "$selector": ":has(> [data-kind=actions])"
+      },
+      "kind=primary": {
+        "$selector": ":has(> [data-kind=primary])"
+      },
+      "kind=secondary": {
+        "$selector": ":has(> [data-kind=secondary])"
+      },
+      "kind=usage": {
+        "$selector": ":has(> [data-kind=usage])"
+      }
+    },
+    "metrics": {
+      "ignore": {
+        "width": "the story sets its own column widths",
+        "height": "the kinds story shows the cells outside a table; the 44 / 56px row height belongs to the table row"
+      }
+    }
   }
 }
