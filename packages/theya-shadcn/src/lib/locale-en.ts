@@ -33,6 +33,7 @@ export const en = {
     more: (n: number) => `${n} more`,
   },
   alert: { dismiss: 'Dismiss alert' },
+  errorSummary: { title: (n: number) => `Fix ${n} ${plural(n, 'field', 'fields')} to continue` },
   announcementBar: { dismiss: 'Dismiss announcement', label: 'Announcement' },
   autocomplete: { suggestions: 'Suggestions' },
   breadcrumb: {

@@ -37,6 +37,7 @@ export const ru: TheyaMessages = {
     more: (n) => `ещё ${n}`,
   },
   alert: { dismiss: 'Скрыть уведомление' },
+  errorSummary: { title: (n) => `Чтобы продолжить, исправьте ${n} ${plural(n, 'поле', 'поля', 'полей')}` },
   announcementBar: { dismiss: 'Скрыть объявление', label: 'Объявление' },
   autocomplete: { suggestions: 'Подсказки' },
   breadcrumb: {

@@ -1,6 +1,6 @@
 # Theya
 
-> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v1.0.0, 167 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
+> Theya is a React design system built on shadcn/ui (Radix + Tailwind v4). Package `@theya/shadcn` v1.0.0, 168 components, each with use-guidelines (when to use, when not and what instead, anatomy, do/don’t, accessibility) and typed props.
 
 Rules for building UI with Theya:
 
@@ -91,6 +91,7 @@ Full text of every component: [llms-full.txt](llms-full.txt). Machine-readable r
 
 ## Form Structure
 
+- [ErrorSummary](./?path=/docs/form-structure-errorsummary--docs) (beta): After a failed submit: every problem on the page, each a link to its field, at the top, taking focus.
 - [Field](./?path=/docs/form-structure-field--docs): Stacking a Label, a control, a description and an error for controls that don’t draw them themselves (Select, Combobox, DatePicker, custom).
 - [Fieldset](./?path=/docs/form-structure-fieldset--docs): Grouping related controls under one name: an address, notification settings, a section of a long form.
 - [Form](./?path=/docs/form-structure-form--docs): Forms with validation on react-hook-form: FormField per control, FormItem with FormLabel, FormDescription and FormMessage.
