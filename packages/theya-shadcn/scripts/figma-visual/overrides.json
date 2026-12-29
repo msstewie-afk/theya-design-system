@@ -81,7 +81,7 @@
   "CarouselIndicators": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "ChartTooltip": {
+  "Chart/Tooltip": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "Checkbox": {
@@ -110,7 +110,7 @@
       }
     }
   },
-  "ComboboxContent": {
+  "Combobox/Content": {
     "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
   },
   "ConfirmDialog": {
@@ -143,10 +143,10 @@
       }
     ]
   },
-  "DataTableColumnHeader": {
+  "DataGridColumnHeader": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "DataTableSelectCell": {
+  "DataGrid/SelectCell": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "DatePicker": {
@@ -182,10 +182,10 @@
   "DialogClose": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "DiffGapRow": {
+  "DiffViewer/GapRow": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "DiffLine": {
+  "DiffViewer/Line": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "Drawer": {
@@ -215,7 +215,7 @@
   "DropdownMenuSubTrigger": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "FAB": {
+  "Fab": {
     "component": "Fab",
     "values": {
       "extended=false": {
@@ -298,7 +298,7 @@
   "Lightbox": {
     "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
   },
-  "LightboxControl": {
+  "Lightbox/Control": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "MaskedInput": {
@@ -316,7 +316,7 @@
   "NumberField": {
     "selector": "@field"
   },
-  "PasswordToggle": {
+  "Password/Toggle": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "PhoneField": {
@@ -396,7 +396,7 @@
   "SidebarItem": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "SidebarSectionLabel": {
+  "SidebarSection": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
   "Slider": {
@@ -512,10 +512,10 @@
   "TopbarAction": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "TreeItem": {
+  "Tree/Item": {
     "skip": "a part drawn inside its parent's story; compared through the parent"
   },
-  "UndoToast": {
+  "ActionToast": {
     "skip": "opens in a portal (overlay) — the story's resting render is its trigger"
   },
   "Rating": {
@@ -689,7 +689,7 @@
       }
     }
   },
-  "ChartRangeSelection": {
+  "RangeBrush": {
     "selector": "#storybook-root .flex.flex-col.gap-3 > :nth-child(2)"
   },
   "FeedbackWidget": {
@@ -749,7 +749,7 @@
   "TabsList": {
     "selector": "[role=tablist]"
   },
-  "ProgressSegments": {
+  "Progress/Segments": {
     "component": "Progress",
     "args": {
       "segments": 5
