@@ -53,7 +53,7 @@ export interface NumberFieldProps {
    * 60px, too narrow for the buttons.
    */
   widthSize?: keyof typeof WIDTH_CLASSES;
-  /** Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells); lg 48px with 48px steppers (a shop's quantity next to a 48px button). */
+  /** Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells); lg 48px with 48px-wide steppers (a shop's quantity next to a 48px button). */
   heightSize?: 'sm' | 'md' | 'lg';
   decrementLabel?: string;
   incrementLabel?: string;
