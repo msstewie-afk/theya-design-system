@@ -288,7 +288,16 @@ function Dropzone({
           </p>
         ) : (
           hint && (
-            <p id={hintId} className="mt-2 font-body text-body-xs text-[var(--color-text-text-subtler)]">
+            // On the success tint text-subtler drops under 4.5:1 (dark Theya
+            // 4.14, light Iris 4.24), so the hint takes the success state's
+            // on-tonal text like the upload date above it (#308).
+            <p
+              id={hintId}
+              className={cn(
+                'mt-2 font-body text-body-xs',
+                successFile ? 'text-[var(--color-text-text-success-on-tonal)]' : 'text-[var(--color-text-text-subtler)]',
+              )}
+            >
               {hint}
             </p>
           )
