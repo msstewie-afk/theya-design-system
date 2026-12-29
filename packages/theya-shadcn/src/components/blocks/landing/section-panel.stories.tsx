@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { expect, within } from '@storybook/test';
+import { BadgeIndicator } from '../../ui/badge-indicator';
 import { Button } from '../../ui/button';
+import { Chip } from '../../ui/chip';
+import { StatusDot } from '../../ui/status-dot';
 import { SectionPanel } from './section-panel';
 import { sectionPanelGuidelines } from './section-panel.guidelines';
 
@@ -70,5 +73,62 @@ export const Stacked: Story = {
     const dark = canvas.getByRole('region', { name: 'Why people switch' });
     await expect(dark).toHaveAttribute('data-theme', 'dark');
     await expect(canvas.getByRole('region', { name: 'Get started' })).toHaveAttribute('data-surface', 'primary');
+  },
+};
+
+/** WCAG contrast of an element's text against its own fill (both opaque). */
+function ownContrast(el: Element): number {
+  const ctx = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+  const luminance = (color: string) => {
+    ctx.clearRect(0, 0, 1, 1);
+    ctx.fillStyle = color;
+    ctx.fillRect(0, 0, 1, 1);
+    const [r, g, b] = [...ctx.getImageData(0, 0, 1, 1).data].map((c) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!;
+  };
+  const { color, backgroundColor } = getComputedStyle(el);
+  const [a, b] = [luminance(color), luminance(backgroundColor)].sort((x, y) => y - x);
+  return (a! + 0.05) / (b! + 0.05);
+}
+
+function ToneRow({ label }: { label: string }) {
+  return (
+    <div role="group" aria-label={label} className="container-display flex flex-wrap items-center gap-4">
+      <Button appearance="tonal">See the plans</Button>
+      <Button tone="warning">Renew now</Button>
+      <Chip tone="warning">Ends Friday</Chip>
+      <Chip tone="warning" appearance="filled">
+        2 seats left
+      </Chip>
+      <BadgeIndicator tone="warning" value="3" />
+      <span className="inline-flex items-center gap-2 text-body-m text-[var(--color-text-text)]">
+        <StatusDot tone="success" /> Online
+      </span>
+    </div>
+  );
+}
+
+/** `contentTheme="light"` on a dark page: components inside follow the panel, not the page. A dark panel nested in it is dark again. */
+export const LightPanelInDarkPage: Story = {
+  render: () => (
+    <div data-theme="dark" className="flex flex-col gap-6 bg-[var(--color-bg-surface-bg-surface)] py-6">
+      <ToneRow label="Dark page" />
+      <SectionPanel contentTheme="light" shape="bleed" padding="none" className="flex flex-col gap-6 bg-[var(--color-bg-surface-bg-surface)] py-6" aria-label="Light panel">
+        <ToneRow label="Light panel" />
+        <SectionPanel contentTheme="dark" shape="bleed" padding="none" className="bg-[var(--color-bg-surface-bg-surface)] py-6" aria-label="Dark panel">
+          <ToneRow label="Dark panel inside" />
+        </SectionPanel>
+      </SectionPanel>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const color = (group: string, name: string) => getComputedStyle(within(canvas.getByRole('group', { name: group })).getByRole('button', { name })).color;
+    const light = within(canvas.getByRole('group', { name: 'Light panel' }));
+    for (const name of ['See the plans', 'Renew now']) {
+      await expect(ownContrast(light.getByRole('button', { name }))).toBeGreaterThanOrEqual(4.5);
+      await expect(color('Light panel', name)).not.toBe(color('Dark page', name));
+      await expect(color('Dark panel inside', name)).toBe(color('Dark page', name));
+    }
   },
 };

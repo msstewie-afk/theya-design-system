@@ -8,6 +8,7 @@ import { Button } from '../ui/button';
 import { Carousel, CarouselContent, CarouselIndicators, CarouselItem, type CarouselApi } from '../ui/carousel';
 import { useReducedMotion } from '../ui/use-in-view';
 import { SignInForm, type SignInFormProps } from './sign-in-form';
+import { useTheyaI18n } from '../../lib/i18n';
 
 export interface SignInFormSplitSlide {
   src: string;
@@ -45,12 +46,13 @@ export function SignInFormSplit({
   tagline,
   logo,
   backHref,
-  backLabel = 'Back to website',
+  backLabel,
   autoplayInterval = 6000,
   appName = 'Aether',
   className,
   ...formProps
 }: SignInFormSplitProps) {
+  const T = useTheyaI18n().t.apps.signIn;
   const [api, setApi] = useState<CarouselApi>();
   const [stopped, setStopped] = useState(false);
   const holds = useRef({ pointer: false, focus: false });
@@ -69,7 +71,7 @@ export function SignInFormSplit({
     return () => window.clearInterval(timer);
   }, [api, autoplays, stopped, reducedMotion, autoplayInterval]);
 
-  const panelName = typeof tagline === 'string' ? tagline : 'Product highlights';
+  const panelName = typeof tagline === 'string' ? tagline : T.highlights;
 
   return (
     <div
@@ -92,7 +94,7 @@ export function SignInFormSplit({
               <CarouselItem
                 key={slide.src}
                 className="relative h-full ps-0"
-                aria-label={`Slide ${i + 1} of ${slides.length}`}
+                aria-label={T.slide(i + 1, slides.length)}
                 style={{ '--slide-tint': slide.tint ?? 'var(--color-slate-slate-900)' } as CSSProperties}
               >
                 <img src={slide.src} alt={slide.alt ?? ''} className="h-full w-full object-cover" />
@@ -115,7 +117,7 @@ export function SignInFormSplit({
               {logo}
               {backHref && (
                 <Button appearance="outlined" tone="secondary" size="md" asChild className={ON_PHOTO} rightIcon={<ArrowRight className="rtl:-scale-x-100" />}>
-                  <a href={backHref}>{backLabel}</a>
+                  <a href={backHref}>{backLabel ?? T.backToSite}</a>
                 </Button>
               )}
             </div>
@@ -131,7 +133,7 @@ export function SignInFormSplit({
                   tone="secondary"
                   size="md"
                   iconOnly
-                  aria-label={stopped ? 'Play' : 'Pause'}
+                  aria-label={stopped ? T.play : T.pause}
                   onClick={() => setStopped((s) => !s)}
                   className={ON_PHOTO}
                   leftIcon={stopped ? <Play /> : <Pause />}

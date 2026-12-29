@@ -10,6 +10,7 @@ import { Label } from '../../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { TextField } from '../../ui/text-field';
 import type { StatusTone } from '../../ui/status-dot';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export type OrderStatus = 'completed' | 'processing' | 'failed' | 'refunded' | 'cancelled';
 
@@ -37,13 +38,7 @@ export interface OrderHistoryProps {
   className?: string;
 }
 
-const STATUS: Record<OrderStatus, { label: string; tone: StatusTone }> = {
-  completed: { label: 'Completed', tone: 'success' },
-  processing: { label: 'In progress', tone: 'info' },
-  failed: { label: 'Payment failed', tone: 'danger' },
-  refunded: { label: 'Refunded', tone: 'neutral' },
-  cancelled: { label: 'Cancelled', tone: 'neutral' },
-};
+const STATUS_TONE: Record<OrderStatus, StatusTone> = { completed: 'success', processing: 'info', failed: 'danger', refunded: 'neutral', cancelled: 'neutral' };
 
 /**
  * Past orders people look up for a reason: to get an invoice, check what
@@ -53,12 +48,14 @@ const STATUS: Record<OrderStatus, { label: string; tone: StatusTone }> = {
  * on the row; search covers order numbers and item names.
  */
 export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD', className }: OrderHistoryProps) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.account.orders;
   const [query, setQuery] = useState('');
   const [status, setStatus] = useState<OrderStatus | 'all'>('all');
   const [open, setOpen] = useState<string[]>([]);
   const [visible, setVisible] = useState(pageSize);
   const uid = useId();
-  const money = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(n);
+  const money = (n: number) => new Intl.NumberFormat(locale, { style: 'currency', currency }).format(n);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -84,13 +81,13 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
   return (
     <section data-slot="order-history" aria-labelledby={`${uid}-h`} className={cn('@container flex w-full flex-col gap-4', className)}>
       <h2 id={`${uid}-h`} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">
-        Orders
+        {T.title}
       </h2>
       <div className="flex flex-wrap items-center gap-2">
         <TextField
           type="search"
-          aria-label="Search orders"
-          placeholder="Order number or item"
+          aria-label={T.search}
+          placeholder={T.searchHint}
           leftIcon={<Search />}
           value={query}
           onChange={(e) => {
@@ -103,7 +100,7 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
         {/* A visible label: the selected value alone ("All statuses") doesn't say what it filters (WCAG 3.3.2). */}
         <div className="flex items-center gap-2">
           <Label htmlFor={`${uid}-status`} className="font-body text-body-m text-[var(--color-text-text-subtle)] whitespace-nowrap">
-            Status
+            {T.status}
           </Label>
           <Select
             value={status}
@@ -116,10 +113,10 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">All statuses</SelectItem>
-              {(Object.keys(STATUS) as OrderStatus[]).map((s) => (
+              <SelectItem value="all">{T.allStatuses}</SelectItem>
+              {(Object.keys(STATUS_TONE) as OrderStatus[]).map((s) => (
                 <SelectItem key={s} value={s}>
-                  {STATUS[s].label}
+                  {T.statuses[s]}
                 </SelectItem>
               ))}
             </SelectContent>
@@ -128,14 +125,14 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
         {/* Wide: at the end of the filter row. Once the row wraps (phone) the
             count belongs to the table: its own line, at the end, right above it. */}
         <p aria-live="polite" className="ms-auto font-body text-body-s text-[var(--color-text-text-subtler)] @max-2xl:basis-full @max-2xl:text-end">
-          {`${filtered.length} ${filtered.length === 1 ? 'order' : 'orders'}`}
+          {T.count(filtered.length)}
         </p>
       </div>
 
       {filtered.length === 0 ? (
         <EmptyState
-          title="No orders match"
-          description={query ? `Nothing found for “${query}”. Check the order number, or search by an item name.` : 'No orders with this status.'}
+          title={T.none}
+          description={query ? T.noneFor(query) : T.noneStatus}
           action={
             <Button
               appearance="outlined"
@@ -146,7 +143,7 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
                 setStatus('all');
               }}
             >
-              Show all orders
+              {T.showAll}
             </Button>
           }
         />
@@ -155,7 +152,7 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
           {filtered.slice(0, visible).map((o) => {
             const isOpen = open.includes(o.id);
             const detailsId = `${uid}-${o.id}`;
-            const summary = o.lines.length > 1 ? `${o.lines[0].name} + ${o.lines.length - 1} more` : o.lines[0].name;
+            const summary = o.lines.length > 1 ? T.summary(o.lines[0].name, o.lines.length - 1) : o.lines[0].name;
             return (
               <li key={o.id} className="flex flex-col">
                 <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 p-4 @2xl:grid-cols-[minmax(0,1fr)_7rem_9rem_auto]">
@@ -168,7 +165,7 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
                   </div>
                   <p className="text-end font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)] @2xl:order-none">{money(o.total)}</p>
                   <div className="@2xl:justify-self-start">
-                    <Badge tone={STATUS[o.status].tone}>{STATUS[o.status].label}</Badge>
+                    <Badge tone={STATUS_TONE[o.status]}>{T.statuses[o.status]}</Badge>
                   </div>
                   <Button
                     appearance="ghost"
@@ -180,8 +177,8 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
                     onClick={() => setOpen((cur) => (isOpen ? cur.filter((x) => x !== o.id) : [...cur, o.id]))}
                     className="justify-self-end"
                   >
-                    Details
-                    <span className="sr-only">{` for order ${o.number}`}</span>
+                    {T.details}
+                    <span className="sr-only">{T.forOrder(o.number)}</span>
                   </Button>
                 </div>
                 <div id={detailsId} hidden={!isOpen} className="border-t border-solid border-[var(--color-border-border-subtler)] bg-[var(--color-bg-neutral-bg-neutral-subtler)] px-4 py-4">
@@ -197,11 +194,11 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
                         </div>
                       ))}
                       <div className="flex items-baseline justify-between gap-4 border-t border-solid border-[var(--color-border-border-subtle)] pt-2">
-                        <dt className="font-body text-body-m font-semibold text-[var(--color-text-text)]">Total</dt>
+                        <dt className="font-body text-body-m font-semibold text-[var(--color-text-text)]">{T.total}</dt>
                         <dd className="m-0 font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)]">{money(o.total)}</dd>
                       </div>
                       <div className="flex items-baseline justify-between gap-4">
-                        <dt className="font-body text-body-s text-[var(--color-text-text-subtle)]">Paid with</dt>
+                        <dt className="font-body text-body-s text-[var(--color-text-text-subtle)]">{T.paidWith}</dt>
                         <dd className="m-0 font-body text-body-s text-[var(--color-text-text-subtle)]">{o.payment}</dd>
                       </div>
                     </dl>
@@ -209,8 +206,8 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
                       {o.trackHref && (
                         <Button asChild appearance="filled" tone="primary" size="md">
                           <a href={o.trackHref}>
-                            Track progress
-                            <span className="sr-only">{` of order ${o.number}`}</span>
+                            {T.track}
+                            <span className="sr-only">{T.ofOrder(o.number)}</span>
                           </a>
                         </Button>
                       )}
@@ -219,15 +216,15 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
                           {/* asChild ignores leftIcon: the icon goes inside the link. */}
                           <a href={o.invoiceHref} download>
                             <Download aria-hidden="true" />
-                            Invoice (PDF)
-                            <span className="sr-only">{` for order ${o.number}`}</span>
+                            {T.invoice}
+                            <span className="sr-only">{T.forOrder(o.number)}</span>
                           </a>
                         </Button>
                       )}
                       {onReorder && o.status !== 'processing' && (
                         <Button appearance="outlined" tone="secondary" size="md" leftIcon={<Refresh />} onClick={() => onReorder(o)}>
-                          Buy again
-                          <span className="sr-only">{` order ${o.number}`}</span>
+                          {T.again}
+                          <span className="sr-only">{T.order(o.number)}</span>
                         </Button>
                       )}
                     </div>
@@ -242,7 +239,7 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
       {visible < filtered.length && (
         <div className="flex flex-col items-center gap-2">
           {/* Live: after a "Show more" that isn't the last, focus stays on the button and this count is how the result is heard. */}
-          <p aria-live="polite" className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`Showing ${visible} of ${filtered.length}`}</p>
+          <p aria-live="polite" className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.showing(visible, filtered.length)}</p>
           <Button
             appearance="outlined"
             tone="secondary"
@@ -252,7 +249,7 @@ export function OrderHistory({ orders, pageSize = 5, onReorder, currency = 'USD'
               setVisible((v) => v + pageSize);
             }}
           >
-            {`Show ${Math.min(pageSize, filtered.length - visible)} more`}
+            {T.more(Math.min(pageSize, filtered.length - visible))}
           </Button>
         </div>
       )}

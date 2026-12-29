@@ -18,6 +18,7 @@ import {
   DropdownMenuTrailing,
   DropdownMenuTrigger,
 } from '../../ui/dropdown-menu';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface AccountUser {
   name: string;
@@ -85,7 +86,7 @@ export function AccountMenu({
   workspaces = [],
   workspaceId,
   onWorkspaceChange,
-  links = DEFAULT_ACCOUNT_LINKS,
+  links: linksProp,
   theme,
   onThemeChange,
   helpHref = '#help',
@@ -93,6 +94,10 @@ export function AccountMenu({
   compact,
   className,
 }: AccountMenuProps) {
+  const T = useTheyaI18n().t.account.menu;
+  // The default links in the reader's language; a product's own links keep their labels.
+  const names = [T.links.overview, T.links.profile, T.links.billing, T.links.security, T.links.notifications];
+  const links = linksProp ?? DEFAULT_ACCOUNT_LINKS.map((l, i) => ({ ...l, label: names[i] ?? l.label }));
   const uid = useId();
   const current = workspaces.find((w) => w.id === workspaceId) ?? workspaces[0];
   const attention = links.reduce((n, l) => n + (l.count ?? 0), 0);
@@ -107,7 +112,7 @@ export function AccountMenu({
     <DropdownMenu>
       <DropdownMenuTrigger
         data-component="account-menu"
-        aria-label={`Account: ${user.name}${current ? `, ${current.name}` : ''}${attention ? `, ${attention} ${attention === 1 ? 'item needs' : 'items need'} attention` : ''}`}
+        aria-label={`${T.trigger(user.name)}${current ? `, ${current.name}` : ''}${attention ? `, ${T.attention(attention)}` : ''}`}
         className={cn(
           'group relative flex h-fit cursor-pointer items-center gap-2 rounded-[var(--size-border-radius-border-radius-xl)] p-1 pe-2 text-start outline-none',
           'transition-colors duration-standard ease-enter motion-reduce:transition-none',
@@ -142,7 +147,7 @@ export function AccountMenu({
         {workspaces.length > 1 && (
           <>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel id={`${uid}-ws`}>Workspace</DropdownMenuLabel>
+            <DropdownMenuLabel id={`${uid}-ws`}>{T.workspace}</DropdownMenuLabel>
             <DropdownMenuRadioGroup aria-labelledby={`${uid}-ws`} value={current?.id} onValueChange={onWorkspaceChange}>
               {workspaces.map((w) => (
                 <DropdownMenuRadioItem key={w.id} value={w.id}>
@@ -165,7 +170,7 @@ export function AccountMenu({
                   <DropdownMenuTrailing>
                     <Badge tone="danger" appearance="filled">
                       {l.count}
-                      <span className="sr-only">{l.count === 1 ? ' item needs attention' : ' items need attention'}</span>
+                      <span className="sr-only">{T.attentionWord(l.count)}</span>
                     </Badge>
                   </DropdownMenuTrailing>
                 ) : null}
@@ -177,11 +182,11 @@ export function AccountMenu({
         {onThemeChange && (
           <>
             <DropdownMenuSeparator />
-            <DropdownMenuLabel id={`${uid}-theme`}>Theme</DropdownMenuLabel>
+            <DropdownMenuLabel id={`${uid}-theme`}>{T.theme}</DropdownMenuLabel>
             <DropdownMenuRadioGroup aria-labelledby={`${uid}-theme`} value={theme} onValueChange={(v) => onThemeChange(v as ThemePreference)}>
-              <DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem>
-              <DropdownMenuRadioItem value="system">Same as system</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="light">{T.light}</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="dark">{T.dark}</DropdownMenuRadioItem>
+              <DropdownMenuRadioItem value="system">{T.system}</DropdownMenuRadioItem>
             </DropdownMenuRadioGroup>
           </>
         )}
@@ -190,13 +195,13 @@ export function AccountMenu({
         <DropdownMenuItem asChild>
           <a href={helpHref}>
             <HelpCircle />
-            Help and support
+            {T.help}
           </a>
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem onSelect={onSignOut}>
           <LogOut />
-          Sign out
+          {T.signOut}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

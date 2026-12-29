@@ -36,9 +36,9 @@
 import { createContext, createElement, Fragment, useContext, useEffect, useLayoutEffect, useMemo, type ReactNode } from 'react';
 import { DirectionProvider } from '@radix-ui/react-direction';
 import type { Locale as DateFnsLocale } from 'date-fns';
-import { en, type TheyaMessages } from './locale-en';
+import { en, type CountNoun, type TheyaMessages } from './locale-en';
 
-export type { TheyaMessages };
+export type { CountNoun, TheyaMessages };
 export { en };
 
 type DeepPartial<T> = {
@@ -78,7 +78,7 @@ function merge<T>(base: T, over: DeepPartial<T> | undefined): T {
   for (const [k, v] of Object.entries(over as Record<string, unknown>)) {
     if (v === undefined) continue;
     const b = (base as Record<string, unknown>)[k];
-    out[k] = b && typeof b === 'object' && v && typeof v === 'object' ? merge(b, v as never) : v;
+    out[k] = b && typeof b === 'object' && !Array.isArray(b) && v && typeof v === 'object' ? merge(b, v as never) : v;
   }
   return out as T;
 }
@@ -126,6 +126,24 @@ export function useTheyaI18n(): TheyaI18n {
   return useContext(I18nContext);
 }
 
+/** Puts elements where a message has `{}`, in order: `fillNode('Order {}', <b>42</b>)`. */
+export function fillNode(text: string, ...nodes: ReactNode[]): ReactNode {
+  return createElement(Fragment, null, ...text.split('{}').flatMap((part, i) => (i ? [nodes[i - 1], part] : [part])));
+}
+
+/** The noun's form for `n` in this language: "товар", "товара", "товаров". A form the noun lacks falls back to `many`. */
+export function nounForm(noun: CountNoun, n: number, locale: string): string {
+  const rule = new Intl.PluralRules(locale).select(n);
+  return (rule === 'one' || rule === 'two' || rule === 'few' ? noun[rule] : undefined) ?? noun.many;
+}
+
+/** A formatted number with its noun: "1,204 products". Arabic one and two are the noun alone. */
+export function countNoun(noun: CountNoun, n: number, locale: string): string {
+  const form = nounForm(noun, n, locale);
+  if (locale.startsWith('ar') && ((n === 1) || (n === 2 && noun.two))) return form;
+  return `${new Intl.NumberFormat(locale).format(n)} ${form}`;
+}
+
 /**
  * Pseudo-locale for checking layouts: every string ~40% longer, accented
  * and bracketed, so truncation, overflow and strings still hard-coded in
@@ -143,6 +161,7 @@ export function pseudoLocalize<T>(messages: T): T {
         return typeof out === 'string' ? pseudo(out) : createElement(Fragment, null, '[', out as ReactNode, ' ~~~]');
       };
     }
+    if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)]));
     return v;
   };

@@ -53,17 +53,17 @@ import { BadgeIndicator, type BadgeIndicatorTone } from './badge-indicator';
 // Written out in full: Tailwind only generates classes it finds as literals.
 const DARK_STATES = {
   fill: [
-    '[[data-theme=dark]_&]:not-in-[[data-surface=primary]]:hover:not-disabled:not-aria-disabled:bg-transparent',
+    'theme-dark:not-in-[[data-surface=primary]]:hover:not-disabled:not-aria-disabled:bg-transparent',
     // raw-ok: state-layer opacity picked by Maria on a review page, 2026-11-03 (8% / 16%); no color token at these steps
-    '[[data-theme=dark]_&]:not-in-[[data-surface=primary]]:hover:not-disabled:not-aria-disabled:[background-image:linear-gradient(rgb(255_255_255/8%),rgb(255_255_255/8%)),linear-gradient(var(--btn-rest),var(--btn-rest))]',
-    '[[data-theme=dark]_&]:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:bg-transparent',
+    'theme-dark:not-in-[[data-surface=primary]]:hover:not-disabled:not-aria-disabled:[background-image:linear-gradient(rgb(255_255_255/8%),rgb(255_255_255/8%)),linear-gradient(var(--btn-rest),var(--btn-rest))]',
+    'theme-dark:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:bg-transparent',
     // raw-ok: state-layer opacity picked by Maria on a review page, 2026-11-03 (8% / 16%); no color token at these steps
-    '[[data-theme=dark]_&]:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:[background-image:linear-gradient(rgb(0_0_0/16%),rgb(0_0_0/16%)),linear-gradient(var(--btn-rest),var(--btn-rest))]',
+    'theme-dark:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:[background-image:linear-gradient(rgb(0_0_0/16%),rgb(0_0_0/16%)),linear-gradient(var(--btn-rest),var(--btn-rest))]',
   ],
   line: [
-    '[[data-theme=dark]_&]:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:bg-transparent',
+    'theme-dark:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:bg-transparent',
     // raw-ok: state-layer opacity picked by Maria on a review page, 2026-11-03 (8% / 16%); no color token at these steps
-    '[[data-theme=dark]_&]:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:[background-image:linear-gradient(rgb(0_0_0/16%),rgb(0_0_0/16%)),linear-gradient(var(--btn-hover),var(--btn-hover))]',
+    'theme-dark:not-in-[[data-surface=primary]]:active:not-disabled:not-aria-disabled:[background-image:linear-gradient(rgb(0_0_0/16%),rgb(0_0_0/16%)),linear-gradient(var(--btn-hover),var(--btn-hover))]',
   ],
 };
 
@@ -132,7 +132,7 @@ export const buttonVariants = cva(
       // pills with dark-blue text (text-on-primary-fill, 7.3:1+); outlined/
       // ghost keep white text and darken on hover/press (black 10/20%), since
       // any white overlay drops white text under 4.5:1 on primary.
-      // `!`: the tone rules' own [data-theme=dark] overrides have the same
+      // `!`: the tone rules' own theme-dark: overrides have the same
       // specificity and would otherwise win in dark.
       // Outlined/ghost icons use icon-on-primary (white 80%), a step softer
       // than the white label — same icon-vs-text rule as on light surfaces
@@ -395,7 +395,7 @@ export const buttonVariants = cva(
           // Dark: text-link-on-tonal (#bddcff) fell to 3.86/3.31:1 on the
           // hover/pressed tints over bg-surface; white clears 4.68:1+ in
           // every state on both surface and surface-overlay (2026-09-27).
-          'bg-[var(--color-bg-primary-bg-primary-subtle)] text-[var(--color-text-text-link-on-tonal)] [[data-theme=dark]_&]:text-[var(--color-text-text-on-dark)]',
+          'bg-[var(--color-bg-primary-bg-primary-subtle)] text-[var(--color-text-text-link-on-tonal)] theme-dark:text-[var(--color-text-text-on-dark)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-subtle-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-subtle-pressed)]',
         ],
@@ -581,7 +581,7 @@ export const buttonVariants = cva(
           '[--btn-hover:var(--color-bg-primary-bg-primary-subtler-hover)]',
           // Dark: text-link (#63acff) dropped to 4.41/3.75:1 on hover/pressed
           // tints over bg-surface; text-link-on-tonal (#bddcff) holds 6.28:1+.
-          'text-[var(--color-text-text-link)] [[data-theme=dark]_&]:text-[var(--color-text-text-link-on-tonal)] [&_svg]:text-[var(--color-icon-icon-primary)]',
+          'text-[var(--color-text-text-link)] theme-dark:text-[var(--color-text-text-link-on-tonal)] [&_svg]:text-[var(--color-icon-icon-primary)]',
           'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-subtler-hover)]',
           'focus-visible:bg-[var(--color-bg-primary-bg-primary-subtler-hover)]',
           'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-subtler-pressed)]',

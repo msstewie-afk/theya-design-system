@@ -361,7 +361,7 @@ export function CarouselIndicators({ variant = 'default', className, ...props }:
                   : current
                     ? 'bg-[var(--color-icon-icon-primary)]'
                     : // Dark theme uses the border token: it keeps 3:1 there.
-                      'bg-[var(--color-icon-icon-subtler)] [[data-theme=dark]_&]:bg-[var(--color-border-border)] group-hover:bg-[var(--color-icon-icon-subtle)]',
+                      'bg-[var(--color-icon-icon-subtler)] theme-dark:bg-[var(--color-border-border)] group-hover:bg-[var(--color-icon-icon-subtle)]',
               )}
             />
           </button>

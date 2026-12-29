@@ -8,6 +8,7 @@ import { Button } from '../../ui/button';
 import { DescriptionDetails, DescriptionItem, DescriptionList, DescriptionTerm } from '../../ui/description-list';
 import { Separator } from '../../ui/separator';
 import { OrderSummary, formatMoney, withDots, type OrderLine, type OrderTotals } from './shared';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface ReviewSection {
   id: string;
@@ -38,15 +39,17 @@ export interface OrderReviewProps {
  * amount: "Pay $448.80".
  */
 export function OrderReview({ sections, lines, totals, currency = 'USD', taxLabel, onPlaceOrder, placing = false, legal, className }: OrderReviewProps) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.commerce.review;
   const headingId = useId();
   return (
     <div data-slot="order-review" className={cn('grid w-full gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-start', className)}>
       <section aria-labelledby={headingId} className="flex min-w-0 flex-col gap-6">
         <div>
           <h2 id={headingId} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">
-            Review and pay
+            {T.title}
           </h2>
-          <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">Check the details below. You're charged only when you press Pay.</p>
+          <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">{T.hint}</p>
         </div>
         {/* Groups are separated by dividers, not boxed: the summary is the
             only panel on this screen. */}
@@ -61,7 +64,8 @@ export function OrderReview({ sections, lines, totals, currency = 'USD', taxLabe
                   onClick={section.onEdit}
                   className="shrink-0 cursor-pointer rounded-[var(--size-border-radius-border-radius-sm)] font-body text-body-s font-medium text-[var(--color-text-text-link)] outline-none hover:text-[var(--color-text-text-link-hover)] focus-visible:focus-ring"
                 >
-                  Edit<span className="sr-only"> {section.title.toLowerCase()}</span>
+                  {T.edit}
+                  <span className="sr-only">{T.editSection(section.title)}</span>
                 </button>
               )}
             </div>
@@ -79,7 +83,7 @@ export function OrderReview({ sections, lines, totals, currency = 'USD', taxLabe
 
       <OrderSummary lines={lines} totals={totals} currency={currency} taxLabel={taxLabel} className="lg:sticky lg:top-6">
         <Button appearance="filled" tone="primary" size="xl" fullWidth leftIcon={<Lock />} loading={placing} onClick={onPlaceOrder}>
-          {`Pay ${formatMoney(totals.total, currency)}`}
+          {T.pay(formatMoney(totals.total, currency, locale))}
         </Button>
         {legal && <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{legal}</p>}
       </OrderSummary>

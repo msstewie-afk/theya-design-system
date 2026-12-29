@@ -13,6 +13,7 @@ import { Stat, type StatTone } from '../ui/stat';
 import { StatusDot, type StatusTone } from '../ui/status-dot';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../ui/table';
 import { QuotaBar, type QuotaSegment } from '../ui/quota-bar';
+import { fillNode, useTheyaI18n } from '../../lib/i18n';
 
 export interface PlanInfo {
   name: string;
@@ -73,11 +74,7 @@ export interface PlanUsageProps extends Omit<React.ComponentProps<'div'>, 'title
 /** From this share of a quota on, the row says "near limit" in words, not only in colour. */
 const NEAR_LIMIT = 85;
 
-const INVOICE_STATUS: Record<PlanInvoiceStatus, { tone: StatusTone; label: string }> = {
-  paid: { tone: 'success', label: 'Paid' },
-  due: { tone: 'warning', label: 'Due' },
-  failed: { tone: 'danger', label: 'Failed' },
-};
+const INVOICE_TONE: Record<PlanInvoiceStatus, StatusTone> = { paid: 'success', due: 'warning', failed: 'danger' };
 
 /** Rounded share of `total`, kept within 0..100; an empty total reads as 0. */
 function percentOf(used: number, total: number): number {
@@ -131,21 +128,22 @@ function SectionHeading({ title, description, aside, wrap }: { title: string; de
 }
 
 function QuotaRow({ quota }: { quota: PlanQuota }) {
+  const T = useTheyaI18n().t.apps.planUsage;
   const percent = percentOf(quota.used, quota.total);
   const near = percent >= NEAR_LIMIT;
   const suffix = quota.unit ? ` ${quota.unit}` : '';
   const used = `${quota.used}${suffix}`;
   const total = `${quota.total}${suffix}`;
   // The bar's name repeats everything the row shows in text.
-  const name = `${quota.label}: ${used} of ${total}, ${percent} percent${near ? ', near limit' : ''}`;
+  const name = T.quota(quota.label, used, total, percent, near);
   return (
     <div className="flex flex-col gap-1">
       <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
         <span className="font-body text-body-s font-medium">{quota.label}</span>
         <span className="font-body text-body-s text-[var(--color-text-text-subtler)]">
-          <span className="tabular-nums text-[var(--color-text-text)]">{used}</span> of <span className="tabular-nums">{total}</span>{' '}
+          {fillNode(T.ofTotal, <span className="tabular-nums text-[var(--color-text-text)]">{used}</span>, <span className="tabular-nums">{total}</span>)}{' '}
           <span className={cn('font-medium tabular-nums', near ? 'text-[var(--color-text-text-warning)]' : 'text-[var(--color-text-text-subtler)]')}>
-            ({percent}%{near && ', near limit'})
+            ({percent}%{near && T.nearLimit})
           </span>
         </span>
       </div>
@@ -160,7 +158,7 @@ function QuotaRow({ quota }: { quota: PlanQuota }) {
  */
 export function PlanUsage({
   className,
-  title = 'Billing & usage',
+  title,
   plan = DEMO_PLAN,
   stats = DEMO_STATS,
   quotas = DEMO_QUOTAS,
@@ -169,9 +167,10 @@ export function PlanUsage({
   storageUnit = 'GB',
   invoices = DEMO_INVOICES,
   onUpgrade,
-  upgradeLabel = 'Upgrade plan',
+  upgradeLabel,
   ...props
 }: PlanUsageProps) {
+  const T = useTheyaI18n().t.apps.planUsage;
   const statsHeadingId = useId();
   const poolSize =
     storageTotal ?? (storageBreakdown === DEMO_STORAGE ? DEMO_STORAGE_TOTAL : storageBreakdown.reduce((sum, part) => sum + part.value, 0));
@@ -185,7 +184,7 @@ export function PlanUsage({
       node: (
         <section aria-labelledby={statsHeadingId}>
           <h3 id={statsHeadingId} className="sr-only">
-            Billing at a glance
+            {T.glance}
           </h3>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {stats.map((stat) => (
@@ -211,15 +210,15 @@ export function PlanUsage({
         <div className="flex flex-col gap-4">
           <SectionHeading
             wrap
-            title="Usage this period"
-            description="Metered against your plan quota"
+            title={T.usage}
+            description={T.usageHint}
             aside={
               quotas.length > 0 && (
                 // One heading line tall, so the badge sits on the title's line.
                 <span className="flex h-[1lh] items-center font-body text-body-l leading-tight">
                   <Badge tone="neutral">
                     <GraphUp aria-hidden="true" />
-                    <span className="tabular-nums">{quotas.length}</span> metered
+                    {fillNode(T.metered, <span className="tabular-nums">{quotas.length}</span>)}
                   </Badge>
                 </span>
               )
@@ -231,7 +230,7 @@ export function PlanUsage({
             ))}
             {storageBreakdown.length > 0 && (
               <div className={cn('flex flex-col gap-2', quotas.length > 0 && 'border-t border-solid border-[var(--color-border-border-subtler)] pt-4')}>
-                <p className="font-body text-body-s font-medium">Storage breakdown</p>
+                <p className="font-body text-body-s font-medium">{T.storage}</p>
                 <QuotaBar segments={storageBreakdown} total={poolSize} formatValue={(n) => `${n} ${storageUnit}`} />
               </div>
             )}
@@ -247,8 +246,8 @@ export function PlanUsage({
       node: (
         <div className="flex flex-col gap-4">
           <SectionHeading
-            title="Recent invoices"
-            description="Your latest billing statements"
+            title={T.invoices}
+            description={T.invoicesHint}
             aside={
               <span className="flex h-[1lh] shrink-0 items-center font-body text-body-l leading-tight">
                 <CreditCard className="size-4 shrink-0 text-[var(--color-icon-icon-subtle)]" aria-hidden="true" />
@@ -258,29 +257,28 @@ export function PlanUsage({
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Invoice</TableHead>
-                <TableHead>Date</TableHead>
-                <TableHead className="text-end">Amount</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>{T.invoice}</TableHead>
+                <TableHead>{T.date}</TableHead>
+                <TableHead className="text-end">{T.amount}</TableHead>
+                <TableHead>{T.status}</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {invoices.map((invoice) => {
-                const status = INVOICE_STATUS[invoice.status];
                 return (
                   <TableRow key={invoice.id}>
                     <TableCell className="whitespace-nowrap max-sm:font-medium">{invoice.id}</TableCell>
-                    <TableCell label="Date" className="whitespace-nowrap text-[var(--color-text-text-subtler)]">
+                    <TableCell label={T.date} className="whitespace-nowrap text-[var(--color-text-text-subtler)]">
                       {invoice.date}
                     </TableCell>
                     {/* Right-aligned figures on wide screens; on a phone the stacked row reads from the start. */}
-                    <TableCell label="Amount" className="whitespace-nowrap text-end tabular-nums max-sm:text-start">
+                    <TableCell label={T.amount} className="whitespace-nowrap text-end tabular-nums max-sm:text-start">
                       {invoice.amount}
                     </TableCell>
-                    <TableCell label="Status">
+                    <TableCell label={T.status}>
                       <span className="flex items-center gap-2 whitespace-nowrap">
-                        <StatusDot tone={status.tone} />
-                        {status.label}
+                        <StatusDot tone={INVOICE_TONE[invoice.status]} />
+                        {T.statuses[invoice.status]}
                       </span>
                     </TableCell>
                   </TableRow>
@@ -295,7 +293,7 @@ export function PlanUsage({
 
   return (
     <div className={cn('flex flex-col gap-5 sm:gap-6', className)} {...props}>
-      <h2 className="sr-only">{title}</h2>
+      <h2 className="sr-only">{title ?? T.title}</h2>
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-start gap-3">
           <span
@@ -306,7 +304,7 @@ export function PlanUsage({
           </span>
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="font-body text-body-s text-[var(--color-text-text-subtler)]">Current plan</span>
+              <span className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.currentPlan}</span>
               <Badge tone={plan.tone ?? 'primary'}>{plan.name}</Badge>
             </div>
             {(plan.price || plan.renewal) && (
@@ -326,7 +324,7 @@ export function PlanUsage({
             leftIcon={<ArrowUpRight className="rtl:-scale-x-100" aria-hidden="true" />}
             onClick={onUpgrade}
           >
-            {upgradeLabel}
+            {upgradeLabel ?? T.upgrade}
           </Button>
         )}
       </div>

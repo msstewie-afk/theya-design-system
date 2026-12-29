@@ -96,8 +96,8 @@ const checkboxVariants = cva(
           // Dark: the blue fill is 2.71:1 on the surface, under the 3:1 a box's edge
           // needs (WCAG 1.4.11), so the light primary edge (5.95:1) outlines it.
           // Not on a primary surface, where the box is white.
-          '[[data-theme=dark]_&:not([data-surface=primary]_*)]:not-disabled:aria-checked:border-[var(--color-border-border-primary)]',
-          '[[data-theme=dark]_&:not([data-surface=primary]_*)]:not-disabled:aria-[checked=mixed]:border-[var(--color-border-border-primary)]',
+          'theme-dark:[&:not([data-surface=primary]_*)]:not-disabled:aria-checked:border-[var(--color-border-border-primary)]',
+          'theme-dark:[&:not([data-surface=primary]_*)]:not-disabled:aria-[checked=mixed]:border-[var(--color-border-border-primary)]',
           'focus-visible:focus-ring',
           // --- on-primary surface overrides (not disabled, not error) ---
           // Unchecked: default border swaps for the on-primary outline.

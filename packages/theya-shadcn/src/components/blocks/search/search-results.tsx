@@ -7,8 +7,9 @@ import { Button } from '../../ui/button';
 import { TextField } from '../../ui/text-field';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs';
 import { SearchNoResults } from './no-results';
-import { Highlight, TYPE_META, TYPE_ORDER, TypeIcon, search, suggestSpelling } from './shared';
+import { Highlight, TYPE_ORDER, TypeIcon, search, suggestSpelling } from './shared';
 import type { SearchItem, SearchType } from './types';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface SearchResultsProps {
   /** Everything searchable. */
@@ -34,6 +35,7 @@ export interface SearchResultsProps {
  * original — and an empty result never ends the path.
  */
 export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', groupSize = 3, pageSize = 10, popular = [], onSearch, className }: SearchResultsProps) {
+  const T = useTheyaI18n().t.apps.search;
   const [draft, setDraft] = useState(defaultQuery);
   const [query, setQuery] = useState(defaultQuery);
   const [exact, setExact] = useState(false);
@@ -89,13 +91,11 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
   // The link of the nth result in the one-type list.
   const resultLink = (n: number) => panel()?.querySelectorAll<HTMLElement>(':scope ul > li')[n]?.querySelector<HTMLElement>('a');
 
-  const plural = (n: number) => (n === 1 ? 'result' : 'results');
-
   return (
     <div data-slot="search-results" ref={rootRef} className={cn('@container flex w-full flex-col gap-6', className)}>
       <form
         role="search"
-        aria-label="Site"
+        aria-label={T.site}
         className="flex max-w-2xl gap-2"
         onSubmit={(e) => {
           e.preventDefault();
@@ -104,7 +104,7 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
       >
         <TextField
           type="search"
-          aria-label="Search"
+          aria-label={T.search}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           leftIcon={<Search />}
@@ -112,24 +112,24 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
           className="[&::-webkit-search-cancel-button]:hidden"
         />
         <Button type="submit" appearance="filled" tone="primary">
-          Search
+          {T.search}
         </Button>
       </form>
 
       {query.trim() !== '' && (
         <div className="flex flex-col gap-1">
           <h1 ref={headingRef} tabIndex={-1} className="rounded-[var(--size-border-radius-border-radius-sm)] font-body text-heading-s font-semibold text-[var(--color-text-text)] outline-none">
-            {results.length ? `${results.length} ${plural(results.length)} for “${shownQuery}”` : `No results for “${query}”`}
+            {results.length ? T.found(results.length, shownQuery) : T.noResults(query)}
           </h1>
           {correction && (
             <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">
-              {`No results for “${query}”, so we searched for “${correction}”. `}
+              {T.corrected(query, correction)}
               <button
                 type="button"
                 onClick={() => run(query, { exact: true })}
                 className="cursor-pointer rounded-[var(--size-border-radius-border-radius-sm)] font-semibold text-[var(--color-text-text-link)] underline-offset-4 outline-none hover:underline focus-visible:focus-ring"
               >
-                {`Search only for “${query}”`}
+                {T.onlyFor(query)}
               </button>
             </p>
           )}
@@ -144,13 +144,13 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
         // Tabs as the scope switch: they scroll sideways instead of
         // wrapping, and only scopes with results get a tab.
         <Tabs value={scope} onValueChange={(v) => changeScope(v as SearchType | 'all')}>
-          <TabsList aria-label="Show results for">
+          <TabsList aria-label={T.scopes}>
             <TabsTrigger value="all">
-              All <Count n={results.length} />
+              {T.all} <Count n={results.length} />
             </TabsTrigger>
             {counts.map((c) => (
               <TabsTrigger key={c.type} value={c.type}>
-                {TYPE_META[c.type].many} <Count n={c.count} />
+                {T.types[c.type].many} <Count n={c.count} />
               </TabsTrigger>
             ))}
           </TabsList>
@@ -163,7 +163,7 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
                     <section key={c.type} aria-labelledby={groupId} className="flex flex-col gap-2">
                       <div className="flex items-baseline justify-between gap-3">
                         <h2 id={groupId} className="font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]">
-                          {TYPE_META[c.type].many}
+                          {T.types[c.type].many}
                         </h2>
                         {c.count > groupSize && (
                           <Button
@@ -175,8 +175,8 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
                               changeScope(c.type);
                             }}
                           >
-                            {`View all ${c.count}`}
-                            <span className="sr-only">{` ${TYPE_META[c.type].many.toLowerCase()}`}</span>
+                            {T.viewAll(c.count)}
+                            <span className="sr-only">{` ${T.types[c.type].inText}`}</span>
                           </Button>
                         )}
                       </div>
@@ -190,7 +190,7 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
                 <ResultList items={inScope.slice(0, visible)} query={shownQuery} />
                 {visible < inScope.length && (
                   <div className="flex flex-col items-center gap-2">
-                    <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`Showing ${visible} of ${inScope.length}`}</p>
+                    <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.showing(visible, inScope.length)}</p>
                     <Button
                       appearance="outlined"
                       tone="secondary"
@@ -204,7 +204,7 @@ export function SearchResults({ index, defaultQuery = '', defaultScope = 'all', 
                         setVisible((v) => v + pageSize);
                       }}
                     >
-                      {`Show ${Math.min(pageSize, inScope.length - visible)} more`}
+                      {T.more(Math.min(pageSize, inScope.length - visible))}
                     </Button>
                   </div>
                 )}
@@ -223,6 +223,7 @@ function Count({ n }: { n: number }) {
 
 /** One result per row: type, name with the matched words marked, where it lives, a line of text, a fact. */
 export function ResultList({ items, query, className }: { items: SearchItem[]; query: string; className?: string }) {
+  const T = useTheyaI18n().t.apps.search;
   return (
     <ul data-slot="result-list" className={cn('flex flex-col', className)}>
       {items.map((item) => (
@@ -233,7 +234,7 @@ export function ResultList({ items, query, className }: { items: SearchItem[]; q
             {/* The title link stretches over the whole row; the ring is drawn on the row. */}
             <a href={item.href} className="font-body text-body-m font-medium text-[var(--color-text-text)] outline-none after:absolute after:inset-0 after:content-['']">
               <Highlight text={item.title} query={query} />
-              <span className="sr-only">{`, ${TYPE_META[item.type].one}`}</span>
+              <span className="sr-only">{`, ${T.types[item.type].one}`}</span>
             </a>
             {item.context && (
               <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">

@@ -10,6 +10,7 @@ import { EmptyState } from '../../ui/empty-state';
 import { Label } from '../../ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../ui/select';
 import { actionToast } from '../../ui/action-toast';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface SavedItem {
   id: string;
@@ -44,11 +45,13 @@ type Sort = 'recent' | 'price-asc' | 'price-desc';
  * confirmed — it's cheap to redo, so it shouldn't cost a dialog.
  */
 export function SavedItems({ items: initial, primaryAction, onRemove, currency = 'USD', className }: SavedItemsProps) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.account.saved;
   const [items, setItems] = useState(initial);
   const [selected, setSelected] = useState<string[]>([]);
   const [sort, setSort] = useState<Sort>('recent');
   const uid = useId();
-  const money = (n: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
+  const money = (n: number) => new Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: n % 1 ? 2 : 0 }).format(n);
 
   const sorted = useMemo(() => {
     const list = [...items];
@@ -83,7 +86,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
     setItems((cur) => cur.filter((i) => !ids.includes(i.id)));
     setSelected((cur) => cur.filter((id) => !ids.includes(id)));
     actionToast({
-      title: ids.length === 1 ? `Removed “${removed[0].title}”` : `Removed ${ids.length} items`,
+      title: ids.length === 1 ? T.removed(removed[0].title) : T.removedCount(ids.length),
       onUndo: () => {
         // Undo from the empty state: the element focus came from is gone
         // (so the toast can't hand focus back to it); land on the first
@@ -117,11 +120,11 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
         tabIndex={-1}
         className={cn('outline-none', className)}
         icon={<Bookmark />}
-        title="Nothing saved yet"
-        description="Save plans and add-ons to compare them later or buy them together. Saved items stay here until you remove them."
+        title={T.empty}
+        description={T.emptyHint}
         action={
           <Button asChild appearance="outlined" tone="secondary">
-            <a href="#catalog">Browse the catalog</a>
+            <a href="#catalog">{T.browse}</a>
           </Button>
         }
       />
@@ -131,21 +134,21 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
     <section data-slot="saved-items" aria-labelledby={`${uid}-h`} className={cn('flex w-full flex-col gap-4', className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h2 id={`${uid}-h`} className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">
-          {`Saved (${items.length})`}
+          {T.title(items.length)}
         </h2>
         {/* A visible label beside the sort, not only its value (WCAG 3.3.2). */}
         <div className="flex items-center gap-2">
           <Label htmlFor={`${uid}-sort`} className="font-body text-body-m text-[var(--color-text-text-subtle)] whitespace-nowrap">
-            Sort by
+            {T.sortBy}
           </Label>
           <Select value={sort} onValueChange={(v) => setSort(v as Sort)}>
             <SelectTrigger id={`${uid}-sort`} widthSize="md">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="recent">Recently saved</SelectItem>
-              <SelectItem value="price-asc">Price: low to high</SelectItem>
-              <SelectItem value="price-desc">Price: high to low</SelectItem>
+              <SelectItem value="recent">{T.sort.recent}</SelectItem>
+              <SelectItem value="price-asc">{T.sort['price-asc']}</SelectItem>
+              <SelectItem value="price-desc">{T.sort['price-desc']}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -162,7 +165,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
             onCheckedChange={(v) => setSelected(v === true ? items.map((i) => i.id) : [])}
           />
           <label htmlFor={`${uid}-all`} className="cursor-pointer font-body text-body-m text-[var(--color-text-text)]">
-            {selected.length ? `${selected.length} selected` : 'Select all'}
+            {selected.length ? T.selected(selected.length) : T.selectAll}
           </label>
         </div>
         {/* One row: buttons at the end. Narrow (they wrap under the checkbox):
@@ -183,7 +186,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
             </Button>
           )}
           <Button appearance="outlined" tone="secondary" size="md" softDisabled={!selected.length} onClick={() => remove(selected)}>
-            {selected.length ? `Remove (${selected.length})` : 'Remove'}
+            {selected.length ? T.removeCount(selected.length) : T.remove}
           </Button>
         </div>
       </div>
@@ -200,7 +203,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
                 className="mt-0.5"
                 checked={selected.includes(item.id)}
                 onCheckedChange={(v) => setSelected((cur) => (v === true ? [...cur, item.id] : cur.filter((x) => x !== item.id)))}
-                aria-label={`Select ${item.title}`}
+                aria-label={T.select(item.title)}
               />
               {item.image && (
                 <span className="size-14 shrink-0 overflow-hidden rounded-[var(--size-border-radius-border-radius-lg)] bg-[var(--color-bg-neutral-bg-neutral-subtle)] in-data-[theme=dark]:bg-[var(--color-white)]">
@@ -219,11 +222,11 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
                 </a>
                 {item.subtitle && <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{item.subtitle}</p>}
                 {/* Price sits in the text column, under the name — read together, aligned to it. */}
-                {!gone && <p className="font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)]">{`${money(item.price!)} / mo`}</p>}
+                {!gone && <p className="font-body text-body-m font-semibold tabular-nums text-[var(--color-text-text)]">{T.perMonth(money(item.price!))}</p>}
                 <div className="flex flex-wrap items-center gap-2">
-                  {gone && <Badge tone="neutral">No longer available</Badge>}
-                  {dropped && <Badge tone="success">{`Price dropped from ${money(item.savedPrice!)}`}</Badge>}
-                  <span className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`Saved ${item.savedLabel}`}</span>
+                  {gone && <Badge tone="neutral">{T.gone}</Badge>}
+                  {dropped && <Badge tone="success">{T.dropped(money(item.savedPrice!))}</Badge>}
+                  <span className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.savedOn(item.savedLabel)}</span>
                 </div>
               </div>
               {/* Remove in the top-right corner, where people look for it. */}
@@ -237,7 +240,7 @@ export function SavedItems({ items: initial, primaryAction, onRemove, currency =
                 size="sm"
                 iconOnly
                 leftIcon={<Xmark />}
-                aria-label={`Remove ${item.title}`}
+                aria-label={T.removeItem(item.title)}
                 onClick={() => removeRow(item.id)}
                 className="-me-1 -mt-1 shrink-0"
               />

@@ -17,6 +17,7 @@ import { SecretField } from '../ui/secret-field';
 import { EmptyState } from '../ui/empty-state';
 import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell } from '../ui/table';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter, DialogClose } from '../ui/dialog';
+import { fillNode, useTheyaI18n } from '../../lib/i18n';
 
 /**
  * A reusable API key management screen: a "Create key" form that
@@ -66,7 +67,10 @@ export interface AccessTokensProps {
 // Long enough for VoiceOver to finish the focused button's name first.
 const TOAST_AFTER_FOCUS_MS = 600;
 
-export function AccessTokens({ title = 'API keys', description = 'Keys used to authenticate requests to the API on your behalf.', keys: keysProp, onCreate, onRevoke }: AccessTokensProps) {
+export function AccessTokens({ title: titleProp, description: descriptionProp, keys: keysProp, onCreate, onRevoke }: AccessTokensProps) {
+  const T = useTheyaI18n().t.apps.accessTokens;
+  const title = titleProp ?? T.title;
+  const description = descriptionProp === undefined ? T.description : descriptionProp;
   const [keys, setKeys] = useState<AccessToken[]>(keysProp ?? SEEDED_KEYS);
   const [name, setName] = useState('');
   const nameId = useId();
@@ -82,7 +86,7 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
     const trimmed = name.trim();
     if (!trimmed) return;
     const secret = onCreate ? await onCreate(trimmed) : generateSecret();
-    const key: AccessToken = { id: `key-${Date.now()}`, name: trimmed, maskedValue: maskKey(secret), createdAt: 'Just now', lastUsedAt: null };
+    const key: AccessToken = { id: `key-${Date.now()}`, name: trimmed, maskedValue: maskKey(secret), createdAt: T.justNow, lastUsedAt: null };
     setKeys((prev) => [key, ...prev]);
     setCreatedSecret({ name: trimmed, secret });
     setName('');
@@ -104,7 +108,7 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
     window.setTimeout(
       () =>
         actionToast({
-          title: 'Key revoked',
+          title: T.revoked,
           description: key.name,
           icon: <Trash width={16} height={16} />,
           onUndo: () =>
@@ -129,16 +133,16 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
 
       <div className="flex flex-col gap-4">
         <div className="min-w-0">
-          <h3 className="font-body text-body-l font-semibold leading-tight text-[var(--color-text-text)]">Create a new key</h3>
-          <CardDescription>Name it after what will use it, so you can identify it later.</CardDescription>
+          <h3 className="font-body text-body-l font-semibold leading-tight text-[var(--color-text-text)]">{T.createTitle}</h3>
+          <CardDescription>{T.createHint}</CardDescription>
         </div>
         <form onSubmit={handleCreate} className="flex flex-col gap-3 sm:flex-row sm:items-end">
           <div className="flex min-w-0 flex-1 flex-col gap-2">
-            <Label htmlFor={nameId}>Key name</Label>
-            <TextField id={nameId} placeholder="Portfolio website" value={name} onChange={(e) => setName(e.target.value)} widthSize="full" />
+            <Label htmlFor={nameId}>{T.keyName}</Label>
+            <TextField id={nameId} placeholder={T.keyNamePlaceholder} value={name} onChange={(e) => setName(e.target.value)} widthSize="full" />
           </div>
           <Button type="submit" appearance="filled" tone="primary" disabled={!name.trim()} className="max-sm:w-full" leftIcon={<Plus />}>
-            Create key
+            {T.create}
           </Button>
         </form>
       </div>
@@ -148,26 +152,26 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
       <div className="flex flex-col gap-4">
         <div className="min-w-0">
           <h3 ref={keysHeading} tabIndex={-1} className="font-body text-body-l font-semibold leading-tight text-[var(--color-text-text)] outline-none focus-visible:focus-ring">
-            Your keys
+            {T.yourKeys}
           </h3>
           <CardDescription>
-            <span className="tabular-nums">{keys.length}</span> active {keys.length === 1 ? 'key' : 'keys'}
+            {fillNode(T.active(keys.length), <span className="tabular-nums">{keys.length}</span>)}
           </CardDescription>
         </div>
         {keys.length === 0 ? (
           <div className="rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)]">
-            <EmptyState icon={<Key />} title="No API keys yet" titleAs="h4" description="Create your first key to start making authenticated requests." />
+            <EmptyState icon={<Key />} title={T.empty} titleAs="h4" description={T.emptyHint} />
           </div>
         ) : (
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Key</TableHead>
-                <TableHead>Created</TableHead>
-                <TableHead className="sm:max-md:hidden">Last used</TableHead>
+                <TableHead>{T.name}</TableHead>
+                <TableHead>{T.key}</TableHead>
+                <TableHead>{T.created}</TableHead>
+                <TableHead className="sm:max-md:hidden">{T.lastUsed}</TableHead>
                 <TableHead className="w-11">
-                  <span className="sr-only">Revoke</span>
+                  <span className="sr-only">{T.revoke}</span>
                 </TableHead>
               </TableRow>
             </TableHeader>
@@ -175,9 +179,9 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
               {keys.map((key) => (
                 <TableRow key={key.id}>
                   <TableCell className="font-medium">{key.name}</TableCell>
-                  <TableCell label="Key" className="whitespace-nowrap font-mono text-[var(--color-text-text-subtler)]">{key.maskedValue}</TableCell>
-                  <TableCell label="Created" className="whitespace-nowrap text-[var(--color-text-text-subtler)]">{key.createdAt}</TableCell>
-                  <TableCell label="Last used" className="whitespace-nowrap sm:max-md:hidden">
+                  <TableCell label={T.key} className="whitespace-nowrap font-mono text-[var(--color-text-text-subtler)]">{key.maskedValue}</TableCell>
+                  <TableCell label={T.created} className="whitespace-nowrap text-[var(--color-text-text-subtler)]">{key.createdAt}</TableCell>
+                  <TableCell label={T.lastUsed} className="whitespace-nowrap sm:max-md:hidden">
                     {key.lastUsedAt ? (
                       <span className="flex items-center gap-1 text-[var(--color-text-text-subtler)]">
                         <StatusDot tone="success" />
@@ -186,15 +190,15 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
                     ) : (
                       <span className="flex items-center gap-1 text-[var(--color-text-text-subtler)]">
                         <StatusDot tone="neutral" />
-                        Never used
+                        {T.never}
                       </span>
                     )}
                   </TableCell>
                   <TableCell stackAction>
                     <ConfirmDialog
-                      title={`Revoke "${key.name}"?`}
-                      description="Any requests using this key will immediately start failing. You can undo this for a short time after."
-                      confirmLabel="Revoke"
+                      title={T.revokeTitle(key.name)}
+                      description={T.revokeHint}
+                      confirmLabel={T.revoke}
                       confirmIcon={<Trash width={16} height={16} />}
                       trigger={
                         <Button
@@ -206,7 +210,7 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
                           tone="danger"
                           iconOnly
                           size="md"
-                          aria-label={`Revoke ${key.name}`}
+                          aria-label={T.revokeKey(key.name)}
                           leftIcon={<Trash />}
                         />
                       }
@@ -224,8 +228,8 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
       <Dialog open={createdSecret != null} onOpenChange={(open) => !open && setCreatedSecret(null)}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Copy your new key</DialogTitle>
-            <DialogDescription>This is the only time you'll see the full value of "{createdSecret?.name}". Store it somewhere safe.</DialogDescription>
+            <DialogTitle>{T.copyTitle}</DialogTitle>
+            <DialogDescription>{T.copyHint(createdSecret?.name ?? '')}</DialogDescription>
           </DialogHeader>
           {createdSecret && <SecretField value={createdSecret.secret} label={createdSecret.name} defaultRevealed className="mx-6" />}
           <DialogFooter>
@@ -234,11 +238,11 @@ export function AccessTokens({ title = 'API keys', description = 'Keys used to a
                 appearance="filled"
                 tone="primary"
                 onClick={() => {
-                  toast.success('Key created', { description: createdSecret?.name });
+                  toast.success(T.keyCreated, { description: createdSecret?.name });
                   setCreatedSecret(null);
                 }}
               >
-                Done
+                {T.done}
               </Button>
             </DialogClose>
           </DialogFooter>

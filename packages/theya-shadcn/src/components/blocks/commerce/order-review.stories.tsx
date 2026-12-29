@@ -3,6 +3,9 @@ import { expect, fn, userEvent, within } from '@storybook/test';
 import { OrderReview } from './order-review';
 import { computeTotals } from './shared';
 import { DEMO_CART } from './demo-data';
+import { testOnly } from '../../../lib/test-only';
+import { TheyaLocaleProvider } from '../../../lib/i18n';
+import { deLocale } from '../../../lib/locale-de';
 import { orderReviewGuidelines } from './order-review.guidelines';
 
 const totals = computeTotals(DEMO_CART, { taxRate: 0.2 });
@@ -68,4 +71,16 @@ export const TestInteractions: Story = {
     await userEvent.click(canvas.getByRole('button', { name: 'Pay $448.80' }));
     await expect(args.onPlaceOrder).toHaveBeenCalledTimes(1);
   },
+};
+
+export const TestLocaleMoney: Story = {
+  render: (args) => (
+    <TheyaLocaleProvider {...deLocale}>
+      <OrderReview {...args} currency="EUR" />
+    </TheyaLocaleProvider>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    // German: comma decimals, the sign after the amount.
+    await expect(within(canvasElement).getByRole('button', { name: /448,80\s€/ })).toBeInTheDocument();
+  }),
 };

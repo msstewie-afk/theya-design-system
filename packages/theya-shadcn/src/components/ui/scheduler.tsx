@@ -554,7 +554,7 @@ function TimeGrid({
               <span
                 className={cn(
                   'flex size-7 items-center justify-center rounded-full text-body-m font-medium',
-                  today ? 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:border [[data-theme=dark]_&]:border-solid [[data-theme=dark]_&]:border-[var(--color-border-border-primary)] text-[var(--color-text-text-on-primary)]' : 'text-[var(--color-text-text)]',
+                  today ? 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:border theme-dark:border-solid theme-dark:border-[var(--color-border-border-primary)] text-[var(--color-text-text-on-primary)]' : 'text-[var(--color-text-text)]',
                 )}
               >
                 {fmt.dayNum.format(d)}
@@ -767,7 +767,7 @@ function MonthGrid({
             <div
               key={d.toISOString()}
               role="group"
-              aria-label={`${fmt.dayLong.format(d)}${list.length ? `, ${list.length} ${list.length === 1 ? 'event' : 'events'}` : ''}`}
+              aria-label={`${fmt.dayLong.format(d)}${list.length ? `, ${t.scheduler.eventCount(list.length)}` : ''}`}
               className={cn(
                 'flex min-w-0 flex-col gap-0.5 border-solid border-[var(--color-border-border-subtler)] p-1',
                 i % 7 !== 0 && 'border-s',
@@ -782,7 +782,7 @@ function MonthGrid({
               <span
                 className={cn(
                   'flex size-6 items-center justify-center self-end rounded-full text-body-s',
-                  today ? 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:border [[data-theme=dark]_&]:border-solid [[data-theme=dark]_&]:border-[var(--color-border-border-primary)] font-medium text-[var(--color-text-text-on-primary)]' : inMonth ? 'text-[var(--color-text-text)]' : 'text-[var(--color-text-text-subtle)]',
+                  today ? 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:border theme-dark:border-solid theme-dark:border-[var(--color-border-border-primary)] font-medium text-[var(--color-text-text-on-primary)]' : inMonth ? 'text-[var(--color-text-text)]' : 'text-[var(--color-text-text-subtle)]',
                 )}
               >
                 {fmt.dayNum.format(d)}
@@ -796,7 +796,8 @@ function MonthGrid({
                   className="px-1 py-0.5 text-body-xs"
                 >
                   <TruncatedText>
-                    {!e.allDay && <span className="tabular-nums">{fmt.time.format(e.start)} </span>}
+                    {/* bdi: the time's "AM" (Arabic ص) must not decide the title's direction. */}
+                    {!e.allDay && <><bdi className="tabular-nums">{fmt.time.format(e.start)}</bdi>{' '}</>}
                     <span className="font-medium">{e.title}</span>
                   </TruncatedText>
                 </EventChip>

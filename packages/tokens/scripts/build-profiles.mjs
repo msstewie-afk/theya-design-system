@@ -425,8 +425,18 @@ for (const profile of profiles) {
     // `status`: re-hue every token of one status family in this mode (fills,
     // text, icons, borders, tonal and alpha backgrounds), keeping each
     // token's lightness, so the family keeps its contrast. For a status that
-    // sits too close to the primary hue: an orange theme moves dark warning
-    // from orange to amber, as light warning already is.
+    // sits too close to the primary hue.
+    // One yellow for every theme (Maria 28.12): warning always comes from Theya's
+    // yellow and orange ramps. Themes' own yellows went olive in the dark steps.
+    // A theme may take another step of those ramps, never another colour: Ember
+    // and Ochre (dark) take the light theme's amber for the warning fill, because
+    // Theya's terracotta is the same colour as their primary.
+    // Checked for Theya's own themes; a product's theme may still set it.
+    if (!EXTERNAL) {
+      const steps = new Set(['yellow', 'orange'].flatMap((f) => Object.values(rampOf(f)).map((v) => v.toLowerCase())));
+      const own = Object.entries(profile[mode]?.tokens ?? {}).filter(([t, v]) => t.includes('warning') && !steps.has(String(v).toLowerCase()));
+      if (profile[mode]?.status?.warning || own.length) problems.push(`${profile.name} (${mode}): sets its own warning colours; every theme uses Theya's yellow and orange steps`);
+    }
     for (const [status, { hue, chroma = 1 }] of Object.entries(profile[mode]?.status ?? {})) {
       if (!STATUSES.includes(status)) problems.push(`${profile.name} (${mode}): unknown status ${status}`);
       for (const [token, value] of built) {
@@ -492,7 +502,7 @@ for (const profile of profiles) {
     // #205/#210: --switch-thumb-on, --switch-track-off, …). Emitted as named,
     // on the brand selector; not tokens and not in the contract.
     for (const [key, value] of Object.entries(profile[mode]?.componentVars ?? {})) {
-      if (!/^--(switch|button)-[a-z-]+$/.test(key)) problems.push(`${profile.name} (${mode}): componentVars key ${key} — a known component's --<component>-<name>`);
+      if (!/^--(switch|button|status-dot)-[a-z-]+$/.test(key)) problems.push(`${profile.name} (${mode}): componentVars key ${key} — a known component's --<component>-<name>`);
       else out.set(key, String(value).toLowerCase());
     }
     for (const [fgKey, bgKey, floor] of profile.vars?.contrast ?? []) {

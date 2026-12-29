@@ -41,7 +41,7 @@ function strengthBand(met: number, total: number): PasswordStrengthBand {
 // Warning keeps the yellow fill in light (Мария, 2026-10-26, the Meter decision); dark uses icon-warning.
 const BAR_COLOR: Record<PasswordStrengthBand, string> = {
   weak: 'bg-[var(--color-icon-icon-danger)]',
-  good: 'bg-[var(--color-bg-warning-bg-warning)] [[data-theme=dark]_&]:bg-[var(--color-icon-icon-warning)]',
+  good: 'bg-[var(--color-bg-warning-bg-warning)] theme-dark:bg-[var(--color-icon-icon-warning)]',
   strong: 'bg-[var(--color-icon-icon-success)]',
 };
 

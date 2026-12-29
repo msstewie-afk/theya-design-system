@@ -19,6 +19,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Separator } from '../ui/separator';
 import { TextArea } from '../ui/textarea';
 import { TextField } from '../ui/text-field';
+import { useTheyaI18n, type TheyaMessages } from '../../lib/i18n';
 
 export type EntityFieldKind = 'text' | 'email' | 'password' | 'textarea' | 'number' | 'select' | 'checkbox' | 'switch';
 
@@ -73,7 +74,6 @@ const MAX_RADIOS = 5;
 
 const kindOf = (f: EntityFieldConfig): EntityFieldKind => f.kind ?? 'text';
 const isToggle = (f: EntityFieldConfig) => kindOf(f) === 'checkbox' || kindOf(f) === 'switch';
-const article = (word: string) => (/^[aeiou]/i.test(word) ? 'an' : 'a');
 
 function initialValue(f: EntityFieldConfig): string | number | boolean | undefined {
   if (f.defaultValue !== undefined) return f.defaultValue;
@@ -84,33 +84,31 @@ function initialValue(f: EntityFieldConfig): string | number | boolean | undefin
 }
 
 /** The message for one field, or undefined when it is fine. */
-function problemOf(f: EntityFieldConfig, raw: unknown): string | undefined {
+function problemOf(f: EntityFieldConfig, raw: unknown, t: TheyaMessages): string | undefined {
+  const T = t.apps.entityForm;
   const kind = kindOf(f);
   if (isToggle(f)) return undefined;
   if (kind === 'number') {
-    if (raw === undefined || raw === null || raw === '') return f.required ? `${f.label} is required.` : undefined;
+    if (raw === undefined || raw === null || raw === '') return f.required ? T.required(f.label) : undefined;
     const n = Number(raw);
-    if (Number.isNaN(n)) return `${f.label} must be a number.`;
-    if (f.min !== undefined && n < f.min) return `${f.label} must be at least ${f.min}.`;
-    if (f.max !== undefined && n > f.max) return `${f.label} must be at most ${f.max}.`;
+    if (Number.isNaN(n)) return T.number(f.label);
+    if (f.min !== undefined && n < f.min) return T.min(f.label, f.min);
+    if (f.max !== undefined && n > f.max) return T.max(f.label, f.max);
     return undefined;
   }
   const text = String(raw ?? '');
-  if (kind === 'select') {
-    const noun = f.label.toLowerCase();
-    return f.required && !text ? `Select ${article(noun)} ${noun}.` : undefined;
-  }
-  if (!text.trim()) return f.required ? `${f.label} is required.` : undefined;
+  if (kind === 'select') return f.required && !text ? T.choose(f.label) : undefined;
+  if (!text.trim()) return f.required ? T.required(f.label) : undefined;
   // Specific email messages instead of one "invalid"; an empty optional email passes.
-  if (kind === 'email') return emailProblem(text);
+  if (kind === 'email') return emailProblem(text, t.account.emailErrors);
   return undefined;
 }
 
-function resolverFor(fields: EntityFieldConfig[]): Resolver<EntityFormValues> {
+function resolverFor(fields: EntityFieldConfig[], t: TheyaMessages): Resolver<EntityFormValues> {
   return async (values) => {
     const errors: FieldErrors<EntityFormValues> = {};
     for (const f of fields) {
-      const message = problemOf(f, values[f.name]);
+      const message = problemOf(f, values[f.name], t);
       if (message) errors[f.name] = { type: 'validate', message };
     }
     return Object.keys(errors).length ? { values: {}, errors } : { values, errors: {} };
@@ -299,16 +297,18 @@ export function EntityForm({
   sections,
   onSubmit,
   onCancel,
-  submitLabel = 'Save',
-  cancelLabel = 'Cancel',
+  submitLabel,
+  cancelLabel,
   className,
 }: EntityFormProps) {
+  const { t } = useTheyaI18n();
+  const T = t.apps.entityForm;
   const base = useId();
   const fields = sections.flatMap((s) => s.fields);
   const idOf = (name: string) => `${base}-${name}`;
   const form = useForm<EntityFormValues>({
     defaultValues: Object.fromEntries(fields.map((f) => [f.name, initialValue(f)])),
-    resolver: resolverFor(fields),
+    resolver: resolverFor(fields, t),
     // Focus is moved by id below: controlled fields don't hand their ref to the form.
     shouldFocusError: false,
   });
@@ -352,7 +352,7 @@ export function EntityForm({
           <WarningCircle />
           <div className="min-w-0 flex-1">
             <AlertTitle>
-              Fix {errorList.length} {errorList.length === 1 ? 'field' : 'fields'} to continue
+              {T.fix(errorList.length)}
             </AlertTitle>
             <AlertDescription>
               <ul className="mt-1 flex list-disc flex-col gap-2 ps-5">
@@ -396,11 +396,11 @@ export function EntityForm({
       <div className="flex justify-end gap-2">
         {onCancel && (
           <Button appearance="outlined" tone="secondary" size="2xl" onClick={onCancel} className="max-sm:w-full">
-            {cancelLabel}
+            {cancelLabel ?? T.cancel}
           </Button>
         )}
         <Button type="submit" appearance="filled" tone="primary" size="2xl" loading={isSubmitting} className="max-sm:w-full">
-          {submitLabel}
+          {submitLabel ?? T.save}
         </Button>
       </div>
     </form>

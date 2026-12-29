@@ -44,7 +44,17 @@ export function ScrollArea({
 }: ScrollAreaProps) {
   const named = Boolean(ariaLabel || ariaLabelledby);
   return (
-    <ScrollAreaPrimitive.Root data-slot="scroll-area" type={type} scrollHideDelay={scrollHideDelay} className={cn('relative overflow-hidden', className)} {...props}>
+    <ScrollAreaPrimitive.Root data-slot="scroll-area" type={type} scrollHideDelay={scrollHideDelay} className={cn(
+        'relative overflow-hidden',
+        // The focus ring is drawn on top, inside the frame: an outset ring on the
+        // viewport is cut off by this overflow-hidden root, and an inset one on the
+        // viewport sits under the content (#277, 2.4.7).
+        focusable &&
+          "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:content-[''] has-[>[data-slot=scroll-area-viewport]:focus-visible]:after:focus-ring-inset",
+        className,
+      )}
+      {...props}
+    >
       <ScrollAreaPrimitive.Viewport
         ref={viewportRef}
         data-slot="scroll-area-viewport"
@@ -55,8 +65,7 @@ export function ScrollArea({
         className={cn(
           // max-h-[inherit]: a max-h cap on the root (not a fixed height)
           // otherwise never reaches the scrolling element.
-          'size-full max-h-[inherit] rounded-[inherit] outline-none transition-shadow',
-          focusable && 'focus-visible:focus-ring',
+          'size-full max-h-[inherit] rounded-[inherit] outline-none',
           // Radix wraps content in a `display: table` div so wide content can
           // overflow horizontally; that also defeats `truncate` in list rows.
           // Block it for the (default) vertical-only case.
@@ -95,7 +104,7 @@ export function ScrollBar({ className, orientation = 'vertical', ...props }: Rea
       <ScrollAreaPrimitive.ScrollAreaThumb
         data-slot="scroll-area-thumb"
         className={cn(
-          'relative flex-1 rounded-full bg-[var(--black-a400)] [[data-theme=dark]_&]:bg-[var(--white-a400)]',
+          'relative flex-1 rounded-full bg-[var(--black-a400)] theme-dark:bg-[var(--white-a400)]',
           // 24px minimum grab target around the thin thumb (WCAG 2.5.8).
           "before:absolute before:top-1/2 before:left-1/2 before:size-full before:min-h-6 before:min-w-6 before:-translate-x-1/2 before:-translate-y-1/2 before:content-['']",
         )}

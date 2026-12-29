@@ -11,6 +11,7 @@ import { OrderReview } from './order-review';
 import { PaymentMethod, type PaymentMethodHandle, type PaymentState } from './payment-method';
 import { PricedOptions } from './priced-options';
 import { OrderSummary, computeTotals, type OrderLine } from './shared';
+import { fillNode, useTheyaI18n } from '../../../lib/i18n';
 
 export interface CheckoutProps {
   /** Signed-in account; the receipt goes here. */
@@ -25,11 +26,7 @@ export interface CheckoutProps {
   className?: string;
 }
 
-const STEPS = [
-  { id: 'options', label: 'Options', description: 'Billing, studio, archive' },
-  { id: 'payment', label: 'Payment', description: 'Card or PayPal' },
-  { id: 'review', label: 'Review', description: 'Check and pay' },
-];
+const STEPS = ['options', 'payment', 'review'] as const;
 
 const STUDIOS: Record<string, string> = { helios: 'Helios Studio', selene: 'Selene Weddings', l4: 'Studio L4' };
 // Retention for original files in the Mnemosyne archive.
@@ -46,7 +43,12 @@ const ARCHIVE: Record<string, { title: string; label: string; monthly: number }>
  * and the order summary with the full cost rides along on every step. The
  * review step charges; the completion screen ends with a next step.
  */
-export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel = 'VAT (20%)', onExit, onComplete, chargeDelay = 1200, className }: CheckoutProps) {
+export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel: taxLabelProp, onExit, onComplete, chargeDelay = 1200, className }: CheckoutProps) {
+  const { t, locale } = useTheyaI18n();
+  const T = t.commerce.checkout;
+  const plans = t.commerce.plans;
+  const steps = STEPS.map((id) => ({ id, ...T.steps[id] }));
+  const taxLabel = taxLabelProp ?? T.vat(new Intl.NumberFormat(locale, { style: 'percent', maximumFractionDigits: 1 }).format(taxRate));
   const [step, setStep] = useState(0);
   const [period, setPeriod] = useState('yearly');
   const [studio, setStudio] = useState('selene');
@@ -62,14 +64,14 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
   const lines = useMemo<OrderLine[]>(() => {
     const months = yearly ? 12 : 1;
     const out: OrderLine[] = [
-      { id: 'plan', name: 'Pro plan', detail: yearly ? 'Billed yearly' : 'Billed monthly', unitPrice: yearly ? 288 : 30, quantity: 1 },
+      { id: 'plan', name: 'Pro plan', detail: yearly ? T.billedYearly : T.billedMonthly, unitPrice: yearly ? 288 : 30, quantity: 1 },
       { id: 'portal', name: 'selene-weddings.aether.photo', detail: 'Client portal · 1 year', unitPrice: 14, quantity: 1 },
     ];
     const a = ARCHIVE[archive];
     if (a.monthly) out.push({ id: 'archive', name: 'Mnemosyne archive', detail: a.label, unitPrice: a.monthly * months, quantity: 1 });
     if (studio === 'l4') out.push({ id: 'studio', name: 'Studio L4 seat', detail: 'Satellite studio', unitPrice: 3 * months, quantity: 1 });
     return out;
-  }, [yearly, archive, studio]);
+  }, [yearly, archive, studio, T]);
   const totals = computeTotals(lines, { taxRate });
 
   const goTo = (i: number) => {
@@ -79,7 +81,7 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
   const next = () => {
     if (step === 1) {
       if (!paymentRef.current?.validate()) return;
-      if (payment?.method === 'card') cardSummary.current = `${payment.brand === 'unknown' ? 'Card' : payment.brand[0].toUpperCase() + payment.brand.slice(1)} ending ${payment.card.number.slice(-4)}`;
+      if (payment?.method === 'card') cardSummary.current = T.cardEnding(payment.brand === 'unknown' ? t.commerce.payment.card : payment.brand[0].toUpperCase() + payment.brand.slice(1), payment.card.number.slice(-4));
       else cardSummary.current = 'PayPal';
     }
     goTo(step + 1);
@@ -102,12 +104,12 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
           <span className="font-body text-body-l font-semibold text-[var(--color-text-text)]">Aether</span>
           <span className="flex items-center gap-1 font-body text-body-s text-[var(--color-text-text-subtle)]">
             <Lock className="size-4 shrink-0 text-[var(--color-icon-icon-success)]" aria-hidden="true" />
-            Secure checkout
+            {T.secure}
           </span>
         </div>
         {onExit && !done ? (
           <Button appearance="ghost" tone="secondary" size="sm" leftIcon={<ArrowLeft className="rtl:-scale-x-100" />} onClick={onExit}>
-            Back to cart
+            {T.backToCart}
           </Button>
         ) : (
           <span />
@@ -127,22 +129,22 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
             email={email}
             onResendEmail={() => undefined}
             details={[
-              { term: 'Plan', value: `Pro, billed ${period}` },
+              { term: T.plan, value: T.planBilled('Pro', yearly) },
               { term: 'Studio', value: STUDIOS[studio] },
               { term: 'Archive', value: ARCHIVE[archive].label },
-              { term: 'Paid with', value: cardSummary.current },
+              { term: T.paidWith, value: cardSummary.current },
             ]}
             primaryAction={{ label: 'Open your galleries', icon: <OpenNewWindow /> }}
             secondaryActions={[
               { label: 'Set up client portal', icon: <Globe /> },
-              { label: 'Download invoice', icon: <Download /> },
+              { label: T.invoice, icon: <Download /> },
             ]}
           />
         ) : (
           <>
-            <Stepper steps={STEPS} current={step} onStepClick={placing ? undefined : goTo} aria-label="Checkout progress" />
+            <Stepper steps={steps} current={step} onStepClick={placing ? undefined : goTo} aria-label={T.progress} />
             <h1 id={headingId} tabIndex={-1} className="sr-only">
-              {`Step ${step + 1} of ${STEPS.length}: ${STEPS[step].label}`}
+              {T.step(step + 1, steps.length, steps[step].label)}
             </h1>
 
             {/* The form steps stay mounted under the review, so Edit brings
@@ -154,20 +156,20 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
                 taxLabel={taxLabel}
                 placing={placing}
                 onPlaceOrder={pay}
-                legal="By paying you agree to the Terms of Service. The plan renews until you cancel; we email you 14 days before each renewal."
+                legal={T.legal}
                 sections={[
-                  { id: 'account', title: 'Account', rows: [{ term: 'Email', value: email }] },
+                  { id: 'account', title: T.account, rows: [{ term: T.email, value: email }] },
                   {
                     id: 'options',
-                    title: 'Options',
+                    title: T.steps.options.label,
                     onEdit: () => goTo(0),
                     rows: [
-                      { term: 'Billing', value: yearly ? 'Yearly' : 'Monthly' },
+                      { term: T.billing, value: yearly ? plans.yearly : plans.monthly },
                       { term: 'Studio', value: STUDIOS[studio] },
                       { term: 'Archive', value: ARCHIVE[archive].label },
                     ],
                   },
-                  { id: 'payment', title: 'Payment', onEdit: () => goTo(1), rows: [{ term: 'Method', value: cardSummary.current }] },
+                  { id: 'payment', title: T.steps.payment.label, onEdit: () => goTo(1), rows: [{ term: T.method, value: cardSummary.current }] },
                 ]}
               />
             )}
@@ -176,14 +178,14 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
                 {/* Both steps stay mounted so going back keeps what was entered. */}
                 <div hidden={step !== 0} className="flex flex-col gap-6">
                   <PricedOptions
-                    legend="Billing period"
+                    legend={plans.period}
                     priceMode="total"
                     value={period}
                     onValueChange={setPeriod}
                     columns={2}
                     options={[
-                      { value: 'monthly', title: 'Monthly', description: '$30 a month, cancel anytime', price: 30, priceUnit: '/ mo' },
-                      { value: 'yearly', title: 'Yearly', description: '$24 a month, save 20%', price: 288, priceUnit: '/ year' },
+                      { value: 'monthly', title: plans.monthly, description: '$30 a month, cancel anytime', price: 30, priceUnit: '/ mo' },
+                      { value: 'yearly', title: plans.yearly, description: '$24 a month, save 20%', price: 288, priceUnit: '/ year' },
                     ]}
                   />
                   <PricedOptions
@@ -209,22 +211,22 @@ export function Checkout({ email = 'thea@aether.photo', taxRate = 0.2, taxLabel 
                 </div>
                 <div hidden={step !== 1} className="flex flex-col gap-4">
                   <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">
-                    Signed in as <span className="font-medium text-[var(--color-text-text)]">{email}</span>
+                    {fillNode(T.signedInAs, <span className="font-medium text-[var(--color-text-text)]">{email}</span>)}
                   </p>
                   <PaymentMethod ref={paymentRef} onChange={setPayment} />
                 </div>
                 <Separator />
                 <div className="flex flex-wrap justify-between gap-3">
                   <Button appearance="outlined" tone="secondary" size="xl" leftIcon={<ArrowLeft className="rtl:-scale-x-100" />} disabled={step === 0} onClick={() => goTo(step - 1)} className="max-sm:w-full">
-                    Back
+                    {T.back}
                   </Button>
                   <Button appearance="filled" tone="primary" size="xl" rightIcon={<ArrowRight className="rtl:-scale-x-100" />} onClick={next} className="max-sm:w-full">
-                    {step === 0 ? 'Continue to payment' : 'Review order'}
+                    {step === 0 ? T.toPayment : T.toReview}
                   </Button>
                 </div>
               </div>
               <OrderSummary lines={lines} totals={totals} taxLabel={taxLabel} className="lg:sticky lg:top-6">
-                <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">You'll review everything before paying.</p>
+                <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.reviewNote}</p>
               </OrderSummary>
             </div>
           </>

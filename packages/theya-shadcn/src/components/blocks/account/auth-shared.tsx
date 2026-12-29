@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { TheyaMessages } from '../../../lib/i18n';
 import { cn } from '../../../lib/utils';
 
 /** Logo mark + heading + one line, centred above an auth form (same as SignInForm). */
@@ -24,4 +25,4 @@ export function AuthFrame({ className, children, ...props }: React.ComponentProp
 }
 
 export const MIN_PASSWORD = 8;
-export const passwordProblem = (v: string) => (!v ? 'Enter a password.' : v.length < MIN_PASSWORD ? `Use at least ${MIN_PASSWORD} characters — ${MIN_PASSWORD - v.length} more.` : undefined);
+export const passwordProblem = (v: string, text: Pick<TheyaMessages['account'], 'enterPassword' | 'passwordShort'>) => (!v ? text.enterPassword : v.length < MIN_PASSWORD ? text.passwordShort(MIN_PASSWORD, MIN_PASSWORD - v.length) : undefined);

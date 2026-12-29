@@ -8,6 +8,7 @@ import { Topbar, TopbarMenu, TopbarSearch, TopbarSpacer, TopbarAction } from '..
 import { Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator } from '../ui/breadcrumb';
 import { Avatar, AvatarFallback } from '../ui/avatar';
 import { ThemeToggle } from '../ui/theme-toggle';
+import { useTheyaI18n } from '../../lib/i18n';
 
 /**
  * A product-agnostic application shell: a collapsible Sidebar rail +
@@ -120,7 +121,7 @@ export function WorkspaceLayout({
   showBreadcrumbs = true,
   actions,
   user = DEFAULT_USER,
-  searchPlaceholder = 'Search...',
+  searchPlaceholder,
   onSearch,
   onOpenNotifications,
   unreadNotifications = false,
@@ -129,6 +130,7 @@ export function WorkspaceLayout({
   sidebarSize,
   children,
 }: WorkspaceLayoutProps) {
+  const T = useTheyaI18n().t.apps.workspace;
   const userInitials = user.initials ?? initialsFor(user.name);
   const propActiveKey = nav.flatMap((group, g) => group.items.map((item, i) => ({ item, key: navKey(g, i) }))).find(({ item }) => item.active)?.key;
   const [selectedNavKey, setSelectedNavKey] = useState(propActiveKey);
@@ -142,7 +144,7 @@ export function WorkspaceLayout({
       <a href="#main-content"
         className="sr-only rounded-[var(--size-border-radius-border-radius-md)] focus:not-sr-only focus:fixed focus:start-4 focus:top-3 focus:z-tooltip focus:border focus:border-solid focus:border-[var(--color-border-border)] focus:bg-[var(--color-bg-surface-bg-surface)] focus:px-3 focus:py-2 focus:font-body focus:text-body-s focus:font-medium focus:text-[var(--color-text-text)] focus:shadow-elevation-md focus:outline-none focus:focus-ring"
       >
-        Skip to main content
+        {T.skip}
       </a>
       <div className="grid min-h-svh grid-cols-[1fr] md:grid-cols-[var(--rail-w)_1fr]">
         <Sidebar size={sidebarSize}>
@@ -220,16 +222,16 @@ export function WorkspaceLayout({
                 </BreadcrumbList>
               </Breadcrumb>
             )}
-            <TopbarSearch onClick={onSearch} placeholder={searchPlaceholder} />
+            <TopbarSearch onClick={onSearch} placeholder={searchPlaceholder ?? T.search} />
             <TopbarSpacer />
             {actions}
             {onOpenNotifications && (
-              <TopbarAction badge={unreadNotifications} aria-label="Notifications" onClick={onOpenNotifications}>
+              <TopbarAction badge={unreadNotifications} aria-label={T.notifications} onClick={onOpenNotifications}>
                 <Bell />
               </TopbarAction>
             )}
             {onOpenHelp && (
-              <TopbarAction aria-label="Help" onClick={onOpenHelp}>
+              <TopbarAction aria-label={T.help} onClick={onOpenHelp}>
                 <Lifebelt />
               </TopbarAction>
             )}

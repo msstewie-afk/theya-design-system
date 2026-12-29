@@ -10,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '../../ui/card';
 import { ToneIcon } from '../../ui/tone-icon';
 import { initials, type AccountUser } from './account-menu';
 import { Link } from '../../ui/link';
+import { useTheyaI18n } from '../../../lib/i18n';
 
 export interface AttentionItem {
   id: string;
@@ -55,6 +56,7 @@ const FACT_TONE = {
  * people come for, named — not just a "Manage" link.
  */
 export function AccountOverview({ user, attention = [], areas, className }: AccountOverviewProps) {
+  const T = useTheyaI18n().t.account.overview;
   const uid = useId();
   return (
     <div data-slot="account-overview" className={cn('@container flex w-full flex-col gap-8', className)}>
@@ -66,14 +68,14 @@ export function AccountOverview({ user, attention = [], areas, className }: Acco
         <div className="min-w-0">
           <h1 className="font-body text-heading-s font-semibold text-[var(--color-text-text)]">{user.name}</h1>
           <p className="font-body text-body-m text-[var(--color-text-text-subtle)]">{[user.email, user.workspace].filter(Boolean).join(' · ')}</p>
-          {user.memberSince && <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{`Member since ${user.memberSince}`}</p>}
+          {user.memberSince && <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.memberSince(user.memberSince)}</p>}
         </div>
       </header>
 
       {attention.length > 0 && (
         <section aria-labelledby={`${uid}-att`} className="flex flex-col gap-3">
           <h2 id={`${uid}-att`} className="font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]">
-            {`Needs your attention (${attention.length})`}
+            {T.attention(attention.length)}
           </h2>
           {/* No borders or dividers: a tinted panel groups the rows, the tone icon carries the urgency. */}
           <ul className="flex flex-col gap-1 rounded-[var(--size-border-radius-border-radius-2xl)] bg-[var(--color-bg-neutral-bg-neutral-subtler)] p-2">
@@ -83,7 +85,7 @@ export function AccountOverview({ user, attention = [], areas, className }: Acco
                   <ToneIcon tone={a.tone} />
                   <div className="min-w-0 flex-1">
                     <p className="font-body text-body-m font-medium text-[var(--color-text-text)]">
-                      <span className="sr-only">{a.tone === 'info' ? 'Note: ' : a.tone === 'danger' ? 'Urgent: ' : 'Warning: '}</span>
+                      <span className="sr-only">{a.tone === 'info' ? T.tone.info : a.tone === 'danger' ? T.tone.danger : T.tone.warning}</span>
                       {a.title}
                     </p>
                     {a.description && <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">{a.description}</p>}
@@ -100,7 +102,7 @@ export function AccountOverview({ user, attention = [], areas, className }: Acco
 
       <section aria-labelledby={`${uid}-areas`} className="flex flex-col gap-3">
         <h2 id={`${uid}-areas`} className="font-heading text-heading-2xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]">
-          Everything in your account
+          {T.areas}
         </h2>
         <ul className="grid gap-4 @2xl:grid-cols-2 @5xl:grid-cols-3">
           {areas.map((area) => (

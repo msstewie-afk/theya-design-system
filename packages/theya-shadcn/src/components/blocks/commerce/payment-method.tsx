@@ -8,6 +8,7 @@ import { Label } from '../../ui/label';
 import { MaskedInput } from '../../ui/masked-input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../ui/tabs';
 import { TextField } from '../../ui/text-field';
+import { useTheyaI18n, type TheyaMessages } from '../../../lib/i18n';
 
 export type PaymentMethodId = 'card' | 'paypal';
 export type CardBrand = 'visa' | 'mastercard' | 'amex' | 'unknown';
@@ -67,25 +68,25 @@ export function luhnValid(digits: string): boolean {
 
 type CardErrors = Partial<Record<keyof CardDetails, string>>;
 
-function checkCard(card: CardDetails, now: Date): CardErrors {
+function checkCard(card: CardDetails, now: Date, E: TheyaMessages['commerce']['payment']['errors']): CardErrors {
   const brand = detectBrand(card.number);
   const length = brand === 'amex' ? 15 : 16;
   const errors: CardErrors = {};
-  if (!card.name.trim()) errors.name = 'Enter the name as it appears on the card.';
-  if (!card.number) errors.number = 'Enter the card number.';
-  else if (card.number.length < length) errors.number = `The card number is ${length} digits — ${length - card.number.length} missing.`;
-  else if (!luhnValid(card.number)) errors.number = 'One of the digits looks mistyped. Check the number on the card.';
+  if (!card.name.trim()) errors.name = E.name;
+  if (!card.number) errors.number = E.number;
+  else if (card.number.length < length) errors.number = E.numberShort(length, length - card.number.length);
+  else if (!luhnValid(card.number)) errors.number = E.numberWrong;
   const [mm, yy] = card.expiry.split('/').map((p) => p.trim());
-  if (!card.expiry.replace(/\D/g, '')) errors.expiry = 'Enter the expiry date.';
-  else if (!mm || !yy || mm.length < 2 || yy.length < 2) errors.expiry = 'Use MM / YY, e.g. 08 / 29.';
-  else if (Number(mm) < 1 || Number(mm) > 12) errors.expiry = 'The month should be 01–12.';
+  if (!card.expiry.replace(/\D/g, '')) errors.expiry = E.expiry;
+  else if (!mm || !yy || mm.length < 2 || yy.length < 2) errors.expiry = E.expiryFormat;
+  else if (Number(mm) < 1 || Number(mm) > 12) errors.expiry = E.month;
   else {
     const expiresEnd = new Date(2000 + Number(yy), Number(mm), 1); // first day after the expiry month
-    if (expiresEnd <= now) errors.expiry = 'This card has expired. Use another card.';
+    if (expiresEnd <= now) errors.expiry = E.expired;
   }
   const cvcLength = brand === 'amex' ? 4 : 3;
-  if (!card.cvc) errors.cvc = 'Enter the security code.';
-  else if (card.cvc.length < cvcLength) errors.cvc = `The security code is ${cvcLength} digits.`;
+  if (!card.cvc) errors.cvc = E.code;
+  else if (card.cvc.length < cvcLength) errors.cvc = E.codeShort(cvcLength);
   return errors;
 }
 
@@ -98,6 +99,7 @@ function checkCard(card: CardDetails, now: Date): CardErrors {
  * (Luhn) when you leave the field — not on every keystroke.
  */
 export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>(function PaymentMethod({ defaultMethod = 'card', onChange, now = new Date(), className }, ref) {
+  const T = useTheyaI18n().t.commerce.payment;
   const uid = useId();
   const ids = { name: `${uid}-name`, number: `${uid}-number`, expiry: `${uid}-expiry`, cvc: `${uid}-cvc` };
   const [method, setMethod] = useState<PaymentMethodId>(defaultMethod);
@@ -105,14 +107,14 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
   const [shown, setShown] = useState<Partial<Record<keyof CardDetails, boolean>>>({});
 
   const brand = detectBrand(card.number);
-  const errors = checkCard(card, now);
+  const errors = checkCard(card, now, T.errors);
   const complete = method === 'paypal' || Object.keys(errors).length === 0;
   const errorFor = (k: keyof CardDetails) => (shown[k] ? errors[k] : undefined);
 
   const emit = (next: Partial<{ method: PaymentMethodId; card: CardDetails }>) => {
     const m = next.method ?? method;
     const c = next.card ?? card;
-    onChange?.({ method: m, card: c, brand: detectBrand(c.number), complete: m === 'paypal' || Object.keys(checkCard(c, now)).length === 0 });
+    onChange?.({ method: m, card: c, brand: detectBrand(c.number), complete: m === 'paypal' || Object.keys(checkCard(c, now, T.errors)).length === 0 });
   };
   const update = (k: keyof CardDetails, v: string) => {
     const next = { ...card, [k]: v };
@@ -141,9 +143,9 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
       }}
       className={cn('flex w-full flex-col gap-4', className)}
     >
-      <TabsList aria-label="Payment method">
+      <TabsList aria-label={T.label}>
         <TabsTrigger value="card" icon={<CreditCard />}>
-          Card
+          {T.card}
         </TabsTrigger>
         <TabsTrigger value="paypal" icon={<Wallet />}>
           PayPal
@@ -156,17 +158,17 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
         {/* Surface, not a tinted fill: the fields' translucent error fill
             blended with a tinted block dropped their text under 4.5:1 in dark. */}
         <fieldset className="m-0 flex min-w-0 flex-col gap-4 rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid border-[var(--color-border-border-subtle)] bg-[var(--color-bg-surface-bg-surface)] p-5">
-          <legend className="sr-only">Card details</legend>
+          <legend className="sr-only">{T.details}</legend>
           {/* The lock sits on the first line (h-[1lh] box), not centred on the wrapped text. */}
           <p className="flex items-start gap-2 font-body text-body-s text-[var(--color-text-text-subtle)]">
             <span className="flex h-[1lh] shrink-0 items-center">
               <Lock className="size-4 text-[var(--color-icon-icon-success)]" aria-hidden="true" />
             </span>
-            <span>Encrypted and sent straight to the payment provider. We never store the full number.</span>
+            <span>{T.secure}</span>
           </p>
           <div className="flex flex-col gap-2">
             <Label htmlFor={ids.name} required>
-              Name on card
+              {T.name}
             </Label>
             <TextField
               id={ids.name}
@@ -175,13 +177,13 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
               onChange={(e) => update('name', e.currentTarget.value)}
               onBlur={() => card.name && reveal('name')}
               error={errorFor('name')}
-              description="Exactly as printed on the card."
+              description={T.nameHint}
               widthSize="full"
             />
           </div>
           <div className="flex flex-col gap-2">
             <Label htmlFor={ids.number} required>
-              Card number
+              {T.number}
               {brand !== 'unknown' && <span className="font-normal text-[var(--color-text-text-subtle)]">· {BRAND_LABEL[brand]}</span>}
             </Label>
             <MaskedInput
@@ -201,7 +203,7 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
               <Label htmlFor={ids.expiry} required>
-                Expiry date
+                {T.expiry}
               </Label>
               <MaskedInput
                 id={ids.expiry}
@@ -210,9 +212,9 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
                 onBlur={() => card.expiry && reveal('expiry')}
                 inputMode="numeric"
                 autoComplete="cc-exp"
-                placeholder="MM / YY"
+                placeholder={T.expiryPlaceholder}
                 // The placeholder goes once typing starts; the format stays visible here.
-                description="Month and year, MM / YY"
+                description={T.expiryHint}
                 error={errorFor('expiry')}
                 className="font-mono"
               />
@@ -220,9 +222,9 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
             <div className="flex flex-col gap-2">
               <span className="flex items-center gap-1">
                 <Label htmlFor={ids.cvc} required>
-                  Security code
+                  {T.code}
                 </Label>
-                <HelpIcon label="Where to find the security code">{brand === 'amex' ? '4 digits printed on the front of the card, above the number.' : 'The last 3 digits printed on the back of the card, next to the signature.'}</HelpIcon>
+                <HelpIcon label={T.codeWhere}>{brand === 'amex' ? T.codeFront : T.codeBack}</HelpIcon>
               </span>
               <MaskedInput
                 id={ids.cvc}
@@ -242,8 +244,8 @@ export const PaymentMethod = forwardRef<PaymentMethodHandle, PaymentMethodProps>
 
       <TabsContent value="paypal">
         <div className="flex flex-col gap-2 rounded-[var(--size-border-radius-border-radius-2xl)] border border-solid border-[var(--color-border-border-subtle)] p-5">
-          <p className="font-body text-body-m text-[var(--color-text-text)]">You'll sign in to PayPal in a new window and approve the payment there.</p>
-          <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">Then you come back here to review the order. Nothing is charged until you confirm it.</p>
+          <p className="font-body text-body-m text-[var(--color-text-text)]">{T.paypal}</p>
+          <p className="font-body text-body-s text-[var(--color-text-text-subtler)]">{T.paypalNext}</p>
         </div>
       </TabsContent>
     </Tabs>

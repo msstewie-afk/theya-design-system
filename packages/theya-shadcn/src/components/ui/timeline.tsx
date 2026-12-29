@@ -32,11 +32,11 @@ export type TimelineTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info'
 // `icon-icon-subtle` token instead in both themes.
 const TONE_DOT: Record<TimelineTone, string> = {
   neutral: 'bg-[var(--color-icon-icon-subtle)]',
-  success: 'bg-[var(--color-bg-success-bg-success)] [[data-theme=dark]_&]:bg-[var(--color-bg-success-bg-success-status)]',
-  warning: 'bg-[var(--color-bg-warning-bg-warning-status)]',
-  danger: 'bg-[var(--color-bg-danger-bg-danger)] [[data-theme=dark]_&]:bg-[var(--color-bg-danger-bg-danger-status)]',
+  success: 'bg-[var(--color-bg-success-bg-success)] theme-dark:bg-[var(--color-bg-success-bg-success-status)]',
+  warning: 'bg-[var(--status-dot-warning,var(--color-bg-warning-bg-warning-status))]',
+  danger: 'bg-[var(--color-bg-danger-bg-danger)] theme-dark:bg-[var(--color-bg-danger-bg-danger-status)]',
   info: 'bg-[var(--color-bg-info-bg-info-status)]',
-  primary: 'bg-[var(--color-bg-primary-bg-primary)] [[data-theme=dark]_&]:bg-[var(--color-bg-primary-bg-primary-status)]',
+  primary: 'bg-[var(--color-bg-primary-bg-primary)] theme-dark:bg-[var(--color-bg-primary-bg-primary-status)]',
 };
 
 // Same light/dark split as TONE_DOT above (Мария caught this was still
@@ -54,16 +54,16 @@ const TONE_DOT: Record<TimelineTone, string> = {
 // solid `icon-icon-subtle`, never a `-status`/`-bg` token — same pairing
 // issue the Switch checkmark fix solved earlier this session.
 const TONE_ICON: Record<TimelineTone, string> = {
-  neutral: 'bg-[var(--color-icon-icon-subtle)] text-[var(--color-icon-icon-on-dark)] [[data-theme=dark]_&]:text-[var(--color-icon-icon-on-light)]',
-  success: 'bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-success)] [[data-theme=dark]_&]:bg-[var(--color-bg-success-bg-success-status)]',
+  neutral: 'bg-[var(--color-icon-icon-subtle)] text-[var(--color-icon-icon-on-dark)] theme-dark:text-[var(--color-icon-icon-on-light)]',
+  success: 'bg-[var(--color-bg-success-bg-success)] text-[var(--color-icon-icon-on-success)] theme-dark:bg-[var(--color-bg-success-bg-success-status)]',
   // Light ink is icon-on-light, not icon-warning: icon-warning is now the
   // lighter yellow-600 (2.9:1 on this yellow-300 fill), meant for icons on
   // white/tonal surfaces, not for ink on a solid status fill.
   // icon-on-warning: dark ink in light theme, white in dark (#188).
   warning: 'bg-[var(--color-bg-warning-bg-warning-status)] text-[var(--color-icon-icon-on-warning)]',
-  danger: 'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-icon-icon-on-danger)] [[data-theme=dark]_&]:bg-[var(--color-bg-danger-bg-danger-status)]',
+  danger: 'bg-[var(--color-bg-danger-bg-danger)] text-[var(--color-icon-icon-on-danger)] theme-dark:bg-[var(--color-bg-danger-bg-danger-status)]',
   info: 'bg-[var(--color-bg-info-bg-info)] text-[var(--color-text-text-on-info)]',
-  primary: 'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)] [[data-theme=dark]_&]:bg-[var(--color-bg-primary-bg-primary-status)]',
+  primary: 'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)] theme-dark:bg-[var(--color-bg-primary-bg-primary-status)]',
 };
 
 const TONE_SR: Record<TimelineTone, string> = {
