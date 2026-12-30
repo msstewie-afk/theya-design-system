@@ -53,8 +53,8 @@ export interface NumberFieldProps {
    * 60px, too narrow for the buttons.
    */
   widthSize?: keyof typeof WIDTH_CLASSES;
-  /** Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells). */
-  heightSize?: 'sm' | 'md';
+  /** Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells); lg 48px with 48px-wide steppers (a shop's quantity next to a 48px button). */
+  heightSize?: 'sm' | 'md' | 'lg';
   decrementLabel?: string;
   incrementLabel?: string;
   /** Visible label above the field (WCAG 3.3.2). Without it, name the field with aria-label. */
@@ -175,7 +175,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
     'flex shrink-0 items-center justify-center',
     // Icon size lives here only: a shared [&_svg]:size-4 further down used to
     // win the tailwind-merge and made the sm glyphs 16px instead of 14px.
-    heightSize === 'sm' ? 'w-8 [&_svg]:size-3.5' : 'w-9 [&_svg]:size-4',
+    heightSize === 'sm' ? 'w-8 [&_svg]:size-3.5' : heightSize === 'lg' ? 'w-12 [&_svg]:size-4' : 'w-9 [&_svg]:size-4',
     'outline-none cursor-pointer',
     'transition-colors duration-standard ease-enter motion-reduce:transition-none',
     // +/- glyph stayed neutral icon-subtle regardless of invalid before —
@@ -198,7 +198,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
         // into 0, so in a flex row the field used to squeeze until the input
         // disappeared. Now it never goes below buttons + the input's minimum.
         'inline-flex min-w-min items-stretch overflow-hidden',
-        heightSize === 'sm' ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-md))]' : 'h-[var(--size-size-control-size-control-2xl)] rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-lg))]',
+        heightSize === 'sm' ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-md))]' : heightSize === 'lg' ? 'h-[var(--size-size-control-size-control-4xl)] rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-lg))]' : 'h-[var(--size-size-control-size-control-2xl)] rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-lg))]',
         labelled ? 'w-full' : WIDTH_CLASSES[widthSize],
         'border border-solid',
         'border-[var(--color-border-border)] bg-[var(--color-bg-input-bg-input)] shadow-field',
@@ -236,7 +236,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
           // Divider between button and input didn't know about invalid —
           // stayed the neutral (blue-violet-tinted) subtle border even in
           // an all-red invalid field. Fixed 2026-09-26.
-          isInvalid ? 'border-[var(--color-border-border-danger)]' : 'border-[var(--color-border-border-subtler)]',
+          isInvalid ? 'border-[var(--color-border-border-danger)]' : 'border-[var(--theme-stepper-divider,var(--color-border-border-subtler))]',
         )}
       >
         <Minus aria-hidden="true" />
@@ -298,7 +298,7 @@ export const NumberField = forwardRef<HTMLInputElement, NumberFieldProps>(functi
         className={cn(
           stepButtonClass,
           'border-s border-solid',
-          isInvalid ? 'border-[var(--color-border-border-danger)]' : 'border-[var(--color-border-border-subtler)]',
+          isInvalid ? 'border-[var(--color-border-border-danger)]' : 'border-[var(--theme-stepper-divider,var(--color-border-border-subtler))]',
         )}
       >
         <Plus aria-hidden="true" />

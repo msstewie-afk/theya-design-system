@@ -89,9 +89,10 @@ export function Toaster({ closeButton = true, dark = false, position = 'bottom-r
                 '--normal-border': 'transparent',
               }
             : {
-                '--normal-bg': 'var(--color-bg-surface-bg-surface-overlay)',
-                '--normal-text': 'var(--color-text-text)',
-                '--normal-border': 'var(--color-border-border)',
+                // A theme can give toasts their own colours (Ash: --toast-*, FUME T5 #332).
+                '--normal-bg': 'var(--toast-bg, var(--color-bg-surface-bg-surface-overlay))',
+                '--normal-text': 'var(--toast-text, var(--color-text-text))',
+                '--normal-border': 'var(--toast-border, var(--color-border-border))',
               }),
           '--border-radius': 'var(--size-border-radius-border-radius-2xl)',
           '--toast-close-button-transform': 'translateY(-50%)',

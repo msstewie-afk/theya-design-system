@@ -106,14 +106,15 @@
         },
         {
           "name": "heightSize",
-          "type": "\"md\" | \"sm\"",
+          "type": "\"md\" | \"lg\" | \"sm\"",
           "values": [
             "md",
+            "lg",
             "sm"
           ],
           "required": false,
           "default": "md",
-          "description": "Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells)."
+          "description": "Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells); lg 48px with 48px-wide steppers (a shop's quantity next to a 48px button)."
         },
         {
           "name": "id",

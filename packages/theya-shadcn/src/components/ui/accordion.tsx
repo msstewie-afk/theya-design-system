@@ -40,8 +40,12 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
     <AccordionPrimitive.Header data-slot="accordion-trigger" className="flex">
       <AccordionPrimitive.Trigger
         className={cn(
-          'flex flex-1 items-start justify-between gap-4 rounded-[var(--size-border-radius-border-radius-md)] py-4 cursor-pointer',
+          'flex flex-1 items-start justify-between gap-4 rounded-[var(--size-border-radius-border-radius-md)] py-[var(--theme-accordion-py,1rem)] cursor-pointer',
+          // body-m by default; a theme can set its own title (Ash: 12/16 caps, 2.4px tracking,
+          // 52px row via --theme-accordion-py 18px; FUME T5 #332).
           'text-start font-body text-body-m font-medium text-[var(--color-text-text)] outline-none',
+          '[font-size:var(--theme-accordion-size,var(--text-body-m))] [line-height:var(--theme-accordion-line-height,var(--text-body-m--line-height))]',
+          '[letter-spacing:var(--theme-accordion-tracking,var(--text-body-m--letter-spacing))] [text-transform:var(--theme-accordion-transform,none)]',
           'transition-all duration-standard ease-enter motion-reduce:transition-none hover:underline',
           'focus-visible:outline-none focus-visible:focus-ring',
           'disabled:pointer-events-none disabled:opacity-50',
