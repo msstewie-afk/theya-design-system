@@ -68,5 +68,5 @@ export type RouteTabsProps = Omit<ComponentProps<typeof Tabs>, 'value' | 'onValu
 /** Page-level Tabs whose value lives in the URL. */
 export function RouteTabs({ param, defaultValue, navigate, values, ...props }: RouteTabsProps) {
   const state = useRouteTabs({ param, defaultValue, navigate, values });
-  return <Tabs {...props} value={state.value} onValueChange={state.onValueChange} />;
+  return <Tabs data-component="route-tabs" {...props} value={state.value} onValueChange={state.onValueChange} />;
 }
