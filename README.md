@@ -2,9 +2,9 @@
 
 A React design system built on [shadcn/ui](https://ui.shadcn.com) — Radix primitives and Tailwind CSS v4 — with its own tokens, guidelines and tests.
 
-- **157 components** in 18 categories, plus **48 page patterns** (layouts, lists, settings, commerce, catalog, search, account, navigation)
+- **167 components** in 18 categories — 122 `stable` (their API changes only in a major) and 45 `beta` (experimental) — plus **42 product page patterns** (app, commerce, account, catalog, search, navigation) and **49 landing patterns**
 - **Tokens** from a primitive → semantic pipeline, exported to CSS, JS, Tailwind and W3C Design Tokens
-- **Theming** with one attribute each: light/dark, three brand themes, three density modes
+- **Theming** with one attribute each: light/dark, seven brand themes, three density modes
 - **Accessibility** checked on every story in both themes, with a WCAG 2.2 AA matrix per component
 - **Five languages** for the components' built-in strings, including right-to-left Arabic
 - **Machine-readable docs** for coding agents: JSON spec, `llms.txt` and an MCP server
@@ -47,20 +47,26 @@ import { TextField } from '@theya/shadcn/ui/text-field';
 import { WorkspaceLayout } from '@theya/shadcn/blocks/workspace-layout';
 ```
 
-The packages are not on npm yet; apps in `apps/*` take them from source through the pnpm workspace. Step by step, with theme, language and a checklist: [GETTING-STARTED.md](GETTING-STARTED.md).
+From npm (public): the packages are `@theya-ds/shadcn` and `@theya-ds/tokens`, installed under the `@theya` name so the imports above stay as they are:
+
+```
+pnpm add @theya/shadcn@npm:@theya-ds/shadcn
+```
+
+Apps in `apps/*` take them from source through the pnpm workspace. Step by step, with theme, language and a checklist: [GETTING-STARTED.md](GETTING-STARTED.md).
 
 
 ## Using Theya in your product
 
 - **Your own theme** without changing Theya: `npx theya-theme my-theme.json --out my-theme.css` — [PROFILES.md](PROFILES.md#a-theme-outside-theya-theya-theme).
-- **Updates:** what Theya promises not to break, and how renamed or removed things reach you — [VERSIONING.md](VERSIONING.md). Pin a range (`^0.8.0`) and read the CHANGELOG before updating.
+- **Updates:** what Theya promises not to break, and how renamed or removed things reach you — [VERSIONING.md](VERSIONING.md). Pin a range (`^1.0.0`) and read the CHANGELOG before updating; upgrading from 0.11: [docs/migration/0.11-to-0.14.md](docs/migration/0.11-to-0.14.md).
 - **Need something, found a bug, have a question:** [open an issue](https://github.com/msstewie-afk/theya-design-system/issues/new/choose) — three short forms.
 
 ## Foundations
 
 **Tokens.** Every semantic token is a reference to a primitive (`{color.blue.blue-500}`), never a copied value. One source builds CSS custom properties, JS/TS, a Tailwind theme, and W3C DTCG / Tokens Studio files for Figma Variables. A build check confirms that every DTCG value matches its CSS counterpart.
 
-**Theming.** Everything switches by attribute on `<html>` or any container, with no component changes:
+**Theming.** Everything switches by attribute, with no component changes. `data-theme` and `data-density` work on `<html>` or any container; `data-brand` works on `<html>` only (shadcn variables, typeface and radii are computed at the root — [PROFILES.md](PROFILES.md#limitations)):
 
 ```html
 <html data-theme="dark" data-brand="iris" data-density="compact">
@@ -75,7 +81,7 @@ The packages are not on npm yet; apps in `apps/*` take them from source through 
 
 ## Accessibility
 
-- Every one of the 1,000+ stories runs axe in light and dark themes; play tests cover keyboard paths and focus management.
+- Every one of the 1,500+ stories runs axe in light and dark themes; play tests cover keyboard paths and focus management.
 - An accessibility matrix maps the 55 WCAG 2.2 AA criteria to each component: automated coverage, keyboard tests, reduced motion, High Contrast mode, screen-reader checks and accepted exceptions. It is generated from the tests and code, not written by hand, and shown on each component's Docs page.
 - Reduced motion and High Contrast: motion has `prefers-reduced-motion` fallbacks, components that need it have `forced-colors` styles, and visual tests have a separate High Contrast run.
 
@@ -85,7 +91,7 @@ Built-in strings (screen-reader labels, placeholders, announcements) come from a
 
 ## For coding agents
 
-Generated from the sources on every change:
+Generated from the sources on every change. `spec/` and the MCP server are in this repository; the npm package ships `llms.txt` / `llms-full.txt` and the `theya-check-ui` command:
 
 - `spec/` — one JSON record per component: import path, guidelines, props with types and defaults, do/don't examples, story links
 - `public/llms.txt` and `llms-full.txt`
@@ -97,7 +103,7 @@ More in [AI.md](AI.md).
 
 - **Pre-commit gate** (`.githooks/pre-commit`): type check, no raw hex colors in components, generated spec up to date
 - **Tests** ([TESTING.md](TESTING.md)): play + axe in both themes and in each product theme, visual regression in both themes and at phone widths, React 18 and 19
-- **CI** (GitHub Actions): checks on every push; Storybook tests and visual regression on pull requests and weekly
+- **CI** (GitHub Actions): checks and the main Storybook tests on every push; brand, phone, contrast and full accessibility runs on pull requests, nightly and by hand
 - **Public API report** (`packages/theya-shadcn/api/`): every exported type and default, so API changes show up in review
 - **Versioning** with Changesets, 0.x semver ([RELEASING.md](RELEASING.md)); released and pending changes on Design System / Changelog in Storybook
 

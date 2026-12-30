@@ -16,7 +16,7 @@ Profiles live in `packages/tokens/src/profiles/<name>.json` and come in two kind
 | Kind | What it changes | Ready-made |
 |---|---|---|
 | simple | only the hue of the primary color | — (format below, for quick experiments) |
-| full theme | primary color, text on it, neutral and secondary colors, surfaces, text and links — separately for the light and dark theme; typeface and radii | `iris`, `lime`, `ember` |
+| full theme | primary color, text on it, neutral and secondary colors, surfaces, text and links — separately for the light and dark theme; typeface and radii | `iris`, `lime`, `ember`, `ash`, `dusk`, `lagoon`, `ochre` |
 
 | Theme | Colors | Typeface | Radii |
 |---|---|---|---|
@@ -148,7 +148,7 @@ The build checks contrast of token pairs. What it can’t see — how components
    A failure here that doesn’t happen without `THEYA_BRAND` belongs to the theme: usually a pair that needs an exact value in `light.tokens` / `dark.tokens`.
 3. **Visual baselines** (optional): add `THEYA_VISUAL=1`; the theme gets its own folder in `__visual__/<name>-light` and `<name>-dark`.
 
-CI runs step 2 for `iris` and `lime` in both themes on every pull request and on `main`. A new theme is added to the `brand` matrix in `.github/workflows/ci.yml`.
+CI runs step 2 for all seven themes (`iris`, `lime`, `ember`, `ash`, `dusk`, `lagoon`, `ochre`) in both themes on every pull request, nightly and by hand. A new theme is added to the `brand` matrix in `.github/workflows/ci.yml`.
 
 ## Limitations
 

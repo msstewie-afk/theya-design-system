@@ -80,7 +80,7 @@ To check by eye — in Chrome DevTools: Rendering → Emulate CSS media feature 
 
 ## CI (GitHub Actions)
 
-The `.github/workflows/ci.yml` workflow runs on every push to `main` and on every pull request. If you push again while a run is in progress, the old run is cancelled.
+The `.github/workflows/ci.yml` workflow runs on every push to `main`, on every pull request, nightly (02:17 UTC) and by hand. A push to `main` runs steps 1–3 and the accessibility tree and auto checks; steps 4–5, the browser and page accessibility checks and the contrast scan run on pull requests, nightly and by hand (`if: github.event_name != 'push'`). If you push again while a run is in progress, the old run is cancelled.
 
 1. **checks** (a few minutes):
    - no primitive removed: every step listed in `packages/tokens/primitives.lock.json` is still in `src/primitive` (ramps keep all their steps, used or not; new steps: `node scripts/check-primitives.mjs --update`);
@@ -93,13 +93,13 @@ The `.github/workflows/ci.yml` workflow runs on every push to `main` and on ever
 
    Then **visual-baselines** (on `main` only) gathers the four machines' snapshots into one commit in the `visual-baselines` branch (below).
 3. **react-18 (1/2, 2/2)** (after checks, in parallel with storybook, on two machines): the same code, but React 18.3 is forced across the whole repository (the package supports 18 and 19; development and the other checks run on 19). It checks that no React 19 is left, then runs types, play tests and axe in the light theme. Visual regression is not needed here — the look does not depend on the React version.
-4. **brands** (after checks, in parallel): one job per product theme, `iris` and `lime`. Play tests and axe in its light and dark variants, without visual regression.
-5. **phone (360)** (after checks, in parallel): play tests and axe at 360px wide in both themes, and no sideways scrolling.
+4. **brands** (after checks, in parallel; not on push): one job per product theme — `iris`, `lime`, `ember`, `ash`, `dusk`, `lagoon`, `ochre`. Play tests and axe in its light and dark variants, without visual regression.
+5. **phone (360)** (after checks, in parallel; not on push): play tests and axe at 360px wide in both themes, and no sideways scrolling.
 6. **accessibility checks** (after checks, in parallel, on 4 machines — `--shard 1/4…4/4`, every 4th component each): `a11y-tree` and `a11y-auto` on every story in CI mode — nothing is written, any finding fails the job and is listed in the run summary.
 
 CI has its own visual regression baselines. A Linux runner takes them, and they are kept in git, in the `visual-baselines` branch (`light/`, `dark/`, one PNG per story id) — not on `main`, and never edited by hand.
 
-- **On `main`** (push, the weekly run, a manual run) CI records instead of comparing: what is on `main` is the accepted look. A visual change never turns `main` red and needs no re-run. Changed, new and removed snapshots go into one commit in `visual-baselines`, named after the `main` commit that caused them (`visual: N change(s) from <sha>`). That commit is the review: GitHub shows each PNG before / after (side by side, swipe, onion skin). The run summary ("Visual changes: N") links to it and lists the stories; the `visual-changes` archive has the same before / after images. Look at it after any push that changed the look — and after one that wasn't meant to.
+- **On `main`** (push, the nightly run, a manual run) CI records instead of comparing: what is on `main` is the accepted look. A visual change never turns `main` red and needs no re-run. Changed, new and removed snapshots go into one commit in `visual-baselines`, named after the `main` commit that caused them (`visual: N change(s) from <sha>`). That commit is the review: GitHub shows each PNG before / after (side by side, swipe, onion skin). The run summary ("Visual changes: N") links to it and lists the stories; the `visual-changes` archive has the same before / after images. Look at it after any push that changed the look — and after one that wasn't meant to.
 - **To reject a change**, fix the code on `main`; the next run records the corrected look as a new commit. Every earlier look stays in the branch history.
 - **On a pull request** CI compares with `visual-baselines` and fails on a change. The `visual-diffs` archive contains "baseline | diff | new snapshot" images. If the change is intended, merging it makes it the baseline.
 - The first run (no `visual-baselines` branch yet) records all baselines and creates the branch.
