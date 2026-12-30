@@ -176,8 +176,8 @@ function PopoverContent({
           // A wider popover (w-[320px] and up) stays inside a phone screen.
           'z-popover w-72 max-w-[calc(100vw-2rem)] outline-none',
           'rounded-[var(--size-border-radius-border-radius-xl)] border border-solid',
-          'border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface-overlay)]',
-          'p-[var(--size-margin-margin-lg)] shadow-elevation-md text-[var(--color-text-text)]',
+          'border-[var(--overlay-border,var(--color-border-border))] bg-[var(--color-bg-surface-bg-surface-overlay)]',
+          'p-[var(--size-margin-margin-lg)] shadow-overlay text-[var(--color-text-text)]',
           // Opening is the shared Bloom (data-bloom, motion.css); closing stays a quick fade.
           'data-[state=closed]:animate-out motion-reduce:animate-none!',
           'data-[state=closed]:fade-out-0',

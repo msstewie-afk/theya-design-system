@@ -6572,7 +6572,7 @@ Docs: ./?path=/docs/text-input-numberfield--docs
 - `defaultValue?`: `number`
 - `description?`: `ReactNode` — Helper text under the field, e.g. the allowed range.
 - `disabled?`: `boolean`
-- `heightSize?`: `"md" | "sm"`, default `md` — Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells).
+- `heightSize?`: `"md" | "lg" | "sm"`, default `md` — Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells); lg 48px with 48px-wide steppers (a shop's quantity next to a 48px button).
 - `id?`: `string`
 - `incrementLabel?`: `string`
 - `label?`: `ReactNode` — Visible label above the field (WCAG 3.3.2). Without it, name the field with aria-label.

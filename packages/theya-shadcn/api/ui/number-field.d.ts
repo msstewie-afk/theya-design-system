@@ -21,7 +21,7 @@ export interface NumberFieldProps {
     id?: string;
     className?: string;
     widthSize?: keyof typeof WIDTH_CLASSES;
-    heightSize?: 'sm' | 'md';
+    heightSize?: 'sm' | 'md' | 'lg';
     decrementLabel?: string;
     incrementLabel?: string;
     label?: ReactNode;

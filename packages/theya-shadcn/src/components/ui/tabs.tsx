@@ -179,7 +179,7 @@ export function TabsList({ className, children, variant = 'underline', fill = fa
             'pointer-events-none absolute motion-reduce:transition-none',
             chips
               ? 'top-1 bottom-1 rounded-full bg-[var(--color-bg-surface-bg-surface)] shadow-raised transition-[left,width] duration-slower ease-spring forced-colors:border forced-colors:border-solid forced-colors:border-[Highlight]'
-              : 'bottom-0 h-0.5 rounded-full bg-[var(--color-border-border-primary)] transition-[left,width] duration-slow ease-glide forced-colors:bg-[Highlight]',
+              : 'bottom-0 h-0.5 rounded-full bg-[var(--theme-tabs-indicator,var(--color-border-border-primary))] transition-[left,width] duration-slow ease-glide forced-colors:bg-[Highlight]',
           )}
           // offsetLeft is physical in both directions, so `left` (not `inset-inline-start`).
           style={{ left: bar.left, width: bar.width }}
@@ -300,7 +300,8 @@ export function TabsTrigger({ className, icon, onClose, closeLabel, children, on
         className={cn(
           '-mb-px inline-flex shrink-0 items-center gap-2 cursor-pointer',
           'rounded-t-[var(--size-border-radius-border-radius-md)] border-b-2 border-solid border-transparent',
-          'px-3 py-2.5 font-body text-body-m font-medium text-[var(--color-text-text-subtler)]',
+          // --theme-tabs-weight / --theme-tabs-indicator: product profile hooks (FUME T5 #332).
+          'px-3 py-2.5 font-body text-body-m [font-weight:var(--theme-tabs-weight,var(--font-weight-medium,500))] text-[var(--color-text-text-subtler)]',
           // State shadows (nm-01): none in the default theme. The active chip pill is shadow-raised.
           'shadow-control data-[state=inactive]:hover:shadow-control-hover',
           'transition-[background-color,color,border-color] duration-standard ease-enter motion-reduce:transition-none',
@@ -308,7 +309,7 @@ export function TabsTrigger({ className, icon, onClose, closeLabel, children, on
           // text-link is now blue-200 (the same saturated primary used by
           // Button/Ghost's own text color) — text-link-on-tonal (blue-100)
           // is the dedicated lighter tone for text on a tonal/tinted bg.
-          'data-[state=active]:border-[var(--color-border-border-primary)] data-[state=active]:text-[var(--color-text-text-link)]',
+          'data-[state=active]:border-[var(--theme-tabs-indicator,var(--color-border-border-primary))] data-[state=active]:text-[var(--color-text-text-link)]',
           // Once the list's gliding underline is measured it marks the active tab instead.
           '[[data-glide]>&]:data-[state=active]:border-transparent',
           // Chips variant: a pill-shaped tab above the list's gliding pill (drawn before the tabs).

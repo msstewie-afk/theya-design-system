@@ -37,7 +37,7 @@ const meta: Meta<typeof NumberField> = {
     disabled: { control: 'boolean', description: 'Disables the field and its stepper buttons.', table: { category: 'State' } },
     placeholder: { control: 'text', description: 'Placeholder text shown when empty.', table: { category: 'Content' } },
     widthSize: { control: 'select', options: ['sm', 'md', 'lg', 'xl', 'full'], description: 'sm 128px (default), md 224, lg 348, xl 500, full = container width.', table: { category: 'Appearance' } },
-    heightSize: { control: 'inline-radio', options: ['md', 'sm'], description: 'md 40px (default), sm 32px for dense rows.', table: { category: 'Appearance' } },
+    heightSize: { control: 'inline-radio', options: ['sm', 'md', 'lg'], description: 'md 40px (default), sm 32px for dense rows, lg 48px with 48px-wide steppers.', table: { category: 'Appearance' } },
     decrementLabel: { control: 'text', description: 'Accessible label for the decrement button.', table: { category: 'Content' } },
     incrementLabel: { control: 'text', description: 'Accessible label for the increment button.', table: { category: 'Content' } },
   },
@@ -165,6 +165,7 @@ export const Widths: Story = {
         <NumberField key={w} widthSize={w} defaultValue={8} label={`Width ${w}`} />
       ))}
       <NumberField heightSize="sm" defaultValue={8} label="Width sm, height sm" />
+      <NumberField heightSize="lg" defaultValue={1} label="Height lg" />
       <div className="flex w-[200px] items-center gap-2 border border-dashed border-[var(--color-border-border)] p-2">
         <span className="font-body text-body-s text-[var(--color-text-text-subtle)]">Squeezed row</span>
         <NumberField defaultValue={8} label="In a squeezed row" />
