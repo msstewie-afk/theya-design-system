@@ -81,7 +81,8 @@
       "--overlay-shadow": "none",
       "--toast-bg": "#d6bf9f",
       "--toast-text": "#1c1814",
-      "--toast-border": "#7f7262"
+      "--toast-border": "#7f7262",
+      "--toast-text-subtle": "#4a3f34"
     },
     "vars": {
       "bar": "#1c1814",
@@ -140,7 +141,8 @@
       "--overlay-shadow": "none",
       "--toast-bg": "#5a4636",
       "--toast-text": "#f2eadd",
-      "--toast-border": "#bbaa95"
+      "--toast-border": "#bbaa95",
+      "--toast-text-subtle": "#dccdb8"
     }
   },
   "vars": {
@@ -198,7 +200,7 @@
     "--theme-menu-item-h": "44px",
     "--theme-menu-item-px": "20px",
     "--theme-menu-pad": "0px",
-    "--theme-accordion-py": "18px",
+    "--theme-accordion-py": "17px",
     "--theme-accordion-size": "12px",
     "--theme-accordion-line-height": "16px",
     "--theme-accordion-tracking": "2.4px",
