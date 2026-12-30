@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { forwardRef, type ComponentPropsWithoutRef, type ElementRef, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import * as TabsPrimitive from '@radix-ui/react-tabs';
 import { NavArrowLeft, NavArrowRight, Xmark } from 'iconoir-react';
 import { cn } from '../../lib/utils';
@@ -19,7 +19,15 @@ import { decorativeChildren, decorativeIcon } from '../../lib/decorative-icon';
  * order: arrow keys already move between tabs, and Radix scrolls the
  * focused tab into view.
  */
-export const Tabs = TabsPrimitive.Root;
+// Root carries data-slot="tabs" so a11y findings can name the component.
+// Not with asChild, so the child keeps its own slot. forwardRef keeps refs
+// working on React 18.
+export const Tabs = forwardRef<
+  ElementRef<typeof TabsPrimitive.Root>,
+  ComponentPropsWithoutRef<typeof TabsPrimitive.Root>
+>(function Tabs(props, ref) {
+  return <TabsPrimitive.Root ref={ref} {...(props.asChild ? {} : { 'data-slot': 'tabs' })} {...props} />;
+});
 
 export interface TabsListProps extends React.ComponentProps<typeof TabsPrimitive.List> {
   /**

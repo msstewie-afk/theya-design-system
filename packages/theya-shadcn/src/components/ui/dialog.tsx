@@ -97,6 +97,7 @@ export function DialogContent({ className, children, showCloseButton = true, siz
     <DialogPortal>
       <DialogOverlay />
       <DialogPrimitive.Content
+        data-slot="dialog-content"
         data-size={size ?? 'md'}
         data-gap={gap}
         className={cn(

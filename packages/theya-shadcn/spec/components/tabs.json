@@ -121,9 +121,9 @@
     }
   ],
   "inherits": [
-    "TabsTriggerProps",
-    "TabsProps",
     "HTMLAttributes",
+    "TabsProps",
+    "TabsTriggerProps",
     "TabsListProps",
     "ButtonHTMLAttributes",
     "TabsContentProps"

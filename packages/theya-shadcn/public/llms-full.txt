@@ -9894,7 +9894,7 @@ Docs: ./?path=/docs/navigation-tabs--docs
 - `icon?`: `ReactNode` — Icon shown before the label.
 - `onClose?`: `((event: KeyboardEvent<HTMLElement> | MouseEvent<HTMLElement, MouseEvent>) => void)` — Makes the tab closable, following the WAI-ARIA APG "deletable tabs"
 
-Also accepts the props of: TabsTriggerProps, TabsProps, HTMLAttributes, TabsListProps, ButtonHTMLAttributes, TabsContentProps.
+Also accepts the props of: HTMLAttributes, TabsProps, TabsTriggerProps, TabsListProps, ButtonHTMLAttributes, TabsContentProps.
 
 **Do / Don’t**
 
