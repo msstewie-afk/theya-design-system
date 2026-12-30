@@ -205,7 +205,8 @@ function DropdownMenuLabel({
         // Top and bottom padding both match the side padding, regardless of
         // position (first group header or a later one after a separator) -
         // a group header always needs the same breathing room around it.
-        'px-3 py-3',
+        // Sides follow the rows' inset when a theme widens it (Ash 20px, #339).
+        'px-[var(--theme-menu-item-px,0.75rem)] py-3',
         'font-heading text-heading-3xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]',
         inset && 'ps-8',
         className,

@@ -120,13 +120,13 @@ export function Toaster({ closeButton = true, dark = false, position = 'bottom-r
           // every type/shadow/border class here needs `!`, or the toast falls
           // back to Sonner's 15/22.5 w500 title and its own grey 13/18.2 description.
           title: 'font-body! text-body-m! font-semibold!',
-          description: dark ? 'font-body! text-body-s! text-[var(--color-text-text-subtle-on-dark)]!' : 'font-body! text-body-s! text-[var(--color-text-text-subtler)]!',
+          description: dark ? 'font-body! text-body-s! text-[var(--color-text-text-subtle-on-dark)]!' : 'font-body! text-body-s! text-[var(--toast-text-subtle,var(--color-text-text-subtler))]!',
           // Sonner paints [data-button] with --normal-text / --normal-bg (a near-black
           // pill on light) and its own 4px radius and weight 500; `!` keeps Theya's.
           actionButton: 'bg-[var(--color-bg-primary-bg-primary)]! text-[var(--color-text-text-on-primary)]! rounded-[var(--size-border-radius-border-radius-sm)]! font-medium!',
           cancelButton: dark
             ? 'bg-[var(--color-bg-secondary-bg-secondary-subtler-on-dark-hover)]! text-[var(--color-text-text-subtle-on-dark)]! rounded-[var(--size-border-radius-border-radius-sm)]! font-medium!'
-            : 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]! text-[var(--color-text-text-subtler)]! rounded-[var(--size-border-radius-border-radius-sm)]! font-medium!',
+            : 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]! text-[var(--toast-text-subtle,var(--color-text-text-subtler))]! rounded-[var(--size-border-radius-border-radius-sm)]! font-medium!',
           closeButton:
             'size-7! rounded-[var(--size-border-radius-border-radius-sm)]! border-0! bg-transparent! max-sm:after:absolute max-sm:after:-inset-2 max-sm:after:content-[""] opacity-80! ' +
             (dark ? 'text-[var(--color-icon-icon-subtler-on-dark)]! hover:bg-[var(--color-bg-secondary-bg-secondary-subtler-on-dark-hover)]!' : 'text-[var(--color-icon-icon-subtle)]! hover:bg-[var(--color-bg-neutral-bg-neutral-subtle)]!') +
@@ -231,10 +231,11 @@ export const toast: ToastApi = Object.assign(((message: Parameters<ToastApi>[0],
         // % label and the ghost action re-point to their on-dark values: the
         // `dark` Toaster sits on light-theme tokens, where a light gray track
         // on the dark toast read as a glitch.
-        <div className={cn('flex flex-col gap-1', ON_DARK)}>
+        // --toast-text-subtle / --toast-progress: a themed toast's pale text and bar fill (Ash, #342).
+        <div className={cn('flex flex-col gap-1', ON_DARK, '[--progress-fill:var(--toast-progress,var(--color-icon-icon-primary))]')}>
           {description}
           <div className="flex items-center gap-2">
-            <span className="shrink-0 font-body text-body-xs text-[var(--color-text-text-subtler)] tabular-nums">{Math.round(percent)}%</span>
+            <span className="shrink-0 font-body text-body-xs text-[var(--toast-text-subtle,var(--color-text-text-subtler))] tabular-nums">{Math.round(percent)}%</span>
             {/* Named after the toast's own message: an unnamed progressbar
                 is an axe aria-progressbar-name violation and is announced
                 as just "progress bar". */}
