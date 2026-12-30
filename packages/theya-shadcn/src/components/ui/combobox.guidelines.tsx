@@ -21,7 +21,7 @@ export const comboboxGuidelines: ComponentGuidelines = {
     { part: 'Input', description: 'typing filters the list (label and keywords).' },
     { part: 'Chips', optional: true, description: <>in <C>multiple</C> mode, on one line: the chips that fit, then “+N” for the rest; Backspace removes the last.</> },
     { part: 'Clear / chevron buttons', optional: true, description: <><C>showClear</C>, <C>showChevron</C>.</> },
-    { part: 'List', description: <>options, an empty message, a loading state, and the “Create …” row with <C>allowCreate</C>.</> },
+    { part: 'List', description: <>options, an empty message, a loading state, and the “Create …” row with <C>allowCreate</C>. Options can carry a <C>description</C> (second line) and a <C>group</C> (named group under a heading); <C>footerAction</C> adds an action row at the end, reached with the arrow keys. <C>heightSize="lg"</C>: 48px field, rows from 44px that wrap at the field's width, list up to 320px.</> },
   ],
   doDont: [
     {

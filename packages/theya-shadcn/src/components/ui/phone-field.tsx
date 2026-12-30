@@ -36,7 +36,7 @@ import { FieldErrorIcon } from './field-error-icon';
  * - Flags are emoji: they render on macOS, iOS, Android and Linux; Windows
  *   shows the two-letter code instead, which still reads fine.
  */
-export type PhoneFieldSize = 'sm' | 'md';
+export type PhoneFieldSize = 'sm' | 'md' | 'lg';
 
 export interface PhoneFieldChange {
   country: CountryCode;
@@ -54,6 +54,13 @@ export interface PhoneFieldProps {
   defaultCountry?: CountryCode;
   /** Pinned to the top of the country list, e.g. where most of your customers are. */
   preferredCountries?: CountryCode[];
+  /**
+   * One country only (a shop that ships to one country, FUME T5.6): no picker, the
+   * calling code ("+359") is plain text in the field. The usual national form with
+   * the trunk 0 ("088…") is accepted; a pasted number of another country is kept
+   * as typed and flagged by the length check.
+   */
+  country?: CountryCode;
   label?: ReactNode;
   description?: ReactNode;
   /** External error; replaces the built-in length check message. */
@@ -119,6 +126,7 @@ export function PhoneField({
   onValueChange,
   defaultCountry,
   preferredCountries = [],
+  country: fixedCountry,
   label,
   description,
   error: errorProp,
@@ -137,7 +145,11 @@ export function PhoneField({
   // Country names follow the app's locale unless this field sets its own.
   const locale = localeProp ?? i18nLocale;
   const initial = parsePhoneNumberFromString(valueProp ?? defaultValue ?? '');
-  const [country, setCountry] = useState<CountryCode>(initial?.country ?? defaultCountry ?? browserCountry() ?? 'US');
+  const [countryState, setCountryState] = useState<CountryCode>(fixedCountry ?? initial?.country ?? defaultCountry ?? browserCountry() ?? 'US');
+  const country = fixedCountry ?? countryState;
+  const setCountry = (c: CountryCode) => {
+    if (!fixedCountry) setCountryState(c);
+  };
   const [national, setNational] = useState(() => (initial?.country ? formatNational(initial.nationalNumber, initial.country) : ''));
   const [lengthError, setLengthError] = useState<string>();
   const [open, setOpen] = useState(false);
@@ -161,7 +173,7 @@ export function PhoneField({
     lastEmitted.current = valueProp;
     const parsed = parsePhoneNumberFromString(valueProp);
     if (parsed?.country) setCountry(parsed.country);
-    setNational(parsed?.country ? formatNational(parsed.nationalNumber, parsed.country) : '');
+    setNational(parsed?.country ? formatNational(parsed.nationalNumber, fixedCountry ?? parsed.country) : '');
     setLengthError(undefined);
   }, [valueProp]);
 
@@ -192,7 +204,7 @@ export function PhoneField({
     // "+44 20 7946 0958" typed, pasted or autofilled: take the country from it.
     if (raw.trim().startsWith('+')) {
       const parsed = parsePhoneNumberFromString(raw);
-      if (parsed?.country) {
+      if (parsed?.country && (!fixedCountry || parsed.country === fixedCountry)) {
         setCountry(parsed.country);
         apply(parsed.nationalNumber, parsed.country, formatNational);
         return;
@@ -266,6 +278,7 @@ export function PhoneField({
   );
 
   const sm = heightSize === 'sm';
+  const lg = heightSize === 'lg';
 
   return (
     <div data-slot="phone-field" className={cn('flex w-full flex-col gap-1', className)}>
@@ -274,7 +287,19 @@ export function PhoneField({
           {label}
         </Label>
       )}
-      <InputGroup className={cn(sm && 'h-[var(--size-size-control-size-control-lg)] text-body-s')}>
+      <InputGroup className={cn(sm && 'h-[var(--size-size-control-size-control-lg)] text-body-s', lg && 'h-[var(--size-size-control-size-control-4xl)]')}>
+        {fixedCountry ? (
+          // One country: the code is plain text before the number, read with the label.
+          <span
+            id={`${inputId}-code`}
+            className={cn(
+              'flex shrink-0 items-center tabular-nums font-body text-[var(--color-text-text-subtle)]',
+              lg ? 'ps-[var(--theme-field-lg-px,var(--size-padding-padding-lg))] text-body-m' : sm ? 'ps-[var(--size-padding-padding-md)] text-body-s' : 'ps-[var(--size-padding-padding-md)] text-body-m',
+            )}
+          >
+            +{getCountryCallingCode(fixedCountry)}
+          </span>
+        ) : (
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger asChild>
             <button
@@ -318,6 +343,7 @@ export function PhoneField({
             </Command>
           </PopoverContent>
         </Popover>
+        )}
         <InputGroupInput
           ref={inputRef}
           id={inputId}
@@ -332,8 +358,14 @@ export function PhoneField({
           placeholder={example}
           aria-label={label ? undefined : (ariaLabel ?? t.phoneField.label)}
           aria-invalid={Boolean(error) || undefined}
-          aria-describedby={error || description ? messageId : undefined}
-          className={cn('tabular-nums', sm && 'text-body-s')}
+          aria-describedby={[fixedCountry ? `${inputId}-code` : '', error || description ? messageId : ''].filter(Boolean).join(' ') || undefined}
+          className={cn(
+            'tabular-nums',
+            sm && 'text-body-s',
+            // lg: phone text 16px so iOS doesn't zoom (theme hook shared with TextField).
+            lg && 'max-sm:[font-size:var(--theme-field-size-phone,var(--text-body-m))]',
+            fixedCountry && 'ps-1.5',
+          )}
         />
       </InputGroup>
       {name && <input type="hidden" name={name} value={e164} />}

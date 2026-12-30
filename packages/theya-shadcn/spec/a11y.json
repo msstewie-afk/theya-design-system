@@ -183,9 +183,8 @@
         "a11y-auto"
       ],
       "counts": {
-        "n/a": 62,
-        "verified": 105,
-        "untested": 1
+        "n/a": 63,
+        "verified": 105
       },
       "patternCounts": {
         "verified": 53,
@@ -4011,7 +4010,7 @@
       "name": "Combobox",
       "title": "Selection/Combobox",
       "axe": {
-        "stories": 14,
+        "stories": 15,
         "themes": [
           "light",
           "dark"
@@ -4019,8 +4018,8 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 5,
-        "playTests": 6
+        "tested": 6,
+        "playTests": 7
       },
       "reducedMotion": "none",
       "forcedColors": "global",
@@ -7065,7 +7064,7 @@
       "name": "Filter",
       "title": "Search & Filter/Filter",
       "axe": {
-        "stories": 6,
+        "stories": 7,
         "themes": [
           "light",
           "dark"
@@ -7073,16 +7072,15 @@
         "exclusions": []
       },
       "keyboard": {
-        "tested": 1,
-        "playTests": 5
+        "tested": 3,
+        "playTests": 6
       },
       "reducedMotion": "none",
-      "forcedColors": "global",
+      "forcedColors": "component",
       "screenReader": [],
       "deviations": [],
       "traits": [
         "choice",
-        "colorMeaning",
         "interactive",
         "labelled",
         "overlay",
@@ -7101,7 +7099,7 @@
         "1.3.3": "product",
         "1.3.4": "library",
         "1.3.5": "n/a",
-        "1.4.1": "untested",
+        "1.4.1": "n/a",
         "1.4.2": "product",
         "1.4.3": "verified",
         "1.4.4": "verified",
@@ -10534,7 +10532,7 @@
       "name": "PhoneField",
       "title": "Text Input/PhoneField",
       "axe": {
-        "stories": 7,
+        "stories": 8,
         "themes": [
           "light",
           "dark"
@@ -10543,7 +10541,7 @@
       },
       "keyboard": {
         "tested": 1,
-        "playTests": 1
+        "playTests": 2
       },
       "reducedMotion": "none",
       "forcedColors": "global",

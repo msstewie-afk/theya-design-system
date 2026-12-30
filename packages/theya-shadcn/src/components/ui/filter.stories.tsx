@@ -25,7 +25,9 @@ const meta: Meta<typeof Filter> = {
     onValueChange: { control: false, description: 'Fires with the new selection.', table: { category: 'Events' } },
     searchable: { control: 'boolean', description: 'Show a search box above the list (for facets with many options).', table: { category: 'Behavior' } },
     align: { control: 'inline-radio', options: ['start', 'center', 'end'], description: 'Popover alignment relative to the trigger.', table: { category: 'Appearance' } },
-    appearance: { control: 'inline-radio', options: ['field', 'chip'], description: 'field: field trigger, checkbox list. chip: 44px outlined trigger, options as chips.', table: { category: 'Appearance' } },
+    appearance: { control: 'inline-radio', options: ['field', 'chip'], description: 'field: field trigger, checkbox list. chip: 44px trigger, count as text, panel of options sized to fit.', table: { category: 'Appearance' } },
+    selectionMode: { control: 'inline-radio', options: ['multiple', 'single'], table: { category: 'Behaviour' } },
+    clearable: { control: 'boolean', table: { category: 'Behaviour' } },
     heightSize: { control: 'radio', options: ['sm', 'md', 'lg'], description: 'Trigger height (and search field, when searchable): sm 32px, body-s | md (default) 40px, body-m | lg 48px, body-m.', table: { category: 'Appearance' } },
     disabled: { control: 'boolean', description: 'Disables the filter trigger.', table: { category: 'State' } },
   },
@@ -109,18 +111,66 @@ export const SearchInMenu: Story = {
 };
 
 /** Several filters in a row, one per facet, each keeping its own selection. */
-/** `appearance="chip"`: a 44px trigger next to choice chips, options shown as outlined chips (FUME T5 #332). */
+/**
+ * `appearance="chip"` (FUME T5.6): a 44px trigger next to choice chips, the count as
+ * text ("Scent · 1"). The panel fits its options — up to 3 a row, 4 as 2 × 2 — with
+ * 12px inset and 8px gaps; options have a weak border inside the panel. `clearable={false}`
+ * when a Reset sits next to the filters.
+ */
 export const ChipAppearance: Story = {
   name: 'Chip appearance',
-  render: () => <Filter appearance="chip" label="Scent" options={[{ value: 'wood', label: 'Woody', count: 6 }, { value: 'fresh', label: 'Fresh', count: 4 }, { value: 'smoke', label: 'Smoky', count: 3 }]} />,
+  render: () => (
+    <div className="flex flex-wrap gap-2">
+      <Filter appearance="chip" clearable={false} label="Scent" options={[{ value: 'wood', label: 'Woody', count: 6 }, { value: 'fresh', label: 'Fresh', count: 4 }, { value: 'smoke', label: 'Smoky', count: 3 }]} />
+      <Filter appearance="chip" clearable={false} label="Size" defaultValue={['m']} options={[{ value: 's', label: 'S' }, { value: 'm', label: 'M' }, { value: 'l', label: 'L' }, { value: 'xl', label: 'XL' }]} />
+    </div>
+  ),
   play: testOnly(async ({ canvasElement }) => {
-    const trigger = within(canvasElement).getByRole('button', { name: 'Scent' });
-    await expect(trigger.getBoundingClientRect().height).toBe(44);
-    await userEvent.click(trigger);
+    const c = within(canvasElement);
+    const scent = c.getByRole('button', { name: 'Scent' });
+    await expect(scent.getBoundingClientRect().height).toBe(44);
+    await expect(c.getByRole('button', { name: /Size/ })).toHaveTextContent('Size · 1');
+    await userEvent.click(scent);
     const body = within(canvasElement.ownerDocument.body);
     const chip = await body.findByRole('button', { name: 'Woody (6)' });
     await userEvent.click(chip);
     await waitFor(() => expect(chip).toHaveAttribute('aria-pressed', 'true'));
+    await expect(body.queryByText(/Clear/)).toBeNull();
+    await userEvent.keyboard('{Escape}');
+    // Four options: 2 × 2.
+    await userEvent.click(c.getByRole('button', { name: /Size/ }));
+    const s = await body.findByRole('button', { name: 'S' });
+    const m = body.getByRole('button', { name: 'M' });
+    const l = body.getByRole('button', { name: 'L' });
+    const xl = body.getByRole('button', { name: 'XL' });
+    const r = (el: HTMLElement) => el.getBoundingClientRect();
+    await expect(Math.round(r(l).left)).toBe(Math.round(r(s).left));
+    await expect(Math.round(r(xl).left)).toBe(Math.round(r(m).left));
+    await expect(r(l).top).toBeGreaterThan(r(s).top);
+    await expect(Math.round(r(s).width)).toBe(Math.round(r(xl).width));
+  }),
+};
+
+/** `selectionMode="single"`: a sort order that looks like the filters — one choice, the trigger shows it, picking closes the panel. */
+export const ChipSingle: Story = {
+  name: 'Chip appearance, single (sort)',
+  render: () => (
+    <Filter appearance="chip" selectionMode="single" label="Sort" defaultValue={['rec']} options={[{ value: 'rec', label: 'Recommended' }, { value: 'new', label: 'Newest' }, { value: 'price', label: 'Price' }]} />
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    const trigger = c.getByRole('button', { name: 'Sort, Recommended' });
+    await userEvent.click(trigger);
+    const body = within(canvasElement.ownerDocument.body);
+    const group = await body.findByRole('radiogroup', { name: 'Sort' });
+    const current = within(group).getByRole('radio', { name: 'Recommended' });
+    await expect(current).toHaveAttribute('aria-checked', 'true');
+    await waitFor(() => expect(current).toHaveAttribute('tabindex', '0'));
+    current.focus();
+    await userEvent.keyboard('{ArrowRight}');
+    await expect(within(group).getByRole('radio', { name: 'Newest' })).toHaveFocus();
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(c.getByRole('button', { name: 'Sort, Newest' })).toBeInTheDocument());
   }),
 };
 

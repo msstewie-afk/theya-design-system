@@ -130,7 +130,9 @@ export function chipShapeClass(size: ChipSize, pill = false): string {
     // icon drew 1px over the 13px label's caps), sm/md 12px; the line box
     // puts the caps 0.5px (lg 1px) above the box middle, so the leading
     // icon is raised by that much with a negative top margin.
-    size === 'lg' || size === 'xl'
+    size === 'xl'
+      ? '[&_svg:not([class*="size-"])]:size-4'
+      : size === 'lg'
       ? '[&_svg:not([class*="size-"])]:size-[0.8125rem] [&>svg:not([class*="size-"])]:-mt-0.5'
       : '[&_svg:not([class*="size-"])]:size-3 [&>svg:not([class*="size-"])]:-mt-px',
     size === 'sm'
@@ -146,13 +148,14 @@ export function chipShapeClass(size: ChipSize, pill = false): string {
       : size === 'lg'
         ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
         : size === 'xl'
-          ? // 44px (control-3xl, follows density), 16px sides — a shop's choice of scent,
-            // vessel or amount (FUME T5 #332). Weight and tracking come from the theme
-            // (Ash: 400, 0.72px) by re-pointing the tokens font-medium / text-body-xs read.
+          ? // 44px (control-3xl, follows density), 16px sides, body M — a shop's choice of
+            // scent, vessel or amount (FUME T5 #332, body M since T5.6). Weight and tracking
+            // come from the theme (Ash: 400, 0) by re-pointing the tokens font-medium /
+            // text-body-m read.
             cn(
-              'h-[var(--size-size-control-size-control-3xl)] rounded-[var(--size-border-radius-border-radius-lg)] ps-4 pe-4',
+              'h-[var(--size-size-control-size-control-3xl)] rounded-[var(--size-border-radius-border-radius-lg)] ps-4 pe-4 text-body-m',
               '[--font-weight-medium:var(--theme-chip-weight,var(--typography-weight-medium))]',
-              '[--text-body-xs--letter-spacing:var(--theme-chip-tracking,var(--typography-body-xs-letter-spacing))]',
+              '[--text-body-m--letter-spacing:var(--theme-chip-tracking,var(--typography-body-m-letter-spacing))]',
             )
         : 'h-[max(1.625rem,calc(var(--size-size-control-size-control-lg)_-_0.375rem))] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
     pill && (size === 'xl' ? 'rounded-full' : 'rounded-full ps-2.5 pe-2.5')
