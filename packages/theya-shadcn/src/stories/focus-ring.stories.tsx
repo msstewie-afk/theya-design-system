@@ -29,7 +29,7 @@ const label = { filled: 'Filled', tonal: 'Tonal', outlined: 'Outlined', ghost: '
 /** Buttons, fields, selection controls, links, alerts and a card, on the surfaces they sit on. */
 export const Controls: Story = {
   render: () => (
-    <div className="grid max-w-[880px] gap-8 md:grid-cols-2">
+    <div className="grid max-w-[880px] grid-cols-[minmax(0,1fr)] gap-8 md:grid-cols-2">
       <div className="flex flex-col items-start gap-6">
         <div className="flex flex-wrap gap-4">
           {APPEARANCES.map((a) => (
