@@ -159,6 +159,7 @@ Full text of every component: [llms-full.txt](llms-full.txt). Machine-readable r
 - [RouteTabs](./?path=/docs/navigation-routetabs--docs): Page-level tabs people link to and come back to: a resource's Overview, Settings and Billing.
 - [Sidebar](./?path=/docs/navigation-sidebar--docs): App navigation with several sections people switch between all day.
 - [Stepper](./?path=/docs/navigation-stepper--docs): A process done in order over several screens: onboarding, checkout, a setup wizard.
+- [TabNav](./?path=/docs/navigation-tabnav--docs) (beta): Sections that are separate pages but read as one set of tabs: a shop's Candles, Workshops, Gift cards.
 - [Tabs](./?path=/docs/navigation-tabs--docs): Switching between views of the same object: Overview, Settings, Logs.
 - [Topbar](./?path=/docs/navigation-topbar--docs): The app header above the content: breadcrumb or page context on the left, a few global actions on the right.
 

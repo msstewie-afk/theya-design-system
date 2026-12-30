@@ -30,7 +30,7 @@ const meta = {
     description: { control: 'text', table: { category: 'Content' } },
     error: { control: 'text', description: 'External error; replaces the built-in check.', table: { category: 'State' } },
     defaultCountry: { control: 'text', description: 'ISO code, e.g. BG, GB, US.', table: { category: 'Behavior' } },
-    heightSize: { control: 'inline-radio', options: ['sm', 'md'], table: { category: 'Appearance' } },
+    heightSize: { control: 'inline-radio', options: ['sm', 'md', 'lg'], table: { category: 'Appearance' } },
     required: { control: 'boolean', table: { category: 'State' } },
     disabled: { control: 'boolean', table: { category: 'State' } },
     preferredCountries: { control: false },
@@ -145,6 +145,31 @@ export const Sizes: Story = {
 };
 
 /** Required vs optional mark on the label, like every other form field. */
+/**
+ * `country="BG"` + `heightSize="lg"` (FUME T5.6): a shop that delivers to one country.
+ * No picker — "+359" is plain text in the field; "088…" with the trunk 0 is accepted.
+ */
+export const OneCountryLg: Story = {
+  name: 'One country, lg',
+  render: function Render() {
+    const [value, setValue] = useState('');
+    return (
+      <div className="flex w-[320px] flex-col gap-2">
+        <PhoneField label="Телефон" country="BG" heightSize="lg" value={value} onValueChange={(v) => setValue(v)} />
+        <output className="font-mono text-body-xs text-[var(--color-text-text-subtle)]">{value || '—'}</output>
+      </div>
+    );
+  },
+  play: testOnly(async ({ canvasElement }) => {
+    const c = within(canvasElement);
+    await expect(c.queryByRole('button')).toBeNull();
+    const input = c.getByRole('textbox', { name: 'Телефон' });
+    await expect(input.closest('[data-slot=input-group]')!.getBoundingClientRect().height).toBe(48);
+    await userEvent.type(input, '0888123456');
+    await waitFor(() => expect(c.getByText('+359888123456')).toBeInTheDocument());
+  }),
+};
+
 export const RequiredAndOptional: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4">

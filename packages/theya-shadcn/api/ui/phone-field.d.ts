@@ -3,7 +3,7 @@
 
 import { type ReactNode } from 'react';
 import { type CountryCode } from 'libphonenumber-js';
-export type PhoneFieldSize = 'sm' | 'md';
+export type PhoneFieldSize = 'sm' | 'md' | 'lg';
 export interface PhoneFieldChange {
     country: CountryCode;
     valid: boolean;
@@ -14,6 +14,7 @@ export interface PhoneFieldProps {
     onValueChange?: (value: string, details: PhoneFieldChange) => void;
     defaultCountry?: CountryCode;
     preferredCountries?: CountryCode[];
+    country?: CountryCode;
     label?: ReactNode;
     description?: ReactNode;
     error?: string;
@@ -28,7 +29,7 @@ export interface PhoneFieldProps {
     locale?: string;
     'aria-label'?: string;
 }
-export declare function PhoneField({ value: valueProp, defaultValue, onValueChange, defaultCountry, preferredCountries, label, description, error: errorProp, required, optional, heightSize, disabled, name, autoComplete, id, className, locale: localeProp, 'aria-label': ariaLabel, }: PhoneFieldProps): import("react").JSX.Element;
+export declare function PhoneField({ value: valueProp, defaultValue, onValueChange, defaultCountry, preferredCountries, country: fixedCountry, label, description, error: errorProp, required, optional, heightSize, disabled, name, autoComplete, id, className, locale: localeProp, 'aria-label': ariaLabel, }: PhoneFieldProps): import("react").JSX.Element;
 
 // Defaults
 // PhoneField.autoComplete = tel

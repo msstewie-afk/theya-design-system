@@ -7,11 +7,19 @@ export interface ComboboxOption {
     label: string;
     keywords?: string[];
     disabled?: boolean;
+    description?: string;
+    group?: string;
+}
+export interface ComboboxFooterAction {
+    label: ReactNode;
+    onSelect: () => void;
+    icon?: ReactNode;
 }
 interface ComboboxCommonProps {
     options: ComboboxOption[];
     autoComplete?: string;
-    heightSize?: 'md' | 'sm';
+    heightSize?: 'md' | 'sm' | 'lg';
+    footerAction?: ComboboxFooterAction;
     widthSize?: 'full' | 'fit';
     placeholder?: string;
     emptyMessage?: ReactNode;

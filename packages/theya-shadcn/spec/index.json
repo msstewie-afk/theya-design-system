@@ -2965,6 +2965,28 @@
       "spec": "spec/components/switch.json"
     },
     {
+      "name": "TabNav",
+      "file": "ui/tab-nav",
+      "category": "Navigation",
+      "status": "beta",
+      "summary": "Sections that are separate pages but read as one set of tabs: a shop's Candles, Workshops, Gift cards.",
+      "instead": [
+        {
+          "when": "Panels on one page",
+          "use": "Tabs"
+        },
+        {
+          "when": "A tab kept in the URL parameter of one page",
+          "use": "RouteTabs"
+        },
+        {
+          "when": "The site's main menu",
+          "use": "NavigationMenu"
+        }
+      ],
+      "spec": "spec/components/tab-nav.json"
+    },
+    {
       "name": "Table",
       "file": "ui/table",
       "category": "Data",

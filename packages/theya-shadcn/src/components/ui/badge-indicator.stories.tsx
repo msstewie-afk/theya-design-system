@@ -30,7 +30,7 @@ const meta = {
     shape: { control: 'inline-radio', options: ['circle', 'square'], description: 'Outer silhouette.' },
     tone: {
       control: 'select',
-      options: ['neutral', 'primary', 'info', 'success', 'warning', 'danger'],
+      options: ['neutral', 'primary', 'accent', 'info', 'success', 'warning', 'danger'],
       description: 'Semantic tone.',
     },
     size: { control: 'inline-radio', options: ['sm', 'md'], description: 'Badge size.' },
@@ -57,6 +57,7 @@ export const Intents: Story = {
     <div className="flex flex-wrap items-center gap-3">
       <BadgeIndicator {...args} tone="neutral" />
       <BadgeIndicator {...args} tone="primary" />
+      <BadgeIndicator {...args} tone="accent" />
       <BadgeIndicator {...args} tone="info" />
       <BadgeIndicator {...args} tone="success" />
       <BadgeIndicator {...args} tone="warning" />

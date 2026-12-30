@@ -35,6 +35,17 @@ export interface ComboboxOption {
   /** Additional terms included in the default local match. */
   keywords?: string[];
   disabled?: boolean;
+  /** A second, quieter line under the label (an office's street address). */
+  description?: string;
+  /** Group heading this option sits under ("Big cities"). Options of one group should be adjacent. */
+  group?: string;
+}
+
+/** A row at the end of the list that runs an action instead of picking a value ("Choose on the map"). */
+export interface ComboboxFooterAction {
+  label: ReactNode;
+  onSelect: () => void;
+  icon?: ReactNode;
 }
 
 interface ComboboxCommonProps {
@@ -45,8 +56,10 @@ interface ComboboxCommonProps {
    * would cover this one.
    */
   autoComplete?: string;
-  /** Matches TextField's own heightSize: 'md' (40px, body-m) or 'sm' (32px, body-s) — the dropdown's own text size follows it too. */
-  heightSize?: 'md' | 'sm';
+  /** Matches TextField's own heightSize: 'md' (40px, body-m), 'sm' (32px, body-s) or 'lg' (48px, body-m, 16px inset; list rows from 44px that wrap instead of truncating, list up to 320px) — the dropdown's own text size follows it too. */
+  heightSize?: 'md' | 'sm' | 'lg';
+  /** A last row that runs an action, reached with the arrow keys like an option (FUME T5.6: "Choose on the map"). */
+  footerAction?: ComboboxFooterAction;
   /**
    * `full` (default) fills its container. `fit`: single mode only — as wide as
    * the longest option label (or the placeholder) plus the field chrome, so the
@@ -133,6 +146,7 @@ export function Combobox(props: ComboboxProps) {
     chevronLabel = t.combobox.open,
     showClear = false,
     showChevron = true,
+    footerAction,
     disabled = false,
     readOnly = false,
     id,
@@ -281,6 +295,15 @@ export function Combobox(props: ComboboxProps) {
   const showCreateRow = allowCreate && multiple && trimmedQuery.length > 0 && !hasExactMatch;
   const items: ComboboxOption[] = showCreateRow ? [{ value: trimmedQuery, label: trimmedQuery }, ...filtered] : filtered;
 
+  // The footer action is the row after the options (index items.length).
+  const footerIndex = items.length;
+  const lastIndex = footerAction ? footerIndex : items.length - 1;
+  const runFooter = () => {
+    setOpen(false);
+    footerAction?.onSelect();
+  };
+  const lg = heightSize === 'lg';
+
   const commitSingle = (option: ComboboxOption) => {
     setUnmatched(false);
     notifySingle(option.value);
@@ -310,12 +333,16 @@ export function Combobox(props: ComboboxProps) {
     if (e.key === 'ArrowDown') {
       e.preventDefault();
       setOpen(true);
-      setActiveIndex((i) => Math.min(i + 1, items.length - 1));
+      setActiveIndex((i) => Math.min(i + 1, lastIndex));
     } else if (e.key === 'ArrowUp') {
       e.preventDefault();
       setActiveIndex((i) => Math.max(i - 1, 0));
     } else if (e.key === 'Enter') {
       e.preventDefault();
+      if (footerAction && activeIndex === footerIndex) {
+        runFooter();
+        return;
+      }
       const item = items[activeIndex];
       // Disabled options are skipped by pointer (pointer-events-none) but
       // Enter used to commit them anyway when the highlight landed on one.
@@ -378,7 +405,7 @@ export function Combobox(props: ComboboxProps) {
       // Tells assistive tech which option the arrow keys highlighted —
       // focus stays in the input, so without this the highlight was
       // visual only and screen readers announced nothing on ArrowDown.
-      aria-activedescendant={open && !loading && items[activeIndex] ? `${listId}-${activeIndex}` : undefined}
+      aria-activedescendant={open && !loading && (items[activeIndex] || (footerAction && activeIndex === footerIndex)) ? `${listId}-${activeIndex}` : undefined}
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
       aria-invalid={unmatched ? true : ariaInvalid}
@@ -415,6 +442,8 @@ export function Combobox(props: ComboboxProps) {
         'aria-[invalid=true]:text-[var(--color-text-text-danger)]',
         'aria-[invalid=true]:placeholder:text-[var(--color-text-text-danger)]',
         heightSize === 'sm' ? 'text-body-s' : 'text-body-m',
+        // lg: 16px on phones so iOS doesn't zoom (theme hook shared with TextField).
+        lg && 'max-sm:[font-size:var(--theme-field-size-phone,var(--text-body-m))]',
         // Same 24px box as py-0.5, text --field-text-raise higher (default 1px), like TextField (issue #151).
         'px-1 pt-[calc(2px-var(--field-text-raise,1px))] pb-[calc(2px+var(--field-text-raise,1px))]',
         readOnly && 'italic cursor-default',
@@ -434,12 +463,12 @@ export function Combobox(props: ComboboxProps) {
             collapse ? 'flex-nowrap' : 'flex-wrap',
             // 32px / 40px, matches TextField. sm: 2px vertical padding so a row of
             // 24px chips (+ border) stays 32px instead of growing to 34px.
-            heightSize === 'sm' ? 'py-0.5 min-h-[var(--size-size-control-size-control-lg)]' : 'py-1 min-h-[var(--size-size-control-size-control-2xl)]',
+            heightSize === 'sm' ? 'py-0.5 min-h-[var(--size-size-control-size-control-lg)]' : lg ? 'py-1 min-h-[var(--size-size-control-size-control-4xl)]' : 'py-1 min-h-[var(--size-size-control-size-control-2xl)]',
             'rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-lg))] border border-solid',
             // With chips, the side gap equals the vertical one — (height − 24px chip − 2px
             // border) / 2, i.e. 3px sm / 7px md — so a chip sits the same distance from the
             // start edge as from top and bottom; otherwise TextField's inset.
-            multiple && selectedMultipleOptions.length > 0 ? (heightSize === 'sm' ? 'px-[calc((var(--size-size-control-size-control-lg)_-_1.5rem_-_2px)/2)]' : 'px-[calc((var(--size-size-control-size-control-2xl)_-_1.5rem_-_2px)/2)]') : 'px-2', // + the input's own px-1 = TextField's 12px inset, both sides
+            multiple && selectedMultipleOptions.length > 0 ? (heightSize === 'sm' ? 'px-[calc((var(--size-size-control-size-control-lg)_-_1.5rem_-_2px)/2)]' : lg ? 'px-[calc((var(--size-size-control-size-control-4xl)_-_1.5rem_-_2px)/2)]' : 'px-[calc((var(--size-size-control-size-control-2xl)_-_1.5rem_-_2px)/2)]') : lg ? 'px-3' : 'px-2', // + the input's own px-1 = TextField's 12px inset, both sides
             // Read-only: same visible-but-muted treatment as TextField/
             // Autocomplete (a distinct bg + subtle border), not fully
             // transparent — a transparent border+bg made the whole field
@@ -663,73 +692,122 @@ export function Combobox(props: ComboboxProps) {
             {emptyMessage}
           </div>
         ) : null}
-        {loading || items.length === 0 ? (
+        {loading || (items.length === 0 && !footerAction) ? (
           <ul id={listId} role="listbox" aria-labelledby={ariaLabelledby} aria-label={ariaLabelledby ? undefined : (ariaLabel ?? t.combobox.options)} className="m-0 h-0 p-0" />
         ) : (
-          <ScrollArea focusable={false} className="max-h-60">
+          <ScrollArea focusable={false} className={lg ? 'max-h-80' : 'max-h-60'}>
           <ul id={listId} role="listbox" aria-multiselectable={multiple || undefined} aria-labelledby={ariaLabelledby} aria-label={ariaLabelledby ? undefined : (ariaLabel ?? t.combobox.options)}>
-            {items.map((option, index) => {
+            {(() => {
+              const renderRow = (option: ComboboxOption, index: number) => {
               const isCreateRow = showCreateRow && index === 0;
-              const isSelected = multiple
-                ? currentMultiple.includes(option.value)
-                : option.value === currentSingle;
-              return (
-                <li
-                  key={option.value}
-                  id={`${listId}-${index}`}
-                  role="option"
-                  aria-selected={isSelected}
-                  aria-disabled={option.disabled}
-                  onMouseDown={(e) => e.preventDefault()}
-                  onClick={() => {
-                    if (option.disabled) return;
-                    if (multiple) toggleChip(option);
-                    else commitSingle(option);
-                  }}
-                  onMouseEnter={() => setActiveIndex(index)}
-                  className={cn(
-                    'relative flex cursor-default select-none items-center gap-2',
-                    'rounded-[var(--size-border-radius-border-radius-md)]',
-                    'px-3 py-[var(--size-margin-margin-xs)]',
-                    heightSize === 'sm' ? 'text-body-s' : 'text-body-m', 'text-[var(--color-text-text)]',
-                    multiple && isSelected && !isCreateRow
-                      ? index === activeIndex
-                        ? // The hover fill alone is 1.09:1 against the selected fill, so the
-                          // active selected row also gets a start bar (issue #6, Мария 23.12).
-                          'bg-[var(--color-bg-primary-bg-primary-subtle-hover)] before:pointer-events-none before:absolute before:inset-y-1 before:start-0.5 before:w-0.5 before:rounded-full before:bg-[var(--color-border-border-primary)]'
-                        : 'bg-[var(--color-bg-primary-bg-primary-subtle)]'
-                      : index === activeIndex && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
-                    option.disabled && 'pointer-events-none opacity-50',
-                  )}
-                >
-                  {isCreateRow && (
-                    <span className="flex items-center justify-center size-4 shrink-0 text-[var(--color-icon-icon-subtle)]">
-                      {createOptionIcon}
+                const isSelected = multiple
+                  ? currentMultiple.includes(option.value)
+                  : option.value === currentSingle;
+                return (
+                  <li
+                    key={option.value}
+                    id={`${listId}-${index}`}
+                    role="option"
+                    aria-selected={isSelected}
+                    aria-disabled={option.disabled}
+                    onMouseDown={(e) => e.preventDefault()}
+                    onClick={() => {
+                      if (option.disabled) return;
+                      if (multiple) toggleChip(option);
+                      else commitSingle(option);
+                    }}
+                    onMouseEnter={() => setActiveIndex(index)}
+                    className={cn(
+                      'relative flex cursor-default select-none items-center gap-2',
+                      'rounded-[var(--size-border-radius-border-radius-md)]',
+                      lg ? 'min-h-[var(--size-size-control-size-control-3xl)] px-3 py-3' : 'px-3 py-[var(--size-margin-margin-xs)]',
+                      heightSize === 'sm' ? 'text-body-s' : 'text-body-m', 'text-[var(--color-text-text)]',
+                      multiple && isSelected && !isCreateRow
+                        ? index === activeIndex
+                          ? // The hover fill alone is 1.09:1 against the selected fill, so the
+                            // active selected row also gets a start bar (issue #6, Мария 23.12).
+                            'bg-[var(--color-bg-primary-bg-primary-subtle-hover)] before:pointer-events-none before:absolute before:inset-y-1 before:start-0.5 before:w-0.5 before:rounded-full before:bg-[var(--color-border-border-primary)]'
+                          : 'bg-[var(--color-bg-primary-bg-primary-subtle)]'
+                        : index === activeIndex && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
+                      option.disabled && 'pointer-events-none opacity-50',
+                    )}
+                  >
+                    {isCreateRow && (
+                      <span className="flex items-center justify-center size-4 shrink-0 text-[var(--color-icon-icon-subtle)]">
+                        {createOptionIcon}
+                      </span>
+                    )}
+                    {/* Multiple mode: a check column on the left (empty when
+                        not selected, so labels line up). */}
+                    {multiple && !isCreateRow && (
+                      <span className="flex items-center justify-center size-4 shrink-0" aria-hidden="true">
+                        {isSelected && <Check width={16} height={16} className="text-[var(--color-icon-icon-primary)]" />}
+                      </span>
+                    )}
+                    {/* lg: long labels wrap (a city list at the field's width); a description is a second line. */}
+                    <span className={cn('min-w-0 flex-1', lg ? 'break-words whitespace-normal' : 'truncate')}>
+                      {isCreateRow ? createOptionLabel(trimmedQuery) : (renderOption?.(option) ?? option.label)}
+                      {!isCreateRow && option.description && (
+                        <span className="block font-body text-body-s text-[var(--color-text-text-subtler)]">{option.description}</span>
+                      )}
                     </span>
-                  )}
-                  {/* Multiple mode: a check column on the left (empty when
-                      not selected, so labels line up). */}
-                  {multiple && !isCreateRow && (
-                    <span className="flex items-center justify-center size-4 shrink-0" aria-hidden="true">
-                      {isSelected && <Check width={16} height={16} className="text-[var(--color-icon-icon-primary)]" />}
-                    </span>
-                  )}
-                  <span className="min-w-0 flex-1 truncate">
-                    {isCreateRow ? createOptionLabel(trimmedQuery) : (renderOption?.(option) ?? option.label)}
-                  </span>
-                  {!multiple && isSelected && (
-                    <Check width={14} height={14} className="text-[var(--color-icon-icon-primary)] shrink-0" aria-hidden="true" />
-                  )}
-                  {/* × is only a hint that a click deselects — the row is
-                      the control, there is no button inside an option. */}
-                  {multiple && !isCreateRow && (
-                    <span className="flex items-center justify-center size-4 shrink-0" aria-hidden="true">
-                      {isSelected && <Xmark width={16} height={16} className="text-[var(--color-icon-icon-subtle)]" />}
-                    </span>
-                  )}
-                </li>
+                    {!multiple && isSelected && (
+                      <Check width={14} height={14} className="text-[var(--color-icon-icon-primary)] shrink-0" aria-hidden="true" />
+                    )}
+                    {/* × is only a hint that a click deselects — the row is
+                        the control, there is no button inside an option. */}
+                    {multiple && !isCreateRow && (
+                      <span className="flex items-center justify-center size-4 shrink-0" aria-hidden="true">
+                        {isSelected && <Xmark width={16} height={16} className="text-[var(--color-icon-icon-subtle)]" />}
+                      </span>
+                    )}
+                  </li>
+                );
+                };
+              // Adjacent options with the same `group` sit in a named group under a heading.
+              const runs: { group?: string; rows: { option: ComboboxOption; index: number }[] }[] = [];
+              items.forEach((option, index) => {
+                const g = showCreateRow && index === 0 ? undefined : option.group;
+                const last = runs[runs.length - 1];
+                if (last && last.group === g) last.rows.push({ option, index });
+                else runs.push({ group: g, rows: [{ option, index }] });
+              });
+              return runs.map((run, r) =>
+                run.group ? (
+                  <li key={`g-${r}`} role="none">
+                    <div id={`${listId}-g${r}`} className={cn('px-3 pb-1 pt-2 font-body text-body-xs text-[var(--color-text-text-subtler)]', r > 0 && 'mt-1 border-t border-solid border-[var(--color-border-border-subtler)]')}>
+                      {run.group}
+                    </div>
+                    <ul role="group" aria-labelledby={`${listId}-g${r}`} className="m-0 p-0">
+                      {run.rows.map(({ option, index }) => renderRow(option, index))}
+                    </ul>
+                  </li>
+                ) : (
+                  run.rows.map(({ option, index }) => renderRow(option, index))
+                ),
               );
-            })}
+            })()}
+            {footerAction && (
+              // An action row, not a value: Enter / click runs it and closes the list.
+              <li
+                id={`${listId}-${footerIndex}`}
+                role="option"
+                aria-selected={false}
+                onMouseDown={(e) => e.preventDefault()}
+                onClick={runFooter}
+                onMouseEnter={() => setActiveIndex(footerIndex)}
+                className={cn(
+                  'relative mt-1 flex cursor-default select-none items-center gap-2 rounded-[var(--size-border-radius-border-radius-md)]',
+                  'before:pointer-events-none before:absolute before:inset-x-0 before:-top-0.5 before:h-px before:bg-[var(--color-border-border-subtler)]',
+                  lg ? 'min-h-[var(--size-size-control-size-control-3xl)] px-3 py-3' : 'px-3 py-[var(--size-margin-margin-xs)]',
+                  heightSize === 'sm' ? 'text-body-s' : 'text-body-m', 'font-body text-[var(--color-text-text-link)]',
+                  activeIndex === footerIndex && 'bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
+                )}
+              >
+                {footerAction.icon && <span className="flex size-4 shrink-0 items-center justify-center" aria-hidden="true">{footerAction.icon}</span>}
+                <span className="min-w-0 flex-1">{footerAction.label}</span>
+              </li>
+            )}
           </ul>
           </ScrollArea>
         )}
