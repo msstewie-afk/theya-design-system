@@ -644,7 +644,7 @@ for (const profile of profiles) {
   // The same for both themes: sizes and type a component lets a theme set
   // (agent 2's hooks for FUME T5, #338): --theme-menu-item-h, --theme-tabs-weight…
   for (const [key, value] of Object.entries(profile.componentVars ?? {})) {
-    if (!/^--theme-(button-2xl|menu|accordion|field|stepper|tabs)-[a-z-]+$/.test(key)) problems.push(`${profile.name}: componentVars key ${key} — a known component's --theme-<component>-<name>`);
+    if (!/^--theme-(?:(?:on-)?accent|(?:button-2xl|menu|accordion|field|stepper|tabs|chip|filter)-[a-z-]+)$/.test(key)) problems.push(`${profile.name}: componentVars key ${key} — a known component's --theme-<component>-<name>`);
     else shared.set(key, String(value));
   }
   if (profile.focusRing) {
