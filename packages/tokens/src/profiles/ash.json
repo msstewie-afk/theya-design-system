@@ -24,7 +24,11 @@
     "eyebrow-eyebrow-m-weight": "500",
     "eyebrow-eyebrow-s-letter-spacing": "2.6px",
     "eyebrow-eyebrow-m-letter-spacing": "3px",
-    "body-s-line-height": "18px"
+    "body-s-line-height": "18px",
+    "button-l-size": "12px",
+    "button-l-line-height": "16px",
+    "button-l-weight": "500",
+    "button-l-letter-spacing": "2.4px"
   },
   "radius": {
     "steps": {
@@ -187,5 +191,22 @@
   "focusRing": {
     "width": 2,
     "gap": 2
+  },
+  "componentVars": {
+    "--theme-button-2xl-transform": "uppercase",
+    "--theme-button-2xl-pad": "28px",
+    "--theme-menu-item-h": "44px",
+    "--theme-menu-item-px": "20px",
+    "--theme-menu-pad": "0px",
+    "--theme-accordion-py": "18px",
+    "--theme-accordion-size": "12px",
+    "--theme-accordion-line-height": "16px",
+    "--theme-accordion-tracking": "2.4px",
+    "--theme-accordion-transform": "uppercase",
+    "--theme-field-lg-px": "16px",
+    "--theme-field-size-phone": "16px",
+    "--theme-stepper-divider": "transparent",
+    "--theme-tabs-weight": "400",
+    "--theme-tabs-indicator": "var(--ash-accent)"
   }
 }
