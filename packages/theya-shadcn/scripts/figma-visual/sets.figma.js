@@ -9,7 +9,7 @@ const out = [];
 for (const p of figma.root.children) {
   if (/icon|cover|archive|playground|---/i.test(p.name)) continue;
   await p.loadAsync();
-  for (const s of p.findAll((n) => n.type === 'COMPONENT_SET' || (n.type === 'COMPONENT' && n.parent.type !== 'COMPONENT_SET'))) {
+  for (const s of p.findAllWithCriteria({ types: ["COMPONENT_SET", "COMPONENT"] }).filter((n) => n.type === "COMPONENT_SET" || n.parent.type !== "COMPONENT_SET")) {
     if (/^[._]|^state$/.test(s.name)) continue;
     out.push(s.name + '\t' + s.id);
   }
