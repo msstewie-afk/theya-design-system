@@ -42,10 +42,14 @@ export function AccordionTrigger({ className, children, ...props }: React.Compon
         className={cn(
           'flex flex-1 items-start justify-between gap-4 rounded-[var(--size-border-radius-border-radius-md)] py-[var(--theme-accordion-py,1rem)] cursor-pointer',
           // body-m by default; a theme can set its own title (Ash: 12/16 caps, 2.4px tracking,
-          // 52px row via --theme-accordion-py 18px; FUME T5 #332).
+          // 52px row via --theme-accordion-py 17px, as the chevron is 18px; FUME T5 #332).
+          // The hooks re-point the body-m tokens on this element only, so a caller's own
+          // text-* class (landing FAQ: text-body-l) still replaces text-body-m and wins (#342).
           'text-start font-body text-body-m font-medium text-[var(--color-text-text)] outline-none',
-          '[font-size:var(--theme-accordion-size,var(--text-body-m))] [line-height:var(--theme-accordion-line-height,var(--text-body-m--line-height))]',
-          '[letter-spacing:var(--theme-accordion-tracking,var(--text-body-m--letter-spacing))] [text-transform:var(--theme-accordion-transform,none)]',
+          '[--text-body-m:var(--theme-accordion-size,var(--typography-body-m-size))]',
+          '[--text-body-m--line-height:var(--theme-accordion-line-height,var(--typography-body-m-line-height))]',
+          '[--text-body-m--letter-spacing:var(--theme-accordion-tracking,var(--typography-body-m-letter-spacing))]',
+          '[text-transform:var(--theme-accordion-transform,none)]',
           'transition-all duration-standard ease-enter motion-reduce:transition-none hover:underline',
           'focus-visible:outline-none focus-visible:focus-ring',
           'disabled:pointer-events-none disabled:opacity-50',

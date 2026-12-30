@@ -274,10 +274,13 @@ export const buttonVariants = cva(
         tone: 'primary',
         class: [
           // Dark state layer reads these (see DARK_STATES).
-          '[--btn-rest:var(--color-bg-primary-bg-primary)] [--btn-hover:var(--color-bg-primary-bg-primary-hover)]',
-          'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]',
-          'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-hover)]',
-          'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-pressed)]',
+          // --button-primary-*: a theme's own main-button fill and ink, apart from the
+          // brand primary that checkboxes and chips keep (Ash dark: muted, #346).
+          // Icons and the spinner draw in currentColor, so they follow the ink.
+          '[--btn-rest:var(--button-primary-bg,var(--color-bg-primary-bg-primary))] [--btn-hover:var(--button-primary-bg-hover,var(--color-bg-primary-bg-primary-hover))]',
+          'bg-[var(--button-primary-bg,var(--color-bg-primary-bg-primary))] text-[var(--button-primary-ink,var(--color-text-text-on-primary))]',
+          'hover:not-disabled:not-aria-disabled:bg-[var(--button-primary-bg-hover,var(--color-bg-primary-bg-primary-hover))]',
+          'active:not-disabled:not-aria-disabled:bg-[var(--button-primary-bg-pressed,var(--color-bg-primary-bg-primary-pressed))]',
         ],
       },
       {
