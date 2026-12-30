@@ -134,6 +134,10 @@
       "on-accent": "#12100e"
     },
     "componentVars": {
+      "--button-primary-bg": "#bbaa95",
+      "--button-primary-bg-hover": "#ac9b87",
+      "--button-primary-bg-pressed": "#9d8d79",
+      "--button-primary-ink": "#12100e",
       "--status-dot-warning": "#d17119",
       "--switch-thumb-on": "#736e69",
       "--switch-check": "#fff",
