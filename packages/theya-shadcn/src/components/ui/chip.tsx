@@ -26,8 +26,16 @@ import type { StatusTone } from './status-dot';
  * "X Remove X" without it.
  */
 export type ChipTone = StatusTone;
-export type ChipAppearance = 'tonal' | 'filled';
-export type ChipSize = 'sm' | 'md' | 'lg';
+export type ChipAppearance = 'tonal' | 'filled' | 'outlined';
+export type ChipSize = 'sm' | 'md' | 'lg' | 'xl';
+
+// `appearance="outlined"` at rest (FUME T5 #332, Мария 30.12.2026): no fill, the
+// plain border, the primary border on hover — the same hover as other controls.
+// Selected, it takes the tone's solid fill (SOLID_TONE_CLASS), like a selected tonal chip.
+// Shared with ToggleGroup's chipAppearance="outlined".
+export const OUTLINED_CHIP_CLASS =
+  'border-[var(--color-border-border)] bg-transparent text-[var(--color-text-text)]';
+export const OUTLINED_CHIP_HOVER = 'hover:border-[var(--color-border-border-primary)]';
 
 // Base (unselected) look for `appearance="tonal"` — the tinted "tonal"
 // background, matching Button's own `appearance="tonal"` per-tone colors
@@ -122,7 +130,7 @@ export function chipShapeClass(size: ChipSize, pill = false): string {
     // icon drew 1px over the 13px label's caps), sm/md 12px; the line box
     // puts the caps 0.5px (lg 1px) above the box middle, so the leading
     // icon is raised by that much with a negative top margin.
-    size === 'lg'
+    size === 'lg' || size === 'xl'
       ? '[&_svg:not([class*="size-"])]:size-[0.8125rem] [&>svg:not([class*="size-"])]:-mt-0.5'
       : '[&_svg:not([class*="size-"])]:size-3 [&>svg:not([class*="size-"])]:-mt-px',
     size === 'sm'
@@ -137,8 +145,17 @@ export function chipShapeClass(size: ChipSize, pill = false): string {
         'h-[max(1.5rem,calc(var(--size-size-control-size-control-lg)_-_0.5rem))] rounded-[3px] pe-2'
       : size === 'lg'
         ? 'h-[var(--size-size-control-size-control-lg)] rounded-[var(--size-border-radius-border-radius-lg)] pe-2 text-body-s'
+        : size === 'xl'
+          ? // 44px (control-3xl, follows density), 16px sides — a shop's choice of scent,
+            // vessel or amount (FUME T5 #332). Weight and tracking come from the theme
+            // (Ash: 400, 0.72px) by re-pointing the tokens font-medium / text-body-xs read.
+            cn(
+              'h-[var(--size-size-control-size-control-3xl)] rounded-[var(--size-border-radius-border-radius-lg)] ps-4 pe-4',
+              '[--font-weight-medium:var(--theme-chip-weight,var(--typography-weight-medium))]',
+              '[--text-body-xs--letter-spacing:var(--theme-chip-tracking,var(--typography-body-xs-letter-spacing))]',
+            )
         : 'h-[max(1.625rem,calc(var(--size-size-control-size-control-lg)_-_0.375rem))] rounded-[var(--size-border-radius-border-radius-md)] pe-2',
-    pill && 'rounded-full ps-2.5 pe-2.5'
+    pill && (size === 'xl' ? 'rounded-full' : 'rounded-full ps-2.5 pe-2.5')
   );
 }
 
@@ -152,7 +169,7 @@ function decorativeIcon(node: ReactNode): ReactNode {
 
 export interface ChipProps extends Omit<React.ComponentProps<'span'>, 'onClick' | 'onKeyDown'> {
   tone?: ChipTone;
-  /** `'tonal'` (default) — tinted background, matches Badge's default look. `'filled'` — full tone background + on-dark text. */
+  /** `'tonal'` (default) — tinted background, matches Badge's default look. `'filled'` — full tone background + on-dark text. `'outlined'` — no fill and the plain border at rest, the tone's solid fill when selected (use `tone="primary"` for a choice). */
   appearance?: ChipAppearance;
   /** Adds a tone-colored border on top of `appearance`. Off by default — every tone (including neutral) is borderless at rest. */
   bordered?: boolean;
@@ -215,7 +232,7 @@ export function Chip({
   // solid. Only the base appearance/selection state decide the look — the
   // colors themselves are static per render, no CSS-side data-attribute
   // branching needed.
-  const look: 'tonal' | 'filled' = appearance === 'filled' || isSelected ? 'filled' : 'tonal';
+  const look: 'tonal' | 'filled' | 'outlined' = appearance === 'filled' || isSelected ? 'filled' : appearance === 'outlined' ? 'outlined' : 'tonal';
   // Checkmark swap-in is narrower: only an actually solid-appearance chip
   // gets it when selected (Мария's call) — a tonal chip that merely *looks*
   // solid because it's selected keeps its own icon/no-icon as passed.
@@ -246,10 +263,10 @@ export function Chip({
         // *bare* icon (no existing `size-*` class, e.g. ChipRemove's inner
         // Button icon) — a leading icon passed unstyled falls through to this.
         chipShapeClass(size, pill),
-        look === 'filled' ? SOLID_TONE_CLASS[tone] : TONE_CLASS[tone],
+        look === 'filled' ? SOLID_TONE_CLASS[tone] : look === 'outlined' ? OUTLINED_CHIP_CLASS : TONE_CLASS[tone],
         bordered && BORDER_TONE_CLASS[tone],
         isPressable &&
-          cn('cursor-pointer', HOVER_CLASS[look][tone], 'data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'shadow-control hover:shadow-control-hover data-[pressed]:shadow-control-pressed'),
+          cn('cursor-pointer', look === 'outlined' ? OUTLINED_CHIP_HOVER : HOVER_CLASS[look][tone], 'data-[disabled]:pointer-events-none data-[disabled]:opacity-50', 'shadow-control hover:shadow-control-hover data-[pressed]:shadow-control-pressed'),
         className,
       )}
       {...restProps}

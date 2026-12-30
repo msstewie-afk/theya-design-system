@@ -4,8 +4,10 @@
 import type { ReactNode } from 'react';
 import type { StatusTone } from './status-dot';
 export type ChipTone = StatusTone;
-export type ChipAppearance = 'tonal' | 'filled';
-export type ChipSize = 'sm' | 'md' | 'lg';
+export type ChipAppearance = 'tonal' | 'filled' | 'outlined';
+export type ChipSize = 'sm' | 'md' | 'lg' | 'xl';
+export declare const OUTLINED_CHIP_CLASS = "border-[var(--color-border-border)] bg-transparent text-[var(--color-text-text)]";
+export declare const OUTLINED_CHIP_HOVER = "hover:border-[var(--color-border-border-primary)]";
 export declare const SOLID_TONE_CLASS: Record<ChipTone, string>;
 export declare function chipShapeClass(size: ChipSize, pill?: boolean): string;
 export interface ChipProps extends Omit<React.ComponentProps<'span'>, 'onClick' | 'onKeyDown'> {

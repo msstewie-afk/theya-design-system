@@ -22,7 +22,7 @@ export const filterGuidelines: ComponentGuidelines = {
     { text: 'A value in a form', instead: 'Select, CheckboxGroup or Combobox' },
   ],
   anatomy: [
-    { part: 'Trigger', description: <>facet name; with a selection shows the count (“Status, 2”); <C>heightSize</C> sm/md/lg.</> },
+    { part: 'Trigger', description: <>facet name; with a selection shows the count (“Status, 2”); <C>heightSize</C> sm/md/lg; <C>appearance="chip"</C>: a 44px outlined trigger and the options as chips, for a shop's filter row next to choice chips.</> },
     { part: 'Popover', description: <>checkbox options with counts; <C>searchable</C> for long lists.</> },
     { part: 'Clear', description: 'back to “no filter”.' },
   ],

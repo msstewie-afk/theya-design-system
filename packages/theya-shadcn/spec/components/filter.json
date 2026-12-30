@@ -26,7 +26,7 @@
   "anatomy": [
     {
       "part": "Trigger",
-      "description": "facet name; with a selection shows the count (“Status, 2”); `heightSize` sm/md/lg."
+      "description": "facet name; with a selection shows the count (“Status, 2”); `heightSize` sm/md/lg; `appearance=\"chip\"`: a 44px outlined trigger and the options as chips, for a shop's filter row next to choice chips."
     },
     {
       "part": "Popover",
@@ -79,6 +79,17 @@
           ],
           "required": false,
           "default": "start"
+        },
+        {
+          "name": "appearance",
+          "type": "\"field\" | \"chip\"",
+          "values": [
+            "field",
+            "chip"
+          ],
+          "required": false,
+          "default": "field",
+          "description": "`field` (default): a field-like trigger and a checkbox list. `chip`: the trigger\nmatches a 44px outlined Chip (no fill, the plain border) and the options are\noutlined chips — a shop's filter row next to choice chips (FUME T5 #332).\nType comes from the theme (Ash: 12/16 caps, 1.92px tracking). Ignores `heightSize`."
         },
         {
           "name": "defaultValue",
@@ -136,6 +147,10 @@
       {
         "name": "SearchInMenu",
         "id": "search-filter-filter--search-in-menu"
+      },
+      {
+        "name": "ChipAppearance",
+        "id": "search-filter-filter--chip-appearance"
       },
       {
         "name": "FacetRow",

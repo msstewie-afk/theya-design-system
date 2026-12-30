@@ -249,7 +249,8 @@
             "success",
             "warning",
             "danger",
-            "primary"
+            "primary",
+            "accent"
           ],
           "required": false,
           "default": "danger"

@@ -15,10 +15,12 @@ export interface FilterProps extends Omit<React.ComponentProps<'button'>, 'value
     searchable?: boolean;
     align?: 'start' | 'center' | 'end';
     heightSize?: 'sm' | 'md' | 'lg';
+    appearance?: 'field' | 'chip';
 }
-export declare function Filter({ label, options, value, defaultValue, onValueChange, searchable, align, heightSize, className, disabled, ...props }: FilterProps): import("react").JSX.Element;
+export declare function Filter({ label, options, value, defaultValue, onValueChange, searchable, align, heightSize, appearance, className, disabled, ...props }: FilterProps): import("react").JSX.Element;
 
 // Defaults
 // Filter.align = start
+// Filter.appearance = field
 // Filter.heightSize = md
 // Filter.searchable = false

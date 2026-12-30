@@ -25,6 +25,7 @@ const meta: Meta<typeof Filter> = {
     onValueChange: { control: false, description: 'Fires with the new selection.', table: { category: 'Events' } },
     searchable: { control: 'boolean', description: 'Show a search box above the list (for facets with many options).', table: { category: 'Behavior' } },
     align: { control: 'inline-radio', options: ['start', 'center', 'end'], description: 'Popover alignment relative to the trigger.', table: { category: 'Appearance' } },
+    appearance: { control: 'inline-radio', options: ['field', 'chip'], description: 'field: field trigger, checkbox list. chip: 44px outlined trigger, options as chips.', table: { category: 'Appearance' } },
     heightSize: { control: 'radio', options: ['sm', 'md', 'lg'], description: 'Trigger height (and search field, when searchable): sm 32px, body-s | md (default) 40px, body-m | lg 48px, body-m.', table: { category: 'Appearance' } },
     disabled: { control: 'boolean', description: 'Disables the filter trigger.', table: { category: 'State' } },
   },
@@ -108,6 +109,21 @@ export const SearchInMenu: Story = {
 };
 
 /** Several filters in a row, one per facet, each keeping its own selection. */
+/** `appearance="chip"`: a 44px trigger next to choice chips, options shown as outlined chips (FUME T5 #332). */
+export const ChipAppearance: Story = {
+  name: 'Chip appearance',
+  render: () => <Filter appearance="chip" label="Scent" options={[{ value: 'wood', label: 'Woody', count: 6 }, { value: 'fresh', label: 'Fresh', count: 4 }, { value: 'smoke', label: 'Smoky', count: 3 }]} />,
+  play: testOnly(async ({ canvasElement }) => {
+    const trigger = within(canvasElement).getByRole('button', { name: 'Scent' });
+    await expect(trigger.getBoundingClientRect().height).toBe(44);
+    await userEvent.click(trigger);
+    const body = within(canvasElement.ownerDocument.body);
+    const chip = await body.findByRole('button', { name: 'Woody (6)' });
+    await userEvent.click(chip);
+    await waitFor(() => expect(chip).toHaveAttribute('aria-pressed', 'true'));
+  }),
+};
+
 export const FacetRow: Story = {
   name: 'Facet row',
   render: () => (

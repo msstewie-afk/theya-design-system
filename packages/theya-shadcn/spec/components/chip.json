@@ -39,7 +39,7 @@
     },
     {
       "part": "Look",
-      "description": "`tone`, `appearance` tonal/filled, `size` sm/md/lg."
+      "description": "`tone`, `appearance` tonal/filled/outlined (outlined: no fill at rest, the tone's fill when selected), `size` sm/md/lg/xl (xl 44px, for a choice in a shop)."
     }
   ],
   "doDont": [
@@ -78,11 +78,12 @@
           "type": "ChipAppearance",
           "values": [
             "filled",
-            "tonal"
+            "tonal",
+            "outlined"
           ],
           "required": false,
           "default": "tonal",
-          "description": "`'tonal'` (default) — tinted background, matches Badge's default look. `'filled'` — full tone background + on-dark text."
+          "description": "`'tonal'` (default) — tinted background, matches Badge's default look. `'filled'` — full tone background + on-dark text. `'outlined'` — no fill and the plain border at rest, the tone's solid fill when selected (use `tone=\"primary\"` for a choice)."
         },
         {
           "name": "asChild",
@@ -152,7 +153,8 @@
           "values": [
             "md",
             "lg",
-            "sm"
+            "sm",
+            "xl"
           ],
           "required": false,
           "default": "md"
@@ -233,6 +235,10 @@
       {
         "name": "Sizes",
         "id": "labels-chip--sizes"
+      },
+      {
+        "name": "OutlinedXl",
+        "id": "labels-chip--outlined-xl"
       },
       {
         "name": "Pill",

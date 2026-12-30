@@ -5,6 +5,7 @@ import { NavArrowDown } from 'iconoir-react';
 import { cn } from '../../lib/utils';
 import { Button } from './button';
 import { Checkbox } from './checkbox';
+import { Chip } from './chip';
 import { TextField } from './text-field';
 import { Popover, PopoverTrigger, PopoverContent } from './popover';
 import { useTheyaI18n } from '../../lib/i18n';
@@ -45,6 +46,13 @@ export interface FilterProps extends Omit<React.ComponentProps<'button'>, 'value
   align?: 'start' | 'center' | 'end';
   /** Trigger height (and search-field height, when `searchable`) — matches TextField/Select/Toggle/Button's shared scale. sm 32px, body-s | md (default) 40px, body-m | lg 48px, body-m. */
   heightSize?: 'sm' | 'md' | 'lg';
+  /**
+   * `field` (default): a field-like trigger and a checkbox list. `chip`: the trigger
+   * matches a 44px outlined Chip (no fill, the plain border) and the options are
+   * outlined chips — a shop's filter row next to choice chips (FUME T5 #332).
+   * Type comes from the theme (Ash: 12/16 caps, 1.92px tracking). Ignores `heightSize`.
+   */
+  appearance?: 'field' | 'chip';
 }
 
 export function Filter({
@@ -56,6 +64,7 @@ export function Filter({
   searchable = false,
   align = 'start',
   heightSize = 'md',
+  appearance = 'field',
   className,
   disabled,
   ...props
@@ -98,11 +107,20 @@ export function Filter({
           className={cn(
             'flex w-fit items-center gap-2 whitespace-nowrap',
             'rounded-[var(--size-border-radius-border-radius-lg)] border border-solid',
-            'border-[var(--color-border-border)] bg-[var(--color-bg-input-bg-input)] shadow-field',
+            appearance === 'chip'
+              ? 'border-[var(--color-border-border)] bg-transparent'
+              : 'border-[var(--color-border-border)] bg-[var(--color-bg-input-bg-input)] shadow-field',
             // Start inset as on every field (12px sm/md, 16px lg); the end
             // keeps the chevron where it was (Мария, 2026-10-23).
             'pe-[var(--size-margin-margin-s)] text-[var(--color-text-text)]',
-            heightSize === 'sm'
+            appearance === 'chip'
+              ? cn(
+                  // Chip xl's frame; type from the theme by re-pointing the body-xs tokens.
+                  'h-[var(--size-size-control-size-control-3xl)] ps-4 pe-4 font-body text-body-xs',
+                  '[--text-body-xs--letter-spacing:var(--theme-filter-tracking,var(--typography-body-xs-letter-spacing))]',
+                  '[text-transform:var(--theme-filter-transform,none)]',
+                )
+              : heightSize === 'sm'
               ? 'h-[var(--size-size-control-size-control-lg)] ps-[var(--size-padding-padding-md)] text-body-s'
               : heightSize === 'lg'
                 ? 'h-[var(--size-size-control-size-control-4xl)] ps-[var(--size-padding-padding-lg)] text-body-m'
@@ -110,11 +128,11 @@ export function Filter({
             'transition-[border-color,background-color,box-shadow] duration-standard ease-enter motion-reduce:transition-none outline-none',
             'hover:not-disabled:border-[var(--color-border-border-primary)]',
             'focus-visible:border-[var(--color-border-border-primary)]',
-            'focus-visible:bg-[var(--color-bg-input-bg-input-active)]',
+            appearance !== 'chip' && 'focus-visible:bg-[var(--color-bg-input-bg-input-active)]',
             'focus-visible:focus-ring',
             'disabled:cursor-not-allowed disabled:border-[var(--color-border-border)] disabled:bg-[var(--color-bg-input-bg-input-disabled)] disabled:text-[var(--color-text-text-disabled)] disabled:italic',
             'data-[state=open]:border-[var(--color-border-border-primary)]',
-            'data-[state=open]:bg-[var(--color-bg-input-bg-input-active)]',
+            appearance !== 'chip' && 'data-[state=open]:bg-[var(--color-bg-input-bg-input-active)]',
             count > 0 && 'border-[var(--color-border-border-primary)]',
             '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4',
             '[&_svg]:text-[var(--color-icon-icon)] disabled:[&_svg]:text-[var(--color-icon-icon-subtle)]',
@@ -131,7 +149,7 @@ export function Filter({
           <NavArrowDown aria-hidden="true" />
         </button>
       </PopoverTrigger>
-      <PopoverContent align={align} className="w-60 p-0" sheetTitle={label} sheetClassName="gap-0 px-2 pt-0">
+      <PopoverContent align={align} className={cn('p-0', appearance === 'chip' ? 'w-80 max-w-[calc(100vw-2rem)]' : 'w-60')} sheetTitle={label} sheetClassName="gap-0 px-2 pt-0">
         {searchable && (
           <div className="border-b border-solid border-[var(--color-border-border-subtler)] p-2">
             <TextField
@@ -147,6 +165,24 @@ export function Filter({
         <div ref={listRef} role="group" aria-label={label} className="max-h-64 overflow-y-auto p-1">
           {shown.length === 0 ? (
             <p className="px-2 py-6 text-center font-body text-body-s text-[var(--color-text-text-subtler)]">{t.filter.noOptions}</p>
+          ) : appearance === 'chip' ? (
+            // Options as outlined xl chips (aria-pressed buttons), wrapping.
+            <div className="flex flex-wrap gap-2 p-2">
+              {shown.map((o) => (
+                <Chip
+                  key={o.value}
+                  appearance="outlined"
+                  tone="primary"
+                  size="xl"
+                  pressed={selected.includes(o.value)}
+                  onPressedChange={() => toggle(o.value)}
+                  aria-label={o.count != null ? `${o.label} (${o.count})` : undefined}
+                >
+                  {o.label}
+                  {o.count != null && <span aria-hidden="true" className="tabular-nums opacity-80">{o.count}</span>}
+                </Chip>
+              ))}
+            </div>
           ) : (
             shown.map((o) => {
               const isOn = selected.includes(o.value);
@@ -182,7 +218,7 @@ export function Filter({
                 setSelected([]);
                 // This button unmounts once nothing is selected; without
                 // this, focus fell out of the popover to <body>.
-                listRef.current?.querySelector<HTMLElement>('[role="checkbox"]')?.focus();
+                listRef.current?.querySelector<HTMLElement>('[role="checkbox"], [aria-pressed]')?.focus();
               }}
               className="w-full justify-start !ps-2 text-[var(--color-text-text-subtler)]"
             >
