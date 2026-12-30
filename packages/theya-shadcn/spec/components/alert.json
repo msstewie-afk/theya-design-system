@@ -184,6 +184,10 @@
         "id": "status-feedback-alert--default"
       },
       {
+        "name": "WithLink",
+        "id": "status-feedback-alert--with-link"
+      },
+      {
         "name": "ToneSet",
         "id": "status-feedback-alert--tone-set"
       },
