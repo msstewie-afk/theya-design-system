@@ -45,7 +45,7 @@ export const Controls: Story = {
         </div>
         <TextField label="Full name" defaultValue="Dawn Ellery" widthSize="lg" />
         <TextField label="Email" defaultValue="dawn@" error="Add the domain after the @, e.g. example.com." widthSize="lg" />
-        <div className="flex flex-col gap-1">
+        <div className="flex max-w-full flex-col gap-1">
           <Label htmlFor="focus-ring-select">Studio</Label>
           <Select defaultValue="selene">
             <SelectTrigger id="focus-ring-select" widthSize="lg">
