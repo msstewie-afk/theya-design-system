@@ -1,13 +1,12 @@
 'use client';
 
-import { useEffect, useId, useRef, useState } from 'react';
+import { useId, useState } from 'react';
 import type { ReactNode } from 'react';
 import { Controller, useForm, type FieldErrors, type Resolver, type UseFormReturn } from 'react-hook-form';
-import { WarningCircle } from 'iconoir-react';
 import { cn } from '../../lib/utils';
 import { emailProblem } from '../../lib/email';
 import { warnDeprecated } from '../../lib/deprecation';
-import { Alert, AlertDescription, AlertTitle } from '../ui/alert';
+import { ErrorSummary } from '../ui/error-summary';
 import { Button } from '../ui/button';
 import { Checkbox } from '../ui/checkbox';
 import { Field, FieldDescription, FieldError } from '../ui/field';
@@ -314,18 +313,11 @@ export function EntityForm({
   });
   const { errors, isSubmitting } = form.formState;
   const summaryId = `${base}-error-summary`;
-  const summaryRef = useRef<HTMLDivElement>(null);
   const [showSummary, setShowSummary] = useState(false);
   const [focusSummary, setFocusSummary] = useState(0);
 
   // Errors in screen order, updated live as fields are fixed.
   const errorList = fields.filter((f) => errors[f.name]?.message).map((f) => ({ name: f.name, message: String(errors[f.name]?.message) }));
-
-  // Focus the summary once it is mounted and the button's loading state has settled
-  // (earlier, focus fell to the page body).
-  useEffect(() => {
-    if (focusSummary && !isSubmitting) summaryRef.current?.focus();
-  }, [focusSummary, isSubmitting]);
 
   const onInvalid = (found: FieldErrors<EntityFormValues>) => {
     const firstBad = fields.filter((f) => found[f.name]);
@@ -347,33 +339,16 @@ export function EntityForm({
           {description && <p className="mt-1 font-body text-body-s text-[var(--color-text-text-subtler)]">{description}</p>}
         </div>
       )}
-      {showSummary && errorList.length > 0 && (
-        <Alert ref={summaryRef} id={summaryId} tabIndex={-1} tone="danger" live="assertive" className="outline-none focus-visible:focus-ring">
-          <WarningCircle />
-          <div className="min-w-0 flex-1">
-            <AlertTitle>
-              {T.fix(errorList.length)}
-            </AlertTitle>
-            <AlertDescription>
-              <ul className="mt-1 flex list-disc flex-col gap-2 ps-5">
-                {errorList.map((e) => (
-                  <li key={e.name}>
-                    <a
-                      href={`#${idOf(e.name)}`}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        document.getElementById(idOf(e.name))?.focus();
-                      }}
-                      className="rounded-[var(--size-border-radius-border-radius-sm)] underline underline-offset-4 focus-visible:outline-none focus-visible:focus-ring"
-                    >
-                      {e.message}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </AlertDescription>
-          </div>
-        </Alert>
+      {showSummary && (
+        // ErrorSummary (#329) shows from one error; this form keeps its own threshold of two
+        // (one error moves focus to the field instead). Focus waits until the submit button's
+        // loading state has settled (earlier, focus fell to the page body).
+        <ErrorSummary
+          id={summaryId}
+          errors={errorList.map((e) => ({ id: idOf(e.name), message: e.message }))}
+          title={T.fix(errorList.length)}
+          focusKey={isSubmitting ? false : focusSummary}
+        />
       )}
       <div className="flex flex-col gap-6">
         {sections.map((section, i) => (

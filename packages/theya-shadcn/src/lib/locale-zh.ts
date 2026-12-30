@@ -21,6 +21,7 @@ export const zh: TheyaMessages = {
     more: (n) => `还有 ${n} 个`,
   },
   alert: { dismiss: '关闭提示' },
+  errorSummary: { title: (n) => `请更正 ${n} 个字段后继续` },
   announcementBar: { dismiss: '关闭公告', label: '公告' },
   autocomplete: { suggestions: '建议' },
   breadcrumb: { label: '面包屑导航', more: '更多', showMore: (n) => `显示其余 ${n} 级` },

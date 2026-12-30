@@ -1198,6 +1198,28 @@
       "spec": "spec/components/empty-state.json"
     },
     {
+      "name": "ErrorSummary",
+      "file": "ui/error-summary",
+      "category": "Form Structure",
+      "status": "beta",
+      "summary": "After a failed submit: every problem on the page, each a link to its field, at the top, taking focus.",
+      "instead": [
+        {
+          "when": "Checking a field while the person types",
+          "use": "the field’s own error"
+        },
+        {
+          "when": "A problem that isn’t about a field (the server failed)",
+          "use": "Alert"
+        },
+        {
+          "when": "A whole create / edit form with Save and Cancel",
+          "use": "EntityForm (uses ErrorSummary from two errors)"
+        }
+      ],
+      "spec": "spec/components/error-summary.json"
+    },
+    {
       "name": "ExpandingPanels",
       "file": "ui/expanding-panels",
       "category": "Motion",

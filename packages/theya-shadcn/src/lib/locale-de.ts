@@ -22,6 +22,7 @@ export const de: TheyaMessages = {
     more: (n) => `${n} weitere`,
   },
   alert: { dismiss: 'Hinweis ausblenden' },
+  errorSummary: { title: (n) => `Korrigieren Sie ${n} ${plural(n, 'Feld', 'Felder')}, um fortzufahren` },
   announcementBar: { dismiss: 'Ankündigung ausblenden', label: 'Ankündigung' },
   autocomplete: { suggestions: 'Vorschläge' },
   breadcrumb: {

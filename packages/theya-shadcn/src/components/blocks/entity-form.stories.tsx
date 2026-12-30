@@ -107,7 +107,7 @@ export const TestInteractions: Story = {
   play: testOnly(async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await userEvent.click(canvas.getByRole('button', { name: 'Create gallery' }));
-    const summary = (await canvas.findByText('Fix 2 fields to continue')).closest('[role=alert]') as HTMLElement;
+    const summary = await canvas.findByRole('region', { name: 'Fix 2 fields to continue' });
     await waitFor(() => expect(summary).toHaveFocus());
     await expect(canvas.getByRole('link', { name: 'Name is required.' })).toBeVisible();
     await expect(canvas.getByRole('link', { name: 'Select a studio.' })).toBeVisible();

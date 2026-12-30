@@ -24,6 +24,9 @@ export declare const en: {
     alert: {
         dismiss: string;
     };
+    errorSummary: {
+        title: (n: number) => string;
+    };
     announcementBar: {
         dismiss: string;
         label: string;
@@ -1653,6 +1656,9 @@ export declare const enLocale: {
         };
         alert: {
             dismiss: string;
+        };
+        errorSummary: {
+            title: (n: number) => string;
         };
         announcementBar: {
             dismiss: string;
