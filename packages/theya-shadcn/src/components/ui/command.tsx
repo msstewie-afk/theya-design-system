@@ -400,7 +400,8 @@ export function CommandItem({ className, value, keywords, onSelect, disabled, ic
 }
 
 export function CommandShortcut({ className, ...props }: React.ComponentProps<'span'>) {
-  return <span data-slot="command-shortcut" className={cn('ms-auto font-mono text-[0.6875rem] tracking-widest text-[var(--color-text-text-subtler)]', className)} {...props} />;
+  // Same type as DropdownMenuShortcut: body-xs mono, no raw size (pp-01, 2026-12-29).
+  return <span data-slot="command-shortcut" className={cn('ms-auto font-mono text-body-xs leading-none text-[var(--color-text-text-subtler)]', className)} {...props} />;
 }
 
 /** Keyboard-hint footer — ↑/↓ Navigate, ↵ Select, Esc Close by default. Pass `children` to customize (e.g. add ⌘↵ "Open in new tab" for a link-like palette). */
