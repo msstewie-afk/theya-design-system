@@ -48,6 +48,11 @@ export interface ItemPageProps {
  * action, what it works with, the highlights. Then the description (long
  * text folds), specifications and reviews, with in-page links to each.
  */
+// Arrows on the screenshot: the glass style SignInFormSplit uses on its photo — white
+// icon on a dark film, white focus ring, so both show on any screenshot (#340, 2.4.7).
+const ON_SCREENSHOT =
+  'border-[var(--color-border-border-on-dark)] bg-[color-mix(in_srgb,var(--color-slate-slate-900)_60%,transparent)] text-[var(--color-text-text-on-dark)] backdrop-blur-sm hover:bg-[color-mix(in_srgb,var(--color-slate-slate-900)_72%,transparent)] [&_svg]:text-[var(--color-icon-icon-on-dark)]! focus-visible:focus-ring-on-primary!';
+
 export function ItemPage({ item, breadcrumbs = [], images = [], highlights = [], description = [], specs = [], reviews = [], reviewSummary, onWriteReview, trialDays, onInstall, className }: ItemPageProps) {
   const { t, locale } = useTheyaI18n();
   const T = t.catalog;
@@ -202,8 +207,8 @@ function Gallery({ images, name }: { images: { src: string; alt: string }[]; nam
         <img src={images[index].src} alt={images[index].alt} className="aspect-video w-full object-cover" />
         {images.length > 1 && (
           <>
-            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label={T.previous} leftIcon={<NavArrowLeft className="rtl:-scale-x-100" />} onClick={() => go(index - 1)} className="absolute start-3 top-1/2 -translate-y-1/2" />
-            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label={T.next} leftIcon={<NavArrowRight className="rtl:-scale-x-100" />} onClick={() => go(index + 1)} className="absolute end-3 top-1/2 -translate-y-1/2" />
+            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label={T.previous} leftIcon={<NavArrowLeft className="rtl:-scale-x-100" />} onClick={() => go(index - 1)} className={cn(ON_SCREENSHOT, 'absolute start-3 top-1/2 -translate-y-1/2')} />
+            <Button appearance="tonal" tone="secondary" iconOnly size="md" aria-label={T.next} leftIcon={<NavArrowRight className="rtl:-scale-x-100" />} onClick={() => go(index + 1)} className={cn(ON_SCREENSHOT, 'absolute end-3 top-1/2 -translate-y-1/2')} />
           </>
         )}
         <p aria-live="polite" className="sr-only">{T.screenshotOf(index + 1, images.length, images[index].alt)}</p>
