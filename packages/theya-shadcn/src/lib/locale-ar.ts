@@ -34,6 +34,7 @@ export const ar: TheyaMessages = {
     more: (n) => `${n} أخرى`,
   },
   alert: { dismiss: 'إخفاء التنبيه' },
+  errorSummary: { title: (n) => (n === 1 ? 'صحّح الحقل للمتابعة' : `صحّح الحقول للمتابعة (${n})`) },
   announcementBar: { dismiss: 'إخفاء الإعلان', label: 'إعلان' },
   autocomplete: { suggestions: 'اقتراحات' },
   breadcrumb: {

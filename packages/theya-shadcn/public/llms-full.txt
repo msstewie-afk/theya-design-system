@@ -4194,6 +4194,60 @@ Also accepts the props of: HTMLAttributes.
 - When results drop to zero after typing or filtering, announce the count in a live region — the empty state itself isn’t one.
 - One primary action at most; a second option goes in as a link or tonal button.
 
+## ErrorSummary
+
+`import { ErrorSummary } from '@theya/shadcn/ui/error-summary';`
+
+Status: beta · Category: Form Structure
+Docs: ./?path=/docs/form-structure-errorsummary--docs
+
+**When to use**
+
+- After a failed submit: every problem on the page, each a link to its field, at the top, taking focus.
+- From one error on: a one-question page has one error, and the summary is still where the person lands.
+
+**When not to use**
+
+- Checking a field while the person types → use the field’s own error
+- A problem that isn’t about a field (the server failed) → use Alert
+- A whole create / edit form with Save and Cancel → use EntityForm (uses ErrorSummary from two errors)
+
+**Anatomy**
+
+- Region: focusable (`tabIndex=-1`), named by the title and described by the list: focus reads both once.
+- Title: a heading; `headingLevel` 2–6 (default 2). Default text counts the fields, singular for one; replace it with `title`.
+- List: one link per error, in field order. A link moves focus to its field (`id`); for a radio group pass the first radio’s id.
+
+**ErrorSummary props**
+
+- `errors`: `ErrorSummaryError[]` — The problems, in the order of the fields on the page. Nothing renders when empty.
+- `focusKey?`: `false | Key` — Move focus to the summary when it appears, and again each time this value
+- `headingLevel?`: `"2" | "3" | "4" | "5" | "6"`, default `2` — Heading level of the title in the page outline. Default 2.
+- `title?`: `ReactNode` — Title. Default: "Fix 1 field to continue" / "Fix 3 fields to continue" (singular for one).
+
+Also accepts the props of: HTMLAttributes.
+
+**Do / Don’t**
+
+- Do: One error still gets the summary; the message says how to fix it.
+
+  ```tsx
+  <ErrorSummary className="w-80" focusKey={false} errors={[{ id: 'g-email', message: 'Enter an email address, like name@example.com' }]} />
+  ```
+
+- Don’t: A message that doesn’t say what to do.
+
+  ```tsx
+  <ErrorSummary className="w-80" focusKey={false} errors={[{ id: 'g-email', message: 'Invalid input' }]} />
+  ```
+
+
+**Accessibility**
+
+- Focus moves to the summary after each failed submit (pass a submit counter as focusKey); it is not a live region, so nothing is read twice.
+- Use the same text as the field’s own error, so the link and the field say the same thing.
+- WCAG 1.3.1, 1.4.1, 1.4.10, 2.4.3, 3.3.1, 4.1.2.
+
 ## ExpandingPanels
 
 `import { ExpandingPanels } from '@theya/shadcn/ui/expanding-panels';`
