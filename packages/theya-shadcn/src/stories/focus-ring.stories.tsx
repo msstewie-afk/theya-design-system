@@ -83,9 +83,12 @@ export const Controls: Story = {
           <WarningCircle />
           <div>
             <AlertTitle>Payment failed</AlertTitle>
-            <AlertDescription>
-              Check the card or <Link href="#focus-ring-pay">use another one</Link>.
-            </AlertDescription>
+            <AlertDescription>Check the card details or use another card.</AlertDescription>
+            <AlertActions>
+              <Button size="sm" appearance="outlined" tone="danger">
+                Update card
+              </Button>
+            </AlertActions>
           </div>
         </Alert>
         <Card>
