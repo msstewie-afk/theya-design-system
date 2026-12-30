@@ -1143,7 +1143,7 @@
       "name": "Alert",
       "title": "Status & Feedback/Alert",
       "axe": {
-        "stories": 8,
+        "stories": 9,
         "themes": [
           "light",
           "dark"
