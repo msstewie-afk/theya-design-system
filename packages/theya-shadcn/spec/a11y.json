@@ -17,7 +17,7 @@
       ],
       "counts": {
         "verified": 167,
-        "partial": 1
+        "partial": 2
       },
       "patternCounts": {
         "verified": 68
@@ -30,7 +30,7 @@
       "scope": "product",
       "note": "Media content. Theya has no media player.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -43,7 +43,7 @@
       "scope": "product",
       "note": "Media content.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -56,7 +56,7 @@
       "scope": "product",
       "note": "Media content.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -69,7 +69,7 @@
       "scope": "product",
       "note": "Media content.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -82,7 +82,7 @@
       "scope": "product",
       "note": "Media content.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -102,7 +102,7 @@
       ],
       "counts": {
         "verified": 167,
-        "partial": 1
+        "partial": 2
       },
       "patternCounts": {
         "verified": 68
@@ -118,8 +118,8 @@
       ],
       "counts": {
         "verified": 159,
-        "n/a": 8,
-        "untested": 1
+        "untested": 2,
+        "n/a": 8
       },
       "patternCounts": {
         "verified": 68
@@ -132,7 +132,7 @@
       "scope": "product",
       "note": "Instructions written by the app (\"the button on the right\"). Theya's own strings were written without shape/position cues.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -145,7 +145,7 @@
       "scope": "library",
       "note": "No component locks orientation: no orientation media queries hide content, and every story passes at 360px.",
       "counts": {
-        "library": 168
+        "library": 169
       },
       "patternCounts": {
         "library": 68
@@ -163,7 +163,7 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 155,
+        "n/a": 156,
         "verified": 13
       },
       "patternCounts": {
@@ -184,7 +184,8 @@
       ],
       "counts": {
         "n/a": 63,
-        "verified": 105
+        "verified": 105,
+        "untested": 1
       },
       "patternCounts": {
         "verified": 53,
@@ -199,7 +200,7 @@
       "scope": "product",
       "note": "Theya plays no audio.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -214,7 +215,7 @@
         "axe"
       ],
       "counts": {
-        "verified": 168
+        "verified": 169
       },
       "patternCounts": {
         "verified": 68
@@ -234,7 +235,7 @@
       "counts": {
         "verified": 166,
         "fails": 1,
-        "untested": 1
+        "untested": 2
       },
       "patternCounts": {
         "verified": 67,
@@ -248,7 +249,7 @@
       "scope": "product",
       "note": "Images are the app's content. Theya renders text as text.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -267,7 +268,7 @@
       ],
       "counts": {
         "verified": 167,
-        "untested": 1
+        "untested": 2
       },
       "patternCounts": {
         "verified": 68
@@ -286,7 +287,7 @@
         "deviation": 49,
         "verified": 83,
         "n/a": 35,
-        "untested": 1
+        "untested": 2
       },
       "patternCounts": {
         "verified": 59,
@@ -309,7 +310,7 @@
       "counts": {
         "verified": 166,
         "fails": 1,
-        "partial": 1
+        "partial": 2
       },
       "patternCounts": {
         "verified": 67,
@@ -329,7 +330,7 @@
         "a11y-states"
       ],
       "counts": {
-        "n/a": 134,
+        "n/a": 135,
         "verified": 34
       },
       "patternCounts": {
@@ -353,7 +354,8 @@
       "counts": {
         "verified": 119,
         "n/a": 48,
-        "deviation": 1
+        "deviation": 1,
+        "partial": 1
       },
       "patternCounts": {
         "verified": 60,
@@ -373,7 +375,8 @@
       ],
       "counts": {
         "verified": 120,
-        "n/a": 48
+        "n/a": 48,
+        "untested": 1
       },
       "patternCounts": {
         "verified": 60,
@@ -392,7 +395,7 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 165,
+        "n/a": 166,
         "verified": 3
       },
       "patternCounts": {
@@ -412,7 +415,7 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 160,
+        "n/a": 161,
         "verified": 8
       },
       "patternCounts": {
@@ -433,7 +436,7 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 153,
+        "n/a": 154,
         "verified": 14,
         "deviation": 1
       },
@@ -449,7 +452,7 @@
       "scope": "library",
       "note": "No component flashes: the fastest loop is the 700 ms spinner, and nothing alternates bright/dark. Guarded by scripts/a11y-code.mjs (infinite animations and intervals faster than 3 cycles a second).",
       "counts": {
-        "library": 168
+        "library": 169
       },
       "patternCounts": {
         "library": 68
@@ -462,7 +465,7 @@
       "scope": "product",
       "note": "A page property. The WorkspaceLayout block ships a skip link the app can reuse.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -475,7 +478,7 @@
       "scope": "product",
       "note": "The app sets document titles.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -495,7 +498,8 @@
       ],
       "counts": {
         "verified": 120,
-        "n/a": 48
+        "n/a": 48,
+        "untested": 1
       },
       "patternCounts": {
         "verified": 60,
@@ -513,11 +517,12 @@
       ],
       "counts": {
         "n/a": 161,
-        "verified": 7
+        "verified": 7,
+        "partial": 1
       },
       "patternCounts": {
-        "n/a": 34,
-        "verified": 34
+        "n/a": 35,
+        "verified": 33
       }
     },
     {
@@ -527,7 +532,7 @@
       "scope": "product",
       "note": "Site navigation and search — the app's information architecture.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -543,7 +548,8 @@
       ],
       "counts": {
         "n/a": 70,
-        "verified": 98
+        "verified": 98,
+        "untested": 1
       },
       "patternCounts": {
         "verified": 52,
@@ -564,7 +570,7 @@
       "counts": {
         "verified": 119,
         "n/a": 48,
-        "untested": 1
+        "untested": 2
       },
       "patternCounts": {
         "verified": 60,
@@ -583,7 +589,7 @@
         "a11y-auto"
       ],
       "counts": {
-        "n/a": 111,
+        "n/a": 112,
         "verified": 57
       },
       "patternCounts": {
@@ -603,7 +609,7 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 163,
+        "n/a": 164,
         "verified": 5
       },
       "patternCounts": {
@@ -618,7 +624,7 @@
       "scope": "library",
       "note": "Actions fire on click (pointer up), not pointer down; press-and-hold controls cancel when the pointer leaves. Guarded by scripts/a11y-code.mjs (down-event handlers that trigger an action).",
       "counts": {
-        "library": 168
+        "library": 169
       },
       "patternCounts": {
         "library": 68
@@ -638,7 +644,7 @@
       "counts": {
         "verified": 119,
         "n/a": 48,
-        "untested": 1
+        "untested": 2
       },
       "patternCounts": {
         "verified": 60,
@@ -652,7 +658,7 @@
       "scope": "library",
       "note": "No component reacts to device motion.",
       "counts": {
-        "library": 168
+        "library": 169
       },
       "patternCounts": {
         "library": 68
@@ -671,7 +677,7 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 157,
+        "n/a": 158,
         "verified": 11
       },
       "patternCounts": {
@@ -688,7 +694,7 @@
         "axe"
       ],
       "counts": {
-        "verified": 120,
+        "verified": 121,
         "n/a": 48
       },
       "patternCounts": {
@@ -703,7 +709,7 @@
       "scope": "product",
       "note": "The app sets <html lang>.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -716,7 +722,7 @@
       "scope": "product",
       "note": "Content language. Theya's built-in strings follow the active locale.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -737,6 +743,7 @@
       "counts": {
         "verified": 119,
         "n/a": 48,
+        "untested": 1,
         "partial": 1
       },
       "patternCounts": {
@@ -756,7 +763,7 @@
         "a11y-states"
       ],
       "counts": {
-        "n/a": 125,
+        "n/a": 126,
         "verified": 43
       },
       "patternCounts": {
@@ -771,7 +778,7 @@
       "scope": "product",
       "note": "Across pages.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -784,7 +791,7 @@
       "scope": "product",
       "note": "Across pages. Shared components and locale strings make it the default.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -797,7 +804,7 @@
       "scope": "product",
       "note": "Across pages.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -816,7 +823,7 @@
         "a11y-tree"
       ],
       "counts": {
-        "n/a": 139,
+        "n/a": 140,
         "verified": 29
       },
       "patternCounts": {
@@ -837,7 +844,7 @@
         "a11y-auto"
       ],
       "counts": {
-        "n/a": 125,
+        "n/a": 126,
         "verified": 39,
         "deviation": 4
       },
@@ -854,7 +861,7 @@
       "scope": "product",
       "note": "The message text is the app's. Theya provides the slot (error / helper text) and announces it.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -867,7 +874,7 @@
       "scope": "product",
       "note": "A flow property. ConfirmDialog and UndoToast are the tools.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -880,7 +887,7 @@
       "scope": "product",
       "note": "A flow property.",
       "counts": {
-        "product": 168
+        "product": 169
       },
       "patternCounts": {
         "product": 68
@@ -898,7 +905,7 @@
         "a11y-code"
       ],
       "counts": {
-        "n/a": 166,
+        "n/a": 167,
         "verified": 2
       },
       "patternCounts": {
@@ -922,8 +929,8 @@
       "counts": {
         "verified": 118,
         "n/a": 48,
-        "deviation": 1,
-        "partial": 1
+        "partial": 2,
+        "deviation": 1
       },
       "patternCounts": {
         "verified": 60,
@@ -939,7 +946,7 @@
         "screenReader"
       ],
       "counts": {
-        "n/a": 133,
+        "n/a": 134,
         "verified": 35
       },
       "patternCounts": {
@@ -1154,7 +1161,7 @@
       "name": "Alert",
       "title": "Status & Feedback/Alert",
       "axe": {
-        "stories": 8,
+        "stories": 9,
         "themes": [
           "light",
           "dark"
@@ -6489,6 +6496,89 @@
         "stories": 7,
         "errors": 0,
         "findings": []
+      }
+    },
+    {
+      "name": "ErrorSummary",
+      "title": "Form Structure/ErrorSummary",
+      "axe": {
+        "stories": 3,
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "exclusions": []
+      },
+      "keyboard": {
+        "tested": 0,
+        "playTests": 2
+      },
+      "reducedMotion": "none",
+      "forcedColors": "global",
+      "screenReader": [],
+      "deviations": [],
+      "traits": [
+        "colorMeaning",
+        "interactive",
+        "labelled",
+        "links"
+      ],
+      "wcag": {
+        "1.1.1": "partial",
+        "1.2.1": "product",
+        "1.2.2": "product",
+        "1.2.3": "product",
+        "1.2.4": "product",
+        "1.2.5": "product",
+        "1.3.1": "partial",
+        "1.3.2": "untested",
+        "1.3.3": "product",
+        "1.3.4": "library",
+        "1.3.5": "n/a",
+        "1.4.1": "untested",
+        "1.4.2": "product",
+        "1.4.3": "verified",
+        "1.4.4": "untested",
+        "1.4.5": "product",
+        "1.4.10": "untested",
+        "1.4.11": "untested",
+        "1.4.12": "partial",
+        "1.4.13": "n/a",
+        "2.1.1": "partial",
+        "2.1.2": "untested",
+        "2.1.4": "n/a",
+        "2.2.1": "n/a",
+        "2.2.2": "n/a",
+        "2.3.1": "library",
+        "2.4.1": "product",
+        "2.4.2": "product",
+        "2.4.3": "untested",
+        "2.4.4": "partial",
+        "2.4.5": "product",
+        "2.4.6": "untested",
+        "2.4.7": "untested",
+        "2.4.11": "n/a",
+        "2.5.1": "n/a",
+        "2.5.2": "library",
+        "2.5.3": "untested",
+        "2.5.4": "library",
+        "2.5.7": "n/a",
+        "2.5.8": "verified",
+        "3.1.1": "product",
+        "3.1.2": "product",
+        "3.2.1": "untested",
+        "3.2.2": "n/a",
+        "3.2.3": "product",
+        "3.2.4": "product",
+        "3.2.6": "product",
+        "3.3.1": "n/a",
+        "3.3.2": "n/a",
+        "3.3.3": "product",
+        "3.3.4": "product",
+        "3.3.7": "product",
+        "3.3.8": "n/a",
+        "4.1.2": "partial",
+        "4.1.3": "n/a"
       }
     },
     {
@@ -19386,7 +19476,6 @@
         "hoverContent",
         "interactive",
         "labelled",
-        "links",
         "overlay",
         "textInput",
         "validation"
@@ -19421,7 +19510,7 @@
         "2.4.1": "product",
         "2.4.2": "product",
         "2.4.3": "verified",
-        "2.4.4": "verified",
+        "2.4.4": "n/a",
         "2.4.5": "product",
         "2.4.6": "verified",
         "2.4.7": "verified",
