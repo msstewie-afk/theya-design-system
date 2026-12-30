@@ -3,6 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react';
 import { InfoCircle, CheckCircle, WarningTriangle, WarningCircle } from 'iconoir-react';
 import { Alert, AlertTitle, AlertDescription, AlertActions } from './alert';
 import { Button } from './button';
+import { Link } from './link';
 import { alertGuidelines } from './alert.guidelines';
 import { expect, userEvent, waitFor, within } from '@storybook/test';
 import { resetFocus, tabTo } from '../../test/keyboard';
@@ -89,6 +90,27 @@ export const Default: Story = {
 
 /** All five tones. Icon color is inherited from the tone — never color-alone:
  * the title text carries the meaning too. */
+/** A link inside the text takes the tone's own text colour and an underline: the
+ *  blue link colour was under 4.5:1 on the tinted fills in dark (#339). */
+export const WithLink: Story = {
+  parameters: { controls: { exclude: ['tone'] } },
+  render: () => (
+    <div className="flex flex-col gap-3">
+      {(['neutral', 'info', 'success', 'warning', 'danger'] as const).map((tone) => (
+        <Alert key={tone} tone={tone}>
+          <InfoCircle />
+          <div>
+            <AlertTitle>Export failed</AlertTitle>
+            <AlertDescription>
+              Two files were too large. <Link href="#limits">See the size limits</Link>.
+            </AlertDescription>
+          </div>
+        </Alert>
+      ))}
+    </div>
+  ),
+};
+
 export const ToneSet: Story = {
   parameters: { controls: { exclude: ['tone'] } },
   render: () => (
