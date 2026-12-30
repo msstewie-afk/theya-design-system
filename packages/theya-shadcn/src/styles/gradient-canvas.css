@@ -40,6 +40,7 @@
   --theya-own-border-subtle: var(--color-border-border-subtle);
   --theya-own-border-subtler: var(--color-border-border-subtler);
   --theya-own-focus-ring: var(--color-focus-focus-ring);
+  --theya-own-focus-ring-gap: var(--theme-focus-ring-gap-color, transparent);
   --theya-own-neutral-subtle: var(--color-bg-neutral-bg-neutral-subtle);
   --theya-own-icon-primary: var(--color-icon-icon-primary);
 }
@@ -75,6 +76,8 @@
   --color-border-border-subtle: var(--gradient-ink-line, color-mix(in srgb, var(--color-text-text-on-primary) 30%, transparent));
   --color-border-border-subtler: var(--gradient-ink-line-subtler, color-mix(in srgb, var(--color-text-text-on-primary) 18%, transparent));
   --color-focus-focus-ring: var(--gradient-ink-focus, color-mix(in srgb, var(--color-text-text-on-primary) 85%, transparent));
+  /* A theme's solid ring (`focusRing`) keeps its gap in the canvas color. */
+  --theme-focus-ring-gap-color: var(--gradient-canvas-base, var(--color-bg-primary-bg-primary));
   /* Tracks (Progress, Slider) and their fill: ink on ink. */
   --color-bg-neutral-bg-neutral-subtle: var(--gradient-ink-track, color-mix(in srgb, var(--color-text-text-on-primary) 22%, transparent));
   --color-icon-icon-primary: var(--gradient-ink, var(--color-text-text-on-primary));
@@ -129,6 +132,7 @@
   --color-border-border-subtle: var(--theya-own-border-subtle);
   --color-border-border-subtler: var(--theya-own-border-subtler);
   --color-focus-focus-ring: var(--theya-own-focus-ring);
+  --theme-focus-ring-gap-color: var(--theya-own-focus-ring-gap);
   --color-bg-neutral-bg-neutral-subtle: var(--theya-own-neutral-subtle);
   --color-icon-icon-primary: var(--theya-own-icon-primary);
 }
@@ -234,6 +238,12 @@
     background-color: var(--gradient-pill-bg, var(--color-text-text-on-primary));
     color: var(--gradient-pill-text, var(--color-bg-primary-bg-primary));
     box-shadow: none;
+  }
+  /* The rules above are unlayered and replace the focus ring too (2.4.7,
+     #334). On the canvas the ring is the ink and the pill is white, so a
+     strip of the canvas keeps them apart. */
+  &:focus-visible {
+    box-shadow: 0 0 0 2px var(--gradient-canvas-base, var(--color-bg-primary-bg-primary)), 0 0 0 4px var(--color-focus-focus-ring);
   }
   & svg { color: currentColor; }
 }

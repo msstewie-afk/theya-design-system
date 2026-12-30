@@ -33,6 +33,7 @@
  *      "displayFont"?: { "family": "Archivo", "stretch": 75, "weight": 600 },
  *      "displayHeavyFont"?: "Bowlby One" | "Rammetto One" | "Paytone One" | "Fredoka Heavy",
  *      "serifFont"?: "Instrument Serif",   // the serif italic of HeroAccent's serif line (SERIF_FONTS)
+ *      "focusRing"?: { "width": 2, "gap": 2 },   // solid focus ring with a gap instead of the soft 4px halo; checked at 3:1
  *      "displayTitleWeight"?: 800,          // weight of landing titles (heading-3xl/2xl in data-scale="display", display-xl/2xl)
  *      "gradient"?: { "base": "#625d8c", "spots": [{ "color": "#a94f44", "at": "15% 60%", "size": "60% 70%" }] }
  *    }
@@ -497,12 +498,35 @@ for (const profile of profiles) {
     // sample mark). Emitted as --<profile>-<name>; `own.contrast` lists their
     // text pairs [fg, bg, floor], each a var name or a Theya color token.
     for (const [key, value] of Object.entries(profile[mode]?.vars ?? {})) out.set(`--${profile.name}-${key}`, String(value).toLowerCase());
+    // `focusRing`: a solid line with a gap instead of Theya's soft halo (Maria
+    // 29.12: ash for FUME; other themes keep the halo). The ring colours are
+    // the theme's own tokens (focus-focus-ring…); the gap is painted in the
+    // page colour, or in the primary fill for rings drawn on it. Every ring must
+    // reach 3:1 (WCAG 1.4.11) on every surface and tonal fill.
+    if (profile.focusRing) {
+      const value = (k) => resolve(out.get(`--color-${k}`) ?? built.get(`--color-${k}`));
+      const base = value('bg-surface-bg-surface-base');
+      const fill = value('bg-primary-bg-primary');
+      out.set('--theme-focus-ring-gap-color', base);
+      out.set('--theme-focus-ring-gap-color-on-primary', fill);
+      const grounds = [
+        ...['bg-surface-base', 'bg-surface-page', 'bg-surface', 'bg-surface-overlay', 'bg-surface-sunken'].map((k) => `bg-surface-${k}`),
+        ...['primary', ...STATUSES].map((k) => `bg-${k}-bg-${k}-subtle`),
+      ].map((k) => [k, flatten(value(k), base)]);
+      for (const [ring, on] of [...['', '-error', '-success', '-warning'].map((x) => [`focus-focus-ring${x}`, grounds]), ['focus-focus-ring-on-primary', [['bg-primary-bg-primary', fill]]]]) {
+        for (const [bgKey, bg] of on) {
+          const fg = flatten(value(ring), bg);
+          if (![fg, bg].every(isHex)) problems.push(`${profile.name} (${mode}): ${ring} on ${bgKey} — not a color the build can check`);
+          else if (contrast(fg, bg) < 3) problems.push(`${profile.name} ${mode}: ${ring} on ${bgKey} ${contrast(fg, bg).toFixed(2)}:1, under 3:1 (focusRing)`);
+        }
+      }
+    }
     // Component variables (`componentVars`): a component's own local custom
     // properties, read with today's look as the fallback (agent 2's Switch,
     // #205/#210: --switch-thumb-on, --switch-track-off, …). Emitted as named,
     // on the brand selector; not tokens and not in the contract.
     for (const [key, value] of Object.entries(profile[mode]?.componentVars ?? {})) {
-      if (!/^--(switch|button|status-dot)-[a-z-]+$/.test(key)) problems.push(`${profile.name} (${mode}): componentVars key ${key} — a known component's --<component>-<name>`);
+      if (!/^--(switch|button|status-dot|overlay|toast)-[a-z-]+$/.test(key)) problems.push(`${profile.name} (${mode}): componentVars key ${key} — a known component's --<component>-<name>`);
       else out.set(key, String(value).toLowerCase());
     }
     for (const [fgKey, bgKey, floor] of profile.vars?.contrast ?? []) {
@@ -614,6 +638,14 @@ for (const profile of profiles) {
           if (Number.isFinite(w)) shared.set(token, String(Math.min(max, Math.max(min, w))));
         }
       }
+    }
+  }
+  if (profile.focusRing) {
+    const { width, gap = 0 } = profile.focusRing;
+    if (!(width >= 2 && width <= 4) || !(gap >= 0 && gap <= 4)) problems.push(`${profile.name}: focusRing needs width 2–4 and gap 0–4 (px)`);
+    else {
+      shared.set('--theme-focus-ring-width', `${width}px`);
+      shared.set('--theme-focus-ring-gap', `${gap}px`);
     }
   }
   // `headingFontLandingOnly`: the heading face for landing titles only

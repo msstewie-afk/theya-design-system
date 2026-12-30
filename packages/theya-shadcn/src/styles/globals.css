@@ -610,6 +610,11 @@
    width, 4px, everywhere — Button, Card, Rating and Carousel moved up
    from 3px/2px; tone, on-primary and inset variants are utilities too.
    The ring means keyboard focus only: hover never draws it.
+   A theme may draw it as a solid line with a gap instead (profile field
+   `focusRing`, Maria 2026-12-29: ash for FUME): --theme-focus-ring-width,
+   -gap and the gap's colour. Without them it is the soft 4px halo. The gap is
+   a second shadow in the page colour, so the ring also stands apart from a
+   filled button (W3C technique C40).
 
    Why @utility instead of just adding another @theme token: some
    repeated patterns aren't a single color/size value Tailwind's
@@ -631,19 +636,19 @@
    arbitrary value they replace: ring and inset-shadow utilities on the same element
    still stack with them, and a shadow-elevation-* still replaces them. */
 @utility focus-ring {
-  --tw-shadow: 0 0 0 4px var(--color-focus-focus-ring);
+  --tw-shadow: 0 0 0 var(--theme-focus-ring-gap, 0px) var(--theme-focus-ring-gap-color, transparent), 0 0 0 calc(var(--theme-focus-ring-gap, 0px) + var(--theme-focus-ring-width, 4px)) var(--color-focus-focus-ring);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 @utility focus-ring-error {
-  --tw-shadow: 0 0 0 4px var(--color-focus-focus-ring-error);
+  --tw-shadow: 0 0 0 var(--theme-focus-ring-gap, 0px) var(--theme-focus-ring-gap-color, transparent), 0 0 0 calc(var(--theme-focus-ring-gap, 0px) + var(--theme-focus-ring-width, 4px)) var(--color-focus-focus-ring-error);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 @utility focus-ring-success {
-  --tw-shadow: 0 0 0 4px var(--color-focus-focus-ring-success);
+  --tw-shadow: 0 0 0 var(--theme-focus-ring-gap, 0px) var(--theme-focus-ring-gap-color, transparent), 0 0 0 calc(var(--theme-focus-ring-gap, 0px) + var(--theme-focus-ring-width, 4px)) var(--color-focus-focus-ring-success);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 @utility focus-ring-warning {
-  --tw-shadow: 0 0 0 4px var(--color-focus-focus-ring-warning);
+  --tw-shadow: 0 0 0 var(--theme-focus-ring-gap, 0px) var(--theme-focus-ring-gap-color, transparent), 0 0 0 calc(var(--theme-focus-ring-gap, 0px) + var(--theme-focus-ring-width, 4px)) var(--color-focus-focus-ring-warning);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 /* Page surface (T14, 2026-11-10). data-surface="page" on a page wrapper
@@ -675,13 +680,13 @@
 
 /* White ring for controls on the primary fill (data-surface=primary). */
 @utility focus-ring-on-primary {
-  --tw-shadow: 0 0 0 4px var(--color-focus-focus-ring-on-primary);
+  --tw-shadow: 0 0 0 var(--theme-focus-ring-gap, 0px) var(--theme-focus-ring-gap-color-on-primary, transparent), 0 0 0 calc(var(--theme-focus-ring-gap, 0px) + var(--theme-focus-ring-width, 4px)) var(--color-focus-focus-ring-on-primary);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 /* Inset variant, where an overflow container would clip an outset ring
    (Tree rows inside their scroll container). */
 @utility focus-ring-inset {
-  --tw-shadow: inset 0 0 0 4px var(--color-focus-focus-ring);
+  --tw-shadow: inset 0 0 0 var(--theme-focus-ring-width, 4px) var(--color-focus-focus-ring);
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
 }
 /* State shadows (nm-01, 2026-10-27). Semantic tokens --shadow-control,

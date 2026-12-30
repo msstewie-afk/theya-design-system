@@ -167,7 +167,7 @@
   }
   .prose :where(a):not(:where(.not-prose, .not-prose *)):focus-visible {
     outline: none;
-    box-shadow: 0 0 0 4px var(--color-focus-focus-ring);
+    box-shadow: 0 0 0 var(--theme-focus-ring-gap, 0px) var(--theme-focus-ring-gap-color, transparent), 0 0 0 calc(var(--theme-focus-ring-gap, 0px) + var(--theme-focus-ring-width, 4px)) var(--color-focus-focus-ring);
   }
   .prose :where(code):not(:where(pre code, .not-prose, .not-prose *)) {
     font-family: var(--font-code);
@@ -258,7 +258,7 @@
      from the keyboard; show where focus is, like links do. */
   .prose :where(pre):not(:where(.not-prose, .not-prose *)):focus-visible {
     outline: none;
-    box-shadow: 0 0 0 4px var(--color-focus-focus-ring);
+    box-shadow: 0 0 0 var(--theme-focus-ring-gap, 0px) var(--theme-focus-ring-gap-color, transparent), 0 0 0 calc(var(--theme-focus-ring-gap, 0px) + var(--theme-focus-ring-width, 4px)) var(--color-focus-focus-ring);
   }
   .prose :where(pre code):not(:where(.not-prose, .not-prose *)) {
     font: inherit;

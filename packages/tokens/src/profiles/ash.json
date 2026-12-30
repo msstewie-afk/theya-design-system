@@ -1,5 +1,5 @@
 {
-  "description": "Ash: near-monochrome warm theme, dark first (Maria 27.11 and 01.12.2026). Dark is the main look: warm black page, cream text; light is rough paper with near-black text. No coloured accent: the primary fill is the text colour, so it has no hue (status gap accepted). Two border roles: controls (fields, chips, date rows) get border at 3:1, dividers stay quiet on border-subtler. Site chrome as theme-own variables (--ash-bar, --ash-bar-text, --ash-bar-hint, --ash-band) and the sample mark (--ash-sample); text on photos is cream (text-on-media). Square corners everywhere; round stays round. Bona Nova headings (400 and italic only), Commissioner text 400/500, labels in tracked caps (0.2em) in the text face, body 15/24.",
+  "description": "Ash: near-monochrome warm theme, dark first (Maria 27.11 and 01.12.2026). Dark is the main look: warm black page, cream text; light is rough paper with near-black text. No coloured accent: the primary fill is the text colour, so it has no hue (status gap accepted). Two border roles: controls (fields, chips, date rows) get border at 3:1, dividers stay quiet on border-subtler. Site chrome as theme-own variables (--ash-bar, --ash-bar-text, --ash-bar-hint, --ash-band) and the rare ember accent (--ash-accent, --ash-on-accent); text on photos is cream (text-on-media). Square corners everywhere; round stays round. Bona Nova headings (400 and italic only), Commissioner text 400/500, labels in tracked caps (0.2em) in the text face, body 15/24. Menus, fields and tooltips sit on the page colour; the focus ring is a solid 2px line in the text colour with a 2px gap (T5, Maria 29.12).",
   "primary": "#1c1814",
   "onPrimary": "#efe8dc",
   "neutral": {
@@ -23,7 +23,8 @@
     "eyebrow-eyebrow-s-weight": "500",
     "eyebrow-eyebrow-m-weight": "500",
     "eyebrow-eyebrow-s-letter-spacing": "2.6px",
-    "eyebrow-eyebrow-m-letter-spacing": "3px"
+    "eyebrow-eyebrow-m-letter-spacing": "3px",
+    "body-s-line-height": "18px"
   },
   "radius": {
     "steps": {
@@ -59,17 +60,32 @@
       "border-border-subtler": "#c9bead",
       "border-border-strong": "#1c1814",
       "text-text-on-media": "#f2eadd",
-      "text-text-subtle-on-media": "#d6c9b4"
+      "text-text-subtle-on-media": "#d6c9b4",
+      "bg-input-bg-input": "#efe8dc",
+      "border-border-primary": "#1c1814",
+      "icon-icon-primary": "#1c1814",
+      "focus-focus-ring": "#1c1814",
+      "focus-focus-ring-error": "#9a1b12",
+      "focus-focus-ring-success": "#156b39",
+      "focus-focus-ring-warning": "#7b3d00",
+      "focus-focus-ring-on-primary": "#efe8dc",
+      "bg-input-bg-input-active": "#efe8dc"
     },
     "componentVars": {
-      "--status-dot-warning": "#a65700"
+      "--status-dot-warning": "#a65700",
+      "--overlay-border": "#c9bead",
+      "--overlay-shadow": "none",
+      "--toast-bg": "#d6bf9f",
+      "--toast-text": "#1c1814",
+      "--toast-border": "#7f7262"
     },
     "vars": {
       "bar": "#1c1814",
       "bar-text": "#efe8dc",
       "bar-hint": "#cbbba5",
       "band": "#ddd3c2",
-      "sample": "#9a1b12"
+      "accent": "#a63d14",
+      "on-accent": "#efe8dc"
     }
   },
   "dark": {
@@ -79,7 +95,7 @@
       "bg-surface-bg-surface-base": "#12100e",
       "bg-surface-bg-surface-page": "#12100e",
       "bg-surface-bg-surface": "#1c1915",
-      "bg-surface-bg-surface-overlay": "#24201b",
+      "bg-surface-bg-surface-overlay": "#12100e",
       "bg-surface-bg-surface-sunken": "#0d0b0a",
       "bg-surface-bg-surface-sunken-on-page": "#0d0b0a",
       "text-text": "#e5dbca",
@@ -93,23 +109,38 @@
       "border-border-subtler": "#3a332b",
       "border-border-strong": "#e5dbca",
       "text-text-on-media": "#f2eadd",
-      "text-text-subtle-on-media": "#d6c9b4"
+      "text-text-subtle-on-media": "#d6c9b4",
+      "bg-input-bg-input": "#12100e",
+      "border-border-primary": "#e5dbca",
+      "icon-icon-primary": "#e5dbca",
+      "focus-focus-ring": "#e5dbca",
+      "focus-focus-ring-error": "#ffb4a3",
+      "focus-focus-ring-success": "#92d5ae",
+      "focus-focus-ring-warning": "#ff9f2e",
+      "focus-focus-ring-on-primary": "#12100e",
+      "bg-input-bg-input-active": "#12100e"
     },
     "vars": {
       "bar": "#060505",
       "bar-text": "#e5dbca",
       "bar-hint": "#bdac97",
       "band": "#2b2620",
-      "sample": "#ff9e8a"
+      "accent": "#ff9e8a",
+      "on-accent": "#12100e"
     },
     "componentVars": {
       "--status-dot-warning": "#d17119",
       "--switch-thumb-on": "#736e69",
-      "--switch-check": "#fff"
+      "--switch-check": "#fff",
+      "--overlay-border": "#3a332b",
+      "--overlay-shadow": "none",
+      "--toast-bg": "#5a4636",
+      "--toast-text": "#f2eadd",
+      "--toast-border": "#bbaa95"
     }
   },
   "vars": {
-    "$comment": "Theme-own variables, --ash-<name> (Maria 02.12: not in Theya's shared semantics). bar: the bar above the header, the darkest strip of the page; band: the menu band under the logo; sample: the «[примерно]» mark on sample data (temporary).",
+    "$comment": "Theme-own variables, --ash-<name> (Maria 02.12: not in Theya's shared semantics). bar: the bar above the header, the darkest strip of the page; band: the menu band under the logo; accent: FUME's rare ember (cart counter, current section, «N places left») with on-accent as the text on it; it took the place of sample (Maria 29.12).",
     "contrast": [
       [
         "bar-text",
@@ -132,8 +163,13 @@
         4.5
       ],
       [
-        "sample",
+        "accent",
         "bg-surface-bg-surface-base",
+        4.5
+      ],
+      [
+        "on-accent",
+        "accent",
         4.5
       ]
     ]
@@ -147,5 +183,9 @@
     }
   },
   "serifFont": "Cormorant Garamond",
-  "displayTitleWeight": 700
+  "displayTitleWeight": 400,
+  "focusRing": {
+    "width": 2,
+    "gap": 2
+  }
 }
