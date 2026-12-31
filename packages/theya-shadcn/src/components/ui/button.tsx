@@ -238,11 +238,14 @@ export const buttonVariants = cva(
         ],
         '2xl': [
           'h-[var(--size-size-control-size-control-4xl)]', // 48px — now a real control-size token (was hardcoded 44px)
-          'px-[calc(var(--size-padding-padding-lg)_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-4xl))] gap-[clamp(var(--size-size4),calc(var(--size-size-control-size-control-4xl)_-_2rem),var(--size-size8))]',
+          'px-[calc(var(--theme-button-2xl-pad,var(--size-padding-padding-lg))_+_var(--theme-button-pill-pad,0)_*_var(--size-size-control-size-control-4xl))] gap-[clamp(var(--size-size4),calc(var(--size-size-control-size-control-4xl)_-_2rem),var(--size-size8))]',
           '[font-family:var(--typography-button-l-font)] [font-weight:var(--typography-button-l-weight)]',
           '[font-size:var(--typography-button-l-size)]',
           '[line-height:var(--typography-button-l-line-height)]',
           '[letter-spacing:var(--typography-button-l-letter-spacing)]',
+          // A theme's large call to action (Ash: caps, 28px sides, FUME T5 #332); type comes
+          // from the button-l tokens the profile can set.
+          '[text-transform:var(--theme-button-2xl-transform,none)]',
           '[&_svg]:size-[var(--size-icon-icon-md)]', // 24px icons — scaled up to match the bigger control
         ],
       },
@@ -271,10 +274,13 @@ export const buttonVariants = cva(
         tone: 'primary',
         class: [
           // Dark state layer reads these (see DARK_STATES).
-          '[--btn-rest:var(--color-bg-primary-bg-primary)] [--btn-hover:var(--color-bg-primary-bg-primary-hover)]',
-          'bg-[var(--color-bg-primary-bg-primary)] text-[var(--color-text-text-on-primary)]',
-          'hover:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-hover)]',
-          'active:not-disabled:not-aria-disabled:bg-[var(--color-bg-primary-bg-primary-pressed)]',
+          // --button-primary-*: a theme's own main-button fill and ink, apart from the
+          // brand primary that checkboxes and chips keep (Ash dark: muted, #346).
+          // Icons and the spinner draw in currentColor, so they follow the ink.
+          '[--btn-rest:var(--button-primary-bg,var(--color-bg-primary-bg-primary))] [--btn-hover:var(--button-primary-bg-hover,var(--color-bg-primary-bg-primary-hover))]',
+          'bg-[var(--button-primary-bg,var(--color-bg-primary-bg-primary))] text-[var(--button-primary-ink,var(--color-text-text-on-primary))]',
+          'hover:not-disabled:not-aria-disabled:bg-[var(--button-primary-bg-hover,var(--color-bg-primary-bg-primary-hover))]',
+          'active:not-disabled:not-aria-disabled:bg-[var(--button-primary-bg-pressed,var(--color-bg-primary-bg-primary-pressed))]',
         ],
       },
       {

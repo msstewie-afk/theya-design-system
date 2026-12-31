@@ -22,8 +22,8 @@ export function HoverCardContent({ className, align = 'start', sideOffset = 8, c
         // Trigger-edge aligned, 16px from the screen edge (phone page gutter).
         collisionPadding={collisionPadding}
         className={cn(
-          'z-popover w-80 max-w-[calc(100vw-2rem)] origin-[var(--radix-hover-card-content-transform-origin)] rounded-[var(--size-border-radius-border-radius-xl)] border border-solid border-[var(--color-border-border)]',
-          'bg-[var(--color-bg-surface-bg-surface-overlay)] p-4 shadow-elevation-md outline-none',
+          'z-popover w-80 max-w-[calc(100vw-2rem)] origin-[var(--radix-hover-card-content-transform-origin)] rounded-[var(--size-border-radius-border-radius-xl)] border border-solid border-[var(--overlay-border,var(--color-border-border))]',
+          'bg-[var(--color-bg-surface-bg-surface-overlay)] p-4 shadow-overlay outline-none',
           'text-[var(--color-text-text)]',
           'data-[state=open]:animate-in data-[state=closed]:animate-out motion-reduce:animate-none!',
           'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',

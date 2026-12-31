@@ -89,8 +89,9 @@ function DropdownMenuContent({
             '[&[data-drill=on]_:is([role^=menuitem],[role=separator],[data-slot=dropdown-menu-label]):not([data-drill-active]_*)]:hidden',
             'z-popover min-w-[12rem] max-w-[calc(100vw-2rem)] overflow-x-hidden overflow-y-auto scrollbar-thin',
             'rounded-[var(--size-border-radius-border-radius-xl)] border border-solid',
-            'border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface-overlay)]',
-            'p-[var(--size-margin-margin-2xs)] shadow-elevation-md',
+            'border-[var(--overlay-border,var(--color-border-border))] bg-[var(--color-bg-surface-bg-surface-overlay)]',
+            // A theme can size menu rows and the list inset (Ash: 44px rows, 20px sides, no inset; FUME T5 #332).
+            'p-[var(--theme-menu-pad,var(--size-margin-margin-2xs))] shadow-overlay',
             'text-[var(--color-text-text)]',
             // Opening is the shared Bloom (data-bloom, motion.css); closing stays a quick fade.
           'data-[state=closed]:animate-out motion-reduce:animate-none!',
@@ -123,7 +124,7 @@ function DropdownMenuItem({
       className={cn(
         'relative flex cursor-default select-none items-center gap-2',
         'rounded-[var(--size-border-radius-border-radius-md)]',
-        'px-3 py-[var(--size-density-density-item-py)]',
+        'min-h-[var(--theme-menu-item-h,0px)] px-[var(--theme-menu-item-px,0.75rem)] py-[var(--size-density-density-item-py)]',
         SIZE_TO_TEXT_CLASS[size], 'text-[var(--color-text-text)] outline-none',
         'transition-colors duration-fast ease-enter motion-reduce:transition-none',
         'data-[highlighted]:bg-[var(--color-bg-neutral-bg-neutral-subtle)]',
@@ -212,7 +213,8 @@ function DropdownMenuLabel({
         // Top and bottom padding both match the side padding, regardless of
         // position (first group header or a later one after a separator) -
         // a group header always needs the same breathing room around it.
-        'px-3 py-3',
+        // Sides follow the rows' inset when a theme widens it (Ash 20px, #339).
+        'px-[var(--theme-menu-item-px,0.75rem)] py-3',
         'font-heading text-heading-3xs uppercase tracking-[0.07em] text-[var(--color-text-text-subtler)]',
         inset && 'ps-8',
         className,
@@ -374,7 +376,7 @@ function DropdownMenuSubContent({
         data-bloom=""
         className={cn(
           'z-popover min-w-[10rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[var(--size-border-radius-border-radius-xl)] border border-solid',
-          'border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface-overlay)] p-1 shadow-elevation-md',
+          'border-[var(--overlay-border,var(--color-border-border))] bg-[var(--color-bg-surface-bg-surface-overlay)] p-1 shadow-overlay',
           'text-[var(--color-text-text)]',
           // Opening is the shared Bloom (data-bloom, motion.css); closing stays a quick fade.
           'data-[state=closed]:animate-out motion-reduce:animate-none!',
