@@ -57,6 +57,7 @@ function ToggleGroup({ className, appearance = 'ghost', size, children, ...props
   return (
     <ToggleGroupPrimitive.Root
       className={cn('flex w-fit items-center', appearance === 'chip' ? 'flex-wrap gap-1' : 'rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-md))]', className)}
+      data-slot="toggle-group"
       data-appearance={appearance}
       {...props}
     >
