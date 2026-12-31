@@ -219,11 +219,8 @@
     "--theme-accent": "var(--ash-accent)",
     "--theme-on-accent": "var(--ash-on-accent)",
     "--theme-chip-weight": "400",
-    "--theme-chip-size": "15px",
-    "--theme-chip-line-height": "20px",
     "--theme-chip-tracking": "0px",
-    "--theme-filter-size": "15px",
-    "--theme-filter-line-height": "20px",
+    "--theme-chip-hover-bg": "var(--ash-band)",
     "--theme-filter-tracking": "0px"
   }
 }
