@@ -238,6 +238,9 @@ export function Chip({
       className={cn(
         'relative inline-flex w-fit max-w-full shrink-0 items-center gap-1 border border-solid ps-2',
         'font-body text-body-xs font-medium whitespace-nowrap outline-none',
+        // asChild (a link chip): the element itself takes focus, so it carries the ring;
+        // the pressable chip draws it on its overlay button instead (#340, 2.4.7).
+        asChild && 'focus-visible:focus-ring',
         'transition-[background-color,border-color,color] duration-standard ease-enter motion-reduce:transition-none',
         // A filter chip pops as the user switches it on (Kinetics' Choice Chips, MIT).
         'data-[toggled]:data-[pressed]:animate-[theya-pop-soft_var(--transition-duration-slow)_var(--ease-spring)] motion-reduce:animate-none',
