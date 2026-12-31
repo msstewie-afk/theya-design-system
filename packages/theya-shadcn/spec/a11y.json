@@ -284,8 +284,9 @@
       ],
       "counts": {
         "deviation": 49,
-        "verified": 83,
+        "verified": 82,
         "n/a": 35,
+        "fails": 1,
         "untested": 1
       },
       "patternCounts": {
@@ -8708,7 +8709,7 @@
         "1.4.4": "verified",
         "1.4.5": "product",
         "1.4.10": "verified",
-        "1.4.11": "verified",
+        "1.4.11": "fails",
         "1.4.12": "verified",
         "1.4.13": "verified",
         "2.1.1": "n/a",
