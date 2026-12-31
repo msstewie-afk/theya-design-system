@@ -31,12 +31,14 @@ export type AlertSize = 'md' | 'lg';
 
 // Ghost action buttons sit on the tinted fill, so they take the on-tonal
 // text (plain text-{tone} was 3.72:1 for warning in dark).
+// Links too, underlined since they no longer differ by colour: text-link was
+// 3.1–4.4:1 on the tinted fills in dark (danger 4.31:1 in Theya, #339).
 const TONE_CLASS: Record<AlertTone, string> = {
   neutral: 'bg-[var(--color-bg-surface-bg-surface)] text-[var(--color-text-text)] border-[var(--color-border-border-subtle)] [&>svg]:text-[var(--color-icon-icon-subtle)] [&_[data-alert-description]]:text-[var(--color-text-text-subtler)]',
-  info: 'bg-[var(--color-bg-info-bg-info-subtle)] text-[var(--color-text-text-info-on-tonal)] border-transparent [&>svg]:text-[var(--color-text-text-info-on-tonal)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-info-on-tonal)]',
-  success: 'bg-[var(--color-bg-success-bg-success-subtle)] text-[var(--color-text-text-success-on-tonal)] border-transparent [&>svg]:text-[var(--color-icon-icon-success)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-success-on-tonal)]',
-  warning: 'bg-[var(--color-bg-warning-bg-warning-subtle)] text-[var(--color-text-text-warning-on-tonal)] border-transparent [&>svg]:text-[var(--color-icon-icon-warning)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-warning-on-tonal)]',
-  danger: 'bg-[var(--color-bg-danger-bg-danger-subtle)] text-[var(--color-text-text-danger-on-tonal)] border-transparent [&>svg]:text-[var(--color-icon-icon-danger)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-danger-on-tonal)]',
+  info: 'bg-[var(--color-bg-info-bg-info-subtle)] text-[var(--color-text-text-info-on-tonal)] border-transparent [&>svg]:text-[var(--color-text-text-info-on-tonal)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-info-on-tonal)] [&_[data-slot=link]]:text-[var(--color-text-text-info-on-tonal)]! [&_[data-slot=link]]:underline',
+  success: 'bg-[var(--color-bg-success-bg-success-subtle)] text-[var(--color-text-text-success-on-tonal)] border-transparent [&>svg]:text-[var(--color-icon-icon-success)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-success-on-tonal)] [&_[data-slot=link]]:text-[var(--color-text-text-success-on-tonal)]! [&_[data-slot=link]]:underline',
+  warning: 'bg-[var(--color-bg-warning-bg-warning-subtle)] text-[var(--color-text-text-warning-on-tonal)] border-transparent [&>svg]:text-[var(--color-icon-icon-warning)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-warning-on-tonal)] [&_[data-slot=link]]:text-[var(--color-text-text-warning-on-tonal)]! [&_[data-slot=link]]:underline',
+  danger: 'bg-[var(--color-bg-danger-bg-danger-subtle)] text-[var(--color-text-text-danger-on-tonal)] border-transparent [&>svg]:text-[var(--color-icon-icon-danger)] [&_[data-slot=button][data-appearance=ghost]]:text-[var(--color-text-text-danger-on-tonal)] [&_[data-slot=link]]:text-[var(--color-text-text-danger-on-tonal)]! [&_[data-slot=link]]:underline',
 };
 
 // Solid (non-subtle) tone tokens — same family StatusDot's dot color and
