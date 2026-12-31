@@ -32,6 +32,7 @@ export function DensityToggle({ value, onValueChange, size = 'sm', className, ..
 
   return (
     <ToggleGroup
+      data-component="density-toggle"
       type="single"
       appearance="outlined"
       size={size}

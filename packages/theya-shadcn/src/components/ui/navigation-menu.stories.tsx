@@ -97,7 +97,7 @@ function ProductNav({ defaultValue }: { defaultValue?: string }) {
           </NavigationMenuContent>
         </NavigationMenuItem>
         <NavigationMenuItem>
-          <NavigationMenuLink href="#" className="h-9 flex-row items-center px-3 py-2">
+          <NavigationMenuLink href="#">
             Pricing
           </NavigationMenuLink>
         </NavigationMenuItem>

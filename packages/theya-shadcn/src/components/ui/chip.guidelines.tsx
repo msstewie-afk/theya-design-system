@@ -14,7 +14,7 @@ export const chipGuidelines: ComponentGuidelines = {
     { part: 'Pill', description: <>a real button stretched over it; <C>pressed</C> / <C>onPressedChange</C>.</> },
     { part: 'Icon', optional: true, description: 'leading.' },
     { part: 'Remove', optional: true, description: <><C>ChipRemove</C> — a sibling button, not nested.</> },
-    { part: 'Look', description: <><C>tone</C>, <C>appearance</C> tonal/filled, <C>size</C> sm/md/lg.</> },
+    { part: 'Look', description: <><C>tone</C>, <C>appearance</C> tonal/filled/outlined (outlined: no fill at rest, the tone's fill when selected), <C>size</C> sm/md/lg/xl (xl 44px, for a choice in a shop).</> },
   ],
   doDont: [
     {

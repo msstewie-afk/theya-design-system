@@ -41,7 +41,7 @@
     },
     {
       "part": "List",
-      "description": "options, an empty message, a loading state, and the “Create …” row with `allowCreate`."
+      "description": "options, an empty message, a loading state, and the “Create …” row with `allowCreate`. Options can carry a `description` (second line) and a `group` (named group under a heading); `footerAction` adds an action row at the end, reached with the arrow keys. `heightSize=\"lg\"`: 48px field, rows from 44px that wrap at the field's width, list up to 320px."
     }
   ],
   "doDont": [
@@ -166,14 +166,21 @@
           "required": false
         },
         {
+          "name": "footerAction",
+          "type": "ComboboxFooterAction",
+          "required": false,
+          "description": "A last row that runs an action, reached with the arrow keys like an option (FUME T5.6: \"Choose on the map\")."
+        },
+        {
           "name": "heightSize",
-          "type": "\"md\" | \"sm\"",
+          "type": "\"md\" | \"lg\" | \"sm\"",
           "values": [
             "md",
+            "lg",
             "sm"
           ],
           "required": false,
-          "description": "Matches TextField's own heightSize: 'md' (40px, body-m) or 'sm' (32px, body-s) — the dropdown's own text size follows it too."
+          "description": "Matches TextField's own heightSize: 'md' (40px, body-m), 'sm' (32px, body-s) or 'lg' (48px, body-m, 16px inset; list rows from 44px that wrap instead of truncating, list up to 320px) — the dropdown's own text size follows it too."
         },
         {
           "name": "id",
@@ -268,6 +275,10 @@
       {
         "name": "HeightSizes",
         "id": "selection-combobox--height-sizes"
+      },
+      {
+        "name": "CheckoutLg",
+        "id": "selection-combobox--checkout-lg"
       },
       {
         "name": "SingleAllowCreate",

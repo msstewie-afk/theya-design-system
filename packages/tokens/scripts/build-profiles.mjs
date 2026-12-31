@@ -33,6 +33,7 @@
  *      "displayFont"?: { "family": "Archivo", "stretch": 75, "weight": 600 },
  *      "displayHeavyFont"?: "Bowlby One" | "Rammetto One" | "Paytone One" | "Fredoka Heavy",
  *      "serifFont"?: "Instrument Serif",   // the serif italic of HeroAccent's serif line (SERIF_FONTS)
+ *      "componentVars"?: { "--theme-menu-item-h": "44px" },   // sizes and type a component lets a theme set, the same in both modes
  *      "focusRing"?: { "width": 2, "gap": 2 },   // solid focus ring with a gap instead of the soft 4px halo; checked at 3:1
  *      "displayTitleWeight"?: 800,          // weight of landing titles (heading-3xl/2xl in data-scale="display", display-xl/2xl)
  *      "gradient"?: { "base": "#625d8c", "spots": [{ "color": "#a94f44", "at": "15% 60%", "size": "60% 70%" }] }
@@ -639,6 +640,12 @@ for (const profile of profiles) {
         }
       }
     }
+  }
+  // The same for both themes: sizes and type a component lets a theme set
+  // (agent 2's hooks for FUME T5, #338): --theme-menu-item-h, --theme-tabs-weight…
+  for (const [key, value] of Object.entries(profile.componentVars ?? {})) {
+    if (!/^--theme-(?:(?:on-)?accent|(?:button-2xl|menu|accordion|field|stepper|tabs|chip|filter)-[a-z-]+)$/.test(key)) problems.push(`${profile.name}: componentVars key ${key} — a known component's --theme-<component>-<name>`);
+    else shared.set(key, String(value));
   }
   if (profile.focusRing) {
     const { width, gap = 0 } = profile.focusRing;

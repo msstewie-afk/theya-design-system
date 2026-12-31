@@ -98,6 +98,7 @@ export const CopyButton = forwardRef<HTMLButtonElement, CopyButtonProps>(functio
     <>
       <Button
         ref={ref}
+        data-component="copy-button"
         appearance={appearance}
         // While copied, borrow the tone slot to flash tonal success
         // feedback — the caller's own tone (default: "neutral") comes

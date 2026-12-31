@@ -75,7 +75,7 @@ export function NavigationMenu({
           className={cn(
             'relative mt-2 h-[var(--radix-navigation-menu-viewport-height)] w-[var(--radix-navigation-menu-viewport-width)]',
             'origin-[top_center] overflow-hidden rounded-[var(--size-border-radius-border-radius-xl)] border border-solid',
-            'border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface-overlay)] shadow-elevation-md',
+            'border-[var(--overlay-border,var(--color-border-border))] bg-[var(--color-bg-surface-bg-surface-overlay)] shadow-overlay',
             'transition-[width,height] duration-moderate ease-enter motion-reduce:transition-none',
             'data-[state=open]:animate-in data-[state=closed]:animate-out motion-reduce:animate-none!',
             'data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95',
@@ -88,7 +88,7 @@ export function NavigationMenu({
 }
 
 export function NavigationMenuList({ className, ...props }: React.ComponentProps<typeof NavigationMenuPrimitive.List>) {
-  return <NavigationMenuPrimitive.List className={cn('flex flex-1 list-none items-center justify-center gap-1', className)} {...props} />;
+  return <NavigationMenuPrimitive.List data-slot="navigation-menu-list" className={cn('flex flex-1 list-none items-center justify-center gap-1', className)} {...props} />;
 }
 
 export const NavigationMenuItem = NavigationMenuPrimitive.Item;
@@ -148,6 +148,12 @@ export function NavigationMenuLink({ className, ...props }: React.ComponentProps
         'focus-visible:bg-[var(--color-bg-neutral-bg-neutral-subtle)] focus-visible:outline-none focus-visible:focus-ring',
         'data-[active]:bg-[var(--color-bg-neutral-bg-neutral-subtle)] data-[active]:font-medium',
         '[&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*="size-"])]:size-4 [&_svg]:text-[var(--color-icon-icon-subtle)]',
+        // A link straight in the bar (no panel) reads as one more item: the
+        // triggers' height, inset, weight and line height (Maria, 2026-12-29).
+        // Panel links render in the viewport, outside the list.
+        '[[data-slot=navigation-menu-list]>li>&]:h-9 [[data-slot=navigation-menu-list]>li>&]:flex-row [[data-slot=navigation-menu-list]>li>&]:items-center',
+        '[[data-slot=navigation-menu-list]>li>&]:px-3 [[data-slot=navigation-menu-list]>li>&]:py-2 [[data-slot=navigation-menu-list]>li>&]:font-medium',
+        '[[data-slot=navigation-menu-list]>li>&]:leading-[var(--typography-body-m-line-height)]',
         className,
       )}
       {...props}

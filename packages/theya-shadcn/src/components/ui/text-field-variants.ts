@@ -94,11 +94,13 @@ export const textFieldVariants = cva(
         // its own here, the value text silently took on whatever font-size
         // its wrapping container set instead of the fixed 14px this variant
         // is documented to be.
-        md: 'h-[var(--size-size-control-size-control-2xl)] px-[var(--size-padding-padding-md)] font-body text-body-m', // 40px (Figma "Large") — body-m (14px) value text, shared default row height
+        md: 'h-[var(--size-size-control-size-control-2xl)] px-[var(--size-padding-padding-md)] font-body text-body-m max-sm:[font-size:var(--theme-field-size-phone,var(--text-body-m))]', // 40px (Figma "Large") — body-m (14px) value text, shared default row height
         // sm steps the radius down to md (4px) so a same-height md Button (6px)
         // stays rounder than the field (Мария, 2026-10-02).
         sm: 'h-[var(--size-size-control-size-control-lg)] px-[var(--size-padding-padding-md)] font-body text-body-s [--field-radius:var(--size-border-radius-border-radius-md)]', // 32px (Figma "Medium") — body-s (12px) value text
-        lg: 'h-[var(--size-size-control-size-control-4xl)] px-[var(--size-padding-padding-lg)] font-body text-body-m', // 48px — body-m text, same as md (matches Select's lg convention)
+        // A theme can widen the inset and keep phone text at 16px so iOS doesn't zoom on focus
+        // (Ash: --theme-field-lg-px 16px, --theme-field-size-phone 16px; FUME T5 #332).
+        lg: 'h-[var(--size-size-control-size-control-4xl)] px-[var(--theme-field-lg-px,var(--size-padding-padding-lg))] font-body text-body-m max-sm:[font-size:var(--theme-field-size-phone,var(--text-body-m))]', // 48px — body-m text, same as md (matches Select's lg convention)
       },
     },
     compoundVariants: [

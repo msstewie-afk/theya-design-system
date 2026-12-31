@@ -22,6 +22,7 @@
  *       "text": false,          // keep the story's own sample text
  *       "width": false,         // don't give the story the Figma frame's width
  *       "viewport": { "height": 1400 },  // page size for this set (default 1200×900)
+ *       "metrics": { "ignore": { "height": "<why>" } },  // --metrics only: a difference to drop, with its reason
  *       "skip": "<reason>" } }
  *
  * How a pair is made
@@ -64,6 +65,9 @@
  * Usage (Storybook running on :6008):
  *   FIGMA_TOKEN=<personal access token> node scripts/figma-visual-diff.mjs [--only Select,TextField] [--file <figma file key>] [--url http://localhost:6008] [--theme dark]
  *   node scripts/figma-visual-diff.mjs --figma-dir <dir> [--only …]   (no token: Figma side from files, see FIGMA_DIR)
+ *   node scripts/figma-visual-diff.mjs --metrics --figma-dir <dir> [--only …] [--resume] [--skip A,B]
+ *     (no images: geometry, text styles and colour bindings; <dir>/metrics.json from
+ *     figma-visual/metrics.figma.js; results in build/figma-visual/metrics-results.json)
  * The token needs read access to the file (Figma → Settings → Security →
  * Personal access tokens, scope "File content: read"). It is only sent to
  * api.figma.com.
@@ -72,6 +76,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { measureInPage, compareMetrics, wantedVars, figmaRootInfo } from './figma-visual/metrics.mjs';
 
 const require = createRequire(import.meta.url);
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -94,6 +99,14 @@ const TOKEN = process.env.FIGMA_TOKEN;
 // variants rendered at 2× (the Figma MCP get_screenshot with contentsOnly
 // and maxDimension = 2 × the node's longer side).
 const FIGMA_DIR = arg('figma-dir', '');
+// --metrics (needs --figma-dir): no images. Compares geometry, text styles
+// and colour bindings instead, from <dir>/metrics.json, which is every
+// metrics.figma.js result merged into one object. See figma-visual/metrics.mjs.
+const METRICS = process.argv.includes('--metrics');
+if (METRICS && !FIGMA_DIR) {
+  console.error('--metrics reads the Figma side from --figma-dir <dir>/metrics.json');
+  process.exit(1);
+}
 if (!TOKEN && !FIGMA_DIR) {
   console.error('FIGMA_TOKEN is not set. Create a personal access token in Figma (Settings → Security) and run:\n  FIGMA_TOKEN=… node scripts/figma-visual-diff.mjs');
   process.exit(1);
@@ -178,11 +191,29 @@ function pickVariants(doc) {
 async function loadVariants(list) {
   const out = [];
   if (FIGMA_DIR) {
-    const dump = JSON.parse(fs.readFileSync(path.join(FIGMA_DIR, 'variants.json'), 'utf8'));
+    let dump;
+    if (METRICS) {
+      // metrics.json holds the variants metrics.figma.js already picked;
+      // shape them like variants.json so pickVariants and the text pick work.
+      const m = JSON.parse(fs.readFileSync(path.join(FIGMA_DIR, 'metrics.json'), 'utf8'));
+      dump = Object.fromEntries(
+        Object.entries(m).map(([id, s]) => [
+          id,
+          s.missing ? null : { type: 'COMPONENT_SET', id, children: s.variants.map((v) => ({ id: v.id, name: v.name, type: 'COMPONENT', text: v.texts[0]?.text ?? null, metrics: v })) },
+        ]),
+      );
+    } else dump = JSON.parse(fs.readFileSync(path.join(FIGMA_DIR, 'variants.json'), 'utf8'));
     for (const s of list) {
       const doc = dump[s.id];
       if (!doc) out.push({ ...s, variants: [], missing: true });
-      else out.push({ ...s, variants: pickVariants(doc).map((v) => ({ ...v, text: doc.children?.find((c) => c.id === v.id)?.text ?? doc.text ?? null })) });
+      else
+        out.push({
+          ...s,
+          variants: pickVariants(doc).map((v) => {
+            const c = doc.children?.find((x) => x.id === v.id);
+            return { ...v, text: c?.text ?? doc.text ?? null, metrics: c?.metrics };
+          }),
+        });
     }
     return out;
   }
@@ -285,7 +316,7 @@ function resolve(set) {
     }
     return { ...v, args, selector, story: vstory, steps };
   });
-  return { story, selector: o.selector, width: o.width, viewport: o.viewport, bleed: o.bleed === true, useText: o.text !== false, variants, dropped: [...dropped] };
+  return { story, selector: o.selector, width: o.width, viewport: o.viewport, bleed: o.bleed === true, useText: o.text !== false, metricsIgnore: o.metrics?.ignore ?? {}, variants, dropped: [...dropped] };
 }
 
 // --- Figma images ----------------------------------------------------------------
@@ -356,7 +387,9 @@ function compare(figmaBuf, codeBuf, diffPath) {
 
 // --- run -------------------------------------------------------------------------
 
-fs.rmSync(OUT, { recursive: true, force: true });
+// --metrics keeps the folder: its results file is what --resume continues.
+if (!METRICS) fs.rmSync(OUT, { recursive: true, force: true });
+else if (!process.argv.includes('--resume')) fs.rmSync(path.join(OUT, 'metrics-results.json'), { force: true });
 fs.mkdirSync(OUT, { recursive: true });
 
 // Fail fast (before the slow Figma part) when Storybook isn't up yet.
@@ -398,9 +431,24 @@ const context = await browser.newContext({ viewport: { width: 1200, height: 900 
 await context.addInitScript(() => Object.defineProperty(Navigator.prototype, 'webdriver', { get: () => false }));
 const page = await context.newPage();
 const results = [];
+// --metrics writes its results after every variant and, with --resume,
+// skips the sets already in the file: a story that hangs (the watchdog
+// below ends the run) costs one rerun, not the whole pass. --skip A,B
+// leaves sets out by name.
+const METRICS_FILE = path.join(OUT, 'metrics-results.json');
+const SKIP = (arg('skip', '') || '').split(',').map((x) => x.trim()).filter(Boolean);
+const doneSets = new Set();
+let watchdog; // one timer for the whole run (re-armed per variant)
+if (METRICS && process.argv.includes('--resume') && fs.existsSync(METRICS_FILE)) {
+  for (const row of JSON.parse(fs.readFileSync(METRICS_FILE, 'utf8'))) {
+    results.push(row);
+    doneSets.add(row.set);
+  }
+}
 const slug = (s) => s.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
 
 for (const { set, r } of plan) {
+  if (METRICS && (doneSets.has(set.name) || SKIP.includes(set.name))) continue;
   if (r.skip) {
     results.push({ set: set.name, skip: r.skip });
     continue;
@@ -436,9 +484,21 @@ for (const { set, r } of plan) {
   };
   // Variants may come from different stories ("$story"); load each once,
   // in variant order.
+  // Watchdog (--metrics): a story stuck in a step or a render ends the run
+  // after 90s per variant; rerun with --resume --skip <set>.
+  const arm = () => {
+    clearTimeout(watchdog);
+    if (METRICS)
+      watchdog = setTimeout(() => {
+        fs.writeFileSync(METRICS_FILE, JSON.stringify(results));
+        console.error(`watchdog: ${set.name} hung; rerun with --resume --skip "${set.name}"`);
+        process.exit(3);
+      }, 90_000);
+  };
   let loaded = null;
   let dirty = false; // the previous variant ran steps: its state is still on the page
   for (const v of r.variants) {
+    arm();
     const storyId = v.story ?? r.story;
     if (loaded !== storyId || dirty || v.steps.length) {
       dirty = false;
@@ -475,12 +535,12 @@ for (const { set, r } of plan) {
         },
         { storyId, args: v.args, text: r.useText === false ? null : v.text },
       );
-      const figmaBuf = await figmaPng(v.id);
-      fs.writeFileSync(path.join(dir, 'figma.png'), figmaBuf);
+      const figmaBuf = METRICS ? null : await figmaPng(v.id);
+      if (figmaBuf) fs.writeFileSync(path.join(dir, 'figma.png'), figmaBuf);
       // Give the story the Figma frame's width: a full-width component
       // (a field, a bar, a chart) then lays out exactly as wide as in Figma
       // instead of filling the 1200px page. Hugging components don't care.
-      const figmaWidth = PNG.sync.read(figmaBuf).width / SCALE;
+      const figmaWidth = METRICS ? v.metrics.root.w : PNG.sync.read(figmaBuf).width / SCALE;
       await page.evaluate((w) => {
         const root = document.querySelector('#storybook-root');
         // content-box: the root's own padding (Storybook's `padded` layout)
@@ -573,6 +633,23 @@ for (const { set, r } of plan) {
         return { x: x0 + window.scrollX, y: y0 + window.scrollY, width: x1 - x0, height: y1 - y0 };
       }, r.bleed);
       if (!box.width || !box.height) throw new Error('the element has no size');
+      if (METRICS) {
+        await page.evaluate(([w, f]) => ((window.__fvWanted = w), (window.__fvFigma = f)), [wantedVars(v.metrics), figmaRootInfo(v.metrics)]);
+        const code = await page.evaluate(measureInPage);
+        const cmp = compareMetrics(v.metrics, code);
+        // overrides "metrics": { "ignore": { "<what, or a prefix such as text>": "<why>" } }:
+        // a difference this pair can't show, said once with its reason. The
+        // dropped findings stay in the row as `ignored`.
+        const ign = Object.keys(r.metricsIgnore);
+        const hit = (f) => ign.some((k) => f.what === k || f.what.startsWith(k + ' ') || (k === 'text' && f.kind === 'text') || (k === 'binding text' && f.kind === 'binding' && f.what.startsWith('text ')));
+        cmp.ignored = cmp.findings.filter(hit);
+        cmp.findings = cmp.findings.filter((f) => !hit(f));
+        Object.assign(row, cmp, { code });
+        results.push(row);
+        fs.writeFileSync(METRICS_FILE, JSON.stringify(results));
+        console.log(`${set.name} ${JSON.stringify(v.props)} → ${row.findings.length} findings`);
+        continue;
+      }
       // fullPage only when the box runs past the viewport: a full-page shot
       // is as tall as the document, and an overlay fixed to the bottom of a
       // short page (MessagePopup) would be cut off at the document's end.
@@ -588,8 +665,14 @@ for (const { set, r } of plan) {
     console.log(`${set.name} ${JSON.stringify(v.props)} → ${pct}`);
   }
 }
+clearTimeout(watchdog);
 await browser.close();
 
+if (METRICS) {
+  fs.writeFileSync(path.join(OUT, 'metrics-results.json'), JSON.stringify(results, null, 2));
+  console.log(`metrics: ${results.length} rows → build/figma-visual/metrics-results.json`);
+  process.exit(0);
+}
 fs.writeFileSync(path.join(OUT, 'results.json'), JSON.stringify(results, null, 2));
 
 // --- report ----------------------------------------------------------------------

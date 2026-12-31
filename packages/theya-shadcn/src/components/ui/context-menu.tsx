@@ -42,7 +42,7 @@ export function ContextMenuContent({ className, collisionPadding = 16, ...props 
         data-bloom=""
         className={cn(
           'z-popover min-w-[12rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[var(--size-border-radius-border-radius-xl)] border border-solid',
-          'border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface-overlay)] p-1 shadow-elevation-md',
+          'border-[var(--overlay-border,var(--color-border-border))] bg-[var(--color-bg-surface-bg-surface-overlay)] p-1 shadow-overlay',
           'text-[var(--color-text-text)]',
           // Opening is the shared Bloom (data-bloom, motion.css); closing stays a quick fade.
           'data-[state=closed]:animate-out motion-reduce:animate-none!',
@@ -173,7 +173,7 @@ export function ContextMenuSubContent({ className, collisionPadding = 16, ...pro
         data-bloom=""
         className={cn(
           'z-popover min-w-[10rem] max-w-[calc(100vw-2rem)] overflow-hidden rounded-[var(--size-border-radius-border-radius-xl)] border border-solid',
-          'border-[var(--color-border-border)] bg-[var(--color-bg-surface-bg-surface-overlay)] p-1 shadow-elevation-md',
+          'border-[var(--overlay-border,var(--color-border-border))] bg-[var(--color-bg-surface-bg-surface-overlay)] p-1 shadow-overlay',
           'text-[var(--color-text-text)]',
           // Opening is the shared Bloom (data-bloom, motion.css); closing stays a quick fade.
           'data-[state=closed]:animate-out motion-reduce:animate-none!',

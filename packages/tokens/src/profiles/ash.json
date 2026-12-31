@@ -1,5 +1,5 @@
 {
-  "description": "Ash: near-monochrome warm theme, dark first (Maria 27.11 and 01.12.2026). Dark is the main look: warm black page, cream text; light is rough paper with near-black text. No coloured accent: the primary fill is the text colour, so it has no hue (status gap accepted). Two border roles: controls (fields, chips, date rows) get border at 3:1, dividers stay quiet on border-subtler. Site chrome as theme-own variables (--ash-bar, --ash-bar-text, --ash-bar-hint, --ash-band) and the rare ember accent (--ash-accent, --ash-on-accent); text on photos is cream (text-on-media). Square corners everywhere; round stays round. Bona Nova headings (400 and italic only), Commissioner text 400/500, labels in tracked caps (0.2em) in the text face, body 15/24. Menus, fields and tooltips sit on the page colour; the focus ring is a solid 2px line in the text colour with a 2px gap (T5, Maria 29.12).",
+  "description": "Ash: near-monochrome warm theme, dark first (Maria 27.11 and 01.12.2026). Dark is the main look: warm black page, cream text; light is rough paper with near-black text. No coloured accent: the primary fill is the text colour, so it has no hue (status gap accepted). Two border roles: controls (fields, chips, date rows) get border at 3:1, dividers stay quiet on border-subtler. Site chrome as theme-own variables (--ash-bar, --ash-bar-text, --ash-bar-hint, --ash-band) and the rare ember accent (--ash-accent, --ash-on-accent); text on photos is cream (text-on-media). Square corners everywhere; round stays round. Bona Nova headings (400 and italic only), Commissioner text 400/500, labels in tracked caps (0.2em) in the text face, body 15/20 (Maria 30.12; was 15/24). Menus, fields and tooltips sit on the page colour, menus and open lists with the border of a field; the focus ring is a solid 2px line in the text colour with a 2px gap (T5, Maria 29.12).",
   "primary": "#1c1814",
   "onPrimary": "#efe8dc",
   "neutral": {
@@ -15,7 +15,7 @@
     "chroma": 0.3
   },
   "typography": {
-    "body-m-line-height": "24px",
+    "body-m-line-height": "20px",
     "heading-heading-3xl-letter-spacing": "0px",
     "heading-heading-2xl-letter-spacing": "0px",
     "eyebrow-eyebrow-s-font": "'Commissioner', Geologica, ui-sans-serif, system-ui, sans-serif",
@@ -24,7 +24,11 @@
     "eyebrow-eyebrow-m-weight": "500",
     "eyebrow-eyebrow-s-letter-spacing": "2.6px",
     "eyebrow-eyebrow-m-letter-spacing": "3px",
-    "body-s-line-height": "18px"
+    "body-s-line-height": "18px",
+    "button-l-size": "12px",
+    "button-l-line-height": "16px",
+    "button-l-weight": "500",
+    "button-l-letter-spacing": "2.4px"
   },
   "radius": {
     "steps": {
@@ -73,11 +77,13 @@
     },
     "componentVars": {
       "--status-dot-warning": "#a65700",
-      "--overlay-border": "#c9bead",
+      "--overlay-border": "#7f7262",
       "--overlay-shadow": "none",
       "--toast-bg": "#d6bf9f",
       "--toast-text": "#1c1814",
-      "--toast-border": "#7f7262"
+      "--toast-border": "#7f7262",
+      "--toast-text-subtle": "#4a3f34",
+      "--toast-progress": "#1c1814"
     },
     "vars": {
       "bar": "#1c1814",
@@ -129,14 +135,20 @@
       "on-accent": "#12100e"
     },
     "componentVars": {
+      "--button-primary-bg": "#bbaa95",
+      "--button-primary-bg-hover": "#ac9b87",
+      "--button-primary-bg-pressed": "#9d8d79",
+      "--button-primary-ink": "#12100e",
       "--status-dot-warning": "#d17119",
       "--switch-thumb-on": "#736e69",
       "--switch-check": "#fff",
-      "--overlay-border": "#3a332b",
+      "--overlay-border": "#80725f",
       "--overlay-shadow": "none",
       "--toast-bg": "#5a4636",
       "--toast-text": "#f2eadd",
-      "--toast-border": "#bbaa95"
+      "--toast-border": "#bbaa95",
+      "--toast-text-subtle": "#dccdb8",
+      "--toast-progress": "#f2eadd"
     }
   },
   "vars": {
@@ -187,5 +199,31 @@
   "focusRing": {
     "width": 2,
     "gap": 2
+  },
+  "componentVars": {
+    "--theme-button-2xl-transform": "uppercase",
+    "--theme-button-2xl-pad": "28px",
+    "--theme-menu-item-h": "44px",
+    "--theme-menu-item-px": "20px",
+    "--theme-menu-pad": "8px 0px",
+    "--theme-accordion-py": "17px",
+    "--theme-accordion-size": "12px",
+    "--theme-accordion-line-height": "16px",
+    "--theme-accordion-tracking": "2.4px",
+    "--theme-accordion-transform": "uppercase",
+    "--theme-field-lg-px": "16px",
+    "--theme-field-size-phone": "16px",
+    "--theme-stepper-divider": "transparent",
+    "--theme-tabs-weight": "400",
+    "--theme-tabs-indicator": "var(--ash-accent)",
+    "--theme-accent": "var(--ash-accent)",
+    "--theme-on-accent": "var(--ash-on-accent)",
+    "--theme-chip-weight": "400",
+    "--theme-chip-size": "15px",
+    "--theme-chip-line-height": "20px",
+    "--theme-chip-tracking": "0px",
+    "--theme-filter-size": "15px",
+    "--theme-filter-line-height": "20px",
+    "--theme-filter-tracking": "0px"
   }
 }

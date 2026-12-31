@@ -861,7 +861,7 @@ Docs: ./?path=/docs/labels-avatar--docs
 - `separator?`: `boolean`, default `true` — Ring in the surface background color, separating the badge from the
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "sm"`, default `sm`
-- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary"`, default `danger`
+- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary" | "accent"`, default `danger`
 - `value?`: `ReactNode`
 
 Also accepts the props of: HTMLAttributes, AvatarImageProps, SVGAttributes, ImgHTMLAttributes, AvatarFallbackProps.
@@ -1034,7 +1034,7 @@ Docs: ./?path=/docs/status-feedback-badgeindicator--docs
 
 **Anatomy**
 
-- Container: 16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone` (`primary` for a count within its usual range that should not look disabled).
+- Container: 16 / 20px (`size`), `circle` or `square`, `filled` or `outlined`, `tone` (`primary` for a count within its usual range that should not look disabled; `accent` for a product's rare accent, such as a cart counter — its colour comes from the theme's `--theme-accent`, otherwise it looks like primary).
 - Content: a short `value`, an `icon`, or nothing with `dot`.
 
 **BadgeIndicator props**
@@ -1046,7 +1046,7 @@ Docs: ./?path=/docs/status-feedback-badgeindicator--docs
 - `pulseKey?`: `string | number` — Replays the pulse whenever it changes.
 - `shape?`: `"circle" | "square"`, default `circle`
 - `size?`: `"md" | "sm"`, default `sm`
-- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary"`, default `neutral`
+- `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary" | "accent"`, default `neutral`
 - `value?`: `ReactNode` — Qty/text content, e.g. '5' or '99+'. Ignored when `dot` is set; if `icon` is also set, `icon` wins.
 
 Also accepts the props of: HTMLAttributes.
@@ -2065,11 +2065,11 @@ Docs: ./?path=/docs/labels-chip--docs
 - Pill: a real button stretched over it; `pressed` / `onPressedChange`.
 - Icon (optional): leading.
 - Remove (optional): `ChipRemove` — a sibling button, not nested.
-- Look: `tone`, `appearance` tonal/filled, `size` sm/md/lg.
+- Look: `tone`, `appearance` tonal/filled/outlined (outlined: no fill at rest, the tone's fill when selected), `size` sm/md/lg/xl (xl 44px, for a choice in a shop).
 
 **Chip props**
 
-- `appearance?`: `"filled" | "tonal"`, default `tonal` — `'tonal'` (default) — tinted background, matches Badge's default look. `'filled'` — full tone background + on-dark text.
+- `appearance?`: `"filled" | "tonal" | "outlined"`, default `tonal` — `'tonal'` (default) — tinted background, matches Badge's default look. `'filled'` — full tone background + on-dark text. `'outlined'` — no fill and the plain border at rest, the tone's solid fill when selected (use `tone="primary"` for a choice).
 - `asChild?`: `boolean`, default `false`
 - `bordered?`: `boolean`, default `false` — Adds a tone-colored border on top of `appearance`. Off by default — every tone (including neutral) is borderless at rest.
 - `defaultPressed?`: `boolean`
@@ -2081,7 +2081,7 @@ Docs: ./?path=/docs/labels-chip--docs
 - `onPressedChange?`: `((pressed: boolean) => void)`
 - `pill?`: `boolean`, default `false` — Fully rounded ends (a pill) instead of the size's corner radius, with a little more room at the sides so the text clears the curve.
 - `pressed?`: `boolean`
-- `size?`: `"md" | "lg" | "sm"`, default `md`
+- `size?`: `"md" | "lg" | "sm" | "xl"`, default `md`
 - `toggleable?`: `boolean`, default `true` — Interactive chips toggle (aria-pressed) by default. Pass false for a chip that performs an action instead, e.g. opens an editor — it is then a plain button with no pressed state.
 - `tone?`: `"neutral" | "info" | "success" | "warning" | "danger" | "primary"`, default `neutral`
 
@@ -2428,7 +2428,7 @@ Docs: ./?path=/docs/selection-combobox--docs
 - Input: typing filters the list (label and keywords).
 - Chips (optional): in `multiple` mode, on one line: the chips that fit, then “+N” for the rest; Backspace removes the last.
 - Clear / chevron buttons (optional): `showClear`, `showChevron`.
-- List: options, an empty message, a loading state, and the “Create …” row with `allowCreate`.
+- List: options, an empty message, a loading state, and the “Create …” row with `allowCreate`. Options can carry a `description` (second line) and a `group` (named group under a heading); `footerAction` adds an action row at the end, reached with the arrow keys. `heightSize="lg"`: 48px field, rows from 44px that wrap at the field's width, list up to 320px.
 
 **Combobox props**
 
@@ -2450,7 +2450,8 @@ Docs: ./?path=/docs/selection-combobox--docs
 - `disabled?`: `boolean`
 - `emptyMessage?`: `ReactNode`, default `No results. (localized: common.noResults)`
 - `filter?`: `((option: ComboboxOption, query: string) => boolean)`
-- `heightSize?`: `"md" | "sm"` — Matches TextField's own heightSize: 'md' (40px, body-m) or 'sm' (32px, body-s) — the dropdown's own text size follows it too.
+- `footerAction?`: `ComboboxFooterAction` — A last row that runs an action, reached with the arrow keys like an option (FUME T5.6: "Choose on the map").
+- `heightSize?`: `"md" | "lg" | "sm"` — Matches TextField's own heightSize: 'md' (40px, body-m), 'sm' (32px, body-s) or 'lg' (48px, body-m, 16px inset; list rows from 44px that wrap instead of truncating, list up to 320px) — the dropdown's own text size follows it too.
 - `id?`: `string`
 - `loading?`: `boolean`
 - `loadingMessage?`: `ReactNode`, default `Loading… (localized: common.loading)`
@@ -4619,7 +4620,7 @@ Docs: ./?path=/docs/search-filter-filter--docs
 
 **Anatomy**
 
-- Trigger: facet name; with a selection shows the count (“Status, 2”); `heightSize` sm/md/lg.
+- Trigger: facet name; with a selection shows the count (“Status, 2”); `heightSize` sm/md/lg; `appearance="chip"`: a 44px trigger with the count as text (“Size · 1”) and a panel sized to its options (up to 3 a row, 4 as 2 × 2), for a shop's filter row next to choice chips; `selectionMode="single"` for a sort order; `clearable=false` when a Reset sits beside the filters.
 - Popover: checkbox options with counts; `searchable` for long lists.
 - Clear: back to “no filter”.
 
@@ -4628,10 +4629,13 @@ Docs: ./?path=/docs/search-filter-filter--docs
 - `label`: `string` — The facet name shown on the trigger, e.g. "Status".
 - `options`: `FilterOption[]`
 - `align?`: `"center" | "end" | "start"`, default `start`
+- `appearance?`: `"field" | "chip"`, default `field` — `field` (default): a field-like trigger and a checkbox list. `chip`: a shop's
+- `clearable?`: `boolean`, default `true` — Show the "Clear N selected" row (default true). Off when a Reset sits next to the filters.
 - `defaultValue?`: `string[]`
 - `heightSize?`: `"md" | "lg" | "sm"`, default `md` — Trigger height (and search-field height, when `searchable`) — matches TextField/Select/Toggle/Button's shared scale. sm 32px, body-s | md (default) 40px, body-m | lg 48px, body-m.
 - `onValueChange?`: `((value: string[]) => void)`
 - `searchable?`: `boolean`, default `false` — Show a search box above the list (for facets with many options).
+- `selectionMode?`: `"single" | "multiple"`, default `multiple` — `multiple` (default): any number of options. `single`: one option, like a sort order — picking closes the panel and the trigger shows the choice.
 - `value?`: `string[]`
 
 Also accepts the props of: ButtonHTMLAttributes, HTMLAttributes.
@@ -6518,7 +6522,7 @@ Docs: ./?path=/docs/text-input-numberfield--docs
 - `defaultValue?`: `number`
 - `description?`: `ReactNode` — Helper text under the field, e.g. the allowed range.
 - `disabled?`: `boolean`
-- `heightSize?`: `"md" | "sm"`, default `md` — Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells).
+- `heightSize?`: `"md" | "lg" | "sm"`, default `md` — Matches TextField's heightSize: md 40px (default), sm 32px with 12px text and the 4px radius — for dense rows (cart quantities, table cells); lg 48px with 48px-wide steppers (a shop's quantity next to a 48px button).
 - `id?`: `string`
 - `incrementLabel?`: `string`
 - `label?`: `ReactNode` — Visible label above the field (WCAG 3.3.2). Without it, name the field with aria-label.
@@ -6987,7 +6991,7 @@ Docs: ./?path=/docs/text-input-phonefield--docs
 
 **Anatomy**
 
-- Country picker: flag + code; `preferredCountries` on top.
+- Country picker: flag + code; `preferredCountries` on top. With `country` (one country only) there is no picker: the code is plain text in the field.
 - Number: formatted as typed; the country’s example as placeholder.
 - Message: too short / too long for the country, on blur.
 
@@ -6996,12 +7000,13 @@ Docs: ./?path=/docs/text-input-phonefield--docs
 - `aria-label?`: `string`
 - `autoComplete?`: `string`, default `tel` — Autofill token (WCAG 1.3.5). Default "tel"; e.g. "work tel", or "off" for someone else's number.
 - `className?`: `string`
+- `country?`: `"AC" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BW" | "BY" | "BZ" | "CA" | "CC" | "CD" | "CF" | "CG" | "CH" | "CI" | "CK" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CX" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KP" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SJ" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TA" | "TC" | "TD" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "WS" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"` — One country only (a shop that ships to one country, FUME T5.6): no picker, the
 - `defaultCountry?`: `"AC" | "AD" | "AE" | "AF" | "AG" | "AI" | "AL" | "AM" | "AO" | "AR" | "AS" | "AT" | "AU" | "AW" | "AX" | "AZ" | "BA" | "BB" | "BD" | "BE" | "BF" | "BG" | "BH" | "BI" | "BJ" | "BL" | "BM" | "BN" | "BO" | "BQ" | "BR" | "BS" | "BT" | "BW" | "BY" | "BZ" | "CA" | "CC" | "CD" | "CF" | "CG" | "CH" | "CI" | "CK" | "CL" | "CM" | "CN" | "CO" | "CR" | "CU" | "CV" | "CW" | "CX" | "CY" | "CZ" | "DE" | "DJ" | "DK" | "DM" | "DO" | "DZ" | "EC" | "EE" | "EG" | "EH" | "ER" | "ES" | "ET" | "FI" | "FJ" | "FK" | "FM" | "FO" | "FR" | "GA" | "GB" | "GD" | "GE" | "GF" | "GG" | "GH" | "GI" | "GL" | "GM" | "GN" | "GP" | "GQ" | "GR" | "GT" | "GU" | "GW" | "GY" | "HK" | "HN" | "HR" | "HT" | "HU" | "ID" | "IE" | "IL" | "IM" | "IN" | "IO" | "IQ" | "IR" | "IS" | "IT" | "JE" | "JM" | "JO" | "JP" | "KE" | "KG" | "KH" | "KI" | "KM" | "KN" | "KP" | "KR" | "KW" | "KY" | "KZ" | "LA" | "LB" | "LC" | "LI" | "LK" | "LR" | "LS" | "LT" | "LU" | "LV" | "LY" | "MA" | "MC" | "MD" | "ME" | "MF" | "MG" | "MH" | "MK" | "ML" | "MM" | "MN" | "MO" | "MP" | "MQ" | "MR" | "MS" | "MT" | "MU" | "MV" | "MW" | "MX" | "MY" | "MZ" | "NA" | "NC" | "NE" | "NF" | "NG" | "NI" | "NL" | "NO" | "NP" | "NR" | "NU" | "NZ" | "OM" | "PA" | "PE" | "PF" | "PG" | "PH" | "PK" | "PL" | "PM" | "PR" | "PS" | "PT" | "PW" | "PY" | "QA" | "RE" | "RO" | "RS" | "RU" | "RW" | "SA" | "SB" | "SC" | "SD" | "SE" | "SG" | "SH" | "SI" | "SJ" | "SK" | "SL" | "SM" | "SN" | "SO" | "SR" | "SS" | "ST" | "SV" | "SX" | "SY" | "SZ" | "TA" | "TC" | "TD" | "TG" | "TH" | "TJ" | "TK" | "TL" | "TM" | "TN" | "TO" | "TR" | "TT" | "TV" | "TW" | "TZ" | "UA" | "UG" | "US" | "UY" | "UZ" | "VA" | "VC" | "VE" | "VG" | "VI" | "VN" | "VU" | "WF" | "WS" | "XK" | "YE" | "YT" | "ZA" | "ZM" | "ZW"` — Starting country when there's no value. Defaults to the browser's region, then US.
 - `defaultValue?`: `string` — Uncontrolled starting value in E.164.
 - `description?`: `ReactNode`
 - `disabled?`: `boolean`, default `false`
 - `error?`: `string` — External error; replaces the built-in length check message.
-- `heightSize?`: `"md" | "sm"`, default `md`
+- `heightSize?`: `"md" | "lg" | "sm"`, default `md`
 - `id?`: `string`
 - `label?`: `ReactNode`
 - `locale?`: `string` — Language for country names in the picker.
@@ -9736,6 +9741,46 @@ Also accepts the props of: ButtonHTMLAttributes, HTMLAttributes, SwitchProps.
 - Without a visible label pass `aria-label` — in a table row, name the row (“Auto-renew for Golden hour”).
 - If flipping it fails, set it back and say why next to it — don’t leave a switch showing a state the server didn’t accept.
 
+## TabNav
+
+`import { TabNav, TabNavLink } from '@theya/shadcn/ui/tab-nav';`
+
+Status: beta · Category: Navigation
+Docs: ./?path=/docs/navigation-tabnav--docs
+
+**When to use**
+
+- Sections that are separate pages but read as one set of tabs: a shop's Candles, Workshops, Gift cards.
+- Each item is a link with its own URL; the current page is underlined and marked for screen readers.
+
+**When not to use**
+
+- Panels on one page → use Tabs
+- A tab kept in the URL parameter of one page → use RouteTabs
+- The site's main menu → use NavigationMenu
+
+**Anatomy**
+
+- TabNav: a `nav` landmark with a required `aria-label`; scrolls sideways over the Tabs hairline on narrow screens.
+- TabNavLink: a link; `current` marks the page you are on; `asChild` renders your router&apos;s link.
+
+**TabNav props**
+
+- `aria-label`: `string` — Names the navigation landmark, e.g. "Shop sections". Required: a page often has several navs.
+
+**TabNavLink props**
+
+- `asChild?`: `boolean`, default `false` — Render your router's link (Next.js Link, React Router NavLink) as the item.
+- `current?`: `boolean`, default `false` — This link is the current page: aria-current="page" and the underline.
+
+Also accepts the props of: HTMLAttributes, AnchorHTMLAttributes, SVGAttributes, ButtonHTMLAttributes, ImgHTMLAttributes.
+
+**Accessibility**
+
+- Links, not tabs: Tab moves between them and Enter follows the link; no arrow-key roving.
+- The current page has aria-current="page" as well as the underline and link colour, so it is not shown by colour alone.
+- Inset focus ring, so the scrolling list never clips it.
+
 ## Table
 
 `import { Table, TableHeader, TableBody, TableRow, TableHead, TableCell, TableCaption } from '@theya/shadcn/ui/table';`
@@ -9894,7 +9939,7 @@ Docs: ./?path=/docs/navigation-tabs--docs
 - `icon?`: `ReactNode` — Icon shown before the label.
 - `onClose?`: `((event: KeyboardEvent<HTMLElement> | MouseEvent<HTMLElement, MouseEvent>) => void)` — Makes the tab closable, following the WAI-ARIA APG "deletable tabs"
 
-Also accepts the props of: TabsTriggerProps, TabsProps, HTMLAttributes, TabsListProps, ButtonHTMLAttributes, TabsContentProps.
+Also accepts the props of: HTMLAttributes, TabsProps, TabsTriggerProps, TabsListProps, ButtonHTMLAttributes, TabsContentProps.
 
 **Do / Don’t**
 
@@ -10664,12 +10709,14 @@ Docs: ./?path=/docs/actions-togglegroup--docs
 
 **Anatomy**
 
-- Group: `type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars, `chip` for a single choice inside a row of Chips — looks like Chip, stays a radio group).
+- Group: `type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars, `chip` for a single choice inside a row of Chips — looks like Chip, stays a radio group). With `chip`: `chipSize` (Chip's scale, xl 44px) and `chipAppearance` outlined (no fill at rest, primary when on).
 - Items: sized to their content, not stretched to equal widths.
 
 **ToggleGroup props**
 
 - `appearance?`: `ToggleGroupAppearance`, default `ghost`
+- `chipAppearance?`: `"tonal" | "outlined"` — appearance="chip" only: `tonal` (default) or `outlined` (primary fill when on).
+- `chipSize?`: `"md" | "lg" | "sm" | "xl"` — appearance="chip" only: the chip size, Chip's own scale incl. `xl` (44px). Defaults to `size`.
 - `size?`: `"md" | "lg" | "sm" | null`
 
 **ToggleGroupItem props**

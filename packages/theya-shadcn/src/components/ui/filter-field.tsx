@@ -638,8 +638,8 @@ export function FilterField({
             <div
               className={cn(
                 'absolute inset-x-0 top-full z-popover mt-1 overflow-hidden',
-                'rounded-[var(--size-border-radius-border-radius-xl)] border border-solid border-[var(--color-border-border)]',
-                'bg-[var(--color-bg-surface-bg-surface-overlay)] text-[var(--color-text-text)] shadow-elevation-md',
+                'rounded-[var(--size-border-radius-border-radius-xl)] border border-solid border-[var(--overlay-border,var(--color-border-border))]',
+                'bg-[var(--color-bg-surface-bg-surface-overlay)] text-[var(--color-text-text)] shadow-overlay',
               )}
             >
               <div id={listboxId} role="listbox" aria-label={attributeLabel} className="max-h-64 overflow-y-auto p-1">

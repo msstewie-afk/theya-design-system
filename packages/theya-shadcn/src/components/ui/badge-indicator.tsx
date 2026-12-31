@@ -14,7 +14,7 @@ import { cn } from '../../lib/utils';
  * CSS vars (see Avatar). Colors stay as Tailwind arbitrary-value classes,
  * which are confirmed to work fine.
  */
-export type BadgeIndicatorTone = 'neutral' | 'primary' | 'info' | 'success' | 'warning' | 'danger';
+export type BadgeIndicatorTone = 'neutral' | 'primary' | 'accent' | 'info' | 'success' | 'warning' | 'danger';
 export type BadgeIndicatorAppearance = 'filled' | 'outlined';
 export type BadgeIndicatorShape = 'circle' | 'square';
 export type BadgeIndicatorSize = 'sm' | 'md';
@@ -95,6 +95,16 @@ const TONE_TOKENS: Record<BadgeIndicatorTone, ToneTokens> = {
     outlinedBg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]',
     outlinedBorder: 'border-[var(--color-border-border-primary)]',
     outlinedText: 'text-[var(--color-text-text-link-on-tonal)]',
+  },
+  accent: {
+    // A product's rare accent (Ash: ember, for the cart counter; FUME T5 #332, Мария
+    // 30.12.2026). The theme sets --theme-accent / --theme-on-accent; without them
+    // it looks exactly like primary.
+    filledBg: 'bg-[var(--theme-accent,var(--color-bg-primary-bg-primary))] theme-dark:bg-[var(--theme-accent,var(--color-icon-icon-primary))]',
+    filledText: 'text-[var(--theme-on-accent,var(--color-text-text-on-primary))] theme-dark:text-[var(--theme-on-accent,var(--color-icon-icon-on-light))]',
+    outlinedBg: 'bg-[var(--color-bg-primary-bg-primary-subtle)]',
+    outlinedBorder: 'border-[var(--theme-accent,var(--color-border-border-primary))]',
+    outlinedText: 'text-[var(--theme-accent,var(--color-text-text-link-on-tonal))]',
   },
   info: {
     filledBg: 'bg-[var(--color-bg-info-bg-info)]',

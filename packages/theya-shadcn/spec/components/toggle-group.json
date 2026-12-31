@@ -26,7 +26,7 @@
   "anatomy": [
     {
       "part": "Group",
-      "description": "`type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars, `chip` for a single choice inside a row of Chips — looks like Chip, stays a radio group)."
+      "description": "`type` single/multiple, `appearance` (`outlined` for a visible segmented control, `ghost` for toolbars, `chip` for a single choice inside a row of Chips — looks like Chip, stays a radio group). With `chip`: `chipSize` (Chip's scale, xl 44px) and `chipAppearance` outlined (no fill at rest, primary when on)."
     },
     {
       "part": "Items",
@@ -59,6 +59,28 @@
           "type": "ToggleGroupAppearance",
           "required": false,
           "default": "ghost"
+        },
+        {
+          "name": "chipAppearance",
+          "type": "ToggleGroupChipAppearance",
+          "values": [
+            "tonal",
+            "outlined"
+          ],
+          "required": false,
+          "description": "appearance=\"chip\" only: `tonal` (default) or `outlined` (primary fill when on)."
+        },
+        {
+          "name": "chipSize",
+          "type": "ChipSize",
+          "values": [
+            "md",
+            "lg",
+            "sm",
+            "xl"
+          ],
+          "required": false,
+          "description": "appearance=\"chip\" only: the chip size, Chip's own scale incl. `xl` (44px). Defaults to `size`."
         },
         {
           "name": "size",
@@ -117,6 +139,10 @@
       {
         "name": "Text",
         "id": "actions-togglegroup--text"
+      },
+      {
+        "name": "ChipOutlinedXl",
+        "id": "actions-togglegroup--chip-outlined-xl"
       },
       {
         "name": "ChipAppearance",

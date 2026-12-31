@@ -111,6 +111,7 @@ export function AccountMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        data-component="account-menu"
         aria-label={`${T.trigger(user.name)}${current ? `, ${current.name}` : ''}${attention ? `, ${T.attention(attention)}` : ''}`}
         className={cn(
           'group relative flex h-fit cursor-pointer items-center gap-2 rounded-[var(--size-border-radius-border-radius-xl)] p-1 pe-2 text-start outline-none',
@@ -122,7 +123,9 @@ export function AccountMenu({
       >
         <span className="relative">
           {avatar}
-          {attention > 0 && <span aria-hidden="true" className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-solid border-[var(--color-bg-surface-bg-surface)] bg-[var(--color-bg-danger-bg-danger-status)]" />}
+          {/* The dot alone marks unfinished items (1.4.11, 3:1 on the surface ring): icon-danger in light
+              (a graphic, 3:1+ in every brand; Lime's danger fills are pastel), the status fill in dark (#327). */}
+          {attention > 0 && <span aria-hidden="true" className="absolute -end-0.5 -top-0.5 size-2.5 rounded-full border-2 border-solid border-[var(--color-bg-surface-bg-surface)] bg-[var(--color-icon-icon-danger)] theme-dark:bg-[var(--color-bg-danger-bg-danger-status)]" />}
         </span>
         {!compact && (
           <span className="hidden min-w-0 flex-col leading-tight sm:flex">
