@@ -112,7 +112,7 @@ export function KeyboardShortcuts({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
-      <DialogContent className={cn('max-w-md', className)} {...contentProps}>
+      <DialogContent data-component="keyboard-shortcuts" className={cn('max-w-md', className)} {...contentProps}>
         <DialogHeader>
           <DialogTitle>{title ?? t.shortcutsHelp.title}</DialogTitle>
           {description && <DialogDescription>{description}</DialogDescription>}
