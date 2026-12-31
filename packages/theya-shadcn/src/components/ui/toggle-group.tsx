@@ -7,7 +7,7 @@ import { cn } from '../../lib/utils';
 import { decorativeChildren } from '../../lib/decorative-icon';
 import { isIconOnlyContent } from '../../lib/icon-only';
 import { toggleVariants } from './toggle';
-import { chipShapeClass } from './chip';
+import { chipShapeClass, type ChipSize } from './chip';
 import { reserveBoldWidth } from '../../lib/reserve-bold';
 
 /**
@@ -43,7 +43,10 @@ type ToggleSize = VariantProps<typeof toggleVariants>['size'];
  */
 export type ToggleGroupAppearance = VariantProps<typeof toggleVariants>['appearance'] | 'chip';
 
-const ToggleGroupContext = createContext<{ appearance?: ToggleGroupAppearance; size?: ToggleSize }>({
+/** Chip items' own look: `tonal` (default, neutral, grey when on) or `outlined` (no fill and the plain border, primary fill when on — FUME T5 #332). */
+export type ToggleGroupChipAppearance = 'tonal' | 'outlined';
+
+const ToggleGroupContext = createContext<{ appearance?: ToggleGroupAppearance; size?: ToggleSize; chipSize?: ChipSize; chipAppearance?: ToggleGroupChipAppearance }>({
   size: 'md',
   appearance: 'ghost',
 });
@@ -51,9 +54,13 @@ const ToggleGroupContext = createContext<{ appearance?: ToggleGroupAppearance; s
 export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root> & {
   appearance?: ToggleGroupAppearance;
   size?: ToggleSize;
+  /** appearance="chip" only: the chip size, Chip's own scale incl. `xl` (44px). Defaults to `size`. */
+  chipSize?: ChipSize;
+  /** appearance="chip" only: `tonal` (default) or `outlined` (primary fill when on). */
+  chipAppearance?: ToggleGroupChipAppearance;
 };
 
-function ToggleGroup({ className, appearance = 'ghost', size, children, ...props }: ToggleGroupProps) {
+function ToggleGroup({ className, appearance = 'ghost', size, chipSize, chipAppearance, children, ...props }: ToggleGroupProps) {
   return (
     <ToggleGroupPrimitive.Root
       className={cn('flex w-fit items-center', appearance === 'chip' ? 'flex-wrap gap-1' : 'rounded-[var(--theme-radius-field,var(--size-border-radius-border-radius-md))]', className)}
@@ -61,7 +68,7 @@ function ToggleGroup({ className, appearance = 'ghost', size, children, ...props
       data-appearance={appearance}
       {...props}
     >
-      <ToggleGroupContext.Provider value={{ appearance, size }}>{children}</ToggleGroupContext.Provider>
+      <ToggleGroupContext.Provider value={{ appearance, size, chipSize, chipAppearance }}>{children}</ToggleGroupContext.Provider>
     </ToggleGroupPrimitive.Root>
   );
 }
@@ -100,14 +107,25 @@ function ToggleGroupItem({ className, children, appearance, size, iconOnly, ...p
           'font-body text-body-xs font-medium whitespace-nowrap outline-none focus-visible:focus-ring',
           'transition-[background-color,border-color,color] duration-standard ease-enter motion-reduce:transition-none',
           '[&_svg]:pointer-events-none [&_svg]:shrink-0',
-          chipShapeClass(resolvedSize ?? 'md'),
+          chipShapeClass(context.chipSize ?? resolvedSize ?? 'md'),
           'shadow-control hover:shadow-control-hover',
-          'data-[state=off]:bg-[var(--color-bg-neutral-bg-neutral-subtle)] data-[state=off]:text-[var(--color-text-text-subtle)]',
-          'data-[state=off]:hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]',
-          'data-[state=on]:bg-[var(--color-bg-neutral-bg-neutral-strong)] data-[state=on]:text-[var(--color-text-text-on-neutral)] data-[state=on]:shadow-control-pressed',
+          context.chipAppearance === 'outlined'
+            ? cn(
+                // Outlined: Chip's outlined rest; on = Chip's solid primary.
+                // Literal classes (Tailwind reads them from source); same values as chip.tsx's OUTLINED_CHIP_*.
+                'data-[state=off]:border-[var(--color-border-border)] data-[state=off]:bg-transparent data-[state=off]:text-[var(--color-text-text)]',
+                'data-[state=off]:hover:border-[var(--color-border-border-primary)]',
+                'data-[state=on]:border-transparent data-[state=on]:bg-[var(--color-bg-primary-bg-primary)] data-[state=on]:text-[var(--color-text-text-on-primary)] data-[state=on]:shadow-control-pressed',
+                'data-[state=on]:hover:bg-[var(--color-bg-primary-bg-primary-hover)]',
+              )
+            : cn(
+                'data-[state=off]:bg-[var(--color-bg-neutral-bg-neutral-subtle)] data-[state=off]:text-[var(--color-text-text-subtle)]',
+                'data-[state=off]:hover:bg-[var(--color-bg-neutral-bg-neutral-subtle-hover)]',
+                'data-[state=on]:bg-[var(--color-bg-neutral-bg-neutral-strong)] data-[state=on]:text-[var(--color-text-text-on-neutral)] data-[state=on]:shadow-control-pressed',
+                'data-[state=on]:hover:bg-[var(--color-bg-neutral-bg-neutral-strong-hover)]',
+              ),
           // On is also semibold, not only another fill (1.4.1, #327); the width is reserved below.
           'data-[state=on]:font-semibold',
-          'data-[state=on]:hover:bg-[var(--color-bg-neutral-bg-neutral-strong-hover)]',
           'disabled:pointer-events-none disabled:opacity-50',
           className,
         )}

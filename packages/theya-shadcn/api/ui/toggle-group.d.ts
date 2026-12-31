@@ -4,13 +4,17 @@
 import * as ToggleGroupPrimitive from '@radix-ui/react-toggle-group';
 import type { VariantProps } from 'class-variance-authority';
 import { toggleVariants } from './toggle';
+import { type ChipSize } from './chip';
 type ToggleSize = VariantProps<typeof toggleVariants>['size'];
 export type ToggleGroupAppearance = VariantProps<typeof toggleVariants>['appearance'] | 'chip';
+export type ToggleGroupChipAppearance = 'tonal' | 'outlined';
 export type ToggleGroupProps = React.ComponentProps<typeof ToggleGroupPrimitive.Root> & {
     appearance?: ToggleGroupAppearance;
     size?: ToggleSize;
+    chipSize?: ChipSize;
+    chipAppearance?: ToggleGroupChipAppearance;
 };
-declare function ToggleGroup({ className, appearance, size, children, ...props }: ToggleGroupProps): import("react").JSX.Element;
+declare function ToggleGroup({ className, appearance, size, chipSize, chipAppearance, children, ...props }: ToggleGroupProps): import("react").JSX.Element;
 export interface ToggleGroupItemProps extends React.ComponentProps<typeof ToggleGroupPrimitive.Item> {
     appearance?: ToggleGroupAppearance;
     size?: ToggleSize;

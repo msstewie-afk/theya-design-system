@@ -24,7 +24,7 @@ export const badgeIndicatorGuidelines: ComponentGuidelines = {
     { text: 'A number people need to read precisely', instead: 'Stat or plain text' },
   ],
   anatomy: [
-    { part: 'Container', description: <>16 / 20px (<C>size</C>), <C>circle</C> or <C>square</C>, <C>filled</C> or <C>outlined</C>, <C>tone</C> (<C>primary</C> for a count within its usual range that should not look disabled).</> },
+    { part: 'Container', description: <>16 / 20px (<C>size</C>), <C>circle</C> or <C>square</C>, <C>filled</C> or <C>outlined</C>, <C>tone</C> (<C>primary</C> for a count within its usual range that should not look disabled; <C>accent</C> for a product's rare accent, such as a cart counter — its colour comes from the theme's <C>--theme-accent</C>, otherwise it looks like primary).</> },
     { part: 'Content', description: <>a short <C>value</C>, an <C>icon</C>, or nothing with <C>dot</C>.</> },
   ],
   doDont: [

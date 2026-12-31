@@ -44,8 +44,8 @@ const meta: Meta<typeof Combobox> = {
     chevronLabel: { control: 'text', description: 'Accessible label for the chevron button that opens the list.', table: { category: 'Content' } },
     heightSize: {
       control: 'radio',
-      options: ['md', 'sm'],
-      description: "Matches TextField's own heightSize: m (default) 40px, body-m | s 32px, body-s. Dropdown text size follows it too.",
+      options: ['sm', 'md', 'lg'],
+      description: "Matches TextField's own heightSize: m (default) 40px, body-m | s 32px, body-s | lg 48px, body-m, 44px rows that wrap. Dropdown text size follows it too.",
       table: { category: 'Appearance' },
     },
     allowCreate: { control: 'boolean', description: 'Allow the current input to be committed even if it matches no option.', table: { category: 'Behavior' } },
@@ -189,6 +189,59 @@ export const HeightSizes: Story = {
       </Field>
     </div>
   ),
+};
+
+const CITIES = [
+  { value: 'sofia', label: 'София', group: 'Големи градове' },
+  { value: 'plovdiv', label: 'Пловдив', group: 'Големи градове' },
+  { value: 'varna', label: 'Варна', group: 'Големи градове' },
+  { value: 'lozenets-1', label: 'Офис Еконт Лозенец', description: 'ул. „Златен рог" 22, 1164 София', group: 'Близо до 1164, Лозенец' },
+  { value: 'lozenets-2', label: 'Офис Еконт Хиподрума — Гоце Делчев и бул. „България"', description: 'бул. „България" 81, 1404 София', group: 'Близо до 1164, Лозенец' },
+];
+
+/**
+ * `heightSize="lg"` for a checkout (FUME T5.6): 48px like TextField lg, rows from
+ * 44px, group headings, an address as a second line, long names wrap at the field's
+ * width, and an action at the end of the list reached with the arrow keys.
+ */
+export const CheckoutLg: Story = {
+  name: 'lg with groups and an action',
+  render: function Render() {
+    const [picked, setPicked] = useState('');
+    const [map, setMap] = useState(false);
+    return (
+      <div className="flex w-[224px] flex-col gap-2">
+        <Field>
+          <Label htmlFor="checkout-city">Град или офис</Label>
+          <Combobox
+            id="checkout-city"
+            heightSize="lg"
+            options={CITIES}
+            value={picked}
+            onValueChange={setPicked}
+            placeholder="Търсене"
+            footerAction={{ label: 'Избери на картата', onSelect: () => setMap(true) }}
+          />
+        </Field>
+        {map && <p className="font-body text-body-s text-[var(--color-text-text-subtle)]">Map opened</p>}
+      </div>
+    );
+  },
+  play: testOnly(async ({ canvasElement }) => {
+    const input = within(canvasElement).getByRole('combobox');
+    await expect(input.closest('[data-slot=combobox]')!.getBoundingClientRect().height).toBe(48);
+    await userEvent.click(input);
+    const body = within(canvasElement.ownerDocument.body);
+    const listbox = await body.findByRole('listbox');
+    await expect(within(listbox).getByRole('group', { name: 'Големи градове' })).toBeInTheDocument();
+    const row = within(listbox).getByRole('option', { name: 'София' });
+    await expect(row.getBoundingClientRect().height).toBeGreaterThanOrEqual(44);
+    await expect(listbox.closest('[data-slot=popover-content]')?.getBoundingClientRect().width ?? 224).toBe(224);
+    await userEvent.keyboard('{ArrowUp}');
+    for (let i = 0; i < 5; i++) await userEvent.keyboard('{ArrowDown}');
+    await userEvent.keyboard('{Enter}');
+    await waitFor(() => expect(within(canvasElement).getByText('Map opened')).toBeInTheDocument());
+  }),
 };
 
 function SingleAllowCreateDemo() {

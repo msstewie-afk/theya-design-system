@@ -7,7 +7,7 @@ export const phoneFieldGuidelines: ComponentGuidelines = {
   whenToUse: ['Any phone number: account, 2FA by SMS, contact details.'],
   whenNotToUse: [{ text: 'Other fixed formats', instead: 'MaskedInput' }],
   anatomy: [
-    { part: 'Country picker', description: <>flag + code; <C>preferredCountries</C> on top.</> },
+    { part: 'Country picker', description: <>flag + code; <C>preferredCountries</C> on top. With <C>country</C> (one country only) there is no picker: the code is plain text in the field.</> },
     { part: 'Number', description: 'formatted as typed; the country’s example as placeholder.' },
     { part: 'Message', description: 'too short / too long for the country, on blur.' },
   ],

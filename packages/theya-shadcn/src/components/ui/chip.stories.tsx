@@ -39,7 +39,7 @@ const meta = {
     },
     appearance: {
       control: 'inline-radio',
-      options: ['tonal', 'filled'],
+      options: ['tonal', 'filled', 'outlined'],
       description: 'Tinted background (default) vs full tone background + on-dark text.',
     },
     bordered: {
@@ -52,7 +52,7 @@ const meta = {
     },
     size: {
       control: 'inline-radio',
-      options: ['sm', 'md', 'lg'],
+      options: ['sm', 'md', 'lg', 'xl'],
       description: '24px (sm) / 26px (md) / 32px (lg) — all clear the 24px remove-target floor.',
     },
     icon: { control: false, description: 'Leading icon. Swapped for a checkmark automatically on a selected `appearance="filled"` chip.' },
@@ -267,8 +267,43 @@ export const Sizes: Story = {
       <Chip {...args} size="lg">
         Large
       </Chip>
+      <Chip {...args} size="xl">
+        Extra large
+      </Chip>
     </div>
   ),
+};
+
+/**
+ * `appearance="outlined"` with `size="xl"` (44px): a shop's choice of scent or
+ * amount. No fill at rest, the primary border on hover, the primary fill when
+ * selected (`tone="primary"`). A single choice is ToggleGroup with
+ * `chipAppearance="outlined"` (same look, radio semantics).
+ */
+export const OutlinedXl: Story = {
+  name: 'Outlined, xl',
+  parameters: { controls: { disable: true } },
+  render: () => (
+    <div className="flex flex-wrap items-center gap-2">
+      <Chip appearance="outlined" tone="primary" size="xl">
+        Cedar
+      </Chip>
+      <Chip appearance="outlined" tone="primary" size="xl" defaultPressed>
+        Fig leaf
+      </Chip>
+      <Chip appearance="outlined" tone="primary" size="xl" disabled>
+        Amber
+      </Chip>
+    </div>
+  ),
+  play: testOnly(async ({ canvasElement }) => {
+    const chips = canvasElement.querySelectorAll<HTMLElement>('[data-slot=chip]');
+    await expect(chips[0].getBoundingClientRect().height).toBe(44);
+    await expect(getComputedStyle(chips[0]).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(getComputedStyle(chips[1]).backgroundColor).not.toBe('rgba(0, 0, 0, 0)');
+    await userEvent.click(within(chips[0]).getByRole('button'));
+    await waitFor(() => expect(chips[0]).toHaveAttribute('data-pressed'));
+  }),
 };
 
 /** `pill`: fully rounded ends, in every size, also with an icon and a remove button. */

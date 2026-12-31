@@ -6,60 +6,60 @@
 
 | Критерий | Уровень | Чем проверяется | Падает на | Покрытие | Проверено | Частично | Не проверено | Нарушено | n/a |
 |---|---|---|---|---|---|---|---|---|---|
-| 1.1.1 Non-text Content | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 167 (68) | 0 | 0 | 0 | 0 |
+| 1.1.1 Non-text Content | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 167 (68) | 1 | 0 | 0 | 0 |
 | 1.2.1 Audio-only and Video-only (Prerecorded) | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.2 Captions (Prerecorded) | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.3 Audio Description or Media Alternative (Prerecorded) | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.4 Captions (Live) | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.2.5 Audio Description (Prerecorded) | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 1.3.1 Info and Relationships | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 167 (68) | 0 | 0 | 0 | 0 |
-| 1.3.2 Meaningful Sequence | A | проход скринридером (VoiceOver) или a11y-tree | — | автоматически | 159 (68) | 0 | 0 | 0 | 8 |
+| 1.3.1 Info and Relationships | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | автоматически | 167 (68) | 1 | 0 | 0 | 0 |
+| 1.3.2 Meaningful Sequence | A | проход скринридером (VoiceOver) или a11y-tree | — | автоматически | 159 (68) | 0 | 1 | 0 | 8 |
 | 1.3.3 Sensory Characteristics | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 1.3.4 Orientation | AA | продукт с опорой на библиотеку (раскладки, ориентация) | — | — | — | — | — | — | — |
-| 1.3.5 Identify Input Purpose | AA | ручная проверка | a11y-code | вручную | 13 (9) | 0 | 0 | 0 | 154 (59) |
-| 1.4.1 Use of Color | A | ручная проверка | a11y-auto | вручную | 105 (53) | 0 | 0 | 0 (1) | 62 (14) |
+| 1.3.5 Identify Input Purpose | AA | ручная проверка | a11y-code | вручную | 13 (9) | 0 | 0 | 0 | 155 (59) |
+| 1.4.1 Use of Color | A | ручная проверка | a11y-auto | вручную | 105 (53) | 0 | 0 | 0 (1) | 63 (14) |
 | 1.4.2 Audio Control | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 1.4.3 Contrast (Minimum) | AA | axe-core (test-runner, светлая и тёмная) | — | автоматически | 167 (68) | 0 | 0 | 0 | 0 |
-| 1.4.4 Resize Text | AA | a11y-auto | a11y-auto | автоматически | 166 (67) | 0 | 0 | 1 | 0 (1) |
+| 1.4.3 Contrast (Minimum) | AA | axe-core (test-runner, светлая и тёмная) | — | автоматически | 168 (68) | 0 | 0 | 0 | 0 |
+| 1.4.4 Resize Text | AA | a11y-auto | a11y-auto | автоматически | 166 (67) | 0 | 1 | 1 | 0 (1) |
 | 1.4.5 Images of Text | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 1.4.10 Reflow | AA | a11y-auto | a11y-auto | автоматически | 167 (68) | 0 | 0 | 0 | 0 |
-| 1.4.11 Non-text Contrast | AA | contrast-scan (по отрисовке, светлая и тёмная) + ручная проверка | — | частично | 83 (59) | 0 (1) | 0 | 0 | 35 (8) |
-| 1.4.12 Text Spacing | AA | axe-core (test-runner, светлая и тёмная) + a11y-auto | a11y-auto | автоматически | 166 (67) | 0 | 0 | 1 | 0 (1) |
-| 1.4.13 Content on Hover or Focus | AA | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states + a11y-states (всплывающее по наведению и фокусу) или ручная проверка | a11y-states | автоматически | 34 (13) | 0 | 0 | 0 | 133 (55) |
-| 2.1.1 Keyboard | A | axe-core (test-runner, светлая и тёмная) + play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto, a11y-states | автоматически | 118 (60) | 0 | 0 | 0 | 48 (8) |
-| 2.1.2 No Keyboard Trap | A | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto | автоматически | 119 (60) | 0 | 0 | 0 | 48 (8) |
-| 2.1.4 Character Key Shortcuts | A | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 3 (1) | 0 | 0 | 0 | 164 (67) |
-| 2.2.1 Timing Adjustable | A | ручная проверка | a11y-code | вручную | 8 (7) | 0 | 0 | 0 | 159 (61) |
-| 2.2.2 Pause, Stop, Hide | A | чтение кода (защита motion-safe) + ручная проверка | a11y-code | частично | 14 (4) | 0 | 0 | 0 | 152 (64) |
+| 1.4.10 Reflow | AA | a11y-auto | a11y-auto | автоматически | 167 (68) | 0 | 1 | 0 | 0 |
+| 1.4.11 Non-text Contrast | AA | contrast-scan (по отрисовке, светлая и тёмная) + ручная проверка | — | частично | 83 (59) | 0 (1) | 1 | 0 | 35 (8) |
+| 1.4.12 Text Spacing | AA | axe-core (test-runner, светлая и тёмная) + a11y-auto | a11y-auto | автоматически | 166 (67) | 1 | 0 | 1 | 0 (1) |
+| 1.4.13 Content on Hover or Focus | AA | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states + a11y-states (всплывающее по наведению и фокусу) или ручная проверка | a11y-states | автоматически | 34 (13) | 0 | 0 | 0 | 134 (55) |
+| 2.1.1 Keyboard | A | axe-core (test-runner, светлая и тёмная) + play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto, a11y-states | автоматически | 119 (60) | 0 | 0 | 0 | 48 (8) |
+| 2.1.2 No Keyboard Trap | A | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto | автоматически | 120 (60) | 0 | 0 | 0 | 48 (8) |
+| 2.1.4 Character Key Shortcuts | A | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 3 (1) | 0 | 0 | 0 | 165 (67) |
+| 2.2.1 Timing Adjustable | A | ручная проверка | a11y-code | вручную | 8 (7) | 0 | 0 | 0 | 160 (61) |
+| 2.2.2 Pause, Stop, Hide | A | чтение кода (защита motion-safe) + ручная проверка | a11y-code | частично | 14 (4) | 0 | 0 | 0 | 153 (64) |
 | 2.3.1 Three Flashes or Below Threshold | A | продукт с опорой на библиотеку (раскладки, ориентация) | — | — | — | — | — | — | — |
 | 2.4.1 Bypass Blocks | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 2.4.2 Page Titled | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 2.4.3 Focus Order | A | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto, a11y-states | автоматически | 119 (60) | 0 | 0 | 0 | 48 (8) |
-| 2.4.4 Link Purpose (In Context) | A | axe-core (test-runner, светлая и тёмная) + ручная проверка | — | частично | 7 (34) | 0 | 0 | 0 | 160 (34) |
+| 2.4.3 Focus Order | A | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states | a11y-auto, a11y-states | автоматически | 120 (60) | 0 | 0 | 0 | 48 (8) |
+| 2.4.4 Link Purpose (In Context) | A | axe-core (test-runner, светлая и тёмная) + ручная проверка | — | частично | 7 (34) | 0 | 0 | 0 | 161 (34) |
 | 2.4.5 Multiple Ways | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 2.4.6 Headings and Labels | AA | ручная проверка | — | вручную | 98 (52) | 0 | 0 | 0 | 69 (16) |
-| 2.4.7 Focus Visible | AA | a11y-auto | a11y-auto | автоматически | 119 (60) | 0 | 0 | 0 | 48 (8) |
-| 2.4.11 Focus Not Obscured (Minimum) | AA | ручная проверка | a11y-auto | вручную | 57 (22) | 0 | 0 | 0 | 110 (46) |
-| 2.5.1 Pointer Gestures | A | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 5 (1) | 0 | 0 | 0 | 162 (67) |
+| 2.4.6 Headings and Labels | AA | ручная проверка | — | вручную | 98 (52) | 0 | 0 | 0 | 70 (16) |
+| 2.4.7 Focus Visible | AA | a11y-auto | a11y-auto | автоматически | 119 (60) | 0 | 1 | 0 | 48 (8) |
+| 2.4.11 Focus Not Obscured (Minimum) | AA | ручная проверка | a11y-auto | вручную | 57 (22) | 0 | 0 | 0 | 111 (46) |
+| 2.5.1 Pointer Gestures | A | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 5 (1) | 0 | 0 | 0 | 163 (67) |
 | 2.5.2 Pointer Cancellation | A | продукт с опорой на библиотеку (раскладки, ориентация) | — | — | — | — | — | — | — |
-| 2.5.3 Label in Name | A | a11y-auto | a11y-auto | автоматически | 119 (60) | 0 | 0 | 0 | 48 (8) |
+| 2.5.3 Label in Name | A | a11y-auto | a11y-auto | автоматически | 119 (60) | 0 | 1 | 0 | 48 (8) |
 | 2.5.4 Motion Actuation | A | продукт с опорой на библиотеку (раскладки, ориентация) | — | — | — | — | — | — | — |
-| 2.5.7 Dragging Movements | AA | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states + a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 11 (1) | 0 | 0 | 0 | 156 (67) |
-| 2.5.8 Target Size (Minimum) | AA | axe-core (test-runner, светлая и тёмная) | — | автоматически | 119 (60) | 0 | 0 | 0 | 48 (8) |
+| 2.5.7 Dragging Movements | AA | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states + a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 11 (1) | 0 | 0 | 0 | 157 (67) |
+| 2.5.8 Target Size (Minimum) | AA | axe-core (test-runner, светлая и тёмная) | — | автоматически | 120 (60) | 0 | 0 | 0 | 48 (8) |
 | 3.1.1 Language of Page | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.1.2 Language of Parts | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 3.2.1 On Focus | A | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states + a11y-auto | a11y-auto | автоматически | 119 (60) | 0 | 0 | 0 | 48 (8) |
-| 3.2.2 On Input | A | a11y-states (ввод, переключение) или ручная проверка | a11y-states | автоматически | 43 (30) | 0 | 0 | 0 | 124 (38) |
+| 3.2.1 On Focus | A | play-тесты с клавиатурой, Tab-проход a11y-auto, a11y-states + a11y-auto | a11y-auto | автоматически | 119 (60) | 1 | 0 | 0 | 48 (8) |
+| 3.2.2 On Input | A | a11y-states (ввод, переключение) или ручная проверка | a11y-states | автоматически | 43 (30) | 0 | 0 | 0 | 125 (38) |
 | 3.2.3 Consistent Navigation | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.2.4 Consistent Identification | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.2.6 Consistent Help | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 3.3.1 Error Identification | A | ручная проверка + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | частично | 29 (12) | 0 | 0 | 0 | 138 (56) |
-| 3.3.2 Labels or Instructions | A | axe-core (test-runner, светлая и тёмная) + ручная проверка | a11y-auto | частично | 39 (27) | 0 | 0 | 0 | 124 (40) |
+| 3.3.1 Error Identification | A | ручная проверка + проход скринридером (VoiceOver) или a11y-tree | a11y-tree | частично | 29 (12) | 0 | 0 | 0 | 139 (56) |
+| 3.3.2 Labels or Instructions | A | axe-core (test-runner, светлая и тёмная) + ручная проверка | a11y-auto | частично | 39 (27) | 0 | 0 | 0 | 125 (40) |
 | 3.3.3 Error Suggestion | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.3.4 Error Prevention (Legal, Financial, Data) | AA | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
 | 3.3.7 Redundant Entry | A | продукт (его страницы, контент и медиа) | — | — | — | — | — | — | — |
-| 3.3.8 Accessible Authentication (Minimum) | AA | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 2 (5) | 0 | 0 | 0 | 165 (63) |
-| 4.1.2 Name, Role, Value | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree, a11y-states | автоматически | 118 (60) | 0 | 0 | 0 | 48 (8) |
-| 4.1.3 Status Messages | AA | проход скринридером (VoiceOver) | — | вручную | 35 (18) | 0 | 0 | 0 | 132 (50) |
+| 3.3.8 Accessible Authentication (Minimum) | AA | a11y-code (скан исходников) или ручная проверка | a11y-code | автоматически | 2 (5) | 0 | 0 | 0 | 166 (63) |
+| 4.1.2 Name, Role, Value | A | axe-core (test-runner, светлая и тёмная) + проход скринридером (VoiceOver) или a11y-tree | a11y-tree, a11y-states | автоматически | 118 (60) | 1 | 0 | 0 | 48 (8) |
+| 4.1.3 Status Messages | AA | проход скринридером (VoiceOver) | — | вручную | 35 (18) | 0 | 0 | 0 | 133 (50) |
 
 **Итого:** 21 автоматически, 5 частично, 6 вручную, 23 вне компонентов (уровень продукта или библиотеки).
